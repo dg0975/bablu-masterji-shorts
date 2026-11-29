@@ -2,12 +2,15 @@
 
 This file is the instruction set for the skit scheduled task. Each run is a fresh Claude session;
 everything it needs is in this repo. **Since 21 Nov 2026 the skit is the channel's only daily post**
-(owner's choice: evenings work best). The run starts 18:21 IST and the post goes live about
+(owner's choice: evenings work best). The run starts 18:09 IST (was 18:21; moved earlier for the longer hybrid render) and the post goes live about
 6:30-7:00 PM IST. The 3 PM explainer (DAILY_RUN.md) is paused; DAILY_RUN.md still holds the posting,
 monetisation and report rules this file points to.
 
-Channel: @bablu.masterji. Format: **20-25 s** comedy with a science punchline (owner decision 28 Nov 2026, was 30-35 s;
-see 2c). Read
+Channel: @bablu.masterji. **Format since 29 Nov 2026 (owner: "this is better, keep this one"): the
+hybrid "skit + Masterji ki Class" video, 55-65 s** = skit opening (~10 s) + the old-style Masterji
+explainer (~40-45 s) + skit ending (~6-9 s). Section 2d below says how; everything else in this file
+still applies to the skit parts. (The skit storyboard itself is still written and checked as a 20-25 s
+skit, 2c.) Read
 `engine/references/skit.md` (format, sets, cast, poses, fx, sfx) and the demo
 `storyboards/2026-11-18-skit-fridge-jugaad.json` before writing.
 
@@ -268,6 +271,41 @@ almost zero. These rules fix that; every skit must follow them:
    train windows. Nothing to set. New painted sets: save the image in `art/src/<name>.png`, add its
    layout to `art/bg_layout.json`, run `python3 scripts/make_bg.py <name>`, check a frame, commit.
 
+## 2d. Hybrid video: skit + Masterji ki Class (daily format since 29 Nov 2026)
+
+Owner approved the sample `storyboards/2026-11-29-sample-hybrid-tyre-class.json` (joined with the
+`2026-11-29-skit-cycle-tyre` skit). Build every daily video this way:
+1. **Skit storyboard** (`storyboards/<date>-skit-<slug>.json`), written exactly as above, with this
+   shot order: opening shot(s) (cold open, hook, gag, the big moment and one topper, about 9-11 s),
+   then **exactly one short Masterji shot** (one line; it is cut out and replaced by the class), then
+   the ending shot(s) (callback punchline, reaction, loop line, end `card`, about 6-9 s). Render it
+   as in section 3 (`--min 18 --max 27`).
+2. **Class storyboard** (`storyboards/<date>-class-<slug>.json`): the old explainer format
+   (`engine/SKILL.md` and DAILY_RUN.md 2, 2b, 2c, 2e: dark theme, headline with one `*highlight*`,
+   living SVG scenes, at most one 3D scene that shows the concept, bars/compare/list/cards),
+   `"mascot":"masterji"`, a `"format"` rotated as DAILY_RUN.md 1b says, **4 scenes x 2 beats,
+   about 40-45 s** (render with `--min 35 --max 50`). Masterji's voice is the skit voice on **every
+   beat**: `"engine":"gemini","gvoice":"Charon","style":"Masterji, a funny and warm Indian school
+   teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no
+   long pauses. <emotion of this line>"`. Keep `"tts":"sarvam"` + Harpreet settings at the top
+   (Sarvam fallback if Gemini fails with every key).
+   Shape: scene 1 picks up the skit's moment ("Silence! Raju ka hack to phat gaya, par kyun?") with a
+   living SVG of the situation; scene 2 the mechanism (SVG or 3D); scene 3 the payoff number or
+   comparison (bars/compare, rounded numbers with लगभग and a `tag` with the source); scene 4 "yaad
+   rakho" takeaways as a `list` whose last item names the skit character ("Life hack science se lo,
+   Raju Bhaiya se nahi 😄"), ending on a catchphrase ("Samjhe ki nahi?"). Fact-check every number.
+   Push both storyboards (one commit is fine), then `get_voice.sh` for each (the voice job makes the
+   newest storyboard's clips: push and fetch them one after the other, skit first).
+3. **Join:** `python3 scripts/join_hybrid.py storyboards/<skit>.json work <class-dir>/short.mp4 work/hybrid.mp4`
+   (it swaps the skit's Masterji shot for the class video and prints the parts; total must be 55-65 s).
+   Check frames at 1, 9, 12, mid-class, the last class second and 2 s before the end, and the audio
+   level (`volumedetect`, mean around -15 to -20 dB).
+4. **Post `work/hybrid.mp4`** with `work/cover.jpg` (the skit cover; `thumb_offset` = the skit's first
+   beat audio end) exactly as section 4. Title/caption: the skit's short title + series part, then
+   one line "Masterji ki Class mein samjho kyun", the science line, the share line, the comment
+   question and hashtags as before. Log one row in `topics/skits_used.csv` (slug = the skit slug).
+   In the report say it is the hybrid video and give its length.
+
 ## 3. Voice, check, render
 1. Save to `storyboards/<YYYY-MM-DD>-skit-<slug>.json`, commit and push to `main`.
 2. `bash scripts/get_voice.sh storyboards/<file>.json work/voice`
@@ -277,8 +315,11 @@ almost zero. These rules fix that; every skit must follow them:
    aim for 20-25 s.
 4. Full render the same way without `--check` (detached, as SKILL.md says).
 
+5. Then make the class part and join them (section 2d).
+
 ## 4. Post and report
-- Publish with `bash scripts/publish_pages.sh work/short.mp4 work/cover.jpg <date>-skit-<slug>`.
+- Publish with `bash scripts/publish_pages.sh work/hybrid.mp4 work/cover.jpg <date>-skit-<slug>`
+  (the joined video from 2d, not the skit-only `work/short.mp4`).
 - Instagram via Windsor (`create_video_post`), YouTube Short via Metricool and Facebook Reel via
   Windsor exactly as DAILY_RUN.md steps 4, 4b and 4c (keyword-first title, caption ending `🎙️ AI voice · Facts: <source>`,
   first-comment quiz/question, `madeForKids` false, `isAiGeneratedContent` false).

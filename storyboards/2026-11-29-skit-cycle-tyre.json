@@ -84,12 +84,7 @@
       "kind": "lines"
      },
      "sfx": "whoosh",
-     "style": "a cool cousin cheering loudly, hyped up",
-     "show": {
-      "icon": "wind",
-      "label": "Pump!",
-      "on": "golu"
-     }
+     "style": "a cool cousin cheering loudly, hyped up"
     },
     {
      "who": "golu",
@@ -242,7 +237,7 @@
      "who": "papa",
      "say": "पहले अपना दिमाग़ फ्रिज में रखो!",
      "act": {
-      "papa": "point",
+      "papa": "talk",
       "raju": "shock",
       "golu": "laugh"
      },

@@ -1,0 +1,318 @@
+{
+ "kind": "skit",
+ "series": "RAJU BHAIYA KE HACKS · PART 1",
+ "title": "Raju Bhaiya ka tyre hack",
+ "hook": "Raju Bhaiya ka *life hack* 💥",
+ "handle": "@bablu.masterji",
+ "post_title": "Dhoop mein tyre kyun phata? 😂 Raju Bhaiya ke Hacks, Part 1 #shorts",
+ "tts": "sarvam",
+ "outro": 0.7,
+ "music_style": "funky",
+ "music": 0.16,
+ "duck": 0.65,
+ "format": "skit",
+ "bgfact": "Garam hawa phailti hai",
+ "hook_top": 215,
+ "cast": {
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian boy, excited and mischievous"
+  },
+  "raju": {
+   "name": "Raju Bhaiya",
+   "engine": "gemini",
+   "gvoice": "Puck",
+   "style": "a lazy, cool college-going cousin, laid back and casual"
+  },
+  "papa": {
+   "name": "Papa",
+   "engine": "gemini",
+   "gvoice": "Algenib",
+   "style": "a tired Indian father, dry and sarcastic"
+  },
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  }
+ },
+ "scenes": [
+  {
+   "set": "market",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "happy"
+    },
+    {
+     "id": "raju",
+     "x": 540,
+     "pose": "point",
+     "flip": true
+    },
+    {
+     "id": "papa",
+     "x": 860,
+     "pose": "hold"
+    }
+   ],
+   "beats": [
+    {
+     "who": "raju",
+     "say": "और पंप कर, ब्रो!",
+     "act": {
+      "raju": "point",
+      "golu": "happy",
+      "papa": "hold"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       380,
+       900
+      ]
+     },
+     "hop": [
+      "golu"
+     ],
+     "fx": {
+      "kind": "lines"
+     },
+     "sfx": "whoosh",
+     "style": "a cool cousin cheering loudly, hyped up",
+     "show": {
+      "icon": "wind",
+      "label": "Pump!",
+      "on": "golu"
+     }
+    },
+    {
+     "who": "golu",
+     "say": "इतना टाइट, कि साइकिल उड़ेगी!",
+     "act": {
+      "golu": "happy",
+      "raju": "laugh",
+      "papa": "hold"
+     },
+     "hop": [
+      "golu"
+     ],
+     "style": "a boy bragging, thrilled and overconfident",
+     "show": {
+      "icon": "wind",
+      "label": "Full hawa"
+     }
+    },
+    {
+     "who": "raju",
+     "say": "लाइफ हैक: धूप में रखो, और फूलेगा!",
+     "act": {
+      "raju": "happy",
+      "golu": "think",
+      "papa": "think"
+     },
+     "style": "a lazy cousin sharing a 'genius' trick, smug and casual",
+     "show": {
+      "icon": "sun",
+      "label": "Dhoop hack"
+     }
+    },
+    {
+     "hold": 0.7,
+     "act": {
+      "golu": "shock",
+      "papa": "shock"
+     },
+     "shake": true,
+     "fall": [
+      "raju"
+     ],
+     "fx": {
+      "kind": "pop",
+      "text": "DHADAAM!"
+     },
+     "sfx": [
+      {
+       "s": "boom",
+       "at": 0
+      },
+      {
+       "s": "thud",
+       "at": 0.3,
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "who": "papa",
+     "say": "साइकिल नहीं उड़ी, मेरे डेढ़ सौ उड़ गए!",
+     "act": {
+      "papa": "facepalm",
+      "golu": "sly",
+      "raju": "sad"
+     },
+     "punch": "papa",
+     "sfx": "drum",
+     "style": "a father deadpan and sarcastic, counting his loss",
+     "show": {
+      "icon": "money",
+      "label": "₹150 gaye"
+     }
+    }
+   ]
+  },
+  {
+   "set": "market",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "masterji",
+     "x": 300,
+     "enter": "pop"
+    },
+    {
+     "id": "raju",
+     "x": 800,
+     "pose": "sly"
+    }
+   ],
+   "beats": [
+    {
+     "who": "masterji",
+     "say": "धूप में हवा गरम होकर फैलती है, जगह नहीं, तो फटाक!",
+     "act": {
+      "masterji": "point",
+      "raju": "sly"
+     },
+     "explain": {
+      "kind": "steps",
+      "title": "Tyre kyun phata?",
+      "steps": [
+       "sun:Dhoop",
+       "thermo:Hawa garam, phaili",
+       "exclaim:Pressure zyada, phata!"
+      ]
+     },
+     "style": "a teacher explaining with excitement, playful and lively"
+    }
+   ]
+  },
+  {
+   "set": "market",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "facepalm"
+    },
+    {
+     "id": "raju",
+     "x": 540,
+     "pose": "sly"
+    },
+    {
+     "id": "papa",
+     "x": 860,
+     "pose": "angry"
+    }
+   ],
+   "beats": [
+    {
+     "who": "raju",
+     "say": "चिल ब्रो, अगला हैक: टायर फ्रिज में!",
+     "act": {
+      "raju": "sly",
+      "golu": "facepalm",
+      "papa": "angry"
+     },
+     "sfx": "scratch",
+     "style": "a lazy cousin unbothered, sheepish but cool",
+     "show": {
+      "icon": "fridge",
+      "label": "Next hack"
+     }
+    },
+    {
+     "who": "papa",
+     "say": "पहले अपना दिमाग़ फ्रिज में रखो!",
+     "act": {
+      "papa": "point",
+      "raju": "shock",
+      "golu": "laugh"
+     },
+     "punch": "papa",
+     "sfx": "boom",
+     "style": "a fed-up father roasting, dry and cutting",
+     "show": {
+      "icon": "ice",
+      "label": "Thanda karo",
+      "on": "raju"
+     }
+    },
+    {
+     "hold": 0.65,
+     "act": {
+      "golu": "laugh",
+      "raju": "sad",
+      "papa": "hold"
+     },
+     "spin": [
+      "golu"
+     ],
+     "sfx": "drum"
+    }
+   ]
+  },
+  {
+   "set": "market",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "happy"
+    },
+    {
+     "id": "raju",
+     "x": 540,
+     "pose": "sad"
+    },
+    {
+     "id": "papa",
+     "x": 860,
+     "pose": "hold"
+    }
+   ],
+   "card": {
+    "kicker": "Science ka sach",
+    "text": "धूप में टायर की हवा गरम होकर फैलती है और दबाव बढ़ जाता है। हवा तय सीमा तक ही भरो।",
+    "foot": "Aapke ghar ke Raju Bhaiya kaun? Tag karo 👇"
+   },
+   "beats": [
+    {
+     "who": "golu",
+     "say": "चलो, फिर से पंप करते हैं!",
+     "act": {
+      "golu": "happy",
+      "papa": "shock",
+      "raju": "happy"
+     },
+     "hop": [
+      "golu"
+     ],
+     "style": "a boy cheerfully starting again, mischievous",
+     "show": {
+      "icon": "wind",
+      "label": "Phir se!"
+     }
+    }
+   ]
+  }
+ ]
+}

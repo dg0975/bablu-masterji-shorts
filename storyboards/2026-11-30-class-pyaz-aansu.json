@@ -1,0 +1,158 @@
+{
+ "title": "Pyaaz kaatne par aansu kyun?",
+ "handle": "@bablu.masterji",
+ "mascot": "masterji",
+ "format": "myth-vs-sach",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "funky",
+ "music": 0.18,
+ "scenes": [
+  {
+   "color": "amber",
+   "kicker": "Masterji ki Class",
+   "headline": "Pyaaz *rulata* kyun hai?",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='wall' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffcf8a'/><stop offset='1' stop-color='#f7a65a'/></linearGradient><radialGradient id='on' cx='.45' cy='.4'><stop offset='0' stop-color='#f3c6ef'/><stop offset='.6' stop-color='#b2479e'/><stop offset='1' stop-color='#6d1f63'/></radialGradient><linearGradient id='steel' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f2f5f9'/><stop offset='1' stop-color='#9aa5b4'/></linearGradient><radialGradient id='eye' cx='.5' cy='.5'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#ffe3e3'/></radialGradient></defs><rect width='960' height='530' fill='url(#wall)'/><rect x='60' y='380' width='560' height='70' rx='14' fill='#a0622d'/><rect x='60' y='380' width='560' height='18' rx='9' fill='#c98b4e'/><g transform='translate(300 330)'><g data-loop='breathe' data-dist='.03'><ellipse rx='120' ry='62' fill='url(#on)'/><ellipse rx='88' ry='42' fill='none' stroke='#f7d7f1' stroke-width='6'/><ellipse rx='56' ry='26' fill='none' stroke='#f7d7f1' stroke-width='6'/><ellipse rx='24' ry='11' fill='#f7d7f1'/></g></g><g transform='translate(470 150)'><g data-loop='shake' data-speed='1.4'><polygon points='0,0 30,0 40,190 10,215 0,190' fill='url(#steel)' stroke='#5b6675' stroke-width='4'/><rect x='-6' y='-90' width='42' height='95' rx='10' fill='#2b2b33'/></g></g><g fill='#c9f7b0' opacity='.85'><g transform='translate(270 260)'><g data-loop='rise' data-dist='170' data-phase='0'><circle r='16'/></g></g><g transform='translate(320 250)'><g data-loop='rise' data-dist='170' data-phase='.33'><circle r='12'/></g></g><g transform='translate(360 265)'><g data-loop='rise' data-dist='170' data-phase='.66'><circle r='14'/></g></g></g><g fill='none' stroke='#7ad36b' stroke-width='7' stroke-dasharray='16 20' stroke-linecap='round'><path d='M320 230 Q480 120 700 140' data-loop='flow'/></g><g transform='translate(790 150)'><ellipse rx='110' ry='62' fill='url(#eye)' stroke='#3a1d08' stroke-width='6'/><g data-loop='float' data-dist='6'><circle r='36' fill='#6b3b1c'/><circle r='16' fill='#111'/><circle cx='-10' cy='-12' r='7' fill='#fff'/></g></g><g data-step='1' data-anim='pop'><g transform='translate(760 225) rotate(180)'><g fill='#4fc3ff'><g data-loop='rise' data-dist='150' data-phase='0'><path d='M0 -22 Q16 0 0 12 Q-16 0 0 -22Z'/></g><g transform='translate(-50 0)'><g data-loop='rise' data-dist='150' data-phase='.5'><path d='M0 -22 Q16 0 0 12 Q-16 0 0 -22Z'/></g></g></g></g><text x='790' y='480' text-anchor='middle' class='t-mid' fill='#3a1d08' font-size='34'>Aansu! 😭</text></g><text x='300' y='500' text-anchor='middle' class='t-mid' fill='#3a1d08' font-size='30'>Pyaaz</text></svg>"
+   },
+   "beats": [
+    {
+     "say": "अरे वाह! गोलू प्यार पर नहीं, प्याज़ पर रोया। पर प्याज़ रुलाता क्यों है?",
+     "pose": "shock",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. amused, dramatic, then curious",
+     "bubble": "Pyaaz ya pyaar?"
+    },
+    {
+     "say": "प्याज़ छोटे छोटे सेल से बना है, और चाकू इन सेल को तोड़ देता है।",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. explaining, brisk and clear",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "color": "pink",
+   "kicker": "Andar kya hua",
+   "headline": "Do cheezein mili, *gas* bani",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs><radialGradient id='cell' cx='.5' cy='.5'><stop offset='0' stop-color='#fbe7f7'/><stop offset='1' stop-color='#d98acb'/></radialGradient><radialGradient id='gas' cx='.5' cy='.5'><stop offset='0' stop-color='#d8ffc9'/><stop offset='1' stop-color='#6fd35a' stop-opacity='.2'/></radialGradient></defs><rect width='960' height='530' fill='#1b2340'/><g transform='translate(190 280)'><g data-loop='pulse' data-dist='.04'><path d='M-120 -60 L-60 -125 L60 -125 L120 -60 L120 60 L60 125 L-60 125 L-120 60Z' fill='url(#cell)' stroke='#ff5c8a' stroke-width='7'/></g><g data-step='0' data-anim='draw' data-delay='.6'><path d='M-10 -125 L15 -60 L-15 0 L20 60 L0 125' fill='none' stroke='#1b2340' stroke-width='10'/></g><g fill='#35d6ed'><g transform='translate(-60 -20)'><g data-loop='orbit' data-dist='18'><circle r='15'/></g></g><g transform='translate(-55 50)'><g data-loop='orbit' data-dist='16' data-phase='.5'><circle r='15'/></g></g></g><g fill='#ffb020'><g transform='translate(60 -30)'><g data-loop='orbit' data-dist='18' data-phase='.3'><circle r='15'/></g></g><g transform='translate(55 45)'><g data-loop='orbit' data-dist='16' data-phase='.8'><circle r='15'/></g></g></g><text y='175' text-anchor='middle' class='t-mid' fill='#dfe4ee' font-size='28'>Cell toota</text></g><g fill='none' stroke='#43e08c' stroke-width='8' stroke-dasharray='18 22' stroke-linecap='round'><path d='M330 260 Q470 150 640 170' data-loop='flow'/><path d='M330 320 Q490 250 640 230' data-loop='flow' data-phase='.5'/></g><g transform='translate(470 330)'><g data-loop='breathe' data-dist='.08'><circle r='62' fill='url(#gas)'/></g><text y='105' text-anchor='middle' class='t-mid' fill='#43e08c' font-size='30'>Teekhi gas</text></g><g transform='translate(780 200)'><ellipse rx='105' ry='60' fill='#fff' stroke='#dfe4ee' stroke-width='6'/><g data-loop='float' data-dist='6'><circle r='34' fill='#6b3b1c'/><circle r='15' fill='#111'/></g><g data-step='1' data-anim='fade'><g data-loop='glow'><ellipse rx='105' ry='60' fill='none' stroke='#ff5c3a' stroke-width='10'/></g></g><text y='110' text-anchor='middle' class='t-mid' fill='#dfe4ee' font-size='28'>Aankh</text></g><g data-step='1' data-anim='pop'><g transform='translate(760 300) rotate(180)'><g fill='#4fc3ff'><g data-loop='rise' data-dist='120'><path d='M0 -22 Q16 0 0 12 Q-16 0 0 -22Z'/></g><g transform='translate(-45 0)'><g data-loop='rise' data-dist='120' data-phase='.5'><path d='M0 -22 Q16 0 0 12 Q-16 0 0 -22Z'/></g></g></g></g><text x='780' y='470' text-anchor='middle' class='t-mid' fill='#4fc3ff' font-size='32'>Aansu = safai!</text></g></svg>"
+   },
+   "beats": [
+    {
+     "say": "सेल टूटते ही दो चीज़ें आपस में मिलती हैं, और एक तीखी गैस बन जाती है।",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. excited, revealing a secret"
+    },
+    {
+     "say": "ये गैस आँख की नसों को चुभती है। आँख बोलती है, धो डालो! और आँसू आ जाते हैं।",
+     "pose": "shock",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. dramatic and funny on 'dho daalo'",
+     "bubble": "Dho daalo!"
+    }
+   ]
+  },
+  {
+   "color": "cyan",
+   "kicker": "Myth ya sach?",
+   "headline": "Ras nahi, *hawa* rulati hai",
+   "visual": {
+    "type": "compare",
+    "vs": true,
+    "tag": "Facts: NPR, Royal Society of Chemistry",
+    "left": {
+     "icon": "❌",
+     "title": "Myth",
+     "lines": [
+      "Pyaaz ka ras",
+      "aankh mein uchhla"
+     ],
+     "color": "red",
+     "step": 0
+    },
+    "right": {
+     "icon": "✅",
+     "title": "Sach",
+     "lines": [
+      "Gas hawa mein udi",
+      "aankh tak pahunchi"
+     ],
+     "color": "green",
+     "step": 1
+    }
+   },
+   "beats": [
+    {
+     "say": "कई लोग सोचते हैं, प्याज़ का रस उछलकर आँख में जाता है। बिल्कुल गलत, बेटा!",
+     "pose": "think",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. teasing, mock-stern on 'bilkul galat'",
+     "bubble": "Bilkul galat!"
+    },
+    {
+     "say": "असल में गैस हवा में फैलती है, इसलिए पास खड़ी पिंकी भी रो सकती है!",
+     "pose": "happy",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. playful, laughing"
+    }
+   ]
+  },
+  {
+   "color": "green",
+   "kicker": "Yaad rakho",
+   "headline": "Pyaaz kaato *smart*",
+   "visual": {
+    "type": "list",
+    "items": [
+     {
+      "title": "Pyaaz pehle fridge mein",
+      "note": "thandi gas dheere udti hai",
+      "color": "cyan",
+      "step": 0
+     },
+     {
+      "title": "Chaaku tez rakho",
+      "note": "kam cell tootenge",
+      "color": "amber",
+      "step": 0
+     },
+     {
+      "title": "Rona hai to serial pe",
+      "note": "Dadaji ki tarah 😄",
+      "color": "pink",
+      "step": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "तो याद रखो, प्याज़ पहले फ्रिज में ठंडा करो, और चाकू तेज़ रखो।",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. warm advice, brisk"
+    },
+    {
+     "say": "और रोना ही है, तो दादाजी की तरह सीरियल पर रोओ! कमेंट में प्रेज़ेंट लगाओ!",
+     "pose": "wave",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. teasing, laughing, warm",
+     "bubble": "Present lagao!"
+    }
+   ]
+  }
+ ]
+}

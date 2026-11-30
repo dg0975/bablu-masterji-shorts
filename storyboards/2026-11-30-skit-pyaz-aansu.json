@@ -151,7 +151,9 @@
      "show": {
       "icon": "phone",
       "label": "Status"
-     }
+     },
+     "punch": "pinky",
+     "sfx": "drum"
     },
     {
      "hold": 0.7,
@@ -257,7 +259,7 @@
      "style": "a boy proudly showing off, thrilled and cocky",
      "show": {
       "icon": "ice",
-      "label": "Thanda pyaaz"
+      "label": "Thanda"
      }
     },
     {
@@ -284,13 +286,15 @@
       "golu": "facepalm",
       "pinky": "facepalm"
      },
-     "punch": "dadaji",
      "sfx": "drum",
      "style": "a grandfather sobbing emotionally over a TV serial, heartbroken and dramatic",
      "show": {
       "icon": "heart_broken",
       "label": "Serial"
-     }
+     },
+     "tremble": [
+      "dadaji"
+     ]
     },
     {
      "hold": 0.6,

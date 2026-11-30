@@ -1,0 +1,307 @@
+{
+ "kind": "skit",
+ "series": "PINKY KA ROAST · PART 1",
+ "title": "Golu ko pyaaz ne rulaya",
+ "hook": "Golu ko kisne *rulaya*?!",
+ "handle": "@bablu.masterji",
+ "post_title": "Pyaaz kaatne par aansu kyun? 😂 Pinky ka Roast, Part 1 #shorts",
+ "tts": "sarvam",
+ "outro": 0.7,
+ "music_style": "funky",
+ "music": 0.16,
+ "duck": 0.65,
+ "format": "skit",
+ "bgfact": "Gas aankh ko chubhti hai",
+ "hook_top": 215,
+ "cast": {
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian boy, excited and mischievous"
+  },
+  "dadaji": {
+   "name": "Dadaji",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "style": "a sweet, slightly forgetful Indian grandfather in his 70s, funny and full of old stories"
+  },
+  "pinky": {
+   "name": "Pinky",
+   "engine": "gemini",
+   "gvoice": "Leda",
+   "style": "a sarcastic teenage Indian elder sister, bored and unimpressed"
+  },
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  }
+ },
+ "scenes": [
+  {
+   "set": "livingroom",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "sad"
+    },
+    {
+     "id": "dadaji",
+     "x": 540,
+     "pose": "idle"
+    },
+    {
+     "id": "pinky",
+     "x": 860,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "golu",
+     "say": "प्याज़ ने रुला दिया!",
+     "act": {
+      "golu": "sad",
+      "dadaji": "idle",
+      "pinky": "idle"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       380,
+       900
+      ]
+     },
+     "shake": true,
+     "fx": {
+      "kind": "lines"
+     },
+     "sfx": "scratch",
+     "style": "a boy wailing dramatically, sobbing loudly like a film hero",
+     "show": {
+      "icon": "onion",
+      "label": "Pyaaz"
+     }
+    },
+    {
+     "who": "dadaji",
+     "say": "क्या? प्यार ने रुला दिया? इस उम्र में?!",
+     "act": {
+      "dadaji": "shock",
+      "golu": "sad",
+      "pinky": "shock"
+     },
+     "punch": "dadaji",
+     "sfx": "boom",
+     "style": "a half-deaf grandfather who misheard, shocked and scandalised",
+     "show": {
+      "icon": "heart_broken",
+      "label": "Pyaar?!"
+     }
+    },
+    {
+     "who": "pinky",
+     "say": "प्यार नहीं, प्याज़ दादाजी! दस साल का है।",
+     "act": {
+      "pinky": "talk",
+      "dadaji": "sly",
+      "golu": "sad"
+     },
+     "fx": {
+      "kind": "sweat",
+      "on": "dadaji"
+     },
+     "sfx": "drum",
+     "style": "a bored teenage sister, deadpan, rolling her eyes",
+     "show": {
+      "icon": "onion",
+      "label": "Pyaaz!"
+     }
+    },
+    {
+     "who": "golu",
+     "say": "ये प्याज़ मुझसे बदला ले रहा है!",
+     "act": {
+      "golu": "shock",
+      "dadaji": "think",
+      "pinky": "laugh"
+     },
+     "hop": [
+      "golu"
+     ],
+     "style": "a boy sobbing dramatically, fully convinced, like a serial hero",
+     "show": {
+      "icon": "exclaim",
+      "label": "Badla!"
+     }
+    },
+    {
+     "who": "pinky",
+     "say": "स्टेटस डाल दिया: भाई का दिल प्याज़ ने तोड़ा।",
+     "act": {
+      "pinky": "happy",
+      "golu": "shock",
+      "dadaji": "laugh"
+     },
+     "style": "a sister smugly typing on her phone, teasing, deadpan",
+     "show": {
+      "icon": "phone",
+      "label": "Status"
+     }
+    },
+    {
+     "hold": 0.7,
+     "act": {
+      "dadaji": "laugh",
+      "pinky": "laugh"
+     },
+     "fall": [
+      "golu"
+     ],
+     "fx": {
+      "kind": "stars",
+      "on": "golu"
+     },
+     "sfx": [
+      {
+       "s": "boom",
+       "at": 0
+      },
+      {
+       "s": "thud",
+       "at": 0.3,
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "livingroom",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "masterji",
+     "x": 300,
+     "enter": "pop"
+    },
+    {
+     "id": "golu",
+     "x": 800,
+     "pose": "sad"
+    }
+   ],
+   "beats": [
+    {
+     "who": "masterji",
+     "say": "प्याज़ कटते ही एक गैस उड़ती है, जो आँखों को चुभती है!",
+     "act": {
+      "masterji": "point",
+      "golu": "think"
+     },
+     "explain": {
+      "kind": "steps",
+      "title": "Pyaaz kyun rulata?",
+      "steps": [
+       "onion:Pyaaz kata",
+       "wind:Gas udi",
+       "drop:Gas aankh chubhti"
+      ]
+     },
+     "style": "a teacher explaining with excitement, playful and lively"
+    }
+   ]
+  },
+  {
+   "set": "livingroom",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "happy"
+    },
+    {
+     "id": "dadaji",
+     "x": 540,
+     "pose": "idle"
+    },
+    {
+     "id": "pinky",
+     "x": 860,
+     "pose": "idle"
+    }
+   ],
+   "card": {
+    "kicker": "Science ka sach",
+    "text": "प्याज़ कटते ही एक गैस बनती है जो आँखों को चुभती है। ठंडा प्याज़ कम रुलाता है।",
+    "foot": "Aapko kaun zyada rulata hai: pyaaz ya serial? 👇"
+   },
+   "beats": [
+    {
+     "who": "golu",
+     "say": "ठंडा प्याज़, तेज़ चाकू, नो आँसू!",
+     "act": {
+      "golu": "happy",
+      "dadaji": "idle",
+      "pinky": "think"
+     },
+     "hop": [
+      "golu"
+     ],
+     "sfx": "ding",
+     "style": "a boy proudly showing off, thrilled and cocky",
+     "show": {
+      "icon": "ice",
+      "label": "Thanda pyaaz"
+     }
+    },
+    {
+     "who": "pinky",
+     "say": "तो दादाजी क्यों रो रहे हैं?",
+     "act": {
+      "pinky": "think",
+      "dadaji": "sad",
+      "golu": "shock"
+     },
+     "sfx": "scratch",
+     "style": "a sister puzzled, deadpan, pointing it out",
+     "show": {
+      "icon": "question",
+      "label": "Ab kya?",
+      "on": "dadaji"
+     }
+    },
+    {
+     "who": "dadaji",
+     "say": "सीरियल में प्यार ने रुला दिया!",
+     "act": {
+      "dadaji": "sad",
+      "golu": "facepalm",
+      "pinky": "facepalm"
+     },
+     "punch": "dadaji",
+     "sfx": "drum",
+     "style": "a grandfather sobbing emotionally over a TV serial, heartbroken and dramatic",
+     "show": {
+      "icon": "heart_broken",
+      "label": "Serial"
+     }
+    },
+    {
+     "hold": 0.6,
+     "act": {
+      "golu": "laugh",
+      "pinky": "laugh",
+      "dadaji": "sad"
+     },
+     "sfx": "slide"
+    }
+   ]
+  }
+ ]
+}

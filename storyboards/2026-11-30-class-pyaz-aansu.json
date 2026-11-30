@@ -31,8 +31,7 @@
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
-     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. explaining, brisk and clear",
-     "pause": 0.2
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. explaining, brisk and clear"
     }
    ]
   },
@@ -93,7 +92,7 @@
    },
    "beats": [
     {
-     "say": "कई लोग सोचते हैं, प्याज़ का रस उछलकर आँख में जाता है। बिल्कुल गलत, बेटा!",
+     "say": "लोग सोचते हैं, प्याज़ का रस आँख में उछलता है। बिल्कुल गलत, बेटा!",
      "pose": "think",
      "engine": "gemini",
      "gvoice": "Charon",

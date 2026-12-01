@@ -1,0 +1,307 @@
+{
+ "kind": "skit",
+ "series": "GUPTA JI KA SHOW-OFF · PART 2",
+ "title": "Gupta ji ka bolne wala flat",
+ "hook": "Gupta ji ka flat *bolta* hai?!",
+ "handle": "@bablu.masterji",
+ "post_title": "Khaali kamre mein goonj kyun? 😂 Gupta ji ka Show-off, Part 2 #shorts",
+ "tts": "sarvam",
+ "outro": 0.7,
+ "music_style": "funky",
+ "music": 0.16,
+ "duck": 0.65,
+ "format": "skit",
+ "bgfact": "Deewar se awaaz lauti",
+ "hook_top": 215,
+ "cast": {
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian boy, excited and mischievous"
+  },
+  "gupta": {
+   "name": "Gupta Uncle",
+   "engine": "gemini",
+   "gvoice": "Fenrir",
+   "style": "a loud, show-off Indian neighbour uncle who brags about everything he owns"
+  },
+  "chutki": {
+   "name": "Chutki",
+   "engine": "gemini",
+   "gvoice": "Achernar",
+   "style": "a cute, dramatic 6-year-old Indian girl, high-pitched and excited"
+  },
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  }
+ },
+ "scenes": [
+  {
+   "set": "bedroom",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "shock"
+    },
+    {
+     "id": "gupta",
+     "x": 540,
+     "pose": "happy"
+    },
+    {
+     "id": "chutki",
+     "x": 860,
+     "pose": "shock"
+    }
+   ],
+   "beats": [
+    {
+     "who": "gupta",
+     "say": "हेलो! सुनो, मेरा फ़्लैट बोलता है!",
+     "act": {
+      "gupta": "happy",
+      "golu": "shock",
+      "chutki": "shock"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       540,
+       900
+      ]
+     },
+     "hop": [
+      "gupta"
+     ],
+     "fx": {
+      "kind": "lines"
+     },
+     "sfx": "boom",
+     "style": "shouting proudly at the top of his voice, thrilled show-off",
+     "show": {
+      "icon": "exclaim",
+      "label": "Hello!"
+     }
+    },
+    {
+     "who": "golu",
+     "say": "अंकल, दीवार में आपका क्लोन छुपा है!",
+     "act": {
+      "golu": "shock",
+      "gupta": "happy",
+      "chutki": "shock"
+     },
+     "tremble": [
+      "golu"
+     ],
+     "sfx": "scratch",
+     "style": "a boy gasping, fully convinced and a little scared",
+     "show": {
+      "icon": "question",
+      "label": "Clone?"
+     }
+    },
+    {
+     "who": "gupta",
+     "say": "इम्पोर्टेड दीवारें हैं, हर बात दो बार सुनाती हैं!",
+     "act": {
+      "gupta": "happy",
+      "golu": "think",
+      "chutki": "think"
+     },
+     "style": "bragging loudly, chest puffed out, very proud",
+     "show": {
+      "icon": "brick",
+      "label": "Imported"
+     }
+    },
+    {
+     "who": "golu",
+     "say": "अच्छा? गुप्ता अंकल कंजूस हैं!",
+     "act": {
+      "golu": "sly",
+      "gupta": "shock",
+      "chutki": "laugh"
+     },
+     "sfx": "drum",
+     "style": "a cheeky boy testing it, shouting mischievously at the wall",
+     "show": {
+      "icon": "money",
+      "label": "Kanjoos?"
+     }
+    },
+    {
+     "who": "chutki",
+     "say": "कंजूस! कंजूस! कंजूस!",
+     "act": {
+      "chutki": "happy",
+      "gupta": "shock",
+      "golu": "laugh"
+     },
+     "hop": [
+      "chutki"
+     ],
+     "punch": "chutki",
+     "style": "a little girl imitating an echo, sing-song and getting softer each time, giggling",
+     "show": {
+      "icon": "exclaim",
+      "label": "Echo x3"
+     }
+    },
+    {
+     "hold": 0.7,
+     "act": {
+      "golu": "laugh",
+      "chutki": "laugh"
+     },
+     "fall": [
+      "gupta"
+     ],
+     "fx": {
+      "kind": "stars",
+      "on": "gupta"
+     },
+     "sfx": [
+      {
+       "s": "boom",
+       "at": 0
+      },
+      {
+       "s": "thud",
+       "at": 0.3,
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bedroom",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "masterji",
+     "x": 300,
+     "enter": "pop"
+    },
+    {
+     "id": "gupta",
+     "x": 800,
+     "pose": "sad"
+    }
+   ],
+   "beats": [
+    {
+     "who": "masterji",
+     "say": "खाली कमरे में आवाज़ दीवारों से टकराकर गूँजती है!",
+     "act": {
+      "masterji": "point",
+      "gupta": "think"
+     },
+     "explain": {
+      "kind": "sound",
+      "title": "Khaali kamra kyun goonje?",
+      "labels": [
+       "Awaaz",
+       "Deewar",
+       "Lauti!"
+      ]
+     },
+     "style": "a teacher explaining with excitement, playful and lively"
+    }
+   ]
+  },
+  {
+   "set": "bedroom",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "happy"
+    },
+    {
+     "id": "gupta",
+     "x": 540,
+     "pose": "idle"
+    },
+    {
+     "id": "chutki",
+     "x": 860,
+     "pose": "idle"
+    }
+   ],
+   "card": {
+    "kicker": "Science ka sach",
+    "text": "खाली कमरे में आवाज़ दीवारों से लौटकर गूँजती है। सोफ़ा, पर्दे आवाज़ सोख लेते हैं।",
+    "foot": "Aapke ghar mein sabse zyada goonj kahan? Bathroom ya seedhi? 👇"
+   },
+   "beats": [
+    {
+     "who": "golu",
+     "say": "अंकल, सोफ़ा पर्दे लाओ, गूँज गायब!",
+     "act": {
+      "golu": "happy",
+      "gupta": "think",
+      "chutki": "idle"
+     },
+     "sfx": "ding",
+     "style": "a boy proudly giving the solution, confident and cocky",
+     "show": {
+      "icon": "tick",
+      "label": "Goonj gayab"
+     }
+    },
+    {
+     "who": "gupta",
+     "say": "फिर मेरी तारीफ़ दो बार कौन करेगा?",
+     "act": {
+      "gupta": "sad",
+      "golu": "facepalm",
+      "chutki": "think"
+     },
+     "punch": "gupta",
+     "sfx": "boom",
+     "style": "a show-off uncle, sincerely worried and whiny, dramatic",
+     "show": {
+      "icon": "heart_broken",
+      "label": "Tareef?"
+     }
+    },
+    {
+     "who": "chutki",
+     "say": "मैं हूँ ना अंकल! कंजूस, कंजूस!",
+     "act": {
+      "chutki": "happy",
+      "gupta": "shock",
+      "golu": "laugh"
+     },
+     "hop": [
+      "chutki"
+     ],
+     "sfx": "drum",
+     "style": "a little girl cheerfully volunteering, then teasing in a sing-song echo voice",
+     "show": {
+      "icon": "exclaim",
+      "label": "Echo"
+     }
+    },
+    {
+     "hold": 0.6,
+     "act": {
+      "golu": "laugh",
+      "chutki": "laugh",
+      "gupta": "facepalm"
+     },
+     "sfx": "slide"
+    }
+   ]
+  }
+ ]
+}

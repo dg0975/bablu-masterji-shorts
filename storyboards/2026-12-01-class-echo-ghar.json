@@ -52,7 +52,7 @@
      "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. excited, playful on ping-pong"
     },
     {
-     "say": "पर सोफ़ा, पर्दे और गद्दे नरम होते हैं, ये आवाज़ को सोख लेते हैं। गूँज गायब!",
+     "say": "पर सोफ़ा, पर्दे और गद्दे आवाज़ सोख लेते हैं। गूँज गायब!",
      "pose": "happy",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -88,7 +88,7 @@
    },
    "beats": [
     {
-     "say": "क्विज़! साफ़ इको सुनने के लिए दीवार कितनी दूर चाहिए? लगभग सत्रह मीटर!",
+     "say": "क्विज़! साफ़ इको के लिए दीवार कितनी दूर हो? लगभग सत्रह मीटर!",
      "pose": "think",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -96,7 +96,7 @@
      "bubble": "17 metre!"
     },
     {
-     "say": "दो आवाज़ों के बीच सेकंड का दसवाँ हिस्सा चाहिए, तभी वो अलग सुनती हैं। कमरे में आवाज़ जल्दी लौटती है, तो बस गूँज!",
+     "say": "दिमाग़ को दो आवाज़ों में सेकंड का दसवाँ हिस्सा चाहिए। कमरे में आवाज़ पहले लौटती है, तो बस गूँज!",
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -133,14 +133,14 @@
    },
    "beats": [
     {
-     "say": "तो याद रखो, सख़्त दीवारें आवाज़ लौटाती हैं, नरम चीज़ें उसे सोख लेती हैं।",
+     "say": "तो याद रखो, सख़्त दीवार आवाज़ लौटाती है, नरम चीज़ सोख लेती है।",
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
      "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. warm advice, brisk"
     },
     {
-     "say": "और अपनी तारीफ़ दो बार सुननी है, तो गुप्ता जी की तरह सोफ़ा मत ख़रीदो! समझे कि नहीं?",
+     "say": "तारीफ़ दो बार सुननी है, तो गुप्ता जी की तरह सोफ़ा मत ख़रीदो! समझे कि नहीं?",
      "pose": "wave",
      "engine": "gemini",
      "gvoice": "Charon",

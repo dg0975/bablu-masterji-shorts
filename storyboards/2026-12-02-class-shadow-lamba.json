@@ -19,7 +19,7 @@
    },
    "beats": [
     {
-     "say": "अरे गोलू, सात फ़ुट? ज़रा रुको! लंबाई वही चार फ़ुट है, परछाईं लंबी हुई है।",
+     "say": "सात फ़ुट? रुको गोलू! लंबाई वही चार फ़ुट, बस परछाईं लंबी हुई।",
      "pose": "shock",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -27,7 +27,7 @@
      "bubble": "7 foot? Ruko!"
     },
     {
-     "say": "परछाईं बनती कैसे है? रोशनी सीधी चलती है, और गोलू उसका रास्ता रोक देता है।",
+     "say": "रोशनी सीधी चलती है, गोलू रास्ता रोकता है, तो परछाईं बनती है।",
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -45,14 +45,14 @@
    },
    "beats": [
     {
-     "say": "घर पर करके देखो। पेंसिल खड़ी करो, टॉर्च ऊपर से डालो, परछाईं छोटी।",
+     "say": "पेंसिल खड़ी करो, टॉर्च ऊपर से डालो, परछाईं छोटी।",
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
      "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. inviting, hands-on, excited"
     },
     {
-     "say": "अब टॉर्च नीचे लाओ, रोशनी तिरछी पड़ी, और परछाईं लंबी हो गई!",
+     "say": "टॉर्च नीचे लाओ, रोशनी तिरछी, परछाईं लंबी!",
      "pose": "happy",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -100,14 +100,14 @@
    },
    "beats": [
     {
-     "say": "चार फ़ुट के गोलू की परछाईं, सूरज पैंतालीस डिग्री पर हो, तो ठीक चार फ़ुट।",
+     "say": "सूरज पैंतालीस डिग्री पर, गोलू की परछाईं ठीक चार फ़ुट।",
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
      "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. quiz-master energy, crisp"
     },
     {
-     "say": "सूरज तीस डिग्री पर, लगभग सात फ़ुट। और डूबने से पहले, लगभग तेईस फ़ुट!",
+     "say": "तीस डिग्री पर लगभग सात फ़ुट, और डूबते सूरज में लगभग तेईस फ़ुट!",
      "pose": "shock",
      "engine": "gemini",
      "gvoice": "Charon",
@@ -145,14 +145,14 @@
    },
    "beats": [
     {
-     "say": "याद रखो, सूरज नीचे, परछाईं लंबी। जयपुर के जंतर मंतर में तो परछाईं वाली विशाल घड़ी है!",
+     "say": "याद रखो, सूरज नीचे, परछाईं लंबी। जयपुर के जंतर मंतर में परछाईं वाली विशाल घड़ी है!",
      "pose": "point",
      "engine": "gemini",
      "gvoice": "Charon",
      "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. warm, proud of the desi fact"
     },
     {
-     "say": "और गोलू बेटा, शाम को लंबाई नहीं बढ़ती, रिमोट दादी का ही रहेगा! कमेंट में प्रेज़ेंट लगाओ!",
+     "say": "और गोलू, शाम को लंबाई नहीं बढ़ती, रिमोट दादी का ही रहेगा!",
      "pose": "wave",
      "engine": "gemini",
      "gvoice": "Charon",

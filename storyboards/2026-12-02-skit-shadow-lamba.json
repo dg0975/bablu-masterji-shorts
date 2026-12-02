@@ -1,0 +1,274 @@
+{
+ "kind": "skit",
+ "series": "DADI KA GYAAN · PART 1",
+ "title": "Golu ki shaam wali lambaai",
+ "hook": "Golu *7 foot* ka ho gaya?!",
+ "handle": "@bablu.masterji",
+ "post_title": "Shaam ko parchhai lambi kyun? 😂 Dadi ka Gyaan, Part 1 #shorts",
+ "tts": "sarvam",
+ "outro": 0.7,
+ "music_style": "funky",
+ "music": 0.16,
+ "duck": 0.65,
+ "format": "skit",
+ "bgfact": "Suraj neeche, parchhai lambi",
+ "hook_top": 215,
+ "cast": {
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian boy, excited and mischievous"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "engine": "gemini",
+   "gvoice": "Erinome",
+   "style": "a polite know-it-all 11-year-old topper boy, precise and a bit smug"
+  },
+  "dadi": {
+   "name": "Dadi",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "style": "a loving, witty Indian grandmother, warm and a little teasing"
+  },
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  }
+ },
+ "scenes": [
+  {
+   "set": "terrace",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "hand"
+    },
+    {
+     "id": "bunty",
+     "x": 540,
+     "pose": "shock"
+    },
+    {
+     "id": "dadi",
+     "x": 860,
+     "pose": "shock"
+    }
+   ],
+   "beats": [
+    {
+     "who": "golu",
+     "say": "दादी! मैं लंबा हो गया!",
+     "act": {
+      "golu": "hand",
+      "bunty": "shock",
+      "dadi": "shock"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       400,
+       900
+      ]
+     },
+     "hop": [
+      "golu"
+     ],
+     "fx": {
+      "kind": "lines"
+     },
+     "sfx": "boing",
+     "style": "shouting with pure joy, bouncing with excitement",
+     "show": {
+      "icon": "exclaim",
+      "label": "7 foot!"
+     }
+    },
+    {
+     "who": "bunty",
+     "say": "लंबाई नहीं, परछाईं बढ़ी है, बुद्धू।",
+     "act": {
+      "bunty": "happy",
+      "golu": "think",
+      "dadi": "think"
+     },
+     "style": "a smug topper correcting him, superior and amused",
+     "show": {
+      "icon": "sun",
+      "label": "Parchhai"
+     }
+    },
+    {
+     "who": "golu",
+     "say": "जो भी हो, अब से टीवी का रिमोट मेरा!",
+     "act": {
+      "golu": "happy",
+      "bunty": "facepalm",
+      "dadi": "laugh"
+     },
+     "sfx": "drum",
+     "style": "cocky and triumphant, claiming a prize",
+     "show": {
+      "icon": "tick",
+      "label": "Remote mera"
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "परछाईं इतनी लंबी? मतलब पाँच बजे, चाय का टाइम!",
+     "act": {
+      "dadi": "happy",
+      "golu": "shock",
+      "bunty": "think"
+     },
+     "style": "a wise grandmother glancing at the shadow and announcing the time with total confidence",
+     "show": {
+      "icon": "chai",
+      "label": "5 baje"
+     }
+    },
+    {
+     "who": "bunty",
+     "say": "<gasp> मोबाइल में भी पाँच बजे!",
+     "act": {
+      "bunty": "shock",
+      "dadi": "happy",
+      "golu": "laugh"
+     },
+     "punch": "bunty",
+     "sfx": "boom",
+     "style": "a topper gasping in disbelief while checking his phone",
+     "show": {
+      "icon": "clock",
+      "label": "5:00"
+     }
+    }
+   ]
+  },
+  {
+   "set": "terrace",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "masterji",
+     "x": 300,
+     "enter": "pop"
+    },
+    {
+     "id": "golu",
+     "x": 800,
+     "pose": "think"
+    }
+   ],
+   "beats": [
+    {
+     "who": "masterji",
+     "say": "शाम को सूरज नीचे होता है, इसलिए परछाईं लंबी हो जाती है!",
+     "act": {
+      "masterji": "point",
+      "golu": "think"
+     },
+     "explain": {
+      "kind": "steps",
+      "title": "Parchhai lambi kyun?",
+      "steps": [
+       "sun:Suraj neeche",
+       "wind:Tirchhi roshni",
+       "tick:Lambi parchhai"
+      ]
+     },
+     "style": "a teacher explaining with excitement, playful and lively"
+    }
+   ]
+  },
+  {
+   "set": "terrace",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 220,
+     "pose": "think"
+    },
+    {
+     "id": "bunty",
+     "x": 540,
+     "pose": "idle"
+    },
+    {
+     "id": "dadi",
+     "x": 860,
+     "pose": "idle"
+    }
+   ],
+   "card": {
+    "kicker": "Science ka sach",
+    "text": "शाम को सूरज नीचे होता है, रोशनी तिरछी पड़ती है, इसलिए परछाईं लंबी। लंबाई वही रहती है।",
+    "foot": "Aapke ghar mein shaam ko remote kiske paas rehta hai? 👇"
+   },
+   "beats": [
+    {
+     "who": "golu",
+     "say": "तो शाम को मैं लंबा, शाम को रिमोट मेरा!",
+     "act": {
+      "golu": "happy",
+      "bunty": "facepalm",
+      "dadi": "think"
+     },
+     "style": "cocky, striking a clever deal",
+     "show": {
+      "icon": "tick",
+      "label": "Shaam = mera"
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "शाम को तो दादी का सीरियल आता है!",
+     "act": {
+      "dadi": "laugh",
+      "golu": "shock",
+      "bunty": "laugh"
+     },
+     "punch": "dadi",
+     "sfx": "boom",
+     "style": "a grandmother laughing and teasing, winning the argument",
+     "show": {
+      "icon": "heart",
+      "label": "Serial"
+     }
+    },
+    {
+     "hold": 0.6,
+     "act": {
+      "golu": "sad",
+      "bunty": "laugh",
+      "dadi": "happy"
+     },
+     "spin": [
+      "dadi"
+     ],
+     "sfx": "drum"
+    },
+    {
+     "who": "golu",
+     "say": "ठीक है, कल शाम फिर नापूँगा!",
+     "act": {
+      "golu": "sly",
+      "bunty": "facepalm",
+      "dadi": "laugh"
+     },
+     "style": "sulking but stubborn, already plotting again",
+     "show": {
+      "icon": "clock",
+      "label": "Kal shaam"
+     }
+    }
+   ]
+  }
+ ]
+}

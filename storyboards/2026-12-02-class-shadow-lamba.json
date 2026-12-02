@@ -1,0 +1,168 @@
+{
+ "title": "Shaam ko parchhai lambi kyun?",
+ "handle": "@bablu.masterji",
+ "mascot": "masterji",
+ "format": "ghar-ka-experiment",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "funky",
+ "music": 0.18,
+ "scenes": [
+  {
+   "color": "amber",
+   "kicker": "Masterji ki Class",
+   "headline": "Lambaai nahi, *parchhai* badhi!",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ff8a5b'/><stop offset='1' stop-color='#ffd38a'/></linearGradient><radialGradient id='sn' cx='.5' cy='.5'><stop offset='0' stop-color='#fff6c8'/><stop offset='1' stop-color='#ffb020'/></radialGradient><linearGradient id='fl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d9b48a'/><stop offset='1' stop-color='#a8794d'/></linearGradient></defs><rect x='0' y='0' width='960' height='340' fill='url(#sk)'/><g transform='translate(110 280)'><g data-loop='spin' data-speed='.3'><g stroke='#ffd04a' stroke-width='7' stroke-linecap='round'><line x1='0' y1='-80' x2='0' y2='-62'/><line x1='0' y1='80' x2='0' y2='62'/><line x1='-80' y1='0' x2='-62' y2='0'/><line x1='80' y1='0' x2='62' y2='0'/><line x1='56' y1='56' x2='44' y2='44'/><line x1='-56' y1='-56' x2='-44' y2='-44'/><line x1='56' y1='-56' x2='44' y2='-44'/><line x1='-56' y1='56' x2='-44' y2='44'/></g></g></g><g transform='translate(110 280)'><g data-loop='breathe'><circle r='48' fill='url(#sn)'/></g></g><g transform='translate(520 80)'><g data-loop='drift' data-dist='50'><ellipse rx='70' ry='22' fill='#fff' opacity='.8'/><ellipse cx='40' cy='-14' rx='40' ry='20' fill='#fff' opacity='.8'/></g></g><g transform='translate(760 130)'><g data-loop='bob' data-dist='8'><path d='M-18 0 Q-9 -10 0 0 Q9 -10 18 0' fill='none' stroke='#5a3412' stroke-width='4'/></g></g><g transform='translate(820 100)'><g data-loop='bob' data-dist='8' data-phase='.5'><path d='M-14 0 Q-7 -8 0 0 Q7 -8 14 0' fill='none' stroke='#5a3412' stroke-width='4'/></g></g><rect x='0' y='320' width='960' height='30' fill='#e9d2b0'/><rect x='0' y='350' width='960' height='180' fill='url(#fl)'/><g fill='none' stroke='#fff3b0' stroke-width='6' stroke-linecap='round' stroke-dasharray='16 18' opacity='.9'><path d='M165 290 L250 330' data-loop='flow'/><path d='M165 305 L250 400' data-loop='flow' data-phase='.4'/></g><g data-anim='growx' data-dur='1.6'><path d='M232 448 L268 448 L880 470 L872 500 Z' fill='#3a2416' opacity='.45'/><circle cx='890' cy='484' r='26' fill='#3a2416' opacity='.45'/></g><g transform='translate(250 330)'><g data-loop='bob' data-dist='5'><rect x='-22' y='0' width='44' height='80' rx='16' fill='#2f6bd8'/><rect x='-18' y='76' width='14' height='42' fill='#334'/><rect x='4' y='76' width='14' height='42' fill='#334'/><circle cy='-24' r='26' fill='#f1b98b'/><path d='M-26 -32 Q0 -60 26 -32 Z' fill='#2b1a10'/><line x1='22' y1='14' x2='48' y2='-26' stroke='#2f6bd8' stroke-width='12' stroke-linecap='round'/></g></g><g data-step='0' data-anim='pop' data-delay='.6'><rect x='615' y='190' width='250' height='48' rx='12' fill='#1b2238' opacity='.85'/><text x='740' y='224' text-anchor='middle' class='t-mid' fill='#ffd38a' font-size='28'>Shaam 5 baje</text></g><g data-step='1' data-anim='pop'><rect x='150' y='190' width='200' height='52' rx='12' fill='#1b2238' opacity='.9'/><text x='250' y='226' text-anchor='middle' class='t-mid' fill='#43e08c' font-size='30'>Golu: 4 ft</text></g><g data-step='1' data-anim='pop' data-delay='.5'><g transform='translate(620 410)'><g data-loop='pulse'><rect x='-120' y='-30' width='240' height='52' rx='12' fill='#1b2238' opacity='.9'/><text y='6' text-anchor='middle' class='t-mid' fill='#ff5c8a' font-size='30'>Parchhai: 7 ft+</text></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "say": "अरे गोलू, सात फ़ुट? ज़रा रुको! लंबाई वही चार फ़ुट है, परछाईं लंबी हुई है।",
+     "pose": "shock",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. amused and mock-dramatic, then clear",
+     "bubble": "7 foot? Ruko!"
+    },
+    {
+     "say": "परछाईं बनती कैसे है? रोशनी सीधी चलती है, और गोलू उसका रास्ता रोक देता है।",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. curious question, then a quick clear answer"
+    }
+   ]
+  },
+  {
+   "color": "green",
+   "kicker": "Ghar ka experiment",
+   "headline": "Torch neeche, parchhai *lambi*",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='tb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a0653a'/><stop offset='1' stop-color='#6b3e1f'/></linearGradient><radialGradient id='tg' cx='.5' cy='.5'><stop offset='0' stop-color='#fff6c8' stop-opacity='.9'/><stop offset='1' stop-color='#ffd04a' stop-opacity='0'/></radialGradient></defs><rect x='0' y='0' width='960' height='530' rx='20' fill='#141a2e'/><g fill='#dfe4ee'><g transform='translate(300 120)'><g data-loop='twinkle'><circle r='3'/></g></g><g transform='translate(700 180)'><g data-loop='twinkle' data-phase='.4'><circle r='3'/></g></g><g transform='translate(820 90)'><g data-loop='twinkle' data-phase='.7'><circle r='3'/></g></g></g><rect x='30' y='410' width='900' height='34' rx='8' fill='url(#tb)'/><rect x='60' y='444' width='24' height='80' fill='#6b3e1f'/><rect x='876' y='444' width='24' height='80' fill='#6b3e1f'/><g data-hide='1'><path d='M440 410 L520 410 L500 140 L460 140 Z' fill='#ffe9a0' opacity='.18'/><g fill='none' stroke='#ffe08a' stroke-width='6' stroke-dasharray='14 16'><path d='M470 130 L455 400' data-loop='flow'/><path d='M490 130 L505 400' data-loop='flow' data-phase='.5'/></g><g transform='translate(480 95)'><g data-loop='pulse'><rect x='-26' y='-50' width='52' height='70' rx='10' fill='#ff5c8a'/><rect x='-32' y='18' width='64' height='22' rx='6' fill='#ffd04a'/></g></g><ellipse cx='480' cy='412' rx='34' ry='9' fill='#000' opacity='.6'/><g transform='translate(480 70)'><text x='170' y='20' text-anchor='middle' class='t-mid' fill='#ffd38a' font-size='30'>Torch upar</text></g><text x='680' y='380' text-anchor='middle' class='t-mid' fill='#43e08c' font-size='30'>Chhoti parchhai</text></g><g data-step='1' data-anim='fade'><path d='M150 350 L470 250 L470 410 L150 390 Z' fill='#ffe9a0' opacity='.15'/><g fill='none' stroke='#ffe08a' stroke-width='6' stroke-dasharray='14 16'><path d='M160 360 L470 260' data-loop='flow'/><path d='M160 375 L470 330' data-loop='flow' data-phase='.5'/></g><g transform='translate(120 368)'><g data-loop='pulse'><rect x='-50' y='-24' width='80' height='48' rx='10' fill='#ff5c8a'/><rect x='26' y='-30' width='22' height='60' rx='6' fill='#ffd04a'/></g></g><g data-anim='growx' data-delay='.3' data-dur='1.4'><path d='M476 410 L496 410 L900 414 L900 438 Z' fill='#000' opacity='.7'/></g><text x='180' y='300' text-anchor='middle' class='t-mid' fill='#ffd38a' font-size='30'>Torch neeche</text><g transform='translate(480 500)'><g data-loop='pulse'><text text-anchor='middle' class='t-mid' fill='#ff5c8a' font-size='32'>Lambi parchhai!</text></g></g></g><rect x='472' y='250' width='16' height='160' rx='4' fill='#ffb020'/><polygon points='472,250 488,250 480,226' fill='#f1d6a8'/><polygon points='477,236 483,236 480,226' fill='#333'/></svg>"
+   },
+   "beats": [
+    {
+     "say": "घर पर करके देखो। पेंसिल खड़ी करो, टॉर्च ऊपर से डालो, परछाईं छोटी।",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. inviting, hands-on, excited"
+    },
+    {
+     "say": "अब टॉर्च नीचे लाओ, रोशनी तिरछी पड़ी, और परछाईं लंबी हो गई!",
+     "pose": "happy",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. revealing the result, delighted",
+     "bubble": "Dekha?"
+    }
+   ]
+  },
+  {
+   "color": "cyan",
+   "kicker": "Number dekho",
+   "headline": "Suraj neeche, parchhai *6 guna*",
+   "visual": {
+    "type": "bars",
+    "unit": " ft",
+    "max": 24,
+    "decimals": 0,
+    "tag": "4 ft ke bachche ke liye, ganit (tan) se, rounded",
+    "items": [
+     {
+      "label": "Suraj 60°",
+      "value": 2,
+      "color": "green",
+      "step": 0
+     },
+     {
+      "label": "Suraj 45°",
+      "value": 4,
+      "color": "cyan",
+      "step": 0
+     },
+     {
+      "label": "Suraj 30°",
+      "value": 7,
+      "color": "amber",
+      "step": 1
+     },
+     {
+      "label": "Suraj 10°",
+      "value": 23,
+      "color": "pink",
+      "step": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "चार फ़ुट के गोलू की परछाईं, सूरज पैंतालीस डिग्री पर हो, तो ठीक चार फ़ुट।",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. quiz-master energy, crisp"
+    },
+    {
+     "say": "सूरज तीस डिग्री पर, लगभग सात फ़ुट। और डूबने से पहले, लगभग तेईस फ़ुट!",
+     "pose": "shock",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. building up to an amazed reveal",
+     "bubble": "Exam mein aayega!"
+    }
+   ]
+  },
+  {
+   "color": "violet",
+   "kicker": "Yaad rakho",
+   "headline": "Parchhai = *suraj ki ghadi*",
+   "visual": {
+    "type": "list",
+    "items": [
+     {
+      "title": "Suraj neeche = lambi parchhai",
+      "note": "upar = chhoti",
+      "color": "cyan",
+      "step": 0
+     },
+     {
+      "title": "Jantar Mantar, Jaipur",
+      "note": "parchhai wali ghadi",
+      "color": "green",
+      "step": 0
+     },
+     {
+      "title": "Lambaai shaam ko nahi badhti",
+      "note": "remote Dadi ka hi 😄",
+      "color": "pink",
+      "step": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "याद रखो, सूरज नीचे, परछाईं लंबी। जयपुर के जंतर मंतर में तो परछाईं वाली विशाल घड़ी है!",
+     "pose": "point",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. warm, proud of the desi fact"
+    },
+    {
+     "say": "और गोलू बेटा, शाम को लंबाई नहीं बढ़ती, रिमोट दादी का ही रहेगा! कमेंट में प्रेज़ेंट लगाओ!",
+     "pose": "wave",
+     "engine": "gemini",
+     "gvoice": "Charon",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, brisk natural pace like talking to his class, no long pauses. teasing, laughing, warm sign-off",
+     "bubble": "Present lagao!"
+    }
+   ]
+  }
+ ],
+ "lead": 0.2,
+ "gap": 0.15,
+ "outro": 0.5
+}

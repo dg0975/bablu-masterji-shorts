@@ -10,7 +10,7 @@
 - pyaz-aansu: Golu cries cutting onions and claims "emotional scene"; onion gas reacts with eyes' moisture (used 2026-11-30: Dadaji, Pinky, Golu in the living room; hybrid with class)
 - echo-ghar: in the empty new flat Golu "talks to his own clone"; echo from bare walls (used 2026-12-01: Gupta Uncle, Golu, Chutki in the bedroom; hybrid with class)
 - namak-barf: Mummy salts the ice for kulfi, Golu calls it "barf ka tadka"; salt lowers the freezing point
-- shadow-lamba: Golu thinks he grew taller in the evening; low sun makes long shadows
+- shadow-lamba: Golu thinks he grew taller in the evening; low sun makes long shadows (used 2026-12-02: Golu, Bunty, Dadi on the terrace; hybrid with class)
 - thermos-jaadu: Golu: "thermos ko kaise pata garam rakhna hai ya thanda?"; vacuum blocks heat both ways
 - mirror-ulta: Golu asks why the mirror flips left-right but not up-down; it flips front-back
 - garam-tawa-boondein: water drops dance on Mummy's hot tawa (Mummy demonstrates, Golu watches from afar); Leidenfrost effect

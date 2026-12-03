@@ -1,0 +1,169 @@
+{
+ "title": "Train mein 3:33 ka sawaal",
+ "handle": "@bablu.masterji",
+ "theme": "horror",
+ "mascot": "none",
+ "format": "horror",
+ "series": "RAAT KI KAHANI · PART 2",
+ "post_title": "Raat 3:33 ki train mein woh uncle kaun the? 😱 Horror Story #shorts",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 1.2,
+ "cast": {
+  "narrator": {
+   "name": "Narrator",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. "
+  },
+  "uncle": {
+   "name": "Uncle",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "style": "a very old Indian man"
+  },
+  "tt": {
+   "name": "TT",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "style": "a train ticket checker"
+  }
+ },
+ "scenes": [
+  {
+   "color": "red",
+   "kicker": "Raat ki Kahani · 2",
+   "headline": "Train mein *3:33* ka sawaal",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='ns' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0d1636'/><stop offset='1' stop-color='#1d2a55'/></linearGradient></defs><rect width='960' height='820' fill='#0b1020'/><rect x='80' y='90' width='800' height='380' rx='34' fill='#050a18' stroke='#3c4660' stroke-width='14'/><clipPath id='wc'><rect x='87' y='97' width='786' height='366' rx='28'/></clipPath><g clip-path='url(#wc)'><rect x='80' y='90' width='800' height='380' fill='url(#ns)'/><g transform='translate(720 200)'><g data-loop='breathe' data-dist='.05'><circle r='91.19999999999999' fill='#dfe6ff' opacity='.08'/><circle r='48' fill='#e9edf7'/><circle cx='-14.399999999999999' cy='-9.600000000000001' r='8.64' fill='#c9cfdc'/><circle cx='14.399999999999999' cy='12.0' r='5.76' fill='#c9cfdc'/></g></g><path d='M0 400 L960 400' stroke='#060b10' stroke-width='150' stroke-dasharray='60 170' data-loop='flow' data-speed='3'/><path d='M0 440 L960 440' stroke='#0d1a14' stroke-width='70' stroke-dasharray='240 90' data-loop='flow' data-speed='2.2'/></g><rect x='0' y='470' width='960' height='350' fill='#141a2b'/><rect x='420' y='520' width='460' height='300' rx='20' fill='#24406e'/><g transform='translate(640 520)'><g data-loop='breathe' data-dist='.015'><path d='M-110 300 Q-120 60 0 40 Q120 60 110 300 Z' fill='#4b3a2a'/><path d='M-90 300 Q-100 90 0 70 Q100 90 90 300 Z' fill='#6b5540' opacity='.6'/><circle cy='0' r='58' fill='#c9a17e'/><path d='M-58 -10 Q0 -80 58 -10 Q40 -40 0 -44 Q-40 -40 -58 -10 Z' fill='#e8e8e8'/></g></g><g transform='translate(220 620)'><g data-loop='glow'><rect x='-120' y='-56' width='240' height='112' rx='16' fill='#000' stroke='#ff3b3b' stroke-width='4'/><text y='24' text-anchor='middle' class='t-big' font-size='70' fill='#ff3b3b' style='fill:#ff3b3b'>3:33</text></g></g><g transform='translate(480 485)'><g data-loop='blink' data-speed='2.4'><rect x='-420' y='-8' width='840' height='8' rx='4' fill='#8fb0ff' opacity='.35'/></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात के तीन बजकर तैंतीस मिनट। पूरी ट्रेन सो रही थी, सिवाय मेरे।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping",
+     "sfx": "sting"
+    },
+    {
+     "who": "narrator",
+     "say": "सामने वाली सीट पर एक बुज़ुर्ग अंकल बैठे थे, शॉल ओढ़े, बस खिड़की से बाहर देखते हुए।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, observant, eerie calm"
+    }
+   ]
+  },
+  {
+   "color": "violet",
+   "kicker": "Seat 33",
+   "headline": "*Agla station* kaunsa?",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='ns' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0d1636'/><stop offset='1' stop-color='#1d2a55'/></linearGradient></defs><rect width='960' height='820' fill='#0b1020'/><rect x='80' y='90' width='800' height='380' rx='34' fill='#050a18' stroke='#3c4660' stroke-width='14'/><clipPath id='wc'><rect x='87' y='97' width='786' height='366' rx='28'/></clipPath><g clip-path='url(#wc)'><rect x='80' y='90' width='800' height='380' fill='url(#ns)'/><g transform='translate(720 200)'><g data-loop='breathe' data-dist='.05'><circle r='91.19999999999999' fill='#dfe6ff' opacity='.08'/><circle r='48' fill='#e9edf7'/><circle cx='-14.399999999999999' cy='-9.600000000000001' r='8.64' fill='#c9cfdc'/><circle cx='14.399999999999999' cy='12.0' r='5.76' fill='#c9cfdc'/></g></g><path d='M0 400 L960 400' stroke='#060b10' stroke-width='150' stroke-dasharray='60 170' data-loop='flow' data-speed='3'/><path d='M0 440 L960 440' stroke='#0d1a14' stroke-width='70' stroke-dasharray='240 90' data-loop='flow' data-speed='2.2'/></g><rect x='0' y='470' width='960' height='350' fill='#141a2b'/><rect x='420' y='520' width='460' height='300' rx='20' fill='#24406e'/><g transform='translate(640 520)'><g data-loop='breathe' data-dist='.015'><path d='M-110 300 Q-120 60 0 40 Q120 60 110 300 Z' fill='#4b3a2a'/><path d='M-90 300 Q-100 90 0 70 Q100 90 90 300 Z' fill='#6b5540' opacity='.6'/><circle cy='0' r='58' fill='#c9a17e'/><path d='M-58 -10 Q0 -80 58 -10 Q40 -40 0 -44 Q-40 -40 -58 -10 Z' fill='#e8e8e8'/></g></g><g data-step='0' data-anim='pop' data-delay='.4'><rect x='110' y='560' width='330' height='110' rx='26' fill='#f2efe6'/><polygon points='410,640 470,690 390,660' fill='#f2efe6'/><text x='275' y='628' text-anchor='middle' class='t-mid' font-size='34' fill='#222' style='fill:#222'>Agla station?</text></g><g data-step='1' data-anim='fade'><text x='240' y='760' text-anchor='middle' class='t-mid' font-size='32' fill='#9aa6c0' style='fill:#9aa6c0'>5 minute baad...</text></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "uncle",
+     "say": "बेटा, अगला स्टेशन कौन सा है?",
+     "style": "a frail, very old Indian man in a shawl, soft breathy voice, polite but strangely hollow and distant, exactly the same tone every time",
+     "sfx": "whisper"
+    },
+    {
+     "who": "narrator",
+     "say": "मैंने बताया, अभी एक घंटा है। वो मुस्कुराए। पाँच मिनट बाद, फिर वही सवाल।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slightly puzzled, unease growing"
+    }
+   ]
+  },
+  {
+   "color": "red",
+   "kicker": "Teesri baar",
+   "headline": "Sheeshe mein *parchhai nahi*",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs></defs><rect width='960' height='820' fill='#04060c'/><rect x='60' y='60' width='840' height='700' rx='30' fill='#0a1226' stroke='#3c4660' stroke-width='14'/><g opacity='.35'><g transform='translate(300 300)'><g data-loop='float'><circle r='60' fill='#8fa3c8'/><path d='M-110 300 Q-110 80 0 70 Q110 80 110 300 Z' fill='#8fa3c8'/></g></g></g><text x='300' y='700' text-anchor='middle' class='t-mid' font-size='30' fill='#8fa3c8' style='fill:#8fa3c8'>Main</text><g transform='translate(660 420)'><g data-loop='glow'><circle r='120' fill='none' stroke='#ff3b3b' stroke-width='6' stroke-dasharray='16 12'/></g></g><text x='660' y='700' text-anchor='middle' class='t-mid' font-size='30' fill='#ff6060' style='fill:#ff6060'>Uncle?</text><g data-step='1' data-anim='pop'><g transform='translate(660 430)'><g data-loop='pulse'><text text-anchor='middle' class='t-big' font-size='120' fill='#ff3b3b' style='fill:#ff3b3b'>?</text></g></g></g><path d='M80 760 L900 60' stroke='#fff' stroke-width='3' opacity='.06'/><path d='M160 760 L900 140' stroke='#fff' stroke-width='2' opacity='.05'/><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g opacity='.35'><g transform='translate(200 760)'><g data-loop='drift' data-dist='80'><ellipse rx='300' ry='40' fill='#9fb0c8' opacity='.25'/></g></g><g transform='translate(720 790)'><g data-loop='drift' data-dist='90' data-phase='.5'><ellipse rx='320' ry='36' fill='#9fb0c8' opacity='.22'/></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "uncle",
+     "say": "बेटा, अगला स्टेशन कौन सा है?",
+     "style": "a frail, very old Indian man in a shawl, soft breathy voice, polite but strangely hollow and distant, exactly the same tone every time"
+    },
+    {
+     "who": "narrator",
+     "say": "तीसरी बार मैंने खिड़की के शीशे में देखा। मेरी परछाईं थी, पर उनकी नहीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. the horrifying realisation, whisper turning sharp",
+     "flash": 1.0,
+     "sfx": [
+      {
+       "s": "heartbeat",
+       "at": 0
+      },
+      {
+       "s": "sting",
+       "at": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "color": "amber",
+   "kicker": "20 saal se",
+   "headline": "TT ne kaha: *seat khaali* hai",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs></defs><rect width='960' height='820' fill='#0d1222'/><polygon points='0,820 960,820 600,420 360,420' fill='#1b2236'/><rect x='360' y='120' width='240' height='300' fill='#05070d'/><g transform='translate(480 40)'><g data-loop='blink' data-speed='2.9'><rect x='-150' y='0' width='300' height='10' rx='5' fill='#dfe8ff' opacity='.45'/></g></g><g transform='translate(300 470)'><g data-loop='breathe' data-dist='.02'><rect x='-70' y='60' width='140' height='290' rx='30' fill='#1c1c1c'/><circle cy='20' r='52' fill='#b88b65'/><rect x='-56' y='-36' width='112' height='26' rx='8' fill='#1c1c1c'/></g></g><g transform='translate(600 560)'><g data-loop='sway' data-dist='3'><rect x='-150' y='-170' width='300' height='330' rx='14' fill='#efe9d8'/><text x='0' y='-120' text-anchor='middle' class='t-mid' font-size='28' fill='#333' style='fill:#333'>CHART · S-4</text><text x='-120' y='-70' class='t-sm' font-size='26' fill='#555' style='fill:#555'>Seat 30: ........</text><text x='-120' y='-22' class='t-sm' font-size='26' fill='#555' style='fill:#555'>Seat 31: ........</text><text x='-120' y='26' class='t-sm' font-size='26' fill='#555' style='fill:#555'>Seat 32: ........</text><g data-step='1' data-anim='pop'><rect x='-140' y='76' width='280' height='60' rx='10' fill='#3a0d10'/><text y='114' text-anchor='middle' class='t-mid' font-size='24' fill='#ff6060' style='fill:#ff6060'>33: KHAALI (20 saal)</text></g></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैं टीटी को ढूँढने भागा। उसने चार्ट देखा, और उसका चेहरा सफ़ेद पड़ गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. breathless, rushing",
+     "sfx": "steps"
+    },
+    {
+     "who": "tt",
+     "say": "तैंतीस नंबर? वो सीट तो बीस साल से ख़ाली जाती है।",
+     "style": "a tired Indian train ticket checker, suddenly scared and quiet, lowering his voice",
+     "sfx": "drip"
+    }
+   ]
+  },
+  {
+   "color": "red",
+   "kicker": "Wapas seat par",
+   "headline": "Bhaap mein *likha* tha...",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='ns' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0d1636'/><stop offset='1' stop-color='#1d2a55'/></linearGradient></defs><rect width='960' height='820' fill='#0b1020'/><rect x='80' y='90' width='800' height='380' rx='34' fill='#050a18' stroke='#3c4660' stroke-width='14'/><clipPath id='wc'><rect x='87' y='97' width='786' height='366' rx='28'/></clipPath><g clip-path='url(#wc)'><rect x='80' y='90' width='800' height='380' fill='url(#ns)'/><g transform='translate(720 200)'><g data-loop='breathe' data-dist='.05'><circle r='91.19999999999999' fill='#dfe6ff' opacity='.08'/><circle r='48' fill='#e9edf7'/><circle cx='-14.399999999999999' cy='-9.600000000000001' r='8.64' fill='#c9cfdc'/><circle cx='14.399999999999999' cy='12.0' r='5.76' fill='#c9cfdc'/></g></g><path d='M0 400 L960 400' stroke='#060b10' stroke-width='150' stroke-dasharray='60 170' data-loop='flow' data-speed='3'/><path d='M0 440 L960 440' stroke='#0d1a14' stroke-width='70' stroke-dasharray='240 90' data-loop='flow' data-speed='2.2'/></g><rect x='0' y='470' width='960' height='350' fill='#141a2b'/><rect x='420' y='520' width='460' height='300' rx='20' fill='#24406e'/><rect x='87' y='97' width='786' height='366' rx='28' fill='#c8d3e6' opacity='.28'/><path d='M200 250 C 240 200, 280 300, 320 240 S 420 220, 460 260 S 560 300, 600 240' fill='none' stroke='#0b1020' stroke-width='12' stroke-linecap='round' data-anim='draw' data-dur='2.2'/><g data-step='0' data-anim='fade' data-delay='1.5' data-dur='1.5'><text x='480' y='370' text-anchor='middle' class='t-big' font-size='58' fill='#0b1020' style='fill:#0b1020'>Agla station?</text></g><g transform='translate(260 300)'><g data-loop='rise' data-dist='120' data-phase='0'><ellipse rx='6' ry='10' fill='#c8d3e6' opacity='.6'/></g></g><g transform='translate(520 330)'><g data-loop='rise' data-dist='120' data-phase='0.4'><ellipse rx='6' ry='10' fill='#c8d3e6' opacity='.6'/></g></g><g transform='translate(700 280)'><g data-loop='rise' data-dist='120' data-phase='0.7'><ellipse rx='6' ry='10' fill='#c8d3e6' opacity='.6'/></g></g><g data-step='2' data-anim='fade' data-dur='1'><g transform='translate(650 640)'><g data-loop='glow'><ellipse rx='160' ry='30' fill='#ff3b3b' opacity='.2'/></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैं वापस आया, तो सीट ख़ाली थी। बस खिड़की की भाप पर उँगली से लिखा था,",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, almost whispering",
+     "sfx": "wind"
+    },
+    {
+     "who": "narrator",
+     "say": "अगला स्टेशन कौन सा है?",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. barely a whisper, chilling",
+     "sfx": "sting"
+    },
+    {
+     "who": "uncle",
+     "say": "बेटा, बताया नहीं तुमने?",
+     "style": "a frail, very old Indian man in a shawl, soft breathy voice, polite but strangely hollow and distant, exactly the same tone every time, now right behind the listener, very close",
+     "flash": 0.1,
+     "sfx": "thunder"
+    }
+   ]
+  }
+ ]
+}

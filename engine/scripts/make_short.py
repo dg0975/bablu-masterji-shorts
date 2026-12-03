@@ -36,7 +36,8 @@ SKIT_POSES = {"idle", "talk", "shock", "happy", "laugh", "angry", "sad", "point"
 SKIT_FX = {"bulb", "sweat", "question", "stars", "anger", "hearts", "pop", "lines"}
 SKIT_ICONS = set(__import__("re").findall(r"^ (\w+):`", (Path(__file__).resolve().parent.parent / "assets" / "skit.html").read_text(), __import__("re").M))
 SKIT_PROPS = {"matka", "bottle", "glass", "chai", "straw", "spoon", "woodspoon", "balloon", "balloonsmall", "report"}
-SFX_NAMES = {"boing", "ding", "whoosh", "drum", "pop", "crash", "bell", "slide", "scratch", "boom", "thud"}
+SFX_NAMES = {"boing", "ding", "whoosh", "drum", "pop", "crash", "bell", "slide", "scratch", "boom", "thud",
+             "heartbeat", "knock", "creak", "sting", "whisper", "thunder", "wind", "steps", "drip"}
 
 
 def validate_skit(sb):
@@ -509,6 +510,32 @@ def music_funky(n, seed=1):
     return np.tanh(out * 1.6) / 1.6
 
 
+def music_horror(n, seed=1):
+    """dark ambient drone for horror stories (original, made in code): low beating drone,
+    wind, a slow eerie high tone and a distant low pulse"""
+    import numpy as np
+    R = np.random.default_rng(seed)
+    t = np.arange(n) / SR
+    root = float(R.choice([41.2, 43.65, 46.25, 49.0]))
+    y = np.sin(2 * np.pi * root * t) + .8 * np.sin(2 * np.pi * root * 1.012 * t)
+    y += .35 * np.sin(2 * np.pi * root * 1.5 * t + .3) * (.5 + .5 * np.sin(2 * np.pi * .05 * t))
+    y += .25 * np.sin(2 * np.pi * root * 2.0 * t) * (.5 + .5 * np.sin(2 * np.pi * .03 * t + 1))
+    hi = root * 16 * 1.06                    # minor-second clash up high, fades in and out
+    vib = np.sin(2 * np.pi * (hi * t + 3 * np.sin(2 * np.pi * 4.5 * t) / (2 * np.pi * 4.5)))
+    y += .18 * vib * np.clip(np.sin(2 * np.pi * t / 11 + R.uniform(0, 6)), 0, 1) ** 2
+    w = R.standard_normal(n); a = .02; v = 0.0; wf = np.empty(n)
+    for k in range(n):
+        v += a * (w[k] - v); wf[k] = v
+    y += wf * 9 * (.6 + .4 * np.sin(2 * np.pi * .09 * t))
+    pulse = np.zeros(n); per = float(R.choice([2.4, 2.8]))
+    for st0 in np.arange(1.0, n / SR, per):
+        i0 = int(st0 * SR); L = min(n - i0, int(.5 * SR)); xx = np.arange(L) / SR
+        pulse[i0:i0 + L] += np.sin(2 * np.pi * 50 * xx) * np.exp(-xx * 10)
+    y += .5 * pulse
+    y /= max(1e-6, np.abs(y).max())
+    return y.astype(np.float32)
+
+
 MUSIC_STYLES = ["desi", "lofi", "funky"]
 
 
@@ -520,7 +547,7 @@ def music_for(sb, n):
         if style == "lively": style = "desi"
         else: style = MUSIC_STYLES[datetime.date.today().toordinal() % len(MUSIC_STYLES)]
     seed = zlib.crc32((sb.get("title") or "x").encode())
-    fn = {"desi": music_lively, "lofi": music_lofi, "funky": music_funky}[style]
+    fn = {"desi": music_lively, "lofi": music_lofi, "funky": music_funky, "horror": music_horror}[style]
     print(f"  [music] style: {style}")
     return fn(n, seed=seed), style
 
@@ -565,6 +592,52 @@ def sfx(name):
     if name == "thud":   # body hitting the floor
         x = t(.5); y = np.sin(2 * np.pi * np.cumsum(90 * (1 + 2 * np.exp(-x * 25))) / SR) * np.exp(-x * 11)
         return (y + R.standard_normal(len(x)) * np.exp(-x * 30) * .3) * .9
+    # horror sounds (3 Dec 2026), all made in code
+    def lp(y, a=.05):                       # simple one-pole low-pass
+        o = np.empty_like(y); v = 0.0
+        for k in range(len(y)):
+            v += a * (y[k] - v); o[k] = v
+        return o
+    if name == "heartbeat":
+        x = t(1.6); y = np.zeros(len(x))
+        for st0, g in ((0, 1), (.28, .7), (.8, 1), (1.08, .7)):
+            m = x >= st0; xx = x[m] - st0
+            y[m] += g * np.sin(2 * np.pi * 52 * xx) * np.exp(-xx * 14)
+        return np.tanh(y * 2.5) * .9
+    if name == "knock":
+        x = t(1.1); y = np.zeros(len(x))
+        for st0 in (0, .32, .64):
+            m = x >= st0; xx = x[m] - st0
+            y[m] += (np.sin(2 * np.pi * 140 * xx) + R.standard_normal(m.sum()) * .4) * np.exp(-xx * 38)
+        return np.tanh(y * 1.8) * .8
+    if name == "creak":
+        x = t(1.4); f = 95 + 60 * np.sin(2 * np.pi * .9 * x) + 25 * np.sin(2 * np.pi * 7 * x)
+        saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+        return lp(saw * (1 + .5 * np.sin(2 * np.pi * 31 * x)), .2) * np.sin(np.pi * x / 1.4) * .7
+    if name == "sting":                     # dissonant horror hit
+        x = t(2.2); y = sum(np.sin(2 * np.pi * f * x) for f in (311, 330, 466, 622, 659))
+        y = y / 5 * np.exp(-x * 1.6) + R.standard_normal(len(x)) * .25 * np.exp(-x * 9)
+        y += .8 * np.sin(2 * np.pi * 45 * x) * np.exp(-x * 2.5)
+        return np.tanh(y * 1.6) * .85
+    if name == "whisper":
+        x = t(1.8); n0 = R.standard_normal(len(x))
+        y = n0 - lp(n0, .25)                # airy high noise
+        return y * (.5 + .5 * np.sin(2 * np.pi * 5.5 * x) ** 2) * np.sin(np.pi * x / 1.8) * .35
+    if name == "thunder":
+        x = t(3.0); n0 = lp(R.standard_normal(len(x)), .02)
+        return np.tanh(n0 * 14 * (np.exp(-x * 1.2) + .4 * np.exp(-((x - .5) ** 2) * 20))) * .8
+    if name == "wind":
+        x = t(3.0); n0 = lp(R.standard_normal(len(x)), .03)
+        return n0 * 6 * np.sin(np.pi * x / 3.0) * (.7 + .3 * np.sin(2 * np.pi * .7 * x))
+    if name == "steps":
+        x = t(1.8); y = np.zeros(len(x))
+        for k, st0 in enumerate((0, .45, .9, 1.35)):
+            m = x >= st0; xx = x[m] - st0
+            y[m] += (np.sin(2 * np.pi * 80 * xx) + R.standard_normal(m.sum()) * .3) * np.exp(-xx * 30) * (.6 + .1 * k)
+        return y * .8
+    if name == "drip":
+        x = t(.5); f = 900 + 700 * np.exp(-x * 40)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 14) * .5
     return np.zeros(1)
 
 
@@ -742,7 +815,7 @@ def layout_report(page, tl):
         return []
     js = """(t)=>{window.NOCAM=true; renderAt(t); window.NOCAM=false; const out=[]; const sc=[...document.querySelectorAll('.scene')].find(e=>e.style.display==='block');
       const v=sc.querySelector('.visual').getBoundingClientRect(), h=sc.querySelector('.head').getBoundingClientRect();
-      if(h.bottom>592) out.push('header text runs into the visual by '+Math.round(h.bottom-592)+'px (shorten headline/sub)');
+      const HL=document.body.classList.contains('horror')?v.top+4:592; if(h.bottom>HL) out.push('header text runs into the visual by '+Math.round(h.bottom-HL)+'px (shorten headline/sub)');
       for(const el of sc.querySelectorAll('.visual .c-fill > *')){if(+getComputedStyle(el).opacity<0.05) continue; const r=el.getBoundingClientRect();
         if(r.left<v.left-6||r.right>v.right+6||r.top<v.top-6||r.bottom>v.bottom+6){out.push('visual content overflows its 960x530 box (fewer/shorter items)');break}}
       for(const id of ['b0','b1']){const b=document.getElementById(id); if(+b.style.opacity>0){const r=b.getBoundingClientRect(); if(r.height>190) out.push('speech bubble too tall ('+b.textContent+')')}}

@@ -1,0 +1,172 @@
+{
+ "title": "Lift 7th floor par kyun ruki?",
+ "handle": "@bablu.masterji",
+ "theme": "horror",
+ "mascot": "none",
+ "format": "horror",
+ "series": "RAAT KI KAHANI · PART 1",
+ "post_title": "Lift 7th floor par ruki... building mein sirf 6 hain 😱 Horror Story #shorts",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 1.2,
+ "cast": {
+  "narrator": {
+   "name": "Narrator",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. "
+  },
+  "mummy": {
+   "name": "Awaaz",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "a warm Indian mother's voice"
+  }
+ },
+ "scenes": [
+  {
+   "color": "red",
+   "kicker": "Raat ki Kahani · 1",
+   "headline": "Lift *7th floor* par ruki?!",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='lw' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#1b1e26'/><stop offset='.5' stop-color='#2c313c'/><stop offset='1' stop-color='#1b1e26'/></linearGradient><linearGradient id='dr' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#6c7380'/><stop offset='.5' stop-color='#a3aab6'/><stop offset='1' stop-color='#5d6470'/></linearGradient></defs><rect width='960' height='820' fill='url(#lw)'/><rect x='130' y='140' width='700' height='680' fill='#05060a'/><g fill='#11131a'><polygon points='130,140 330,260 330,720 130,820'/><polygon points='830,140 630,260 630,720 830,820'/></g><rect x='330' y='260' width='300' height='460' fill='#000'/><g data-step='1' data-anim='fade' data-dur='1.2'><g transform='translate(480 520)'><g data-loop='glow'><rect x='-20' y='-90' width='40' height='180' fill='#ffcf7a' opacity='.25'/></g></g></g><g data-move='-170,0' data-move-at='1' data-move-dur='1.4'><rect x='130' y='140' width='352' height='680' fill='url(#dr)' stroke='#2a2e38' stroke-width='6'/></g><g data-move='170,0' data-move-at='1' data-move-dur='1.4'><rect x='478' y='140' width='352' height='680' fill='url(#dr)' stroke='#2a2e38' stroke-width='6'/></g><rect x='360' y='30' width='240' height='90' rx='14' fill='#0a0a0a' stroke='#444' stroke-width='5'/><text x='450' y='100' text-anchor='middle' class='t-big' font-size='66' fill='#ff3030'>6</text><g data-step='0' data-anim='pop' data-delay='2.6'><rect x='405' y='38' width='90' height='75' fill='#0a0a0a'/><g transform='translate(450 100)'><g data-loop='pulse'><text text-anchor='middle' class='t-big' font-size='70' fill='#ff3030'>7</text></g></g></g><g transform='translate(545 78)'><g data-loop='blink'><polygon points='-16,10 16,10 0,-14' fill='#ff3030'/></g></g><g transform='translate(480 8)'><g data-loop='blink' data-speed='2.7'><rect x='-200' y='0' width='400' height='14' rx='7' fill='#e8f0ff' opacity='.7'/></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g opacity='.35'><g transform='translate(200 760)'><g data-loop='drift' data-dist='80'><ellipse rx='300' ry='40' fill='#9fb0c8' opacity='.25'/></g></g><g transform='translate(720 790)'><g data-loop='drift' data-dist='90' data-phase='.5'><ellipse rx='320' ry='36' fill='#9fb0c8' opacity='.22'/></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "हमारी बिल्डिंग में सिर्फ़ छह मंज़िलें हैं। फिर भी उस रात, लिफ़्ट सात पर जाकर रुकी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping, a chill on the word saat",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0
+      },
+      {
+       "s": "sting",
+       "at": 2.6,
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "who": "narrator",
+     "say": "दरवाज़ा खुला। सामने लंबा, अंधेरा गलियारा, और बिल्कुल सन्नाटा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispering, uneasy",
+     "sfx": "creak"
+    }
+   ]
+  },
+  {
+   "color": "amber",
+   "kicker": "Raat 11:58",
+   "headline": "Saatvi manzil ka *galiyara*",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs></defs><rect width='960' height='820' fill='#07080c'/><polygon points='0,0 960,0 560,330 400,330' fill='#14161d'/><polygon points='0,820 960,820 560,470 400,470' fill='#1d1712'/><polygon points='0,0 400,330 400,470 0,820' fill='#101219'/><polygon points='960,0 560,330 560,470 960,820' fill='#101219'/><g fill='#2a1d14' stroke='#3b2a1d' stroke-width='4'><polygon points='70,180 170,250 170,560 70,660'/><polygon points='250,290 310,330 310,500 250,540'/><polygon points='890,180 790,250 790,560 890,660'/><polygon points='710,290 650,330 650,500 710,540'/></g><rect x='400' y='330' width='160' height='140' fill='#000'/><g transform='translate(480 400)'><g data-loop='glow'><rect x='-46' y='-62' width='60' height='132' fill='#ffcf7a'/></g></g><g transform='translate(480 400)'><g data-loop='breathe' data-dist='.08'><ellipse cy='70' rx='120' ry='14' fill='#ffcf7a' opacity='.25'/></g></g><g transform='translate(480 40)'><g data-loop='blink' data-speed='3.1'><rect x='-120' y='0' width='240' height='12' rx='6' fill='#dfe8ff' opacity='.55'/></g></g><g data-step='1' data-anim='fade' data-dur='1.5'><g transform='translate(470 360)'><g data-loop='float'><ellipse cx='0' cy='0' rx='13' ry='15' fill='#000'/><path d='M-18 16 Q0 8 18 16 L22 100 L-22 100 Z' fill='#000'/></g></g><path d='M460 470 L380 800 L560 800 L500 470 Z' fill='#000' opacity='.45'/></g><g data-step='1' data-anim='fade' data-delay='0.6'><g transform='translate(480 620)'><g data-loop='glow'><text text-anchor='middle' class='t-big' font-size='46' fill='#ffcf7a'>Rohan...</text></g></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g opacity='.35'><g transform='translate(200 760)'><g data-loop='drift' data-dist='80'><ellipse rx='300' ry='40' fill='#9fb0c8' opacity='.25'/></g></g><g transform='translate(720 790)'><g data-loop='drift' data-dist='90' data-phase='.5'><ellipse rx='320' ry='36' fill='#9fb0c8' opacity='.22'/></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "गलियारे के आख़िर में एक दरवाज़ा आधा खुला था। अंदर से रोशनी आ रही थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, cautious, step by step",
+     "sfx": "steps"
+    },
+    {
+     "who": "mummy",
+     "say": "रोहन, अंदर आ जाओ बेटा, खाना ठंडा हो रहा है।",
+     "style": "a sweet, warm Indian mother calling her son for dinner, but eerily calm and echoing, too perfect, slightly unsettling",
+     "sfx": "whisper"
+    }
+   ]
+  },
+  {
+   "color": "amber",
+   "kicker": "Darwaza aadha khula",
+   "headline": "Mummy ki *awaaz*?",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs></defs><rect width='960' height='820' fill='#0a0807'/><rect x='0' y='520' width='960' height='300' fill='#1d140e'/><g transform='translate(330 0)'><g data-loop='sway' data-dist='9' data-origin='50% 0%'><line x1='0' y1='0' x2='0' y2='220' stroke='#555' stroke-width='4'/><circle cy='240' r='26' fill='#ffd38a'/><circle cy='240' r='90' fill='#ffd38a' opacity='.12'/></g></g><rect x='140' y='470' width='400' height='26' rx='6' fill='#4a2f1c'/><rect x='170' y='496' width='20' height='200' fill='#3a2416'/><rect x='490' y='496' width='20' height='200' fill='#3a2416'/><ellipse cx='340' cy='466' rx='70' ry='16' fill='#e8e2d4'/><ellipse cx='340' cy='462' rx='44' ry='9' fill='#c98a3a'/><g transform='translate(320 440)'><g data-loop='rise' data-dist='110' data-phase='0'><circle r='12' fill='#fff' opacity='.35'/></g></g><g transform='translate(345 440)'><g data-loop='rise' data-dist='110' data-phase='0.35'><circle r='12' fill='#fff' opacity='.35'/></g></g><g transform='translate(365 440)'><g data-loop='rise' data-dist='110' data-phase='0.7'><circle r='12' fill='#fff' opacity='.35'/></g></g><path d='M560 300 L560 700 L640 700 L640 330 Z' fill='#2a1d14'/><g data-step='1' data-anim='right'><rect x='690' y='120' width='220' height='560' rx='14' fill='#10131b' stroke='#3a3f4c' stroke-width='4'/><rect x='715' y='140' width='170' height='66' rx='8' fill='#3a0d10' stroke='#ff3b3b' stroke-width='3'/><text x='800' y='184' text-anchor='middle' class='t-mid' font-size='30' fill='#ff5050'>7 ?</text><rect x='715' y='226' width='170' height='66' rx='8' fill='#1b2030' stroke='#2c3345' stroke-width='3'/><text x='800' y='270' text-anchor='middle' class='t-mid' font-size='30' fill='#9aa6c0'>6</text><rect x='715' y='312' width='170' height='66' rx='8' fill='#1b2030' stroke='#2c3345' stroke-width='3'/><text x='800' y='356' text-anchor='middle' class='t-mid' font-size='30' fill='#9aa6c0'>5</text><rect x='715' y='398' width='170' height='66' rx='8' fill='#1b2030' stroke='#2c3345' stroke-width='3'/><text x='800' y='442' text-anchor='middle' class='t-mid' font-size='30' fill='#9aa6c0'>4</text><rect x='715' y='484' width='170' height='66' rx='8' fill='#1b2030' stroke='#2c3345' stroke-width='3'/><text x='800' y='528' text-anchor='middle' class='t-mid' font-size='30' fill='#9aa6c0'>3</text><rect x='715' y='570' width='170' height='66' rx='8' fill='#1b2030' stroke='#2c3345' stroke-width='3'/><text x='800' y='614' text-anchor='middle' class='t-mid' font-size='30' fill='#9aa6c0'>2</text><g transform='translate(800 528)'><g data-loop='pulse'><text text-anchor='middle' class='t-mid' font-size='26' fill='#43e08c'>Mummy</text></g></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g opacity='.35'><g transform='translate(200 760)'><g data-loop='drift' data-dist='80'><ellipse rx='300' ry='40' fill='#9fb0c8' opacity='.25'/></g></g><g transform='translate(720 790)'><g data-loop='drift' data-dist='90' data-phase='.5'><ellipse rx='320' ry='36' fill='#9fb0c8' opacity='.22'/></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "वो आवाज़ बिल्कुल मेरी मम्मी जैसी थी। मेज़ पर गरम खाना भी रखा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. confused, a little relieved, then doubtful"
+    },
+    {
+     "who": "narrator",
+     "say": "पर मम्मी तो नीचे, पाँचवीं मंज़िल पर, मेरा इंतज़ार कर रही थीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. the realisation, cold fear creeping in",
+     "sfx": "heartbeat"
+    }
+   ]
+  },
+  {
+   "color": "red",
+   "kicker": "Bhaago",
+   "headline": "Phone par *Mummy*",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='pn' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3b414d'/><stop offset='1' stop-color='#1a1d24'/></linearGradient></defs><rect width='960' height='820' fill='url(#pn)'/><g transform='translate(330 130)'><circle r='62' fill='#2b303b' stroke='#9aa3b2' stroke-width='6'/><text y='20' text-anchor='middle' class='t-big' font-size='56' fill='#e8ecf3'>1</text></g><g transform='translate(630 130)'><circle r='62' fill='#2b303b' stroke='#9aa3b2' stroke-width='6'/><text y='20' text-anchor='middle' class='t-big' font-size='56' fill='#e8ecf3'>2</text></g><g transform='translate(330 300)'><circle r='62' fill='#2b303b' stroke='#9aa3b2' stroke-width='6'/><text y='20' text-anchor='middle' class='t-big' font-size='56' fill='#e8ecf3'>3</text></g><g transform='translate(630 300)'><circle r='62' fill='#2b303b' stroke='#9aa3b2' stroke-width='6'/><text y='20' text-anchor='middle' class='t-big' font-size='56' fill='#e8ecf3'>4</text></g><g transform='translate(330 470)'><circle r='62' fill='#2b303b' stroke='#9aa3b2' stroke-width='6'/><text y='20' text-anchor='middle' class='t-big' font-size='56' fill='#e8ecf3'>5</text></g><g transform='translate(630 470)'><circle r='62' fill='#2b303b' stroke='#9aa3b2' stroke-width='6'/><text y='20' text-anchor='middle' class='t-big' font-size='56' fill='#e8ecf3'>6</text></g><g transform='translate(330 640)'><g data-loop='shake' data-speed='1.5'><circle r='62' fill='#3a0d10' stroke='#ff3b3b' stroke-width='6'/><text y='-4' text-anchor='middle' class='t-mid' font-size='28' fill='#ffb3b3'>CLOSE</text><text y='28' text-anchor='middle' class='t-mid' font-size='26' fill='#ffb3b3'>&lt; &gt;</text></g></g><g data-step='1' data-anim='up'><g transform='translate(700 600)'><g data-loop='shake' data-speed='2'><rect x='-90' y='-160' width='180' height='320' rx='26' fill='#0b0d12' stroke='#555' stroke-width='5'/><rect x='-74' y='-130' width='148' height='250' rx='10' fill='#123'/><circle cy='-60' r='34' fill='#43e08c' opacity='.8'/><text y='20' text-anchor='middle' class='t-mid' font-size='30' fill='#fff'>Mummy</text><text y='60' text-anchor='middle' class='t-sm' font-size='22' fill='#9fe'>calling...</text></g></g></g><g transform='translate(480 30)'><g data-loop='blink' data-speed='2.2'><rect x='-260' y='0' width='520' height='10' rx='5' fill='#ff3b3b' opacity='.5'/></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैं भागा, और लिफ़्ट का बटन बार-बार दबाने लगा। दरवाज़ा धीरे-धीरे बंद हुआ।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. panicked, breathless, faster"
+    },
+    {
+     "who": "narrator",
+     "say": "तभी मेरा फ़ोन बजा। स्क्रीन पर लिखा था, मम्मी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. sudden tension, quiet shock"
+    },
+    {
+     "who": "mummy",
+     "say": "रोहन, कहाँ रह गया? और सुन, लिफ़्ट में सात मत दबाना।",
+     "style": "a normal Indian mother on a phone call, a bit annoyed, then suddenly serious and scared on the last words",
+     "sfx": "sting"
+    }
+   ]
+  },
+  {
+   "color": "red",
+   "kicker": "Aur phir...",
+   "headline": "*7* ka button hi nahi tha",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 820' xmlns='http://www.w3.org/2000/svg'><defs></defs><rect width='960' height='820' fill='#0b0c10'/><rect x='280' y='40' width='400' height='150' rx='18' fill='#050505' stroke='#444' stroke-width='6'/><text x='480' y='150' text-anchor='middle' class='t-big' font-size='100' fill='#ff3030' opacity='.25'>6</text><g data-step='1' data-anim='fade' data-dur='2.5'><rect x='420' y='50' width='120' height='130' fill='#050505'/><g transform='translate(480 155)'><g data-loop='pulse'><text text-anchor='middle' class='t-big' font-size='110' fill='#ff2020'>7</text></g></g></g><g transform='translate(370 290)'><circle r='52' fill='#2b303b' stroke='#9aa3b2' stroke-width='5'/><text y='18' text-anchor='middle' class='t-big' font-size='48' fill='#e8ecf3'>1</text></g><g transform='translate(590 290)'><circle r='52' fill='#2b303b' stroke='#9aa3b2' stroke-width='5'/><text y='18' text-anchor='middle' class='t-big' font-size='48' fill='#e8ecf3'>2</text></g><g transform='translate(370 440)'><circle r='52' fill='#2b303b' stroke='#9aa3b2' stroke-width='5'/><text y='18' text-anchor='middle' class='t-big' font-size='48' fill='#e8ecf3'>3</text></g><g transform='translate(590 440)'><circle r='52' fill='#2b303b' stroke='#9aa3b2' stroke-width='5'/><text y='18' text-anchor='middle' class='t-big' font-size='48' fill='#e8ecf3'>4</text></g><g transform='translate(370 590)'><circle r='52' fill='#2b303b' stroke='#9aa3b2' stroke-width='5'/><text y='18' text-anchor='middle' class='t-big' font-size='48' fill='#e8ecf3'>5</text></g><g transform='translate(590 590)'><circle r='52' fill='#2b303b' stroke='#9aa3b2' stroke-width='5'/><text y='18' text-anchor='middle' class='t-big' font-size='48' fill='#e8ecf3'>6</text></g><g transform='translate(480 760)'><g data-loop='glow'><circle r='46' fill='none' stroke='#ff3b3b' stroke-width='5' stroke-dasharray='12 10'/><text y='16' text-anchor='middle' class='t-big' font-size='44' fill='#ff3b3b'>?</text></g></g><g transform='translate(120 180)'><g data-loop='twinkle' data-phase='0.1'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(380 90)'><g data-loop='twinkle' data-phase='0.5'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(640 220)'><g data-loop='twinkle' data-phase='0.3'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(840 140)'><g data-loop='twinkle' data-phase='0.8'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(520 420)'><g data-loop='twinkle' data-phase='0.6'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g transform='translate(260 520)'><g data-loop='twinkle' data-phase='0.2'><circle r='3' fill='#cfd8ff' opacity='.6'/></g></g><g opacity='.35'><g transform='translate(200 760)'><g data-loop='drift' data-dist='80'><ellipse rx='300' ry='40' fill='#9fb0c8' opacity='.25'/></g></g><g transform='translate(720 790)'><g data-loop='drift' data-dist='90' data-phase='.5'><ellipse rx='320' ry='36' fill='#9fb0c8' opacity='.22'/></g></g></g></svg>"
+   },
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैंने पैनल देखा। उसमें सात का बटन था ही नहीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. barely a whisper, terrified",
+     "flash": 0.2,
+     "sfx": "thunder"
+    },
+    {
+     "who": "narrator",
+     "say": "पर ऊपर की स्क्रीन पर, फिर से लिखा आ रहा था, सात।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, final chilling line",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0.3
+      },
+      {
+       "s": "sting",
+       "at": 1.2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

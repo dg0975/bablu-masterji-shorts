@@ -15,6 +15,7 @@
  "max_pause": 0.3,
  "autoturn": true,
  "hook_top": 190,
+ "hook_until": 2.2,
  "title": "Lift 7th floor par kyun ruki?",
  "hook": "Lift *7th floor* par ruki?!",
  "series": "RAAT KI KAHANI · PART 1",
@@ -37,7 +38,8 @@
    "engine": "gemini",
    "gvoice": "Sulafat",
    "style": "mother",
-   "rate": 1
+   "rate": 1,
+   "fx": "ghost"
   },
   "phone": {
    "name": "Mummy (phone)",
@@ -49,6 +51,48 @@
   }
  },
  "scenes": [
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst OP=(0), DG=('7');\nlet s=`<defs><linearGradient id=\"lm\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#5d6470\"/><stop offset=\".5\" stop-color=\"#a3abb8\"/><stop offset=\"1\" stop-color=\"#5a616d\"/></linearGradient><linearGradient id=\"lw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#1d2027\"/><stop offset=\".5\" stop-color=\"#363b46\"/><stop offset=\"1\" stop-color=\"#1d2027\"/></linearGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#ffcf7a\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#ffcf7a\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#lw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#15161b\"/>`;\nfor(let k=0;k<6;k++) s+=`<line x1=\"0\" y1=\"${1430+k*80}\" x2=\"1080\" y2=\"${1430+k*80}\" stroke=\"#23252c\" stroke-width=\"4\"/>`;\ns+=`<rect x=\"420\" y=\"720\" width=\"580\" height=\"680\" fill=\"#030306\"/>`;\nif(OP>0){s+=`<polygon points=\"440,1400 980,1400 750,1000 670,1000\" fill=\"#191410\"/><ellipse cx=\"710\" cy=\"960\" rx=\"${f(80+10*Math.sin(t*3))}\" ry=\"100\" fill=\"url(#dg)\"/><rect x=\"688\" y=\"900\" width=\"44\" height=\"100\" fill=\"#ffcf7a\" opacity=\"${f(.55*flick(5,1))}\"/>`}\ns+=`<rect x=\"${f(420-OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/><rect x=\"${f(710+OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"400\" y=\"700\" width=\"620\" height=\"720\" fill=\"none\" stroke=\"#4a505c\" stroke-width=\"22\"/>`;\ns+=`<rect x=\"590\" y=\"520\" width=\"240\" height=\"130\" rx=\"16\" fill=\"#060606\" stroke=\"#555\" stroke-width=\"7\"/><text x=\"690\" y=\"622\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"104\" fill=\"#ff2a2a\" opacity=\"${DG==='6'?.9:f(.75+.25*Math.sin(t*9))}\">${DG}</text><polygon points=\"770,612 800,612 785,582\" fill=\"#ff2a2a\" opacity=\"${f(.4+.6*(Math.sin(t*6)>0))}\"/>`;\ns+=`<rect x=\"120\" y=\"40\" width=\"840\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.65*flick(3.1,.4))}\"/><rect x=\"0\" y=\"1000\" width=\"400\" height=\"14\" fill=\"#7b818c\"/>`;\n\nreturn s+motes();",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 300,
+     "pose": "shock"
+    },
+    {
+     "id": "mummy",
+     "x": 760,
+     "ghost": true,
+     "pose": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "hold": 1.7,
+     "act": {
+      "golu": "shock",
+      "mummy": "wave"
+     },
+     "punch": "mummy",
+     "punch_at": 0.35,
+     "flash": 0.4,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0
+      },
+      {
+       "s": "ding",
+       "at": 0.9
+      }
+     ],
+     "tremble": [
+      "golu"
+     ]
+    }
+   ]
+  },
   {
    "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst OP=(j>=1?sst(bt/1.4):0), DG=(lt<3.3?'6':'7');\nlet s=`<defs><linearGradient id=\"lm\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#5d6470\"/><stop offset=\".5\" stop-color=\"#a3abb8\"/><stop offset=\"1\" stop-color=\"#5a616d\"/></linearGradient><linearGradient id=\"lw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#1d2027\"/><stop offset=\".5\" stop-color=\"#363b46\"/><stop offset=\"1\" stop-color=\"#1d2027\"/></linearGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#ffcf7a\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#ffcf7a\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#lw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#15161b\"/>`;\nfor(let k=0;k<6;k++) s+=`<line x1=\"0\" y1=\"${1430+k*80}\" x2=\"1080\" y2=\"${1430+k*80}\" stroke=\"#23252c\" stroke-width=\"4\"/>`;\ns+=`<rect x=\"420\" y=\"720\" width=\"580\" height=\"680\" fill=\"#030306\"/>`;\nif(OP>0){s+=`<polygon points=\"440,1400 980,1400 750,1000 670,1000\" fill=\"#191410\"/><ellipse cx=\"710\" cy=\"960\" rx=\"${f(80+10*Math.sin(t*3))}\" ry=\"100\" fill=\"url(#dg)\"/><rect x=\"688\" y=\"900\" width=\"44\" height=\"100\" fill=\"#ffcf7a\" opacity=\"${f(.55*flick(5,1))}\"/>`}\ns+=`<rect x=\"${f(420-OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/><rect x=\"${f(710+OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"400\" y=\"700\" width=\"620\" height=\"720\" fill=\"none\" stroke=\"#4a505c\" stroke-width=\"22\"/>`;\ns+=`<rect x=\"590\" y=\"520\" width=\"240\" height=\"130\" rx=\"16\" fill=\"#060606\" stroke=\"#555\" stroke-width=\"7\"/><text x=\"690\" y=\"622\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"104\" fill=\"#ff2a2a\" opacity=\"${DG==='6'?.9:f(.75+.25*Math.sin(t*9))}\">${DG}</text><polygon points=\"770,612 800,612 785,582\" fill=\"#ff2a2a\" opacity=\"${f(.4+.6*(Math.sin(t*6)>0))}\"/>`;\ns+=`<rect x=\"120\" y=\"40\" width=\"840\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.65*flick(3.1,.4))}\"/><rect x=\"0\" y=\"1000\" width=\"400\" height=\"14\" fill=\"#7b818c\"/>`;\n\nreturn s+motes();",
    "scale": 0.9,
@@ -134,6 +178,13 @@
      "act": {
       "golu": "think"
      },
+     "move": {
+      "golu": {
+       "y": 1480,
+       "scale": 0.82,
+       "dur": 5
+      }
+     },
      "cam": {
       "zoom": 1.0
      }
@@ -146,10 +197,16 @@
      "appear": [
       "mummy"
      ],
+     "turn": {
+      "golu": 180
+     },
      "act": {
       "mummy": "wave",
       "golu": "shock"
      },
+     "tremble": [
+      "golu"
+     ],
      "cam": {
       "zoom": 1.55,
       "on": [

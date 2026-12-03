@@ -15,6 +15,7 @@
  "max_pause": 0.3,
  "autoturn": true,
  "hook_top": 190,
+ "hook_until": 2.2,
  "bg_extras": false,
  "title": "Raat 3:33 ki train",
  "hook": "Train mein *3:33* ka sawaal",
@@ -38,7 +39,8 @@
    "engine": "gemini",
    "gvoice": "Enceladus",
    "style": "old man",
-   "rate": 1
+   "rate": 1,
+   "fx": "ghost"
   },
   "papa": {
    "name": "TT",
@@ -49,6 +51,39 @@
   }
  },
  "scenes": [
+  {
+   "set": "train",
+   "night": true,
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 400,
+     "pose": "shock"
+    },
+    {
+     "id": "dadaji",
+     "x": 740,
+     "ghost": true
+    }
+   ],
+   "beats": [
+    {
+     "hold": 1.7,
+     "act": {
+      "raju": "shock",
+      "dadaji": "talk"
+     },
+     "punch": "dadaji",
+     "punch_at": 0.35,
+     "flash": 0.4,
+     "sfx": "sting",
+     "tremble": [
+      "raju"
+     ]
+    }
+   ]
+  },
   {
    "set": "train",
    "night": true,
@@ -211,7 +246,7 @@
    "cast": [
     {
      "id": "raju",
-     "x": 260,
+     "x": -120,
      "pose": "shock"
     },
     {
@@ -230,9 +265,18 @@
       "raju": "talk",
       "papa": "think"
      },
+     "move": {
+      "raju": {
+       "x": 260,
+       "dur": 1.0
+      }
+     },
      "fx": {
       "kind": "sweat",
       "on": "raju"
+     },
+     "cam": {
+      "zoom": 1.0
      }
     },
     {

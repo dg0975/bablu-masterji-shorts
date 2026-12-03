@@ -72,8 +72,8 @@ trial JSON: fog, dust, stars, moon, window with rushing trees, swing, corridor, 
   `drift` for fog, `twinkle`, `rise`, `flow` for trees/rain), plus one change per beat
   (`data-step`, `data-move` like lift doors opening, `draw` for writing on glass).
 - `data-hide` only works on an element that also has `data-step`.
-- SVG `<text>` with class `t-big`/`t-mid` is forced white by CSS: give coloured text
-  `style='fill:#xxxxxx'` too.
+- SVG `<text>` with class `t-big`/`t-mid` gets its colour and size from CSS (white, 54/34 px):
+  put colour and size in `style` too, e.g. `style='font-size:40px;fill:#ff3b3b'`.
 - Keep text inside the box (about 40 px margin) and on-screen words Hinglish, 1-4 words.
 - Beat fields for scares: `"flash": <seconds>` (lightning flash), `"sfx"`: `sting` (scare hit),
   `heartbeat`, `whisper`, `creak`, `knock`, `steps`, `thunder`, `wind`, `drip`, plus `ding`.

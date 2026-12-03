@@ -25,14 +25,44 @@ Run starts 18:09 IST; the post goes live about 6:30-7:00 PM IST. One post per da
    (posted by hand or by another session), stop: today's post is done. Send nothing.
 3. `queue/` holds extra videos another session posts at set times; leave it alone.
 
-## 1. Pick the story
-- Take the first unused idea in `topics/horror_ideas.md` (or a fresher original idea). Never repeat
-  a story, its twist or its setting from the last 5 videos (`topics/horror_used.csv`).
-- Keep the queue full: if fewer than 8 unused ideas remain, add 8 new one-line ideas (slug: setting,
-  who, the creepy event, the twist) and commit them with the run.
+## 1. Which part today: 3-part story series (owner decision, 3 Dec 2026, from 4 Dec)
+Every story runs over **3 days, one part per day** (Part 1/3, 2/3, 3/3), so viewers come back to
+see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the series starts 4 Dec.
+- Read the last row of `topics/horror_used.csv` (column `series_part`, e.g. `missed-call-amma 2/3`).
+  If it is part 1 or 2 of a story, **today is the next part of that same story**: read its plan in
+  `topics/horror_series/<story-slug>.md` and the previous parts' storyboards
+  (`storyboards/*-horror-<story-slug>-p*.json`) and keep the same cast mapping, names, voices,
+  sets and look. If a day failed, the next run makes the missing part (never skip a part).
+- Otherwise (part 3 done, or only trials so far) **start a new story**: take the first unused idea
+  in `topics/horror_ideas.md` (or a fresher original idea), never repeating a story, twist or
+  setting from the last 3 stories, and first write its plan `topics/horror_series/<story-slug>.md`:
+  title (keyword-first Hinglish, e.g. "Hostel ka missed call"), the cast mapping, the sets, and
+  for each part: its hook (3-6 words), 5 shots in one line each, its scariest image (for the
+  teaser), and its ending. Part 1 = setup and the first impossible event, ends on a cliffhanger
+  (the ghost is seen for the first time / a question nobody can answer). Part 2 = it gets worse, a
+  normal person reveals a clue, ends on a bigger cliffhanger. Part 3 = the truth and the twist,
+  ending on a chilling loop line (not a happy ending, no moral). Commit the plan with Part 1.
+  Mark the idea used in `topics/horror_ideas.md`.
+- Keep the idea queue full: if fewer than 6 unused ideas remain, add 6 new one-line ideas with
+  enough plot for 3 parts (slug: setting, who, the creepy event, the clue, the twist).
 - Rotate settings: home at night, building/lift/parking, railway/bus/highway, village (haveli, kuan,
   peepal, khet), hostel/school/coaching, hospital corridor (no medical detail), wedding/shaadi,
   market at closing time, phone/WhatsApp/call horror.
+
+**What changes per part:**
+- Storyboard file `storyboards/<date>-horror-<story-slug>-p<N>.json`; `"series":"<STORY TITLE IN
+  CAPS> · PART N/3"`; `"post_title"` like "Hostel ka missed call 😱 Part 1/3 | Hindi Horror Story #shorts".
+- Part 2 and 3: after the teaser shot, the narrator opens with a 1-line recap (4-6 s,
+  "पिछली बार, नेहा को रात दो बजकर चौदह मिनट पर अपने ही नंबर से कॉल आया था।"), then new events only.
+- Endnote card in the last 2.4 s (engine field, horror theme): Part 1 `"endnote":"PART 2\n*KAL 6:30 PM* 👻"`,
+  Part 2 `"endnote":"PART 3 (LAST)\n*KAL 6:30 PM* 👻"`, Part 3 `"endnote":"NAYI KAHANI\n*KAL 6:30 PM* 👻"`;
+  set `"outro": 2.2` so it shows over a still, scary last frame.
+- Captions: line 2 "Part N/3 · Raat ki Kahani"; Part 1 and 2 add "Part N+1 kal shaam 6:30 baje 👻",
+  Part 2 and 3 add "Pichhla part profile par hai 👆". Comment question: Part 1/2 "Aapko kya lagta
+  hai, Part N+1 mein kya hoga? 👇"; Part 3 an A/B or "aap hote to kya karte?" question. First comment:
+  Part 1/2 "Part N+1 kal 6:30 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
+  ho? A) ... B) ... C) ... 👇". YouTube tags add the story title words and "part 1/2/3".
+- Log `series_part` as `<story-slug> N/3`.
 
 ## 2. Write it (the story first, then the JSON)
 **Content rules (halka spooky, monetisable):**
@@ -45,7 +75,10 @@ Run starts 18:09 IST; the post goes live about 6:30-7:00 PM IST. One post per da
 - Spoken Hindi in Devanagari, simple, first person ("मैं"), like telling a friend at night.
   Short sentences, 5-12 words. No "..." inside `say` (use a comma).
 
-**Shape (55-62 s, 5 scenes, 2-3 beats each, about 11-12 lines, 120-135 words):**
+**Shape of each part (55-62 s, a teaser shot + 5 shots, 2-3 beats each, about 11-12 lines, 120-135 words).**
+The list below is the shape of a whole standalone story; in the series, Part 1 covers 1-3 and ends
+on a cliffhanger, Part 2 recaps then does 3-4 and ends on a bigger cliffhanger, Part 3 recaps then
+does 4-5:
 1. Hook (0-5 s): the impossible fact in the first line ("हमारी बिल्डिंग में सिर्फ़ छह मंज़िलें हैं।
    फिर भी लिफ़्ट सात पर रुकी।"). The scene-1 headline is the hook text, 3-6 words, one `*word*`.
 2. Build-up: the setting, one creepy detail.
@@ -62,9 +95,9 @@ If Gemini fails with every key, use Sarvam for all lines (`"tts":"sarvam"` top l
 fallback) and mention it.
 
 **Storyboard top level** (copy from a v2 trial): `"kind":"skit","theme":"horror","format":"horror"`,
-`"hook"` (3-6 words, one `*word*`, the impossible fact), `"series":"RAAT KI KAHANI · PART N"`,
+`"hook"` (3-6 words, one `*word*`, the impossible fact), `"series":"<STORY TITLE> · PART N/3"`,
 `"music_style":"horror","music":0.24,"duck":0.55,"lead":0.25,"gap":0.22,"outro":1.2,"max_pause":0.3,"hook_top":190`,
-`"handle"`, `"post_title"`, the Sarvam fields. Part N = rows in `topics/horror_used.csv` + 1.
+`"handle"`, `"post_title"`, the Sarvam fields. Part N comes from section 1.
 `theme: horror` gives the dark blue grade, vignette, candle flicker and lightning (`"flash"`), and
 keeps lines un-rushed (no comedy pace, longer gaps).
 
@@ -89,7 +122,7 @@ the lead; never the same lead two days running. Do not use `masterji`.
   report as a chart); at most 2 white sticker cards per video (they break the mood).
 
 **Upgrades the owner approved on 3 Dec ("aur better"), use them every time:**
-- **Teaser cold open:** shot 0 is a 1.7 s silent `hold` showing the story's final scare (the ghost
+- **Teaser cold open:** shot 0 is a 1.7 s silent `hold` showing this part's scariest image (the ghost
   with the lead, `"punch"` on the ghost at 0.35 s, `"flash":0.4`, `"sfx":"sting"`, `tremble` on the
   lead; never flash at 0 s, frame 1 must not be white), with `"hook_until":2.2`. Then the story
   starts from the beginning in shot 1.

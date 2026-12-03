@@ -162,6 +162,12 @@ outdoors, and an in-scene info display (TV, chalkboard, poster, note or LED tick
 skit's question and flips to the answer when Masterji explains. Format and options:
 `references/skit.md`. Scheduled every evening via the repo's `SKIT_RUN.md` (the only daily post since 21 Nov 2026).
 
+## Horror stories
+
+Since 3 Dec 2026 the channel posts 3-part horror story series as horror skits (`"kind":"skit","theme":"horror"`):
+the drawn cast acts the story, ghosts appear and vanish, an off-screen narrator tells it. Format:
+`references/skit.md` ("Horror skits"); daily steps: the channel repo's `HORROR_RUN.md`.
+
 ## 3. Check before the long render
 
 ```bash

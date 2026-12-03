@@ -143,3 +143,24 @@ Switch off with `"bg_extras": false` or `"parallax": false` (not normally needed
   finer warm outlines, faint grain) so it sits in painted sets; `"paint": false` turns it off.
 - Prompts used to make the backgrounds: `art/requests.json` (the `art` workflow can paint them when
   the Gemini key has image quota; otherwise make them in the Gemini app and add them by hand).
+
+## Horror skits (`"theme":"horror"`, 3 Dec 2026)
+The daily format since 3 Dec 2026 (see the repo's `HORROR_RUN.md`; references
+`storyboards/2026-12-03-horror-*-v2.json`). A horror skit is a normal skit storyboard plus:
+- Top level `"theme":"horror"`: dark blue grade, strong vignette, candle flicker, no comedy pace
+  (gaps/lead from the storyboard, holds may exceed 0.75 s, the first beat may be a silent hold for a
+  teaser), `"max_pause":0.3`, `"music_style":"horror"` (original dark drone) and horror sfx
+  `sting heartbeat whisper creak knock steps thunder wind drip`.
+- `"endnote"`: big card in the last `endnote_secs` (default 2.4 s), `*word*` red, `\n` new line,
+  e.g. `"PART 2\n*KAL 6:30 PM* 👻"`; give `"outro"` about 2.2.
+- Beat `"flash": <s>`: lightning flash that many seconds into the beat (never at 0 on frame 1).
+- Shot `"bgjs"`: JS function body `(t,lt,j,bt)` returning SVG markup for the 1080x1920 set (replaces
+  `set`; floor line y 1400); `"fgjs"` the same for a layer in front of the cast (fog, writing).
+- Cast `"ghost":true` (pale, glowing, see-through, floating, with a glitch jitter; `"alpha"` sets the
+  see-through amount), `"hidden":true` + beat `"appear":["id"]` / `"vanish":["id"]` (fade over 0.6 s
+  from `"fade_at"` seconds into the beat).
+- Beat `"move":{"id":{"x","y","scale","dur"}}`: walk/glide there during the beat with a bounce.
+- Storyboard cast entries may be `"offscreen":true` (narrator, a voice on the phone): they speak
+  without being in the shot. `"rate":1` stops the comedy speed-up; `"fx":"ghost"` gives an echoing
+  hollow voice; `"pitch":0.01` turns off the kid pitch shift.
+- Subtitles highlight the spoken word in red (word by word).

@@ -1,5 +1,8 @@
 # Skit run: one "Masterji ki Class" comedy short, every evening
 
+> **Paused since 3 Dec 2026:** the daily post is now the horror story series (`HORROR_RUN.md`).
+> Keep this file for comedy skits on request.
+
 This file is the instruction set for the skit scheduled task. Each run is a fresh Claude session;
 everything it needs is in this repo. **Since 21 Nov 2026 the skit is the channel's only daily post**
 (owner's choice: evenings work best). The run starts 18:09 IST (was 18:21; moved earlier for the longer hybrid render) and the post goes live about

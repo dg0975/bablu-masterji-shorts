@@ -1,0 +1,55 @@
+# Engagement run: reply to real comments, link the parts (3 times a day)
+
+Owner request, 3 Dec 2026: "an agent that works to bring views". Chosen jobs: **reply to comments**
+and **playlist + next-part links**. Never fake engagement: no likes, comments or views from other
+accounts, no comments on our own videos pretending to be viewers, no follow/unfollow, no comments on
+other creators' videos. Only the channel's own account replies to real people.
+Runs at 10:17, 19:17 and 23:17 IST (scheduled task "Bablu Masterji comment replies").
+
+## 1. Instagram comments (Windsor, connector `instagram`, account `17841447594425526`)
+1. `get_data` fields `comment_id, comment_text, comment_username, comment_timestamp, media_id`,
+   `date_preset` `last_3dT`.
+2. Skip: comments by `bablu.masterji` (our own), ids already in `topics/replied_comments.csv`, empty
+   or emoji-only comments older than 12 h, spam/links/promotion ("follow back", "DM for collab",
+   any URL), and abusive or sexual comments (skip, do not reply; mention the count in the report).
+3. Reply with `execute_action` `reply_to_comment` (`comment_id`, `message`), at most 25 replies per
+   run and at most 2 replies to the same username per day. Newest first.
+4. How to reply (the channel's voice: the "Raat ki Kahani" storyteller, friendly, a little spooky):
+   - Hinglish, 4-15 words, at most 1-2 emoji, every reply different (never the same sentence twice
+     in a run; vary openings). Answer what they actually said.
+   - Guess / theory about the story: tease, never confirm or spoil ("Hmm, sahi raaste par ho 👀
+     Part 3 mein pata chalega").
+   - "Next part kab?": "Kal shaam 6:30 baje 👻" (only if a next part exists per `topics/horror_used.csv`).
+   - Scared / loved it: thank and invite them back ("Light jala ke sona aaj 😅 kal ka part aur darawna hai").
+   - A quiz answer (A/B/C): react to the answer; reveal nothing about upcoming parts.
+   - Story idea or real "experience": thank them, say it may inspire a kahani; never claim it is true.
+   - Questions about AI, voice or who makes it: honest ("Awaaz AI se hai, kahani humari apni 🙂").
+   - Never: links, asking for follows/likes/shares, promises of prizes, personal data, arguing,
+     anything political/religious, medical advice. Do not reply to comments that look like a child
+     sharing personal details; skip them.
+5. Append every reply to `topics/replied_comments.csv`: `date,platform,comment_id,username,comment,reply`.
+
+## 2. YouTube comments (Windsor, connector `youtube`)
+Only if the Windsor YouTube connection has write access (`get_data` with `comment_id` works; a
+"read-only access" error means it does not). Same rules as above with `comment_id, comment_text,
+comment_author, comment_published_at, comment_reply_count` (skip ones with replies from us, i.e. in
+the csv) and `reply_to_comment` (`comment_id`, `text`). Each reply costs 50 quota units: at most 20
+per run. If read-only: skip, and on Mondays add one line to the report asking the owner to reconnect
+at https://onboard.windsor.ai/app/youtube with every permission ticked.
+
+## 3. Playlist + next-part links (19:17 run only, after the evening post)
+Only with YouTube write access. Read `topics/horror_used.csv`:
+- If today's row is Part 2/3 or 3/3 and has a `youtube_url`: `update_video_details` on the previous
+  part's video (id from its `youtube_url`) with its current description plus a new first line
+  "▶️ Agla part: <today's youtube_url>" (keep the rest unchanged; only once, check it is not there
+  already). Read the current description first (youtube `get_data` field for the video description
+  via `get_fields`); if it cannot be read, skip rather than overwrite.
+- If `topics/youtube_playlist.txt` holds a playlist id, `add_video_to_playlist` for today's video
+  (playlists cannot be created by API; the owner creates "Raat ki Kahani" once and its id is found
+  with the youtube `playlist_id`/`playlist_title` fields, then saved in that file).
+
+## 4. Log and report
+Commit `topics/replied_comments.csv` (and any file changed) and push. Send the owner a
+SendUserMessage only when there is something worth knowing: replies were posted (one line: count per
+platform plus the best 1-2 comments quoted briefly), a comment needs the owner (complaint, collab
+offer, copyright claim, abuse), or a connection broke. If nothing new, send nothing.

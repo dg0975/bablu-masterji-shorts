@@ -63,6 +63,8 @@ see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the se
   Part 1/2 "Part N+1 kal 6:30 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
   ho? A) ... B) ... C) ... 👇". YouTube tags add the story title words and "part 1/2/3".
 - Log `series_part` as `<story-slug> N/3`.
+- Part 2 and 3 YouTube description: second line "⏮️ Pichhla part: <previous part's youtube_url from
+  topics/horror_used.csv>" (the engagement run adds "Agla part" to the older video when it can).
 
 ## 2. Write it (the story first, then the JSON)
 **Content rules (halka spooky, monetisable):**

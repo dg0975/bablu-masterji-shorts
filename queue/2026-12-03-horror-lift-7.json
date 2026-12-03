@@ -25,5 +25,7 @@
  },
  "first_comment": "Kal se ek kahani 3 part mein aayegi 👻 Kis jagah ki ho? A) Hostel B) Shaadi C) Raat ki bus 👇",
  "post_at": "2026-12-03T13:00+05:30",
- "note": "v3: characters + teaser open, ghost echo voice, walking, word subtitles (owner: aur better)"
+ "note": "v3: characters + teaser open, ghost echo voice, walking, word subtitles (owner: aur better)",
+ "series_part": "trial EP1 (standalone)",
+ "log_note": "log in topics/horror_used.csv with this series_part"
 }

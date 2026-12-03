@@ -24,5 +24,7 @@
   "category": "ENTERTAINMENT"
  },
  "first_comment": "Aap hote to TT ki baat maante? Haan ya Na? 👇",
- "note": "v3 with characters (Raju, ghost Dadaji, Papa as TT), teaser open, ghost voice"
+ "note": "v3 with characters (Raju, ghost Dadaji, Papa as TT), teaser open, ghost voice",
+ "series_part": "trial EP2 (standalone)",
+ "log_note": "log in topics/horror_used.csv with this series_part"
 }

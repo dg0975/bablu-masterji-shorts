@@ -1,0 +1,348 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 1.2,
+ "max_pause": 0.3,
+ "autoturn": true,
+ "hook_top": 190,
+ "title": "Lift 7th floor par kyun ruki?",
+ "hook": "Lift *7th floor* par ruki?!",
+ "series": "RAAT KI KAHANI · PART 1",
+ "post_title": "Lift 7th floor par ruki... building mein sirf 6 hain 😱 Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "narrator",
+   "offscreen": true,
+   "rate": 1
+  },
+  "golu": {
+   "name": "Rohan",
+   "rate": 1
+  },
+  "mummy": {
+   "name": "Mummy?",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "mother",
+   "rate": 1
+  },
+  "phone": {
+   "name": "Mummy (phone)",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "mother",
+   "offscreen": true,
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst OP=(j>=1?sst(bt/1.4):0), DG=(lt<3.3?'6':'7');\nlet s=`<defs><linearGradient id=\"lm\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#5d6470\"/><stop offset=\".5\" stop-color=\"#a3abb8\"/><stop offset=\"1\" stop-color=\"#5a616d\"/></linearGradient><linearGradient id=\"lw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#1d2027\"/><stop offset=\".5\" stop-color=\"#363b46\"/><stop offset=\"1\" stop-color=\"#1d2027\"/></linearGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#ffcf7a\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#ffcf7a\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#lw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#15161b\"/>`;\nfor(let k=0;k<6;k++) s+=`<line x1=\"0\" y1=\"${1430+k*80}\" x2=\"1080\" y2=\"${1430+k*80}\" stroke=\"#23252c\" stroke-width=\"4\"/>`;\ns+=`<rect x=\"420\" y=\"720\" width=\"580\" height=\"680\" fill=\"#030306\"/>`;\nif(OP>0){s+=`<polygon points=\"440,1400 980,1400 750,1000 670,1000\" fill=\"#191410\"/><ellipse cx=\"710\" cy=\"960\" rx=\"${f(80+10*Math.sin(t*3))}\" ry=\"100\" fill=\"url(#dg)\"/><rect x=\"688\" y=\"900\" width=\"44\" height=\"100\" fill=\"#ffcf7a\" opacity=\"${f(.55*flick(5,1))}\"/>`}\ns+=`<rect x=\"${f(420-OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/><rect x=\"${f(710+OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"400\" y=\"700\" width=\"620\" height=\"720\" fill=\"none\" stroke=\"#4a505c\" stroke-width=\"22\"/>`;\ns+=`<rect x=\"590\" y=\"520\" width=\"240\" height=\"130\" rx=\"16\" fill=\"#060606\" stroke=\"#555\" stroke-width=\"7\"/><text x=\"690\" y=\"622\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"104\" fill=\"#ff2a2a\" opacity=\"${DG==='6'?.9:f(.75+.25*Math.sin(t*9))}\">${DG}</text><polygon points=\"770,612 800,612 785,582\" fill=\"#ff2a2a\" opacity=\"${f(.4+.6*(Math.sin(t*6)>0))}\"/>`;\ns+=`<rect x=\"120\" y=\"40\" width=\"840\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.65*flick(3.1,.4))}\"/><rect x=\"0\" y=\"1000\" width=\"400\" height=\"14\" fill=\"#7b818c\"/>`;\n\nreturn s+motes();",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 250,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "हमारी बिल्डिंग में सिर्फ़ छह मंज़िलें हैं। फिर भी उस रात, लिफ़्ट सात पर जाकर रुकी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping, a chill on the word saat",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0
+      },
+      {
+       "s": "sting",
+       "at": 2.6,
+       "gain": 0.8
+      }
+     ],
+     "act": {
+      "golu": "think"
+     },
+     "cam": {
+      "zoom": 1.08,
+      "on": [
+       540,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "दरवाज़ा खुला। सामने लंबा, अंधेरा गलियारा, और बिल्कुल सन्नाटा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispering, uneasy",
+     "sfx": "creak",
+     "act": {
+      "golu": "shock"
+     },
+     "tremble": [
+      "golu"
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nlet s=`<defs><radialGradient id=\"cg\"><stop offset=\"0\" stop-color=\"#ffcf7a\" stop-opacity=\".8\"/><stop offset=\"1\" stop-color=\"#ffcf7a\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"1080\" height=\"1920\" fill=\"#07080c\"/>`;\ns+=`<polygon points=\"0,0 1080,0 600,640 480,640\" fill=\"#12141b\"/><polygon points=\"0,1920 1080,1920 600,900 480,900\" fill=\"#1b150f\"/><polygon points=\"0,0 480,640 480,900 0,1920\" fill=\"#0e1017\"/><polygon points=\"1080,0 600,640 600,900 1080,1920\" fill=\"#0e1017\"/>`;\nfor(const [a,b,c,d] of [[60,330,200,1300],[260,520,330,1050],[1020,330,880,1300],[820,520,750,1050]]) s+=`<polygon points=\"${a},${b} ${c},${b+ (a<540?90:90)} ${c},${d-(a<540?40:40)} ${a},${d}\" fill=\"#2a1d14\" stroke=\"#3b2a1d\" stroke-width=\"5\"/>`;\ns+=`<rect x=\"480\" y=\"640\" width=\"120\" height=\"260\" fill=\"#000\"/><ellipse cx=\"540\" cy=\"780\" rx=\"${f(150+12*Math.sin(t*2.5))}\" ry=\"220\" fill=\"url(#cg)\" opacity=\"${f(.9*flick(4,2))}\"/><rect x=\"506\" y=\"680\" width=\"62\" height=\"200\" fill=\"#ffcf7a\" opacity=\"${f(.8*flick(4,2))}\"/>`;\ns+=`<polygon points=\"506,900 568,900 760,1920 320,1920\" fill=\"#ffcf7a\" opacity=\".06\"/>`;\ns+=`<rect x=\"380\" y=\"40\" width=\"320\" height=\"18\" rx=\"9\" fill=\"#dfe8ff\" opacity=\"${f(.6*flick(2.6,.2))}\"/>`;\nreturn s+motes()+fog(1700,.08);",
+   "scale": 1.0,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 540,
+     "y": 1620,
+     "scale": 1.15,
+     "turn": 180
+    },
+    {
+     "id": "mummy",
+     "x": 540,
+     "y": 900,
+     "scale": 0.3,
+     "ghost": true,
+     "hidden": true,
+     "pose": "wave"
+    }
+   ],
+   "fgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nreturn fog(1650,.07);",
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "गलियारे के आख़िर में एक दरवाज़ा आधा खुला था। अंदर से रोशनी आ रही थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, cautious, step by step",
+     "sfx": "steps",
+     "act": {
+      "golu": "think"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "mummy",
+     "say": "रोहन, अंदर आ जाओ बेटा, खाना ठंडा हो रहा है।",
+     "style": "a sweet, warm Indian mother calling her son for dinner, but eerily calm and echoing, too perfect, slightly unsettling",
+     "sfx": "whisper",
+     "appear": [
+      "mummy"
+     ],
+     "act": {
+      "mummy": "wave",
+      "golu": "shock"
+     },
+     "cam": {
+      "zoom": 1.55,
+      "on": [
+       540,
+       800
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst sw=Math.sin(t*1.3)*9;\nlet s=`<rect width=\"1080\" height=\"1920\" fill=\"#0d0a08\"/><rect x=\"0\" y=\"1180\" width=\"1080\" height=\"740\" fill=\"#1d140e\"/>`;\ns+=`<rect x=\"80\" y=\"260\" width=\"300\" height=\"420\" fill=\"#140f0c\" stroke=\"#3a2a1d\" stroke-width=\"10\"/><rect x=\"760\" y=\"300\" width=\"200\" height=\"300\" fill=\"#1a1410\" stroke=\"#3a2a1d\" stroke-width=\"8\"/>`;\ns+=`<g transform=\"rotate(${f(sw)} 540 0)\"><line x1=\"540\" y1=\"0\" x2=\"540\" y2=\"430\" stroke=\"#555\" stroke-width=\"6\"/><circle cx=\"540\" cy=\"460\" r=\"200\" fill=\"#ffd38a\" opacity=\"${f(.12*flick(3.3,1))}\"/><circle cx=\"540\" cy=\"460\" r=\"36\" fill=\"#ffd38a\" opacity=\"${f(flick(3.3,1))}\"/></g>`;\ns+=`<rect x=\"330\" y=\"1150\" width=\"420\" height=\"34\" rx=\"8\" fill=\"#4a2f1c\"/><rect x=\"360\" y=\"1184\" width=\"24\" height=\"216\" fill=\"#3a2416\"/><rect x=\"696\" y=\"1184\" width=\"24\" height=\"216\" fill=\"#3a2416\"/><ellipse cx=\"540\" cy=\"1146\" rx=\"86\" ry=\"18\" fill=\"#e8e2d4\"/><ellipse cx=\"540\" cy=\"1140\" rx=\"54\" ry=\"10\" fill=\"#c98a3a\"/>`;\nfor(let k=0;k<3;k++){const q=((t*.5+k/3)%1);s+=`<circle cx=\"${f(520+k*20+Math.sin(t*2+k)*12)}\" cy=\"${f(1120-q*220)}\" r=\"${f(14+q*14)}\" fill=\"#fff\" opacity=\"${f(.35*(1-q))}\"/>`}\nreturn s+motes();",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 210,
+     "pose": "think"
+    },
+    {
+     "id": "mummy",
+     "x": 870,
+     "ghost": true,
+     "pose": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "वो आवाज़ बिल्कुल मेरी मम्मी जैसी थी। मेज़ पर गरम खाना भी रखा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. confused, a little relieved, then doubtful",
+     "act": {
+      "golu": "think",
+      "mummy": "happy"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "पर मम्मी तो नीचे, पाँचवीं मंज़िल पर, मेरा इंतज़ार कर रही थीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. the realisation, cold fear creeping in",
+     "sfx": "heartbeat",
+     "act": {
+      "golu": "shock",
+      "mummy": "happy"
+     },
+     "tremble": [
+      "golu"
+     ],
+     "punch": "golu",
+     "punch_at": 1.2
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst OP=(0), DG=('6');\nlet s=`<defs><linearGradient id=\"lm\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#5d6470\"/><stop offset=\".5\" stop-color=\"#a3abb8\"/><stop offset=\"1\" stop-color=\"#5a616d\"/></linearGradient><linearGradient id=\"lw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#1d2027\"/><stop offset=\".5\" stop-color=\"#363b46\"/><stop offset=\"1\" stop-color=\"#1d2027\"/></linearGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#ffcf7a\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#ffcf7a\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#lw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#15161b\"/>`;\nfor(let k=0;k<6;k++) s+=`<line x1=\"0\" y1=\"${1430+k*80}\" x2=\"1080\" y2=\"${1430+k*80}\" stroke=\"#23252c\" stroke-width=\"4\"/>`;\ns+=`<rect x=\"420\" y=\"720\" width=\"580\" height=\"680\" fill=\"#030306\"/>`;\nif(OP>0){s+=`<polygon points=\"440,1400 980,1400 750,1000 670,1000\" fill=\"#191410\"/><ellipse cx=\"710\" cy=\"960\" rx=\"${f(80+10*Math.sin(t*3))}\" ry=\"100\" fill=\"url(#dg)\"/><rect x=\"688\" y=\"900\" width=\"44\" height=\"100\" fill=\"#ffcf7a\" opacity=\"${f(.55*flick(5,1))}\"/>`}\ns+=`<rect x=\"${f(420-OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/><rect x=\"${f(710+OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"400\" y=\"700\" width=\"620\" height=\"720\" fill=\"none\" stroke=\"#4a505c\" stroke-width=\"22\"/>`;\ns+=`<rect x=\"590\" y=\"520\" width=\"240\" height=\"130\" rx=\"16\" fill=\"#060606\" stroke=\"#555\" stroke-width=\"7\"/><text x=\"690\" y=\"622\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"104\" fill=\"#ff2a2a\" opacity=\"${DG==='6'?.9:f(.75+.25*Math.sin(t*9))}\">${DG}</text><polygon points=\"770,612 800,612 785,582\" fill=\"#ff2a2a\" opacity=\"${f(.4+.6*(Math.sin(t*6)>0))}\"/>`;\ns+=`<rect x=\"120\" y=\"40\" width=\"840\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.65*flick(3.1,.4))}\"/><rect x=\"0\" y=\"1000\" width=\"400\" height=\"14\" fill=\"#7b818c\"/>`;\ns+=`<rect x=\"1010\" y=\"640\" width=\"70\" height=\"560\" rx=\"10\" fill=\"#2b2f38\" stroke=\"#8d95a3\" stroke-width=\"5\"/>`;for(let k=0;k<6;k++)s+=`<circle cx=\"1045\" cy=\"${700+k*80}\" r=\"26\" fill=\"#1c2028\" stroke=\"#cfd6e2\" stroke-width=\"4\"/><text x=\"1045\" y=\"${711+k*80}\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"30\" fill=\"#e8ecf3\">${6-k}</text>`;\nreturn s+motes();",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 560,
+     "pose": "point"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैं भागा, और लिफ़्ट का बटन बार-बार दबाने लगा। दरवाज़ा धीरे-धीरे बंद हुआ।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. panicked, breathless, faster",
+     "act": {
+      "golu": "point"
+     },
+     "tremble": [
+      "golu"
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "तभी मेरा फ़ोन बजा। स्क्रीन पर लिखा था, मम्मी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. sudden tension, quiet shock",
+     "act": {
+      "golu": "shock"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "golu"
+     },
+     "cam": {
+      "zoom": 1.3,
+      "on": "golu"
+     }
+    },
+    {
+     "who": "phone",
+     "say": "रोहन, कहाँ रह गया? और सुन, लिफ़्ट में सात मत दबाना।",
+     "style": "a normal Indian mother on a phone call, a bit annoyed, then suddenly serious and scared on the last words",
+     "sfx": "sting",
+     "act": {
+      "golu": "shock"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "golu"
+     },
+     "cam": {
+      "zoom": 1.45,
+      "on": "golu"
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst OP=(0), DG=(j===0?'6':(bt<1.6?'6':'7'));\nlet s=`<defs><linearGradient id=\"lm\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#5d6470\"/><stop offset=\".5\" stop-color=\"#a3abb8\"/><stop offset=\"1\" stop-color=\"#5a616d\"/></linearGradient><linearGradient id=\"lw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#1d2027\"/><stop offset=\".5\" stop-color=\"#363b46\"/><stop offset=\"1\" stop-color=\"#1d2027\"/></linearGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#ffcf7a\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#ffcf7a\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#lw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#15161b\"/>`;\nfor(let k=0;k<6;k++) s+=`<line x1=\"0\" y1=\"${1430+k*80}\" x2=\"1080\" y2=\"${1430+k*80}\" stroke=\"#23252c\" stroke-width=\"4\"/>`;\ns+=`<rect x=\"420\" y=\"720\" width=\"580\" height=\"680\" fill=\"#030306\"/>`;\nif(OP>0){s+=`<polygon points=\"440,1400 980,1400 750,1000 670,1000\" fill=\"#191410\"/><ellipse cx=\"710\" cy=\"960\" rx=\"${f(80+10*Math.sin(t*3))}\" ry=\"100\" fill=\"url(#dg)\"/><rect x=\"688\" y=\"900\" width=\"44\" height=\"100\" fill=\"#ffcf7a\" opacity=\"${f(.55*flick(5,1))}\"/>`}\ns+=`<rect x=\"${f(420-OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/><rect x=\"${f(710+OP*285)}\" y=\"720\" width=\"290\" height=\"680\" fill=\"url(#lm)\" stroke=\"#2a2e38\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"400\" y=\"700\" width=\"620\" height=\"720\" fill=\"none\" stroke=\"#4a505c\" stroke-width=\"22\"/>`;\ns+=`<rect x=\"590\" y=\"520\" width=\"240\" height=\"130\" rx=\"16\" fill=\"#060606\" stroke=\"#555\" stroke-width=\"7\"/><text x=\"690\" y=\"622\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"104\" fill=\"#ff2a2a\" opacity=\"${DG==='6'?.9:f(.75+.25*Math.sin(t*9))}\">${DG}</text><polygon points=\"770,612 800,612 785,582\" fill=\"#ff2a2a\" opacity=\"${f(.4+.6*(Math.sin(t*6)>0))}\"/>`;\ns+=`<rect x=\"120\" y=\"40\" width=\"840\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.65*flick(3.1,.4))}\"/><rect x=\"0\" y=\"1000\" width=\"400\" height=\"14\" fill=\"#7b818c\"/>`;\n\nreturn s+motes();",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "golu",
+     "x": 300,
+     "pose": "shock"
+    },
+    {
+     "id": "mummy",
+     "x": 760,
+     "ghost": true,
+     "hidden": true,
+     "pose": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैंने पैनल देखा। उसमें सात का बटन था ही नहीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. barely a whisper, terrified",
+     "sfx": "thunder",
+     "flash": 0.2,
+     "act": {
+      "golu": "shock"
+     },
+     "tremble": [
+      "golu"
+     ],
+     "cam": {
+      "zoom": 1.1,
+      "on": [
+       480,
+       900
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "पर ऊपर की स्क्रीन पर, फिर से लिखा आ रहा था, सात।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, final chilling line",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0.3
+      },
+      {
+       "s": "sting",
+       "at": 1.2
+      }
+     ],
+     "appear": [
+      "mummy"
+     ],
+     "fade_at": 1.4,
+     "act": {
+      "golu": "shock",
+      "mummy": "happy"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "hold": 1.0,
+     "act": {
+      "mummy": "wave",
+      "golu": "shock"
+     },
+     "punch": "mummy",
+     "flash": 0.05,
+     "sfx": "sting"
+    }
+   ]
+  }
+ ]
+}

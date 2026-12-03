@@ -60,7 +60,7 @@ def validate_skit(sb):
             errs.append("shot 0: the first beat must be a spoken line, not a silent hold")
     for i, s in enumerate(scenes):
         tag = f"shot {i}"
-        if s.get("set", "classroom") not in SKIT_SETS:
+        if not s.get("bgjs") and s.get("set", "classroom") not in SKIT_SETS:
             errs.append(f"{tag}: unknown set {s.get('set')!r} (use {sorted(SKIT_SETS)})")
         ids = [c.get("id") for c in s.get("cast", [])]
         for q in s.get("props") or []:
@@ -73,7 +73,7 @@ def validate_skit(sb):
             if c not in SKIT_CAST:
                 errs.append(f"{tag}: unknown character {c!r} (use {sorted(SKIT_CAST)})")
         for j, b in enumerate(s.get("beats") or []):
-            if b.get("who") and b["who"] not in ids:
+            if b.get("who") and b["who"] not in ids and not ((sb.get("cast") or {}).get(b["who"]) or {}).get("offscreen"):
                 errs.append(f"{tag} beat {j}: speaker {b['who']!r} is not in this shot's cast")
             for c, pose in (b.get("act") or {}).items():
                 if c not in ids:
@@ -256,7 +256,7 @@ def synth_sarvam(sb, voice_dir):
             if sb.get("kind") == "skit":           # comedy pace, kid voices that sound like kids, level and clean
                 import voice_fx
                 who = sb["scenes"][i]["beats"][j].get("who", "")
-                clips[(i, j)] = voice_fx.polish(load_pcm(f), text, who, sb, log=print)
+                clips[(i, j)] = voice_fx.polish(trim_silence(load_pcm(f)) if sb.get("theme") == "horror" else load_pcm(f), text, who, sb, log=print)
             else:
                 clips[(i, j)] = trim_silence(load_pcm(f))
         else:
@@ -314,7 +314,7 @@ def synth_all(sb, out, pref, voice_dir=None):
 def build_timeline(sb, clips):
     skit = sb.get("kind") == "skit"
     gap, lead = float(sb.get("gap", 0.28)), float(sb.get("lead", 0.5))
-    if skit:                       # snappy: lines follow each other like real banter, reactions stay short
+    if skit and sb.get("theme") != "horror":   # snappy: lines follow each other like real banter, reactions stay short
         gap, lead = min(gap, 0.08), min(lead, 0.12)
     t, scenes = 0.0, []
     for i, s in enumerate(sb["scenes"]):
@@ -323,7 +323,7 @@ def build_timeline(sb, clips):
         beats = []
         for j, b in enumerate(s["beats"]):
             d = len(clips[(i, j)]) / SR if (i, j) in clips else float(b.get("hold", 1.2))
-            if skit and (i, j) not in clips:
+            if skit and (i, j) not in clips and sb.get("theme") != "horror":
                 d = min(d, 0.75)
             extra = float(b.get("pause", 0))
             beats.append({"start": round(t, 3), "audioEnd": round(t + d, 3), "end": round(t + d + gap + extra, 3)})

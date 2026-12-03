@@ -1,10 +1,15 @@
 # Horror run: one "Raat ki Kahani" horror story, every evening
 
 Owner decision, 3 Dec 2026: the channel's daily post is now a **60-second Hindi horror story**
-("pure horror story", "halka spooky"), because the science skits stopped getting views. The first
-three trials were posted on 3 Dec: `storyboards/2026-12-03-horror-lift-7.json`,
-`2026-12-03-horror-train-333.json`, `2026-12-03-horror-jhoola.json`. Read at least one of them
-fully before writing; they are the reference for structure, voices, SVG scenes and sound.
+("pure horror story", "halka spooky"), because the science skits stopped getting views.
+**Owner feedback the same day: the characters must be on screen and act the story out** ("story
+mein jaisa character bataya, waisa hi character bhi hona chahiye"; narration over pictures alone is
+not enough). So every story is a horror *skit*: the channel's drawn cast plays the people in the
+story, a narrator tells it, ghosts are pale see-through cast members. References (read one fully):
+`storyboards/2026-12-03-horror-lift-7-v2.json` (custom drawn lift/corridor/dining sets, ghost
+Mummy), `2026-12-03-horror-train-333-v2.json` (painted night train, ghost Dadaji, Papa as the TT),
+`2026-12-03-horror-jhoola-v2.json` (village yard with a swinging jhoola, ghost Chutki, Dadi).
+The first narrated-only versions (same names without `-v2`) are not the format any more.
 SKIT_RUN.md (comedy skits) is paused but kept. DAILY_RUN.md still holds the posting (4, 4b, 4c),
 monetisation (1b, except where this file differs) and report (5) rules.
 
@@ -56,28 +61,42 @@ voices per story, consistent per role: ghostly kid `Achernar`, old man `Enceladu
 If Gemini fails with every key, use Sarvam for all lines (`"tts":"sarvam"` top level is already the
 fallback) and mention it.
 
-**Storyboard top level** (copy from a trial):
-`"theme":"horror","mascot":"none","format":"horror","series":"RAAT KI KAHANI · PART N"`,
-`"music_style":"horror","music":0.24,"duck":0.55,"lead":0.25,"gap":0.22,"outro":1.2`,
-`"handle":"@bablu.masterji"`, `"post_title"`, plus the Sarvam fields. Part N = rows in
-`topics/horror_used.csv` + 1. Scene 1 `kicker` = "Raat ki Kahani · N"; other kickers are short
-time/place stamps ("Raat 11:58", "Seat 33").
+**Storyboard top level** (copy from a v2 trial): `"kind":"skit","theme":"horror","format":"horror"`,
+`"hook"` (3-6 words, one `*word*`, the impossible fact), `"series":"RAAT KI KAHANI · PART N"`,
+`"music_style":"horror","music":0.24,"duck":0.55,"lead":0.25,"gap":0.22,"outro":1.2,"max_pause":0.3,"hook_top":190`,
+`"handle"`, `"post_title"`, the Sarvam fields. Part N = rows in `topics/horror_used.csv` + 1.
+`theme: horror` gives the dark blue grade, vignette, candle flicker and lightning (`"flash"`), and
+keeps lines un-rushed (no comedy pace, longer gaps).
 
-**Visuals:** every scene is a custom SVG in `viewBox='0 0 960 820'` (the horror theme shows a tall
-960x820 scene under the headline; the mascot is hidden). Build them like the trials (helpers in the
-trial JSON: fog, dust, stars, moon, window with rushing trees, swing, corridor, panel). Rules:
-- Dark, moody, readable: deep blues/blacks with one warm light source (bulb, lantern, door glow)
-  and red only for the scary detail. Big shapes; silhouettes instead of detailed faces.
-- At least 3 moving parts per scene (`blink` for flickering lights, `sway` for swings/bulbs,
-  `drift` for fog, `twinkle`, `rise`, `flow` for trees/rain), plus one change per beat
-  (`data-step`, `data-move` like lift doors opening, `draw` for writing on glass).
-- `data-hide` only works on an element that also has `data-step`.
-- SVG `<text>` with class `t-big`/`t-mid` gets its colour and size from CSS (white, 54/34 px):
-  put colour and size in `style` too, e.g. `style='font-size:40px;fill:#ff3b3b'`.
-- Keep text inside the box (about 40 px margin) and on-screen words Hinglish, 1-4 words.
-- Beat fields for scares: `"flash": <seconds>` (lightning flash), `"sfx"`: `sting` (scare hit),
-  `heartbeat`, `whisper`, `creak`, `knock`, `steps`, `thunder`, `wind`, `drip`, plus `ding`.
-  Use 1 sfx on most beats, 2-3 `sting`s per video, 1-2 flashes, never on every beat.
+**Cast = the story's people.** Map each person to a drawn character and give them the story name
+in `cast.<id>.name` (the subtitle tag): a boy = `golu` / `bunty`, a young man = `raju`, a girl/teen
+= `pinky`, a woman/mother = `mummy`, a man/official/TT/watchman = `papa` or `gupta`, an old man =
+`dadaji`, grandmother = `dadi`, small child = `chutki`, a neighbour aunty = `aunty`. Rotate who plays
+the lead; never the same lead two days running. Do not use `masterji`.
+- Narrator: cast entry `"narrator":{"name":"Kahani","engine":"gemini","gvoice":"Algieba","offscreen":true,"rate":1}`
+  (off screen; beats with `"who":"narrator"`). Character voices as above; every cast entry gets
+  `"rate":1` (no comedy speed-up); a ghost kid gets `"pitch":0.01`. A voice heard from a phone is an
+  `offscreen` cast entry (see `phone` in the lift trial).
+- Ghosts: `"ghost":true` on the cast member in that shot (pale, glowing, see-through, floating;
+  `"alpha":.85` for a ghost that should pass as a person at first). `"hidden":true` + a beat
+  `"appear":["id"]` (with `"fade_at":<s>`) makes someone fade in; `"vanish":["id"]` fades them out.
+  The best scare is a ghost appearing right behind the lead on the last beat with `"punch"`,
+  `"flash"` and `"sfx":"sting"` (see the v2 trials).
+- Act every beat: `act` poses that match the line (`shock` for fear, `think` for doubt, `sad`
+  for guilt, `point` at the scary thing), `tremble` on fear, one or two `punch` crash zooms, a cast
+  `"turn":180` for a back view walking into the dark. While the narrator speaks, the lead still acts.
+  Held props via `"show":{"icon":"phone","where":"hand","on":"golu"}` (phone, bulb as a torch,
+  report as a chart); at most 2 white sticker cards per video (they break the mood).
+
+**Sets:** the painted `train` with `"night":true` (add top-level `"bg_extras":false`), or a custom
+drawn set per shot: `"bgjs"` = a JS function body `(t,lt,j,bt)` returning SVG markup for the
+1080x1920 frame (floor line y 1400; keep the key detail at y 450-1150 so the hook and subtitles do
+not cover it), and optional `"fgjs"` for a front layer (fog, writing on glass). Copy the helpers
+(fog, stars, moon, flick, motes) and sets (LIFT, CORR corridor, DINE, YARD with swing and
+footprints, ROOM with window) from the v2 trials and adapt them; draw new places the same way
+(dark, one warm light, something moving with `t`). Motion may depend only on t/lt/j/bt.
+Scares: `"flash"` and `"sfx"` as above (2-3 `sting`, 1-2 flashes per video).
+
 
 ## 3. Voice, check, render
 1. Save `storyboards/<date>-horror-<slug>.json`, commit, push; `bash scripts/get_voice.sh <sb> work/voice`.
@@ -85,8 +104,9 @@ trial JSON: fog, dust, stars, moon, window with rushing trees, swing, corridor, 
 2. `bash scripts/tighten_voice.sh work/voice 1.10` (shortens long pauses, 10% faster; narrator
    Gemini is slow otherwise).
 3. `python3 engine/scripts/make_short.py <sb> --out work --check --tts sarvam --voice-dir work/voice --min 50 --max 66`
+   (a horror skit: shot 0 has no `enter`, its first beat is spoken; every speaker is in the shot or `offscreen`).
    Total must be 55-63 s: over that, cut a line (push + voice again); under, add one build-up line.
-   View `work/preview_sheet.jpg`: text inside the scene, nothing cut off, coloured text coloured.
+   View `work/preview_sheet.jpg`: faces visible and not cut off, the scary detail on screen, poses fit the lines.
 4. Full render detached (as engine/SKILL.md says), then check frames at 0.3, 3, mid-story and the
    last 2 s, and `volumedetect` (mean about -16 to -20 dB). Never post a silent or broken video.
 

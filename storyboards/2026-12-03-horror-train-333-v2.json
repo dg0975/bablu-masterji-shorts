@@ -1,0 +1,319 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 1.2,
+ "max_pause": 0.3,
+ "autoturn": true,
+ "hook_top": 190,
+ "bg_extras": false,
+ "title": "Raat 3:33 ki train",
+ "hook": "Train mein *3:33* ka sawaal",
+ "series": "RAAT KI KAHANI · PART 2",
+ "post_title": "Raat 3:33 ki train mein woh uncle kaun the? 😱 Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "narrator",
+   "offscreen": true,
+   "rate": 1
+  },
+  "raju": {
+   "name": "Main",
+   "rate": 1
+  },
+  "dadaji": {
+   "name": "Uncle",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "style": "old man",
+   "rate": 1
+  },
+  "papa": {
+   "name": "TT",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "style": "tt",
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "set": "train",
+   "night": true,
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 270,
+     "pose": "think"
+    },
+    {
+     "id": "dadaji",
+     "x": 800,
+     "ghost": true,
+     "alpha": 0.85,
+     "turn": 90
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात के तीन बजकर तैंतीस मिनट। पूरी ट्रेन सो रही थी, सिवाय मेरे।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping",
+     "sfx": "sting",
+     "act": {
+      "raju": "think"
+     },
+     "show": {
+      "icon": "clock",
+      "label": "3:33"
+     },
+     "cam": {
+      "zoom": 1.1,
+      "on": [
+       540,
+       900
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "सामने वाली सीट पर एक बुज़ुर्ग अंकल बैठे थे, शॉल ओढ़े, बस खिड़की से बाहर देखते हुए।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, observant, eerie calm",
+     "act": {
+      "raju": "idle"
+     },
+     "cam": {
+      "zoom": 1.35,
+      "on": "dadaji"
+     }
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "night": true,
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 270,
+     "pose": "idle"
+    },
+    {
+     "id": "dadaji",
+     "x": 800,
+     "ghost": true,
+     "alpha": 0.85
+    }
+   ],
+   "beats": [
+    {
+     "who": "dadaji",
+     "say": "बेटा, अगला स्टेशन कौन सा है?",
+     "style": "a frail, very old Indian man in a shawl, soft breathy voice, polite but strangely hollow and distant, exactly the same tone every time",
+     "sfx": "whisper",
+     "act": {
+      "dadaji": "talk"
+     },
+     "turn": {
+      "dadaji": -30
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "मैंने बताया, अभी एक घंटा है। वो मुस्कुराए। पाँच मिनट बाद, फिर वही सवाल।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slightly puzzled, unease growing",
+     "act": {
+      "raju": "talk",
+      "dadaji": "happy"
+     },
+     "cam": {
+      "zoom": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "night": true,
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 270,
+     "pose": "think"
+    },
+    {
+     "id": "dadaji",
+     "x": 800,
+     "ghost": true,
+     "alpha": 0.85
+    }
+   ],
+   "beats": [
+    {
+     "who": "dadaji",
+     "say": "बेटा, अगला स्टेशन कौन सा है?",
+     "style": "a frail, very old Indian man in a shawl, soft breathy voice, polite but strangely hollow and distant, exactly the same tone every time",
+     "act": {
+      "dadaji": "talk",
+      "raju": "think"
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "तीसरी बार मैंने खिड़की के शीशे में देखा। मेरी परछाईं थी, पर उनकी नहीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. the horrifying realisation, whisper turning sharp",
+     "sfx": [
+      {
+       "s": "heartbeat",
+       "at": 0
+      },
+      {
+       "s": "sting",
+       "at": 2.5
+      }
+     ],
+     "flash": 1.0,
+     "act": {
+      "raju": "shock",
+      "dadaji": "idle"
+     },
+     "vanish": [
+      "dadaji"
+     ],
+     "fade_at": 0.9,
+     "tremble": [
+      "raju"
+     ],
+     "punch": "raju",
+     "punch_at": 2.4
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "night": true,
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 260,
+     "pose": "shock"
+    },
+    {
+     "id": "papa",
+     "x": 800,
+     "pose": "hold"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैं टीटी को ढूँढने भागा। उसने चार्ट देखा, और उसका चेहरा सफ़ेद पड़ गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. breathless, rushing",
+     "sfx": "steps",
+     "act": {
+      "raju": "talk",
+      "papa": "think"
+     },
+     "fx": {
+      "kind": "sweat",
+      "on": "raju"
+     }
+    },
+    {
+     "who": "papa",
+     "say": "तैंतीस नंबर? वो सीट तो बीस साल से ख़ाली जाती है।",
+     "style": "a tired Indian train ticket checker, suddenly scared and quiet, lowering his voice",
+     "sfx": "drip",
+     "act": {
+      "papa": "shock",
+      "raju": "shock"
+     },
+     "show": {
+      "icon": "report",
+      "label": "33 khaali"
+     }
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "night": true,
+   "scale": 0.9,
+   "fgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\nconst q=sst((lt-1.2)/1.6);return `<text x=\"540\" y=\"560\" text-anchor=\"middle\" font-family=\"Kalam,Poppins\" font-weight=\"700\" font-size=\"88\" fill=\"#dfe8ff\" opacity=\"${f(q*.75)}\" transform=\"rotate(-4 540 560)\">Agla station?</text>`+fog(1650,.06);",
+   "cast": [
+    {
+     "id": "raju",
+     "x": 400,
+     "pose": "shock"
+    },
+    {
+     "id": "dadaji",
+     "x": 740,
+     "ghost": true,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मैं वापस आया, तो सीट ख़ाली थी। बस खिड़की की भाप पर उँगली से लिखा था,",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, almost whispering",
+     "sfx": "wind",
+     "act": {
+      "raju": "think"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "अगला स्टेशन कौन सा है?",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. barely a whisper, chilling",
+     "sfx": "sting",
+     "act": {
+      "raju": "shock"
+     },
+     "tremble": [
+      "raju"
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "dadaji",
+     "say": "बेटा, बताया नहीं तुमने?",
+     "style": "a frail, very old Indian man in a shawl, soft breathy voice, polite but strangely hollow and distant, exactly the same tone every time, now right behind the listener, very close",
+     "sfx": "thunder",
+     "flash": 0.1,
+     "appear": [
+      "dadaji"
+     ],
+     "act": {
+      "dadaji": "talk",
+      "raju": "shock"
+     },
+     "punch": "dadaji",
+     "punch_at": 0.2
+    }
+   ]
+  }
+ ]
+}

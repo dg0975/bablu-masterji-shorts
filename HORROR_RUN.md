@@ -88,6 +88,18 @@ the lead; never the same lead two days running. Do not use `masterji`.
   Held props via `"show":{"icon":"phone","where":"hand","on":"golu"}` (phone, bulb as a torch,
   report as a chart); at most 2 white sticker cards per video (they break the mood).
 
+**Upgrades the owner approved on 3 Dec ("aur better"), use them every time:**
+- **Teaser cold open:** shot 0 is a 1.7 s silent `hold` showing the story's final scare (the ghost
+  with the lead, `"punch"` on the ghost at 0.35 s, `"flash":0.4`, `"sfx":"sting"`, `tremble` on the
+  lead; never flash at 0 s, frame 1 must not be white), with `"hook_until":2.2`. Then the story
+  starts from the beginning in shot 1.
+- **Ghost voice:** ghost cast entries get `"fx":"ghost"` (hollow echo). Real people never.
+- **Ghosts glitch** by themselves (a short sideways jitter now and then); nothing to set.
+- **Walking:** beat field `"move":{"id":{"x":..,"y":..,"scale":..,"dur":s}}` glides a character
+  there over the beat with a walking bounce (into a corridor: raise y a little and shrink scale;
+  running in: start off screen x -120). Do not `punch` a character in the same shot after a move.
+- **Word-by-word subtitles** (the spoken word turns red) are automatic with `theme: horror`.
+
 **Sets:** the painted `train` with `"night":true` (add top-level `"bg_extras":false`), or a custom
 drawn set per shot: `"bgjs"` = a JS function body `(t,lt,j,bt)` returning SVG markup for the
 1080x1920 frame (floor line y 1400; keep the key detail at y 450-1150 so the hook and subtitles do

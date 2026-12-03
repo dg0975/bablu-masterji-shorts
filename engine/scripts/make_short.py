@@ -56,7 +56,7 @@ def validate_skit(sb):
         if any(c.get("enter") for c in scenes[0].get("cast", [])):
             errs.append("shot 0: no entrances in the first shot; open mid-action (cold open)")
         b0 = (scenes[0].get("beats") or [{}])[0]
-        if not b0.get("say"):
+        if not b0.get("say") and sb.get("theme") != "horror":
             errs.append("shot 0: the first beat must be a spoken line, not a silent hold")
     for i, s in enumerate(scenes):
         tag = f"shot {i}"
@@ -257,6 +257,8 @@ def synth_sarvam(sb, voice_dir):
                 import voice_fx
                 who = sb["scenes"][i]["beats"][j].get("who", "")
                 clips[(i, j)] = voice_fx.polish(trim_silence(load_pcm(f)) if sb.get("theme") == "horror" else load_pcm(f), text, who, sb, log=print)
+                if ((sb.get("cast") or {}).get(who) or {}).get("fx") == "ghost":   # horror: hollow, echoing ghost voice
+                    clips[(i, j)] = voice_fx._ffmpeg_af(clips[(i, j)], "highpass=f=180,aecho=0.8:0.75:70|140|260:0.45|0.3|0.18,volume=1.15") * 0.9
             else:
                 clips[(i, j)] = trim_silence(load_pcm(f))
         else:

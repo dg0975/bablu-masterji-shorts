@@ -31,6 +31,10 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;fo
 .horror #hflash{display:block;z-index:7;background:#dfe8ff;opacity:0}
 .horror #light{display:none}
 .horror #sub .who{border-color:#000}
+.horror #sub .line span{display:inline-block;margin:0 .13em}
+.horror #sub .line span.cur{color:#ff5a4a;transform:scale(1.12) translateY(-3px)}
+.horror #sub .line span.on{color:#fff}
+.horror #sub .line{color:#c9cfdc}
 
 .d3 #c3d{filter:saturate(1.12) contrast(1.05)}
 .d3 #sub{top:1430px;gap:10px;transform-origin:50% 0}
@@ -905,6 +909,11 @@ function renderAt(t){
   const id=c.id, Pb=poseOf(si,j,id), Pa=j>0?poseOf(si,j-1,id):Pb, p=Pa===Pb?1:clamp(bt/.5);
   const talk=(B.who===id&&t<TB.audioEnd)?1:0, lv=talk?envAt(t):0, lvs=talk?env3():0;
   let x=c.x, y=c.y||FLOOR, sc=charScale(s,c), flip=c.flip?-1:1;
+  { let px=x, py=y, ps=sc, walking=0;                 // "move":{"id":{"x","y","scale","dur"}}: walk/glide over the beat
+    for(let k=0;k<=j;k++){const mv=(s.beats[k].move||{})[id]; if(!mv) continue;
+      const tx=mv.x!==undefined?mv.x:px, ty=mv.y!==undefined?mv.y:py, ts=mv.scale!==undefined?charScale(s,Object.assign({},c,{scale:mv.scale})):ps;
+      if(k<j){px=tx;py=ty;ps=ts} else {const q=sstep(clamp(bt/(+mv.dur||1.5))); walking=q>0&&q<1?1:0; px=lerp(px,tx,q); py=lerp(py,ty,q); ps=lerp(ps,ts,q)}}
+    x=px; y=py-(walking?Math.abs(Math.sin(t*9))*10:0); sc=ps; }
   if(c.enter&&lt<.9){const q=sstep(lt/.9);if(c.enter==='left')x=lerp(-300,x,q);if(c.enter==='right')x=lerp(1380,x,q);if(c.enter==='drop')y=lerp(y-900,y,eOut(lt/.9));if(c.enter==='pop')sc*=eSoft(lt/.5);
    if(c.enter==='left'||c.enter==='right')y-=Math.abs(Math.sin(lt*11))*12*(1-q)}   // a bouncy walk-in, not a slide
   const hop=(B.hop||[]).includes(id)?Math.max(0,Math.sin(Math.min(1,bt/.45)*Math.PI)):0;
@@ -940,8 +949,8 @@ function renderAt(t){
   let vis=c.hidden?0:1; for(let k=0;k<j;k++){const bb=s.beats[k]; if((bb.appear||[]).includes(id))vis=1; if((bb.vanish||[]).includes(id))vis=0}
   { const q=sstep(clamp((bt-(+B.fade_at||0))/.6)); if((B.appear||[]).includes(id)) vis=q; if((B.vanish||[]).includes(id)) vis=1-q; }
   if(vis<=0.01) continue;
-  const gh=c.ghost||((B.ghost||[]).includes(id)), gfy=gh?Math.sin(t*1.6+x)*10-14:0;
-  chars+=`<g opacity="${(vis*(gh?(c.alpha||.62)+.08*Math.sin(t*5.3):1)).toFixed(3)}"${gh?' filter="url(#ghostF)"':''} transform="translate(0 ${gfy.toFixed(1)})">`;
+  const gh=c.ghost||((B.ghost||[]).includes(id)), gfy=gh?Math.sin(t*1.6+x)*10-14:0, gj=gh&&rnd1(Math.floor(t*15)+id.length)>.93?(rnd1(Math.floor(t*15)*7)-.5)*36:0;
+  chars+=`<g opacity="${(vis*(gh?(c.alpha||.62)+.08*Math.sin(t*5.3):1)).toFixed(3)}"${gh?' filter="url(#ghostF)"':''} transform="translate(${gj.toFixed(1)} ${gfy.toFixed(1)})">`;
   chars+=`<g transform="${wrap}"${SB.paint===false?'':' filter="url(#paintC)"'}><g transform="translate(${(x-160*sc*flip).toFixed(1)} ${(y-430*sc).toFixed(1)}) scale(${(sc*flip).toFixed(3)} ${sc.toFixed(3)})">${body2}</g></g></g>`;
  }
  // effects for this beat
@@ -1004,7 +1013,7 @@ function renderAt(t){
  const showSub=B.who&&(B.caption||B.say);
  $('#sub').style.opacity=showSub?1:0;
  if(showSub){const w=$('#sub .who');w.textContent=(CAST[B.who]&&CAST[B.who].name)||NAME[B.who]||B.who;w.style.background=TAG[B.who]||'#fff';const txt=(B.caption||B.say).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-  if(!D3) $('#sub .line').textContent=txt;
+  if(!D3&&SB.theme!=='horror') $('#sub .line').textContent=txt;
   else{const ws=txt.split(' '),tot=ws.reduce((a,x)=>a+x.length+1,0),pr=clamp((t-TB.start)/Math.max(.3,TB.audioEnd-TB.start));let acc=0;
    $('#sub .line').innerHTML=ws.map(x=>{const s0=acc/tot;acc+=x.length+1;const cls=pr>=s0&&pr<acc/tot?'cur':pr>=acc/tot?'on':'';return `<span class="${cls}">${x.replace(/[<>&]/g,'')}</span>`}).join(' ');
    const pop=eOut(clamp((t-TB.start)/.18));$('#sub').style.transform=`translateY(${((1-pop)*24).toFixed(1)}px) scale(${(.94+.06*pop).toFixed(3)})`}}

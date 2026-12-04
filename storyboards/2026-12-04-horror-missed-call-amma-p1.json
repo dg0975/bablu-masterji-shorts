@@ -1,0 +1,521 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 2.2,
+ "max_pause": 0.3,
+ "autoturn": true,
+ "hook_top": 190,
+ "hook_until": 2.2,
+ "title": "Hostel ka missed call",
+ "hook": "Apne hi *number* se call?!",
+ "series": "HOSTEL KA MISSED CALL · PART 1/3",
+ "post_title": "Hostel ka missed call 😱 Part 1/3 | Hindi Horror Story #shorts",
+ "endnote": "PART 2\n*KAL 6:30 PM* 👻",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "narrator",
+   "offscreen": true,
+   "rate": 1
+  },
+  "pinky": {
+   "name": "Neha",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "young woman",
+   "rate": 1
+  },
+  "phone": {
+   "name": "Phone (Neha?)",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "ghost",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "bahar": {
+   "name": "Darwaze ke bahar se",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "ghost",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nlet s=`<defs><radialGradient id=\"tl\"><stop offset=\"0\" stop-color=\"#cfe0ff\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#cfe0ff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"1080\" height=\"1920\" fill=\"#08090e\"/>`;\ns+=`<polygon points=\"0,0 1080,0 620,700 460,700\" fill=\"#141620\"/><polygon points=\"0,1920 1080,1920 620,960 460,960\" fill=\"#1a1712\"/><polygon points=\"0,0 460,700 460,960 0,1920\" fill=\"#10121a\"/><polygon points=\"1080,0 620,700 620,960 1080,1920\" fill=\"#10121a\"/>`;\nconst D=[[40,420,190,1500,'211'],[250,600,330,1150,'212'],[1040,420,890,1500,'215'],[830,600,750,1150,'216']];\nfor(const [a,b,c,d,n] of D){const L=a<540; s+=`<polygon points=\"${a},${b} ${c},${b+90} ${c},${d-40} ${a},${d}\" fill=\"#24180f\" stroke=\"#33241a\" stroke-width=\"5\"/>`;}\ns+=`<rect x=\"460\" y=\"700\" width=\"160\" height=\"260\" fill=\"#000\"/>`;\nconst fl=flick(4.6,1.3);\ns+=`<ellipse cx=\"540\" cy=\"330\" rx=\"330\" ry=\"160\" fill=\"url(#tl)\" opacity=\"${f(fl)}\"/><rect x=\"400\" y=\"300\" width=\"280\" height=\"20\" rx=\"10\" fill=\"#e8f0ff\" opacity=\"${f(.85*fl)}\"/>`;\ns+=`<polygon points=\"400,320 680,320 900,1920 180,1920\" fill=\"#cfe0ff\" opacity=\"${f(.05*fl)}\"/>`;\ns+=`<rect x=\"760\" y=\"520\" width=\"300\" height=\"880\" fill=\"#2c1d13\" stroke=\"#15100b\" stroke-width=\"12\"/><rect x=\"795\" y=\"570\" width=\"230\" height=\"330\" fill=\"none\" stroke=\"#3b291c\" stroke-width=\"8\"/><rect x=\"795\" y=\"950\" width=\"230\" height=\"390\" fill=\"none\" stroke=\"#3b291c\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"855\" y=\"610\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"910\" y=\"652\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2c1d13\">214</text><circle cx=\"910\" cy=\"720\" r=\"9\" fill=\"#ffd27a\" opacity=\".8\"/><rect x=\"782\" y=\"940\" width=\"22\" height=\"70\" rx=\"8\" fill=\"#b89a5a\"/>`;\nreturn s+motes()+fog(1650,.06);",
+   "scale": 1.0,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 600,
+     "y": 1430,
+     "scale": 1.25,
+     "ghost": true,
+     "alpha": 0.8,
+     "pose": "wave",
+     "turn": 40
+    }
+   ],
+   "beats": [
+    {
+     "hold": 1.7,
+     "act": {
+      "pinky": "wave"
+     },
+     "punch": "pinky",
+     "punch_at": 0.35,
+     "flash": 0.4,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0
+      },
+      {
+       "s": "knock",
+       "at": 0.7,
+       "gain": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nconst KN=null, FEET=false, CLK=true;\nlet kd=0; if(KN!==null){for(const a of [0,.32,.64]){const q=bt-KN-a; if(q>0&&q<.14) kd=Math.sin(q*90)*5}}\nlet s=`<defs><linearGradient id=\"rw\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#191823\"/><stop offset=\"1\" stop-color=\"#0f0e15\"/></linearGradient><radialGradient id=\"ml\"><stop offset=\"0\" stop-color=\"#9fb4ff\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#9fb4ff\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#rw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#17120f\"/>`;\nfor(let k=0;k<7;k++) s+=`<line x1=\"${k*170-40}\" y1=\"1400\" x2=\"${k*230-200}\" y2=\"1920\" stroke=\"#211913\" stroke-width=\"5\"/>`;\ns+=`<rect x=\"70\" y=\"330\" width=\"320\" height=\"430\" fill=\"#070a18\" stroke=\"#2c2a36\" stroke-width=\"18\"/>`;\ns+=`<svg x=\"79\" y=\"339\" width=\"302\" height=\"412\" viewBox=\"0 0 302 412\">`+stars(7).replace(/cx=\"(\\d+)\"/g,(m,a)=>`cx=\"${a%300}\"`)+moon(200,110,46)+`</svg>`;\nfor(let k=1;k<5;k++) s+=`<line x1=\"${70+k*64}\" y1=\"330\" x2=\"${70+k*64}\" y2=\"760\" stroke=\"#3a3946\" stroke-width=\"7\"/>`;\ns+=`<polygon points=\"230,500 560,1400 -60,1400\" fill=\"url(#ml)\" opacity=\".35\"/>`;\nconst cw=Math.sin(t*1.2)*18+Math.sin(t*2.9)*6;\ns+=`<path d=\"M60,310 Q${f(120+cw)},540 ${f(90+cw*1.6)},790 L40,790 Z\" fill=\"#3b2233\" opacity=\".92\"/><rect x=\"40\" y=\"300\" width=\"370\" height=\"14\" rx=\"7\" fill=\"#4a4652\"/>`;\nconst blink=(Math.floor(t*2)%2)===0;\ns+=`<rect x=\"440\" y=\"440\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#050505\" stroke=\"#3d3d45\" stroke-width=\"6\"/>`;\nif(CLK) s+=`<text x=\"565\" y=\"530\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"86\" fill=\"#ff2a2a\" opacity=\"${f(.8+.2*Math.sin(t*7))}\">2${blink?':':' '}14</text>`;\ns+=`<rect x=\"520\" y=\"580\" width=\"90\" height=\"10\" rx=\"5\" fill=\"#ff2a2a\" opacity=\".12\"/>`;\ns+=`<rect x=\"20\" y=\"1150\" width=\"470\" height=\"70\" rx=\"20\" fill=\"#d9d3e6\" opacity=\".22\"/><rect x=\"40\" y=\"1110\" width=\"140\" height=\"60\" rx=\"26\" fill=\"#e8e3f0\" opacity=\".3\"/><rect x=\"10\" y=\"1215\" width=\"500\" height=\"185\" fill=\"#241a24\"/><rect x=\"10\" y=\"1380\" width=\"30\" height=\"20\" fill=\"#120d12\"/><rect x=\"480\" y=\"1380\" width=\"30\" height=\"20\" fill=\"#120d12\"/>`;\ns+=`<g transform=\"translate(${f(kd)} 0)\"><rect x=\"720\" y=\"610\" width=\"300\" height=\"790\" fill=\"#2a1c13\" stroke=\"#16100b\" stroke-width=\"12\"/>`;\ns+=`<rect x=\"760\" y=\"660\" width=\"220\" height=\"300\" fill=\"none\" stroke=\"#3a281b\" stroke-width=\"8\"/><rect x=\"760\" y=\"1010\" width=\"220\" height=\"330\" fill=\"none\" stroke=\"#3a281b\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"815\" y=\"700\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"870\" y=\"742\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2a1c13\">214</text>`;\ns+=`<circle cx=\"870\" cy=\"800\" r=\"9\" fill=\"#0b0805\" stroke=\"#c8b48a\" stroke-width=\"3\"/><rect x=\"745\" y=\"1000\" width=\"22\" height=\"70\" rx=\"8\" fill=\"#b89a5a\"/></g>`;\ns+=`<rect x=\"726\" y=\"1394\" width=\"288\" height=\"8\" fill=\"#ffd27a\" opacity=\"${f(.55*flick(4.4,2))}\"/><ellipse cx=\"870\" cy=\"1420\" rx=\"210\" ry=\"22\" fill=\"#ffd27a\" opacity=\".07\"/>`;\nif(FEET) s+=`<rect x=\"800\" y=\"1393\" width=\"46\" height=\"10\" fill=\"#000\"/><rect x=\"890\" y=\"1393\" width=\"46\" height=\"10\" fill=\"#000\"/>`;\ns+=`<rect x=\"200\" y=\"40\" width=\"680\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.55*flick(3.1,.4))}\"/>`;\nreturn s+motes();",
+   "scale": 0.95,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 380,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात के ठीक दो बजकर चौदह मिनट पर, नेहा का फ़ोन बजा। कॉल, उसके अपने ही नंबर से था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping, a chill on the words apne hi number",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0.2,
+       "gain": 0.6
+      },
+      {
+       "s": "ding",
+       "at": 0.8,
+       "gain": 0.6
+      },
+      {
+       "s": "sting",
+       "at": 3.4,
+       "gain": 0.8
+      }
+     ],
+     "act": {
+      "pinky": "shock"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.08,
+      "on": [
+       540,
+       900
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "हॉस्टल का कमरा, दो सौ चौदह। रूममेट घर गई थी, और पूरा कॉरिडोर सो रहा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, lonely and uneasy",
+     "sfx": "wind",
+     "act": {
+      "pinky": "think"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nconst MODE=(j===0||bt<1.6?'ring':'missed');\nlet s=`<defs><linearGradient id=\"ps\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#17213f\"/><stop offset=\"1\" stop-color=\"#070a16\"/></linearGradient><radialGradient id=\"pg\"><stop offset=\"0\" stop-color=\"#7fa8ff\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#7fa8ff\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"#0c0b12\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#141016\"/>`;\ns+=`<rect x=\"40\" y=\"330\" width=\"250\" height=\"330\" fill=\"#070a18\" stroke=\"#2c2a36\" stroke-width=\"14\"/>`+`<svg x=\"47\" y=\"337\" width=\"236\" height=\"316\" viewBox=\"0 0 236 316\">`+moon(150,90,34)+`</svg>`;\ns+=`<ellipse cx=\"775\" cy=\"790\" rx=\"${f(330+16*Math.sin(t*3))}\" ry=\"470\" fill=\"url(#pg)\"/>`;\ns+=`<g transform=\"rotate(4 775 790)\"><rect x=\"560\" y=\"400\" width=\"430\" height=\"790\" rx=\"52\" fill=\"#08080c\" stroke=\"#3b3d48\" stroke-width=\"10\"/><rect x=\"584\" y=\"440\" width=\"382\" height=\"712\" rx=\"34\" fill=\"url(#ps)\"/><rect x=\"735\" y=\"418\" width=\"80\" height=\"12\" rx=\"6\" fill=\"#22232b\"/>`;\ns+=`<text x=\"775\" y=\"500\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"600\" font-size=\"30\" fill=\"${MODE==='missed'?'#ff4a4a':'#b8c6ff'}\">${MODE==='ring'?'Incoming call':MODE==='missed'?'Missed call':MODE==='calling'?'Calling...':'00:0'+Math.min(9,Math.floor(bt+1))}</text>`;\nconst pr=MODE==='ring'||MODE==='calling'?(t*1.4%1):0;\nif(pr) s+=`<circle cx=\"775\" cy=\"660\" r=\"${f(90+pr*90)}\" fill=\"none\" stroke=\"#9fb4ff\" stroke-width=\"5\" opacity=\"${f(.6*(1-pr))}\"/>`;\ns+=`<circle cx=\"775\" cy=\"660\" r=\"86\" fill=\"#2b3a66\"/><circle cx=\"775\" cy=\"635\" r=\"32\" fill=\"#9fb0d8\"/><path d=\"M715,712 Q775,650 835,712\" fill=\"#9fb0d8\"/>`;\ns+=`<text x=\"775\" y=\"820\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"54\" fill=\"#fff\">Neha (Me)</text>`;\ns+=`<text x=\"775\" y=\"870\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"500\" font-size=\"30\" fill=\"#9aa6c8\">My Number</text>`;\ns+=`<text x=\"775\" y=\"930\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"44\" fill=\"#ff4a4a\" opacity=\"${f(.75+.25*Math.sin(t*6))}\">2:14 AM</text>`;\nif(MODE==='ring'){s+=`<circle cx=\"680\" cy=\"1060\" r=\"50\" fill=\"#e23b3b\"/><circle cx=\"870\" cy=\"1060\" r=\"${f(50+4*Math.sin(t*12))}\" fill=\"#2ecc71\"/>`}\nelse if(MODE==='missed'){s+=`<rect x=\"640\" y=\"1020\" width=\"270\" height=\"70\" rx=\"35\" fill=\"#2a1416\" stroke=\"#ff4a4a\" stroke-width=\"3\"/><text x=\"775\" y=\"1066\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"32\" fill=\"#ff4a4a\">${'(1)'}</text>`}\nelse {s+=`<circle cx=\"775\" cy=\"1060\" r=\"50\" fill=\"#e23b3b\"/>`}\ns+=`</g>`;\nreturn s+motes();",
+   "scale": 0.95,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 270,
+     "pose": "shock"
+    }
+   ],
+   "beats": [
+    {
+     "who": "pinky",
+     "say": "ये कैसे हो सकता है? मेरा ही नंबर, मुझे ही कॉल?",
+     "style": "a young Indian college girl alone in a dark hostel room at 2 AM, speaking softly, confused and frightened, whispering to herself, voice shaking a little",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0,
+       "gain": 0.5
+      },
+      {
+       "s": "ding",
+       "at": 0.7,
+       "gain": 0.5
+      }
+     ],
+     "act": {
+      "pinky": "shock"
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       640,
+       820
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "उसने काँपते हाथों से फ़ोन उठाया, पर कॉल कट गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. tense, then a sudden cut, silence",
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 1.6,
+       "gain": 0.7
+      }
+     ],
+     "act": {
+      "pinky": "think"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nconst KN=null, FEET=false, CLK=true;\nlet kd=0; if(KN!==null){for(const a of [0,.32,.64]){const q=bt-KN-a; if(q>0&&q<.14) kd=Math.sin(q*90)*5}}\nlet s=`<defs><linearGradient id=\"rw\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#191823\"/><stop offset=\"1\" stop-color=\"#0f0e15\"/></linearGradient><radialGradient id=\"ml\"><stop offset=\"0\" stop-color=\"#9fb4ff\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#9fb4ff\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#rw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#17120f\"/>`;\nfor(let k=0;k<7;k++) s+=`<line x1=\"${k*170-40}\" y1=\"1400\" x2=\"${k*230-200}\" y2=\"1920\" stroke=\"#211913\" stroke-width=\"5\"/>`;\ns+=`<rect x=\"70\" y=\"330\" width=\"320\" height=\"430\" fill=\"#070a18\" stroke=\"#2c2a36\" stroke-width=\"18\"/>`;\ns+=`<svg x=\"79\" y=\"339\" width=\"302\" height=\"412\" viewBox=\"0 0 302 412\">`+stars(7).replace(/cx=\"(\\d+)\"/g,(m,a)=>`cx=\"${a%300}\"`)+moon(200,110,46)+`</svg>`;\nfor(let k=1;k<5;k++) s+=`<line x1=\"${70+k*64}\" y1=\"330\" x2=\"${70+k*64}\" y2=\"760\" stroke=\"#3a3946\" stroke-width=\"7\"/>`;\ns+=`<polygon points=\"230,500 560,1400 -60,1400\" fill=\"url(#ml)\" opacity=\".35\"/>`;\nconst cw=Math.sin(t*1.2)*18+Math.sin(t*2.9)*6;\ns+=`<path d=\"M60,310 Q${f(120+cw)},540 ${f(90+cw*1.6)},790 L40,790 Z\" fill=\"#3b2233\" opacity=\".92\"/><rect x=\"40\" y=\"300\" width=\"370\" height=\"14\" rx=\"7\" fill=\"#4a4652\"/>`;\nconst blink=(Math.floor(t*2)%2)===0;\ns+=`<rect x=\"440\" y=\"440\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#050505\" stroke=\"#3d3d45\" stroke-width=\"6\"/>`;\nif(CLK) s+=`<text x=\"565\" y=\"530\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"86\" fill=\"#ff2a2a\" opacity=\"${f(.8+.2*Math.sin(t*7))}\">2${blink?':':' '}14</text>`;\ns+=`<rect x=\"520\" y=\"580\" width=\"90\" height=\"10\" rx=\"5\" fill=\"#ff2a2a\" opacity=\".12\"/>`;\ns+=`<rect x=\"20\" y=\"1150\" width=\"470\" height=\"70\" rx=\"20\" fill=\"#d9d3e6\" opacity=\".22\"/><rect x=\"40\" y=\"1110\" width=\"140\" height=\"60\" rx=\"26\" fill=\"#e8e3f0\" opacity=\".3\"/><rect x=\"10\" y=\"1215\" width=\"500\" height=\"185\" fill=\"#241a24\"/><rect x=\"10\" y=\"1380\" width=\"30\" height=\"20\" fill=\"#120d12\"/><rect x=\"480\" y=\"1380\" width=\"30\" height=\"20\" fill=\"#120d12\"/>`;\ns+=`<g transform=\"translate(${f(kd)} 0)\"><rect x=\"720\" y=\"610\" width=\"300\" height=\"790\" fill=\"#2a1c13\" stroke=\"#16100b\" stroke-width=\"12\"/>`;\ns+=`<rect x=\"760\" y=\"660\" width=\"220\" height=\"300\" fill=\"none\" stroke=\"#3a281b\" stroke-width=\"8\"/><rect x=\"760\" y=\"1010\" width=\"220\" height=\"330\" fill=\"none\" stroke=\"#3a281b\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"815\" y=\"700\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"870\" y=\"742\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2a1c13\">214</text>`;\ns+=`<circle cx=\"870\" cy=\"800\" r=\"9\" fill=\"#0b0805\" stroke=\"#c8b48a\" stroke-width=\"3\"/><rect x=\"745\" y=\"1000\" width=\"22\" height=\"70\" rx=\"8\" fill=\"#b89a5a\"/></g>`;\ns+=`<rect x=\"726\" y=\"1394\" width=\"288\" height=\"8\" fill=\"#ffd27a\" opacity=\"${f(.55*flick(4.4,2))}\"/><ellipse cx=\"870\" cy=\"1420\" rx=\"210\" ry=\"22\" fill=\"#ffd27a\" opacity=\".07\"/>`;\nif(FEET) s+=`<rect x=\"800\" y=\"1393\" width=\"46\" height=\"10\" fill=\"#000\"/><rect x=\"890\" y=\"1393\" width=\"46\" height=\"10\" fill=\"#000\"/>`;\ns+=`<rect x=\"200\" y=\"40\" width=\"680\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.55*flick(3.1,.4))}\"/>`;\nreturn s+motes();",
+   "scale": 0.95,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 380,
+     "pose": "think"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "अगली रात, फिर ठीक दो बजकर चौदह। उसके अगली रात भी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, counting the nights, rule of three",
+     "sfx": "heartbeat",
+     "act": {
+      "pinky": "shock"
+     },
+     "cam": {
+      "zoom": 1.25,
+      "on": [
+       560,
+       560
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "हर बार एक ही मिस्ड कॉल, उसके अपने नंबर से।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, heavy, unsettling",
+     "act": {
+      "pinky": "sad"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "pinky",
+     "say": "बस, आज मैं ख़ुद वापस कॉल करूँगी।",
+     "style": "a young Indian college girl alone in a dark hostel room at 2 AM, speaking softly, scared but determined, gathering courage, a firm whisper",
+     "act": {
+      "pinky": "point"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "punch": "pinky",
+     "punch_at": 1.0
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nconst MODE=(j===0&&bt<2.4?'calling':'talk');\nlet s=`<defs><linearGradient id=\"ps\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#17213f\"/><stop offset=\"1\" stop-color=\"#070a16\"/></linearGradient><radialGradient id=\"pg\"><stop offset=\"0\" stop-color=\"#7fa8ff\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#7fa8ff\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"#0c0b12\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#141016\"/>`;\ns+=`<rect x=\"40\" y=\"330\" width=\"250\" height=\"330\" fill=\"#070a18\" stroke=\"#2c2a36\" stroke-width=\"14\"/>`+`<svg x=\"47\" y=\"337\" width=\"236\" height=\"316\" viewBox=\"0 0 236 316\">`+moon(150,90,34)+`</svg>`;\ns+=`<ellipse cx=\"775\" cy=\"790\" rx=\"${f(330+16*Math.sin(t*3))}\" ry=\"470\" fill=\"url(#pg)\"/>`;\ns+=`<g transform=\"rotate(4 775 790)\"><rect x=\"560\" y=\"400\" width=\"430\" height=\"790\" rx=\"52\" fill=\"#08080c\" stroke=\"#3b3d48\" stroke-width=\"10\"/><rect x=\"584\" y=\"440\" width=\"382\" height=\"712\" rx=\"34\" fill=\"url(#ps)\"/><rect x=\"735\" y=\"418\" width=\"80\" height=\"12\" rx=\"6\" fill=\"#22232b\"/>`;\ns+=`<text x=\"775\" y=\"500\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"600\" font-size=\"30\" fill=\"${MODE==='missed'?'#ff4a4a':'#b8c6ff'}\">${MODE==='ring'?'Incoming call':MODE==='missed'?'Missed call':MODE==='calling'?'Calling...':'00:0'+Math.min(9,Math.floor(bt+1))}</text>`;\nconst pr=MODE==='ring'||MODE==='calling'?(t*1.4%1):0;\nif(pr) s+=`<circle cx=\"775\" cy=\"660\" r=\"${f(90+pr*90)}\" fill=\"none\" stroke=\"#9fb4ff\" stroke-width=\"5\" opacity=\"${f(.6*(1-pr))}\"/>`;\ns+=`<circle cx=\"775\" cy=\"660\" r=\"86\" fill=\"#2b3a66\"/><circle cx=\"775\" cy=\"635\" r=\"32\" fill=\"#9fb0d8\"/><path d=\"M715,712 Q775,650 835,712\" fill=\"#9fb0d8\"/>`;\ns+=`<text x=\"775\" y=\"820\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"54\" fill=\"#fff\">Neha (Me)</text>`;\ns+=`<text x=\"775\" y=\"870\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"500\" font-size=\"30\" fill=\"#9aa6c8\">My Number</text>`;\ns+=`<text x=\"775\" y=\"930\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"44\" fill=\"#ff4a4a\" opacity=\"${f(.75+.25*Math.sin(t*6))}\">2:14 AM</text>`;\nif(MODE==='ring'){s+=`<circle cx=\"680\" cy=\"1060\" r=\"50\" fill=\"#e23b3b\"/><circle cx=\"870\" cy=\"1060\" r=\"${f(50+4*Math.sin(t*12))}\" fill=\"#2ecc71\"/>`}\nelse if(MODE==='missed'){s+=`<rect x=\"640\" y=\"1020\" width=\"270\" height=\"70\" rx=\"35\" fill=\"#2a1416\" stroke=\"#ff4a4a\" stroke-width=\"3\"/><text x=\"775\" y=\"1066\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"32\" fill=\"#ff4a4a\">${'(1)'}</text>`}\nelse {s+=`<circle cx=\"775\" cy=\"1060\" r=\"50\" fill=\"#e23b3b\"/>`}\ns+=`</g>`;\nreturn s+motes();",
+   "scale": 0.95,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 270,
+     "pose": "think"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "घंटी गई, एक, दो, तीन। फिर किसी ने फ़ोन उठा लिया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, counting the rings, holding the breath",
+     "sfx": [
+      {
+       "s": "ding",
+       "at": 0.1,
+       "gain": 0.5
+      },
+      {
+       "s": "ding",
+       "at": 1.0,
+       "gain": 0.5
+      },
+      {
+       "s": "ding",
+       "at": 1.9,
+       "gain": 0.5
+      }
+     ],
+     "act": {
+      "pinky": "think"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       640,
+       820
+      ]
+     }
+    },
+    {
+     "who": "phone",
+     "say": "नेहा, दरवाज़ा मत खोलना।",
+     "style": "the same young woman's voice but hollow and far away, a slow eerie whisper, an urgent warning, very calm and cold",
+     "sfx": "whisper",
+     "act": {
+      "pinky": "shock"
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.4,
+      "on": "pinky"
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "वो आवाज़, बिल्कुल नेहा की अपनी आवाज़ थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. the realisation, cold fear creeping in, a chill on apni aawaz",
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0.9,
+       "gain": 0.8
+      }
+     ],
+     "act": {
+      "pinky": "shock"
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "punch": "pinky",
+     "punch_at": 1.0
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nconst KN=(j===0?1.7:null), FEET=(j>=1||(j===0&&bt>1.5)), CLK=true;\nlet kd=0; if(KN!==null){for(const a of [0,.32,.64]){const q=bt-KN-a; if(q>0&&q<.14) kd=Math.sin(q*90)*5}}\nlet s=`<defs><linearGradient id=\"rw\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#191823\"/><stop offset=\"1\" stop-color=\"#0f0e15\"/></linearGradient><radialGradient id=\"ml\"><stop offset=\"0\" stop-color=\"#9fb4ff\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#9fb4ff\" stop-opacity=\"0\"/></radialGradient></defs>`;\ns+=`<rect width=\"1080\" height=\"1920\" fill=\"url(#rw)\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#17120f\"/>`;\nfor(let k=0;k<7;k++) s+=`<line x1=\"${k*170-40}\" y1=\"1400\" x2=\"${k*230-200}\" y2=\"1920\" stroke=\"#211913\" stroke-width=\"5\"/>`;\ns+=`<rect x=\"70\" y=\"330\" width=\"320\" height=\"430\" fill=\"#070a18\" stroke=\"#2c2a36\" stroke-width=\"18\"/>`;\ns+=`<svg x=\"79\" y=\"339\" width=\"302\" height=\"412\" viewBox=\"0 0 302 412\">`+stars(7).replace(/cx=\"(\\d+)\"/g,(m,a)=>`cx=\"${a%300}\"`)+moon(200,110,46)+`</svg>`;\nfor(let k=1;k<5;k++) s+=`<line x1=\"${70+k*64}\" y1=\"330\" x2=\"${70+k*64}\" y2=\"760\" stroke=\"#3a3946\" stroke-width=\"7\"/>`;\ns+=`<polygon points=\"230,500 560,1400 -60,1400\" fill=\"url(#ml)\" opacity=\".35\"/>`;\nconst cw=Math.sin(t*1.2)*18+Math.sin(t*2.9)*6;\ns+=`<path d=\"M60,310 Q${f(120+cw)},540 ${f(90+cw*1.6)},790 L40,790 Z\" fill=\"#3b2233\" opacity=\".92\"/><rect x=\"40\" y=\"300\" width=\"370\" height=\"14\" rx=\"7\" fill=\"#4a4652\"/>`;\nconst blink=(Math.floor(t*2)%2)===0;\ns+=`<rect x=\"440\" y=\"440\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#050505\" stroke=\"#3d3d45\" stroke-width=\"6\"/>`;\nif(CLK) s+=`<text x=\"565\" y=\"530\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"86\" fill=\"#ff2a2a\" opacity=\"${f(.8+.2*Math.sin(t*7))}\">2${blink?':':' '}14</text>`;\ns+=`<rect x=\"520\" y=\"580\" width=\"90\" height=\"10\" rx=\"5\" fill=\"#ff2a2a\" opacity=\".12\"/>`;\ns+=`<rect x=\"20\" y=\"1150\" width=\"470\" height=\"70\" rx=\"20\" fill=\"#d9d3e6\" opacity=\".22\"/><rect x=\"40\" y=\"1110\" width=\"140\" height=\"60\" rx=\"26\" fill=\"#e8e3f0\" opacity=\".3\"/><rect x=\"10\" y=\"1215\" width=\"500\" height=\"185\" fill=\"#241a24\"/><rect x=\"10\" y=\"1380\" width=\"30\" height=\"20\" fill=\"#120d12\"/><rect x=\"480\" y=\"1380\" width=\"30\" height=\"20\" fill=\"#120d12\"/>`;\ns+=`<g transform=\"translate(${f(kd)} 0)\"><rect x=\"720\" y=\"610\" width=\"300\" height=\"790\" fill=\"#2a1c13\" stroke=\"#16100b\" stroke-width=\"12\"/>`;\ns+=`<rect x=\"760\" y=\"660\" width=\"220\" height=\"300\" fill=\"none\" stroke=\"#3a281b\" stroke-width=\"8\"/><rect x=\"760\" y=\"1010\" width=\"220\" height=\"330\" fill=\"none\" stroke=\"#3a281b\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"815\" y=\"700\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"870\" y=\"742\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2a1c13\">214</text>`;\ns+=`<circle cx=\"870\" cy=\"800\" r=\"9\" fill=\"#0b0805\" stroke=\"#c8b48a\" stroke-width=\"3\"/><rect x=\"745\" y=\"1000\" width=\"22\" height=\"70\" rx=\"8\" fill=\"#b89a5a\"/></g>`;\ns+=`<rect x=\"726\" y=\"1394\" width=\"288\" height=\"8\" fill=\"#ffd27a\" opacity=\"${f(.55*flick(4.4,2))}\"/><ellipse cx=\"870\" cy=\"1420\" rx=\"210\" ry=\"22\" fill=\"#ffd27a\" opacity=\".07\"/>`;\nif(FEET) s+=`<rect x=\"800\" y=\"1393\" width=\"46\" height=\"10\" fill=\"#000\"/><rect x=\"890\" y=\"1393\" width=\"46\" height=\"10\" fill=\"#000\"/>`;\ns+=`<rect x=\"200\" y=\"40\" width=\"680\" height=\"22\" rx=\"11\" fill=\"#e8f0ff\" opacity=\"${f(.55*flick(3.1,.4))}\"/>`;\nreturn s+motes();",
+   "scale": 0.95,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 380,
+     "pose": "shock"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "तभी दरवाज़े पर दस्तक हुई। ठक, ठक, ठक।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. sudden tension, quiet shock, each thak slow and loud",
+     "sfx": [
+      {
+       "s": "knock",
+       "at": 1.7
+      }
+     ],
+     "act": {
+      "pinky": "shock"
+     },
+     "turn": {
+      "pinky": 60
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "bahar",
+     "say": "नेहा, दरवाज़ा खोलो ना। मैं हूँ।",
+     "style": "the same young woman's voice but hollow and far away, a slow eerie whisper, sweet and pleading from behind a door, too calm, slightly unsettling",
+     "sfx": "whisper",
+     "act": {
+      "pinky": "shock"
+     },
+     "turn": {
+      "pinky": 90
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "cam": {
+      "zoom": 1.3,
+      "on": [
+       760,
+       1100
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "नेहा ने धीरे से, दरवाज़े के छेद से झाँका।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. barely a whisper, step by step, terrified",
+     "sfx": "creak",
+     "act": {
+      "pinky": "think"
+     },
+     "turn": {
+      "pinky": 150
+     },
+     "move": {
+      "pinky": {
+       "x": 700,
+       "dur": 2.6
+      }
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nlet s=`<defs><radialGradient id=\"tl\"><stop offset=\"0\" stop-color=\"#cfe0ff\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#cfe0ff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"1080\" height=\"1920\" fill=\"#08090e\"/>`;\ns+=`<polygon points=\"0,0 1080,0 620,700 460,700\" fill=\"#141620\"/><polygon points=\"0,1920 1080,1920 620,960 460,960\" fill=\"#1a1712\"/><polygon points=\"0,0 460,700 460,960 0,1920\" fill=\"#10121a\"/><polygon points=\"1080,0 620,700 620,960 1080,1920\" fill=\"#10121a\"/>`;\nconst D=[[40,420,190,1500,'211'],[250,600,330,1150,'212'],[1040,420,890,1500,'215'],[830,600,750,1150,'216']];\nfor(const [a,b,c,d,n] of D){const L=a<540; s+=`<polygon points=\"${a},${b} ${c},${b+90} ${c},${d-40} ${a},${d}\" fill=\"#24180f\" stroke=\"#33241a\" stroke-width=\"5\"/>`;}\ns+=`<rect x=\"460\" y=\"700\" width=\"160\" height=\"260\" fill=\"#000\"/>`;\nconst fl=flick(4.6,1.3);\ns+=`<ellipse cx=\"540\" cy=\"330\" rx=\"330\" ry=\"160\" fill=\"url(#tl)\" opacity=\"${f(fl)}\"/><rect x=\"400\" y=\"300\" width=\"280\" height=\"20\" rx=\"10\" fill=\"#e8f0ff\" opacity=\"${f(.85*fl)}\"/>`;\ns+=`<polygon points=\"400,320 680,320 900,1920 180,1920\" fill=\"#cfe0ff\" opacity=\"${f(.05*fl)}\"/>`;\ns+=`<rect x=\"760\" y=\"520\" width=\"300\" height=\"880\" fill=\"#2c1d13\" stroke=\"#15100b\" stroke-width=\"12\"/><rect x=\"795\" y=\"570\" width=\"230\" height=\"330\" fill=\"none\" stroke=\"#3b291c\" stroke-width=\"8\"/><rect x=\"795\" y=\"950\" width=\"230\" height=\"390\" fill=\"none\" stroke=\"#3b291c\" stroke-width=\"8\"/>`;\ns+=`<rect x=\"855\" y=\"610\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"910\" y=\"652\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2c1d13\">214</text><circle cx=\"910\" cy=\"720\" r=\"9\" fill=\"#ffd27a\" opacity=\".8\"/><rect x=\"782\" y=\"940\" width=\"22\" height=\"70\" rx=\"8\" fill=\"#b89a5a\"/>`;\nreturn s+motes()+fog(1650,.06);",
+   "fgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nconst r=520, cx=540, cy=1010;\nlet s=`<defs><radialGradient id=\"pv\"><stop offset=\".72\" stop-color=\"#000\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".85\"/></radialGradient></defs>`;\ns+=`<circle cx=\"${cx}\" cy=\"${cy}\" r=\"${r}\" fill=\"url(#pv)\"/><path d=\"M0,0 H1080 V1920 H0 Z M${cx-r},${cy} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0 Z\" fill=\"#000\" fill-rule=\"evenodd\"/>`;\ns+=`<circle cx=\"${cx}\" cy=\"${cy}\" r=\"${r}\" fill=\"none\" stroke=\"#2a2a30\" stroke-width=\"18\"/>`;\nreturn s;",
+   "scale": 1.0,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 560,
+     "y": 1450,
+     "scale": 1.35,
+     "ghost": true,
+     "alpha": 0.8,
+     "hidden": true,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "बाहर, नेहा ख़ुद खड़ी थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, final chilling line, almost silent",
+     "appear": [
+      "pinky"
+     ],
+     "fade_at": 0.3,
+     "sfx": [
+      {
+       "s": "heartbeat",
+       "at": 0
+      }
+     ],
+     "act": {
+      "pinky": "idle"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "hold": 1.0,
+     "act": {
+      "pinky": "happy"
+     },
+     "punch": "pinky",
+     "flash": 0.05,
+     "sfx": "sting"
+    }
+   ]
+  }
+ ]
+}

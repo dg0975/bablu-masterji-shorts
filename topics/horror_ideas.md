@@ -4,7 +4,7 @@
 - lift-7: building lift; Rohan alone at night; lift stops at a 7th floor in a 6-floor building, Mummy's voice calls him in; real Mummy phones from the 5th floor, the panel has no 7 but the display shows 7 again (used 2026-12-03)
 - train-333: night train 3:33 AM; old uncle in a shawl on seat 33 keeps asking "agla station kaunsa hai?"; no reflection in the glass, TT says seat 33 has been empty for 20 years, the question is written on the fogged glass (used 2026-12-03)
 - jhoola: village courtyard; Dadi's warning never to swing the old jhoola at night; it moves with no wind, small bare footprints, a child whispers "bhaiya dhakka do na"; he touched the swing while running, now it calls him every night (used 2026-12-03)
-- missed-call-amma: hostel room; Neha gets a missed call every night at 2:14 from her own number; she calls back and hears her own voice saying "darwaza mat kholna"; a knock comes at 2:14
+- missed-call-amma: hostel room; Neha gets a missed call every night at 2:14 from her own number; she calls back and hears her own voice saying "darwaza mat kholna"; a knock comes at 2:14 (used 2026-12-04 as the 3-part series "Hostel ka missed call")
 - watchman-register: society gate at night; new watchman sees the same visitor sign the register every night for flat 404; the society has no 4th floor flats, the last entry is in the watchman's own handwriting
 - last-bus: highway bus stop in fog; the last bus stops, the conductor gives Ravi a ticket dated tomorrow; next morning the news says that bus never left the depot, the ticket is still in his pocket
 - shaadi-photo: wedding hall; the photographer finds one guest in every photo who nobody invited, always one step closer to the camera; in the last photo the guest stands behind the photographer

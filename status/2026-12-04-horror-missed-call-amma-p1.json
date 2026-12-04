@@ -1,0 +1,26 @@
+{
+ "storyboard": "storyboards/2026-12-04-horror-missed-call-amma-p1.json",
+ "storyboard_md5": "01bc469be0bf368be1bafceea075ea9f",
+ "engine": "sarvam",
+ "model": "bulbul:v4-flash",
+ "speaker": "harpreet_pa_narration",
+ "pace": 0.97,
+ "ok": true,
+ "error": null,
+ "clips": {
+  "c6995f04c5f91389": "clips/c6995f04c5f91389.wav",
+  "4714f56351cf00ed": "clips/4714f56351cf00ed.wav",
+  "da0b212f891a1a5d": "clips/da0b212f891a1a5d.wav",
+  "db5f286b9f6d771b": "clips/db5f286b9f6d771b.wav",
+  "423cbf78640045dc": "clips/423cbf78640045dc.wav",
+  "9da80610574f54e7": "clips/9da80610574f54e7.wav",
+  "74427a04881fb702": "clips/74427a04881fb702.wav",
+  "c2a2b7046d8d8a2a": "clips/c2a2b7046d8d8a2a.wav",
+  "d438a01405654364": "clips/d438a01405654364.wav",
+  "e4e2e4fc0c7d110c": "clips/e4e2e4fc0c7d110c.wav",
+  "378debc1166dd1c9": "clips/378debc1166dd1c9.wav",
+  "b4d450eab87b49b5": "clips/b4d450eab87b49b5.wav"
+ },
+ "gemini_key": 2,
+ "gemini_model": "gemini-3.8-flash-tts"
+}

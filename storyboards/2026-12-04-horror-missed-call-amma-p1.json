@@ -145,7 +145,7 @@
     },
     {
      "who": "narrator",
-     "say": "हॉस्टल का कमरा, दो सौ चौदह। रूममेट घर गई थी, और पूरा कॉरिडोर सो रहा था।",
+     "say": "हॉस्टल का कमरा दो सौ चौदह, और नेहा उस रात अकेली थी।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, lonely and uneasy",
      "sfx": "wind",
      "act": {
@@ -246,26 +246,11 @@
    "beats": [
     {
      "who": "narrator",
-     "say": "अगली रात, फिर ठीक दो बजकर चौदह। उसके अगली रात भी।",
-     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, counting the nights, rule of three",
+     "say": "अगली रात फिर, ठीक दो चौदह पर, वही मिस्ड कॉल। उसके अगली रात भी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, counting the nights, hushed and heavy",
      "sfx": "heartbeat",
      "act": {
       "pinky": "shock"
-     },
-     "cam": {
-      "zoom": 1.25,
-      "on": [
-       560,
-       560
-      ]
-     }
-    },
-    {
-     "who": "narrator",
-     "say": "हर बार एक ही मिस्ड कॉल, उसके अपने नंबर से।",
-     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, heavy, unsettling",
-     "act": {
-      "pinky": "sad"
      },
      "show": {
       "icon": "phone",
@@ -273,7 +258,11 @@
       "on": "pinky"
      },
      "cam": {
-      "zoom": 1.0
+      "zoom": 1.2,
+      "on": [
+       560,
+       600
+      ]
      }
     },
     {
@@ -447,7 +436,7 @@
     },
     {
      "who": "narrator",
-     "say": "नेहा ने धीरे से, दरवाज़े के छेद से झाँका।",
+     "say": "नेहा ने दरवाज़े के छेद से झाँका।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. barely a whisper, step by step, terrified",
      "sfx": "creak",
      "act": {

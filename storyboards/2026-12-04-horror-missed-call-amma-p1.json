@@ -108,7 +108,7 @@
    "beats": [
     {
      "who": "narrator",
-     "say": "रात के ठीक दो बजकर चौदह मिनट पर, नेहा का फ़ोन बजा। कॉल, उसके अपने ही नंबर से था।",
+     "say": "हॉस्टल में, रात के ठीक दो बजकर चौदह मिनट पर, नेहा का फ़ोन बजा। कॉल, उसके अपने ही नंबर से था।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping, a chill on the words apne hi number",
      "sfx": [
       {
@@ -141,23 +141,6 @@
        540,
        900
       ]
-     }
-    },
-    {
-     "who": "narrator",
-     "say": "हॉस्टल का कमरा दो सौ चौदह, और नेहा उस रात अकेली थी।",
-     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, lonely and uneasy",
-     "sfx": "wind",
-     "act": {
-      "pinky": "think"
-     },
-     "show": {
-      "icon": "phone",
-      "where": "hand",
-      "on": "pinky"
-     },
-     "cam": {
-      "zoom": 1.0
      }
     }
    ]

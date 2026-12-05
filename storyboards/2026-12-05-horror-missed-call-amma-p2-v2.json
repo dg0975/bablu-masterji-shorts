@@ -123,7 +123,7 @@
    "beats": [
     {
      "who": "narrator",
-     "say": "पिछली बार, नेहा को अपने ही नंबर से कॉल आया, और दरवाज़े के बाहर, वो ख़ुद खड़ी थी।",
+     "say": "पिछली बार, दरवाज़े के बाहर, नेहा ख़ुद खड़ी थी।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a quick hushed recap of last night, low and gripping, a chill on khud khadi thi",
      "act": {
       "pinky": "shock"
@@ -134,7 +134,7 @@
      "move": {
       "pinky": {
        "x": 420,
-       "dur": 3.2,
+       "dur": 2.4,
        "at": 0.6
       }
      },
@@ -271,7 +271,7 @@
     },
     {
      "who": "dadi",
-     "say": "दो सौ चौदह? बीस साल पहले, वहाँ काव्या रहती थी। उसे भी अपने ही नंबर से कॉल आते थे।",
+     "say": "दो सौ चौदह? बीस साल पहले वहाँ काव्या रहती थी। उसे भी ऐसे ही कॉल आते थे।",
      "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, she goes pale, remembering something she never wanted to talk about",
      "act": {
       "dadi": "think",

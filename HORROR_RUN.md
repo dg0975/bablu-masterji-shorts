@@ -21,6 +21,13 @@ Run starts 18:09 IST; the post goes live about 6:30-7:00 PM IST. One post per da
    tags, first comment and `thumb_offset_ms` in that JSON, as section 4 says (publish_pages.sh,
    Instagram, YouTube, Facebook), log it in `topics/horror_used.csv`, push, delete the ready files in
    a commit, report. Do not make a new story that day.
+   **Exception, `"then_make_next_part": true` in that JSON** (6 Dec 2026: the owner-approved
+   skit-style remake of Part 2 goes out together with Part 3): post it as above first (log its
+   `series_part`, e.g. `missed-call-amma 2/3 (v2)`, its `youtube_url`, delete the ready files), then
+   **carry on with sections 1-4 the same evening** and make and post the next part (Part 3), in the
+   new skit-style look (section 2, "Owner feedback 5 Dec"). For section 1 the `(v2)` row counts as
+   that part, and its `youtube_url` is the "Pichhla part" link. Check 2 below does not stop the run
+   because of that row. One report at the end covering both videos.
 2. **Already posted today:** otherwise, if `topics/horror_used.csv` already has a row for today
    (posted by hand or by another session), stop: today's post is done. Send nothing.
 3. `queue/` holds extra videos another session posts at set times; leave it alone.

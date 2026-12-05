@@ -165,3 +165,6 @@ The daily format since 3 Dec 2026 (see the repo's `HORROR_RUN.md`; references
   without being in the shot. `"rate":1` stops the comedy speed-up; `"fx":"ghost"` gives an echoing
   hollow voice; `"pitch":0.01` turns off the kid pitch shift.
 - Subtitles highlight the spoken word in red (word by word).
+- Short horror music cues (6 Dec 2026), beat `sfx`: `hit riser strings musicbox choir chime ticktock
+  phonering buzz static breath`; beat `"hush": true|<seconds>` (+ `"hush_at"`) silences the music bed
+  for that stretch (fades out 0.15 s, back in 0.6 s).

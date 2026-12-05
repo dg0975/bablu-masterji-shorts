@@ -37,7 +37,8 @@ SKIT_FX = {"bulb", "sweat", "question", "stars", "anger", "hearts", "pop", "line
 SKIT_ICONS = set(__import__("re").findall(r"^ (\w+):`", (Path(__file__).resolve().parent.parent / "assets" / "skit.html").read_text(), __import__("re").M))
 SKIT_PROPS = {"matka", "bottle", "glass", "chai", "straw", "spoon", "woodspoon", "balloon", "balloonsmall", "report"}
 SFX_NAMES = {"boing", "ding", "whoosh", "drum", "pop", "crash", "bell", "slide", "scratch", "boom", "thud",
-             "heartbeat", "knock", "creak", "sting", "whisper", "thunder", "wind", "steps", "drip"}
+             "heartbeat", "knock", "creak", "sting", "whisper", "thunder", "wind", "steps", "drip",
+             "musicbox", "riser", "hit", "strings", "ticktock", "phonering", "buzz", "static", "breath", "choir", "chime"}
 
 
 def validate_skit(sb):
@@ -641,6 +642,76 @@ def sfx(name):
     if name == "drip":
         x = t(.5); f = 900 + 700 * np.exp(-x * 40)
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 14) * .5
+    # short horror music cues (6 Dec 2026, owner: "zyada horror ke liye chhote background tune"), original, made in code
+    def put(out, sig, at, g=1.0):
+        a = int(at * SR); e = min(len(out), a + len(sig))
+        if a < len(out): out[a:e] += sig[:e - a] * g
+    if name == "musicbox":                  # an out-of-tune music box playing a sad little tune that slows down
+        notes = [659.3, 587.3, 523.3, 493.9, 523.3, 440.0, 415.3, 440.0, 329.6]
+        out = np.zeros(int(5.2 * SR)); at = 0.0
+        for k, f0 in enumerate(notes):
+            f1 = f0 * 2 ** (R.uniform(-.25, .25) / 12)
+            x = t(1.6); tine = (np.sin(2 * np.pi * f1 * x) + .3 * np.sin(2 * np.pi * f1 * 2.01 * x) + .12 * np.sin(2 * np.pi * f1 * 4.2 * x)) * np.exp(-x * 3.2)
+            put(out, tine * np.minimum(x / .004, 1), at, .5); at += .3 + k * .035
+        echo = np.zeros_like(out); d = int(.23 * SR); echo[d:] = out[:-d] * .35
+        return (out + echo) * .8
+    if name == "riser":                     # tension rising into a scare, cut off sharp
+        x = t(2.4); f = 180 * np.exp(x * .78)
+        y = sum(np.sin(2 * np.pi * np.cumsum(f * m) / SR) for m in (1, 1.013, 1.5, 2.02)) / 4
+        n0 = R.standard_normal(len(x)); n0 = n0 - lp(n0, .15)
+        env = (x / 2.4) ** 2.2
+        return np.tanh((y * .8 + n0 * .3) * env * 2) * .8
+    if name == "hit":                       # big cinematic scare hit: sub boom, noise burst, metal ring
+        x = t(2.6); f = 38 * (1 + 2.2 * np.exp(-x * 7))
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 1.6) * 1.2
+        y += R.standard_normal(len(x)) * np.exp(-x * 14) * .6
+        y += sum(np.sin(2 * np.pi * fm * x) for fm in (523, 1187, 1789, 2411)) / 4 * np.exp(-x * 2.2) * .5
+        return np.tanh(y * 1.8) * .9
+    if name == "strings":                   # screeching high string cluster with tremolo
+        x = t(1.8); y = np.zeros(len(x))
+        for f0 in (1244.5, 1318.5, 1396.9):
+            ph = 2 * np.pi * np.cumsum(f0 * (1 + .006 * np.sin(2 * np.pi * 6 * x))) / SR
+            y += sum(np.sin(h * ph) / h for h in (1, 2, 3, 4))
+        trem = .6 + .4 * np.sin(2 * np.pi * 15 * x)
+        return np.tanh(y / 3 * trem * np.minimum(x / .04, 1) * np.exp(-x * 1.3) * 1.5) * .55
+    if name == "ticktock":                  # a wall clock in a silent room
+        out = np.zeros(int(3.2 * SR))
+        for k in range(6):
+            x = t(.06); f0 = 2400 if k % 2 == 0 else 1700
+            put(out, (np.sin(2 * np.pi * f0 * x) + R.standard_normal(len(x)) * .5) * np.exp(-x * 120), k * .52, .45)
+        return out
+    if name == "phonering":                 # an old landline bell: ring-ring
+        out = np.zeros(int(1.8 * SR))
+        for at in (0, .55):
+            x = t(.42); trem = (np.sign(np.sin(2 * np.pi * 20 * x)) + 1) / 2
+            put(out, (np.sin(2 * np.pi * 1020 * x) + .7 * np.sin(2 * np.pi * 1290 * x)) * trem * np.minimum(x / .01, 1), at, .38)
+        return lp(out, .5)
+    if name == "buzz":                      # a phone vibrating on a table
+        out = np.zeros(int(1.4 * SR))
+        for at in (0, .7):
+            x = t(.5); put(out, np.tanh(np.sin(2 * np.pi * 165 * x) * 4) * np.sin(np.pi * x / .5), at, .4)
+        return lp(out, .3)
+    if name == "static":                    # a bad phone line: hiss, crackles, a warble
+        x = t(1.6); n0 = R.standard_normal(len(x)); hiss = (n0 - lp(n0, .3)) * .35
+        cr = np.zeros(len(x)); idx = R.integers(0, len(x), 60); cr[idx] = R.uniform(-1, 1, 60)
+        return (hiss * (.6 + .4 * np.sin(2 * np.pi * 3.3 * x)) + lp(cr, .6) * 1.5) * np.sin(np.pi * x / 1.6) * .6
+    if name == "breath":                    # a slow, shaky breath in and out
+        x = t(2.2); n0 = lp(R.standard_normal(len(x)), .12)
+        env = np.where(x < .9, np.sin(np.pi * x / 1.8), 0) + np.where(x >= 1.0, np.sin(np.pi * (x - 1.0) / 1.2) * .8, 0)
+        y = n0 * env * (1 + .25 * np.sin(2 * np.pi * 9 * x)); return y / max(1e-6, np.abs(y).max()) * .55
+    if name == "choir":                     # a ghostly "aah" swelling up
+        x = t(3.4); y = np.zeros(len(x))
+        for f0 in (220.0, 261.6, 329.6, 349.2):
+            ph = 2 * np.pi * np.cumsum(f0 * (1 + .008 * np.sin(2 * np.pi * 5.2 * x + f0))) / SR
+            y += sum(np.sin(h * ph) * np.exp(-((h * f0 - 750) / 450) ** 2) for h in range(1, 9))
+        env = np.minimum(x / 1.2, 1) * np.exp(-np.maximum(x - 1.6, 0) * 1.4)
+        return y / 4 * env * .55
+    if name == "chime":                     # wind chimes / ghungroo in an empty room
+        out = np.zeros(int(2.2 * SR))
+        for k in range(7):
+            f0 = R.uniform(2200, 4200); x = t(1.0)
+            put(out, (np.sin(2 * np.pi * f0 * x) + .4 * np.sin(2 * np.pi * f0 * 2.76 * x)) * np.exp(-x * 4.5), R.uniform(0, 1.2), .22)
+        return out
     return np.zeros(1)
 
 
@@ -714,6 +785,19 @@ def write_audio(sb, clips, tl, path):
         else:
             tune, style = music_for(sb, n)
             bed = tune * vol * duck_curve(mix, float(sb.get("duck", 0.5)))
+            for i, s in enumerate(sb["scenes"]):     # "hush": music drops out (silence before a scare), then comes back
+                for j, b in enumerate(s.get("beats", [])):
+                    hu = b.get("hush")
+                    if not hu:
+                        continue
+                    B_ = tl["scenes"][i]["beats"][j]; a0 = B_["start"] + float(b.get("hush_at", 0))
+                    L_ = (B_["end"] - a0) if hu is True else float(hu)
+                    g = np.ones(n, dtype=np.float32); k0, k1 = int(a0 * SR), int((a0 + L_) * SR)
+                    f1, f2 = int(.15 * SR), int(.6 * SR)
+                    g[k0:k1] = .04
+                    g[max(0, k0 - f1):k0] = np.linspace(1, .04, len(g[max(0, k0 - f1):k0]))
+                    g[k1:k1 + f2] = np.linspace(.04, 1, len(g[k1:k1 + f2]))
+                    bed *= g
         tl["music_style"] = style
         fade = int(.8 * SR)
         bed[:fade] *= np.linspace(0, 1, fade)

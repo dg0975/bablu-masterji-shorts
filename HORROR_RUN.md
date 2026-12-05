@@ -163,6 +163,16 @@ banao"): every horror video now looks like the comedy skits.** Reference:
   voice through a door / phone); the narrator only for the recap, time jumps and the final line.
   Two or three people in most shots.
 - **Cartoon acting like classic 2D cartoons** (owner: "Tom and Jerry jaisa"): at least one `"take"` (fear jump, pose `scared`) on the biggest scare of the shot, `"tiptoe":true` + pose `sneak` when someone creeps toward a door or a sound, backing away with a beat `"turn"`. See engine/references/skit.md.
+- **Short horror music cues** (owner 6 Dec: "zyada horror ke liye chhote background tune"), all made
+  in code, as beat `sfx` (`{"s":name,"at":s,"gain":g}`): `hit` (big scare hit, with every `take`),
+  `riser` (2.4 s tension rising, place it so it ends on the scare: at = beat length - 2.4),
+  `strings` (screeching stab on a reveal), `musicbox` (sad out-of-tune music box under a memory or a
+  ghost child), `choir` (ghostly "aah" when a ghost appears), `chime` (ghungroo/wind chimes in an
+  empty room), `ticktock` (clock, 2:14-type moments), `phonering` (old landline), `buzz` (phone
+  vibrating), `static` (bad phone line, under a ghost call), `breath` (shaky breathing), plus the old
+  `sting heartbeat whisper creak knock steps thunder wind drip`. **Silence before the scare:** beat
+  `"hush": true` (or seconds, with `"hush_at"`) drops the background music out, then the cue hits.
+  Use 6-9 cues per part and at least one hush; never more than 2 cues at the same moment.
 - Vary the poses (not `shock` on every beat: `think`, `sad`, `point`, `angry`), and keep the camera
   wide (zoom 1.0-1.15) unless it is a punch or a close-up line, so the painted set shows.
 

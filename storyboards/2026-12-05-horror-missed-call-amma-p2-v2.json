@@ -103,6 +103,11 @@
        "s": "creak",
        "at": 0.3,
        "gain": 0.8
+      },
+      {
+       "s": "choir",
+       "at": 0.1,
+       "gain": 0.7
       }
      ]
     }
@@ -146,6 +151,11 @@
        "s": "knock",
        "at": 0.2,
        "gain": 0.8
+      },
+      {
+       "s": "hit",
+       "at": 0.25,
+       "gain": 0.7
       }
      ],
      "cam": {
@@ -229,6 +239,16 @@
        "s": "steps",
        "at": 2.0,
        "gain": 0.8
+      },
+      {
+       "s": "ticktock",
+       "at": 0.1,
+       "gain": 0.8
+      },
+      {
+       "s": "breath",
+       "at": 1.0,
+       "gain": 0.6
       }
      ],
      "cam": {
@@ -237,7 +257,8 @@
        640,
        1000
       ]
-     }
+     },
+     "hush": true
     }
    ]
   },
@@ -299,9 +320,9 @@
      },
      "sfx": [
       {
-       "s": "sting",
-       "at": 3.2,
-       "gain": 0.5
+       "s": "strings",
+       "at": 3.0,
+       "gain": 0.6
       }
      ],
      "cam": {
@@ -345,6 +366,11 @@
       {
        "s": "heartbeat",
        "at": 1.8
+      },
+      {
+       "s": "musicbox",
+       "at": 0.2,
+       "gain": 0.55
       }
      ],
      "cam": {
@@ -365,6 +391,11 @@
        "s": "sting",
        "at": 0.25,
        "gain": 0.8
+      },
+      {
+       "s": "hit",
+       "at": 0.1,
+       "gain": 0.6
       }
      ],
      "take": [
@@ -412,7 +443,14 @@
        440,
        960
       ]
-     }
+     },
+     "sfx": [
+      {
+       "s": "chime",
+       "at": 2.6,
+       "gain": 0.6
+      }
+     ]
     },
     {
      "who": "dadi",
@@ -464,17 +502,17 @@
       {
        "s": "thunder",
        "at": 0.1,
-       "gain": 0.7
+       "gain": 0.6
       },
       {
-       "s": "ding",
-       "at": 2.4,
-       "gain": 0.7
+       "s": "phonering",
+       "at": 2.3,
+       "gain": 0.9
       },
       {
-       "s": "ding",
-       "at": 3.0,
-       "gain": 0.7
+       "s": "hit",
+       "at": 2.35,
+       "gain": 0.5
       }
      ],
      "cam": {
@@ -484,7 +522,9 @@
       "pinky",
       "dadi"
      ],
-     "take_at": 2.35
+     "take_at": 2.35,
+     "hush": 1.6,
+     "hush_at": 0.7
     },
     {
      "who": "dadi",
@@ -518,13 +558,27 @@
        460,
        980
       ]
-     }
+     },
+     "sfx": [
+      {
+       "s": "phonering",
+       "at": 0,
+       "gain": 0.6
+      }
+     ]
     },
     {
      "who": "phone",
      "say": "तुम कमरे से बाहर क्यों आईं? अब दरवाज़ा खुला है।",
      "style": "the same young woman's voice but hollow and far away, a slow eerie whisper, cold, almost sad, a terrible warning",
-     "sfx": "whisper",
+     "sfx": [
+      "whisper",
+      {
+       "s": "static",
+       "at": 0,
+       "gain": 0.8
+      }
+     ],
      "act": {
       "pinky": "scared",
       "dadi": "scared"
@@ -589,6 +643,11 @@
       {
        "s": "heartbeat",
        "at": 1.2
+      },
+      {
+       "s": "riser",
+       "at": 2.6,
+       "gain": 0.6
       }
      ],
      "cam": {
@@ -602,7 +661,18 @@
      },
      "punch": "pinky",
      "flash": 0.05,
-     "sfx": "sting"
+     "sfx": [
+      {
+       "s": "hit",
+       "at": 0,
+       "gain": 0.8
+      },
+      {
+       "s": "strings",
+       "at": 0.05,
+       "gain": 0.5
+      }
+     ]
     }
    ]
   }

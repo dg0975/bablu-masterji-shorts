@@ -54,3 +54,14 @@ Original story; halka spooky: calls, knocks, a double at the door, no gore, nobo
 - Loop line: "कहानी उस कमरे में नहीं थी, उस नंबर में भी नहीं। वो नेहा के साथ चल रही थी।" No moral.
 - Scariest image (teaser): the double at the new flat's door. Endnote "NAYI KAHANI / KAL 6:30 PM".
 - Part 3 first comment: "Agli kahani kis par ho? A) Shaadi ki photo B) Last bus C) School ki ghanti 👇"
+
+## Part 3 look (owner, 5 Dec 2026: "3rd part esa hi dalna" = like the remade Part 2 v2)
+Follow `storyboards/2026-12-05-horror-missed-call-amma-p2-v2.json` and HORROR_RUN.md "Owner feedback 5 Dec":
+- Painted sets: `hostel_room` (night) for the open room / phone ringing on the bed / Neha packing and
+  walking out; `warden_room` (night) if Amma's room appears; the new flat = painted `livingroom` or
+  `bedroom` with `"night":true`. Drawn corridor/peephole (`bgjs` from Part 2) for at most 2 shots.
+- Movement every shot: Neha and Amma walk in through the door with the torch (`enter`), Neha walks to
+  the bed and picks up the phone, Neha walks out with her bag (`move` off screen), at the new flat she
+  walks to the door, the double walks toward the camera at the end.
+- Mostly dialogue (Neha, Amma, the phone voice); narrator only for the recap, "ek mahine baad" and the
+  loop line. Old Part 2 stays posted as it is (not reposted).

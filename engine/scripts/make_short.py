@@ -32,7 +32,7 @@ def pip_install(pkg):
 SKIT_CAST = {"masterji", "golu", "mummy", "papa", "dadi", "pinky", "bunty", "aunty", "dadaji", "chutki", "gupta", "raju"}
 SKIT_SETS = {"classroom", "livingroom", "kitchen", "train", "tapri", "terrace", "bedroom", "park", "market"}
 SKIT_EXPLAIN = {"molecules", "evaporation", "heat", "pressure", "sound", "light", "gravity", "earth", "circuit", "magnet", "watercycle", "steps", "bars"}
-SKIT_POSES = {"idle", "talk", "shock", "happy", "laugh", "angry", "sad", "point", "think", "sly", "dance", "hand", "facepalm", "hold", "wave"}
+SKIT_POSES = {"idle", "talk", "shock", "happy", "laugh", "angry", "sad", "point", "think", "sly", "dance", "hand", "facepalm", "hold", "wave", "scared", "sneak"}
 SKIT_FX = {"bulb", "sweat", "question", "stars", "anger", "hearts", "pop", "lines"}
 SKIT_ICONS = set(__import__("re").findall(r"^ (\w+):`", (Path(__file__).resolve().parent.parent / "assets" / "skit.html").read_text(), __import__("re").M))
 SKIT_PROPS = {"matka", "bottle", "glass", "chai", "straw", "spoon", "woodspoon", "balloon", "balloonsmall", "report"}

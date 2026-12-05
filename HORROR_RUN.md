@@ -162,6 +162,7 @@ banao"): every horror video now looks like the comedy skits.** Reference:
 - **Dialogue over narration.** At least half the lines are spoken by the characters on screen (or a
   voice through a door / phone); the narrator only for the recap, time jumps and the final line.
   Two or three people in most shots.
+- **Cartoon acting like classic 2D cartoons** (owner: "Tom and Jerry jaisa"): at least one `"take"` (fear jump, pose `scared`) on the biggest scare of the shot, `"tiptoe":true` + pose `sneak` when someone creeps toward a door or a sound, backing away with a beat `"turn"`. See engine/references/skit.md.
 - Vary the poses (not `shock` on every beat: `think`, `sad`, `point`, `angry`), and keep the camera
   wide (zoom 1.0-1.15) unless it is a punch or a close-up line, so the painted set shows.
 

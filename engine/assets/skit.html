@@ -320,6 +320,8 @@ const POSES={ // arms [shoulder, elbow, hand]; expression: eyes, brows, mouth
  hand :{l:[[112,212],[98,262],[104,306]],r:[[208,212],[226,150],[232,80]],e:'n',b:'up',m:'smile'},
  facepalm:{l:[[112,212],[98,262],[104,306]],r:[[208,212],[226,220],[176,150]],e:'shut',b:'sad',m:'flat'},
  hold :{l:[[112,212],[100,250],[130,262]],r:[[208,212],[220,250],[190,262]],e:'n',b:'n',m:'smile'},
+ scared:{l:[[112,212],[98,252],[136,200]],r:[[208,212],[222,252],[184,200]],e:'terror',b:'up',m:'o'},     // cartoon fear: hands at the chin, eyes huge, pupils tiny
+ sneak:{l:[[112,212],[90,236],[114,214]],r:[[208,212],[240,232],[264,208]],e:'wide',b:'sad',m:'flat'},     // tiptoe: arms up in front, hands dangling
 };
 const SPEC={
  golu :{skin:'#E3A97C',shirt:'#BFDFFF',pants:'#22314F',shorts:true,hair:'spiky',scale:.86,tie:true,bag:true,freckles:true,kid:true},
@@ -354,7 +356,7 @@ function charDefs(id){const S=SPEC[id]; if(!S) return '';
  return `<radialGradient id="sk_${id}" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="${shade(S.skin,.2)}"/><stop offset=".6" stop-color="${S.skin}"/><stop offset="1" stop-color="${shade(S.skin,-.24)}"/></radialGradient>`+
   g('cl',S.shirt,.14,-.26)+(S.saree?g('sa',S.saree,.14,-.3):'')}
 // eyes: almond opening with lids, shaded iris, catchlights; gaze follows whoever is talking
-const EYE={n:{top:1,bot:.06},wide:{top:1.15,bot:0,size:1.12,pupil:.75},angry:{top:.62,bot:.16,tilt:13},sad:{top:.72,bot:.05,tilt:-13},
+const EYE={n:{top:1,bot:.06},wide:{top:1.15,bot:0,size:1.12,pupil:.75},terror:{top:1.3,bot:0,size:1.34,pupil:.42},angry:{top:.62,bot:.16,tilt:13},sad:{top:.72,bot:.05,tilt:-13},
  up:{top:1,bot:.05,gy:-5},sly:{top:.42,bot:.2},happy:{happy:true},shut:{shut:true}};
 let EYEN=0;
 const EYEN_NUM={happy:{top:.32,bot:.55},shut:{top:0,bot:.3}};
@@ -429,7 +431,8 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  let b='';
  // legs
  // walking: the forward leg swings out and lifts, the knee bends; feet planted otherwise
- const fxL=wS*27*wA, fyL=Math.max(0,wS)*20*wA, fxR=-wS*27*wA, fyR=Math.max(0,-wS)*20*wA;
+ const tipK=WK&&WK.tip?2.3:1, strK=WK&&WK.tip?.7:1;
+ const fxL=wS*27*wA*strK, fyL=Math.max(0,wS)*20*wA*tipK, fxR=-wS*27*wA*strK, fyR=Math.max(0,-wS)*20*wA*tipK;
  const kneeL=dance?wig*16:fxL*.55+fyL*.7, kneeR=dance?-wig*16:fxR*.55+fyR*.7;
  if(S.saree){b+=`<path d="M100 330 Q96 400 84 422 L236 422 Q224 400 220 330 Z" fill="url(#sa_${id})" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M130 340 Q126 390 120 418 M176 340 Q182 392 190 418" stroke="${shade(S.saree,-.25)}" stroke-width="3" fill="none" opacity=".7"/><path d="M84 412 L236 412" stroke="${S.border}" stroke-width="12"/>
    <ellipse cx="${120+fxL}" cy="${426-fyL}" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/><ellipse cx="${200+fxR}" cy="${426-fyR}" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/>`}
@@ -465,7 +468,7 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  if(id==='mummy'&&Pb==='angry'&&p>.5){const h=R[2];props+=`<g transform="rotate(-30 ${h[0]} ${h[1]})"><rect x="${h[0]-70}" y="${h[1]-10}" width="140" height="20" rx="10" fill="#d8a85e" stroke="${OL}" stroke-width="4"/></g>`}
  if(id==='papa'&&(Pb==='idle'||Pb==='hold')&&p>.5){props+=`<g><rect x="100" y="232" width="122" height="96" rx="4" fill="#f3efe4" stroke="${OL}" stroke-width="4" transform="rotate(-4 160 280)"/><path d="M114 252 h90 M114 266 h70 M114 280 h90 M114 294 h60 M114 308 h84" stroke="#9aa0a8" stroke-width="5" transform="rotate(-4 160 280)"/></g>`}
  if(S.stick){const h2=L[2];props+=`<path d="M${h2[0]} ${h2[1]} L${h2[0]-10} 428" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M${h2[0]} ${h2[1]} L${h2[0]-10} 428" stroke="#8a5c38" stroke-width="7" stroke-linecap="round"/><path d="M${h2[0]-18} ${h2[1]-4} q18 -22 30 0" stroke="#8a5c38" stroke-width="9" fill="none" stroke-linecap="round"/>`}
- if(S.phone&&!['dance','shock','hand'].includes(Pb)){const h2=R[2];props+=`<rect x="${h2[0]-16}" y="${h2[1]-48}" width="34" height="56" rx="7" fill="#1e1620"/><rect x="${h2[0]-12}" y="${h2[1]-43}" width="26" height="44" rx="4" fill="#8fd3ff"/><path d="M${h2[0]-10} ${h2[1]-40} l12 0" stroke="#fff" stroke-width="3" opacity=".6"/>`}
+ if(S.phone&&!['dance','shock','hand','scared','sneak'].includes(Pb)){const h2=R[2];props+=`<rect x="${h2[0]-16}" y="${h2[1]-48}" width="34" height="56" rx="7" fill="#1e1620"/><rect x="${h2[0]-12}" y="${h2[1]-43}" width="26" height="44" rx="4" fill="#8fd3ff"/><path d="M${h2[0]-10} ${h2[1]-40} l12 0" stroke="#fff" stroke-width="3" opacity=".6"/>`}
  if(S.books&&['idle','hold','talk'].includes(Pb)){const h2=L[2];props+=`<g transform="translate(${h2[0]-30} ${h2[1]-70})"><rect width="60" height="16" fill="#e8213a" stroke="${OL}" stroke-width="3"/><rect y="16" width="60" height="16" fill="#2f6bd8" stroke="${OL}" stroke-width="3"/><rect y="32" width="60" height="16" fill="#2bd67b" stroke="${OL}" stroke-width="3"/></g>`}
  if(Math.cos((act.th||0)*Math.PI/180)<-.3) props='';
  if(act.item){const h2=R[2];props+=`<g transform="translate(${h2[0].toFixed(1)} ${(h2[1]+8).toFixed(1)})">${propSvg(act.item,t,act.item==='matka'?.45:act.item==='straw'?2.2:1.25)}</g>`}
@@ -477,7 +480,7 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  const F={neck:'',hairTop:'',head:'',hairFront:'',center:'',mouth:'',specs:''}; F.neck=`<path d="M144 182 L176 182 L178 214 L142 214 Z" fill="${S.skin}" stroke="${OL}" stroke-width="3"/><path d="M142 200 Q160 214 178 200 L178 214 L142 214 Z" fill="${skD}" opacity=".5"/>`;
  const ear=x=>`<ellipse cx="${x}" cy="146" rx="13" ry="18" fill="${S.skin}" stroke="${OL}" stroke-width="3.5"/><path d="M${x+(x<160?3:-3)} 136 q${x<160?-6:6} 10 0 20" stroke="${skD}" stroke-width="3" fill="none"/>`;
  if(S.hair==='greybun') F.hairTop+=`<circle cx="160" cy="64" r="30" fill="${hairC}" stroke="${OL}" stroke-width="3.5"/><path d="M140 56 q16 -14 34 -4" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/>`;
- if(S.hair==='ponytail') F.hairTop+=`<path d="M206 96 Q262 120 250 200 Q240 240 222 250 Q236 190 214 130 Z" fill="${hairC}" stroke="${OL}" stroke-width="3.5"/><path d="M226 130 Q246 170 236 220" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none"/><circle cx="214" cy="104" r="10" fill="#ff4d8d" stroke="${OL}" stroke-width="2"/>`;
+ if(S.hair==='ponytail') F.hairTop+=`<g transform="rotate(${(act.hsw||0).toFixed(2)} 214 104)"><path d="M206 96 Q262 120 250 200 Q240 240 222 250 Q236 190 214 130 Z" fill="${hairC}" stroke="${OL}" stroke-width="3.5"/><path d="M226 130 Q246 170 236 220" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none"/></g>`+`<circle cx="214" cy="104" r="10" fill="#ff4d8d" stroke="${OL}" stroke-width="2"/>`;
  if(S.hair==='curly') F.hairTop+=[0,1,2,3,4,5,6,7,8].map(k=>`<circle cx="${(160+Math.cos(3.4+k*.36)*70).toFixed(0)}" cy="${(120+Math.sin(3.4+k*.36)*64).toFixed(0)}" r="22" fill="#2a1e18" stroke="${OL}" stroke-width="3"/><circle cx="${(156+Math.cos(3.4+k*.36)*70).toFixed(0)}" cy="${(114+Math.sin(3.4+k*.36)*64).toFixed(0)}" r="8" fill="#fff" opacity=".12"/>`).join('');
  if(S.hair==='pigtails'){const pig=(x,sg)=>`<path d="M${x} 112 Q${x+sg*46} ${fr(100+Math.sin(t*4)*3)} ${x+sg*52} 150 Q${x+sg*48} 196 ${x+sg*20} 202 Q${x+sg*34} 160 ${x} 140 Z" fill="${hairC}" stroke="${OL}" stroke-width="3.5"/><circle cx="${x+sg*8}" cy="118" r="12" fill="#ff4d8d" stroke="${OL}" stroke-width="2.5"/><path d="M${x+sg*8} 118 l${sg*-14} -10 l0 20 Z M${x+sg*8} 118 l${sg*14} -10 l0 20 Z" fill="#ff4d8d" stroke="${OL}" stroke-width="2"/>`;F.hairTop+=pig(100,-1)+pig(220,1)}
  if(S.hair==='bun') F.hairTop+=`<circle cx="160" cy="62" r="34" fill="${hairC}" stroke="${OL}" stroke-width="3.5"/>`+[0,1,2,3,4,5].map(k=>`<circle cx="${(160+Math.cos(k)*36).toFixed(1)}" cy="${(62+Math.sin(k)*36).toFixed(1)}" r="8" fill="#fff" stroke="#cfcab8" stroke-width="2"/>`).join('');
@@ -555,7 +558,7 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  if(back>0&&!S.saree){const d=S.kurta?`M108 206 Q160 194 212 206 Q${S.belly?248:234} 300 228 390 L92 390 Q${S.belly?72:86} 300 108 206 Z`:S.frock?frockD:shirtD;
    backCover=`<path d="${d}" fill="url(#cl_${id})" stroke="${OL}" stroke-width="4.5" opacity="${fr(back)}"/>`+(S.shawl?`<path d="M98 208 Q160 230 222 208 L234 270 Q160 290 86 270 Z" fill="${S.shawl}" stroke="${OL}" stroke-width="4" opacity="${fr(back)}"/>`:'')+(S.hoodie?`<path d="M112 206 Q160 196 208 206 Q204 262 160 270 Q116 262 112 206 Z" fill="${shade(S.shirt,-.14)}" stroke="${OL}" stroke-width="4" opacity="${fr(back)}"/>`:'')+(S.bag?`<rect x="118" y="214" width="84" height="104" rx="18" fill="#ff8a3d" stroke="${OL}" stroke-width="4" opacity="${fr(back)}"/>`:'')}
  // body language: each pose leans/lifts the body a little, eased in with the pose; idle weight shift; head lags the body
- const BODYP={shock:[-9,-3.5,-5],happy:[-6,0,4],laugh:[0,-2.5,-6],sad:[7,2.2,7],angry:[0,3,4],think:[0,1.5,7],facepalm:[4,2.5,5],sly:[0,-1.5,-5],hand:[-5,-1,-3],point:[0,1,0]};
+ const BODYP={scared:[5,-1,-4],sneak:[12,5,4],shock:[-9,-3.5,-5],happy:[-6,0,4],laugh:[0,-2.5,-6],sad:[7,2.2,7],angry:[0,3,4],think:[0,1.5,7],facepalm:[4,2.5,5],sly:[0,-1.5,-5],hand:[-5,-1,-3],point:[0,1,0]};
  const bA0=BODYP[Pa]||[0,0,0], bB0=BODYP[Pb]||[0,0,0], hq=sstep((pr-.08)/.92), bodyY=lerp(bA0[0],bB0[0],pe), bodyLean=lerp(bA0[1],bB0[1],pe), headTilt=lerp(bA0[2],bB0[2],hq);
  const dip=Pa!==Pb?Math.sin(clamp(pr)*Math.PI)*4:0, sway=Math.sin(t*.85+id.length*1.3);
  const br=Math.sin(t*2.2+id.length), nod=talk?(lvs-.3)*6+Math.sin(t*3.6)*1.4*lvs:0;
@@ -895,7 +898,7 @@ function movePos(s,c,j,bt,lt){const id=c.id;let px=c.x, py=c.y||FLOOR, ps=charSc
     const tx=mv.x!==undefined?mv.x:px, ty=mv.y!==undefined?mv.y:py, ts=mv.scale!==undefined?charScale(s,Object.assign({},c,{scale:mv.scale})):ps;
     if(k<j){px=tx;py=ty;ps=ts} else {const d=+mv.dur||1.5, u=clamp((bt-(+mv.at||0))/d), q=sstep(u);
       if(u>0&&u<1&&(Math.abs(tx-px)>4||Math.abs(ty-py)>4)){const amt=clamp(Math.min(u,1-u)*7), dist=Math.hypot(tx-px,(ty-py)*1.4);
-        walk={amt, ph:(bt-(+mv.at||0))*(mv.run?13:8.5), dir:Math.abs(tx-px)>8?Math.sign(tx-px):(Math.sign(c.x-540)||1)*-1, away:ty<py-30&&Math.abs(tx-px)<dist*.6}}
+        walk={amt, tip:!!mv.tiptoe, ph:(bt-(+mv.at||0))*(mv.run?13:mv.tiptoe?5.2:8.5), dir:Math.abs(tx-px)>8?Math.sign(tx-px):(Math.sign(c.x-540)||1)*-1, away:ty<py-30&&Math.abs(tx-px)<dist*.6}}
       px=lerp(px,tx,q); py=lerp(py,ty,q); ps=lerp(ps,ts,q)}}
   if(c.enter&&lt<1.1&&(c.enter==='left'||c.enter==='right')){const u=clamp(lt/1.1), q=1-Math.pow(1-u,2);px=lerp(c.enter==='left'?-260:1340,px,q);
     walk={amt:clamp((1-u)*5), ph:lt*9, dir:c.enter==='left'?1:-1}}
@@ -934,7 +937,7 @@ function renderAt(t){
   const talk=(B.who===id&&t<TB.audioEnd)?1:0, lv=talk?envAt(t):0, lvs=talk?env3():0;
   let x=c.x, y=c.y||FLOOR, sc=charScale(s,c), flip=c.flip?-1:1;
   const MP=movePos(s,c,j,bt,lt); x=MP.x; y=MP.y; sc=MP.sc; const WALK=MP.walk;
-  if(WALK) y-=Math.abs(Math.sin(WALK.ph))*9*WALK.amt;
+  if(WALK) y-=Math.abs(Math.sin(WALK.ph))*(WALK.tip?18:9)*WALK.amt;
   const hop=(B.hop||[]).includes(id)?Math.max(0,Math.sin(Math.min(1,bt/.45)*Math.PI)):0;
   // eyes: listeners look at whoever is talking; the speaker looks at the camera with small darts
   const sg=Math.floor(t/1.2+id.length);
@@ -956,15 +959,27 @@ function renderAt(t){
   if(WALK&&!(B.turn&&B.turn[id]!==undefined)) th=lerp(th,WALK.dir*(WALK.away?150:52),clamp(WALK.amt*1.6));   // face the way they walk (3/4 view; "away" = back view into the distance)
   if((B.spin||[]).includes(id)) th+=360*eIO(Math.min(1,bt/.75));
   if(c.flip) th=-th;
+  // cartoon "take" (beat "take":["id"], "take_at"): squash down, shoot up stretched, hang, drop, squash on landing, settle
+  const TK=(B.take||[]).includes(id)?bt-(+B.take_at||0):-1;
+  let tkY=0, tkSX=1, tkSY=1;
+  if(TK>=0&&TK<1.15){
+    if(TK<.12){const q=sstep(TK/.12);tkSY=1-.2*q;tkSX=1+.13*q}
+    else if(TK<.34){const q=eOut((TK-.12)/.22);tkSY=lerp(.8,1.3,q);tkSX=lerp(1.13,.8,q);tkY=-170*q}
+    else if(TK<.62){const q=(TK-.34)/.28;tkSY=lerp(1.3,1.06,sstep(q));tkSX=lerp(.8,.96,sstep(q));tkY=-170-12*Math.sin(q*Math.PI)}
+    else if(TK<.78){const q=clamp((TK-.62)/.16);tkY=lerp(-170,0,q*q);tkSY=1.06;tkSX=.96}
+    else if(TK<.92){const q=Math.sin(clamp((TK-.78)/.14)*Math.PI);tkSY=1-.17*q;tkSX=1+.12*q}
+    else {const q=Math.sin(clamp((TK-.92)/.23)*Math.PI);tkSY=1+.04*q;tkSX=1-.03*q}}
+  const HSW=Math.sin(t*1.7+id.length)*3+(WALK?-Math.sin(WALK.ph)*11*WALK.amt*(WALK.dir||1):0)+(TK>.1&&TK<.8?-26*Math.sin(clamp((TK-.1)/.7)*Math.PI):0);
   if(id!=='masterji') defs+=charDefs(id);
-  const body=(id==='masterji'&&!(typeof PUPPETS!=='undefined'&&PUPPETS.masterji))?drawMasterji(Pa==='talk'?'idle':Pa,Pb==='talk'?'point':Pb,p,t,talk,hop,0,lv,lvs,vm):(typeof PUPPETS!=='undefined'&&PUPPETS[id]?drawPuppet:drawPerson)(id,Pa,Pb,p,t,talk,lv,{hop,gx,gy,lvs,vm,th,walk:WALK,item:HANDS[id]||((B.item||{})[id]!==undefined?(B.item||{})[id]:c.item)});
-  let ssx=1, ssy=1, rot=0, dx=0;
+  const body=(id==='masterji'&&!(typeof PUPPETS!=='undefined'&&PUPPETS.masterji))?drawMasterji(Pa==='talk'?'idle':Pa,Pb==='talk'?'point':Pb,p,t,talk,hop,0,lv,lvs,vm):(typeof PUPPETS!=='undefined'&&PUPPETS[id]?drawPuppet:drawPerson)(id,Pa,Pb,p,t,talk,lv,{hop,gx,gy,lvs,vm,th,walk:WALK,hsw:HSW,item:HANDS[id]||((B.item||{})[id]!==undefined?(B.item||{})[id]:c.item)});
+  let ssx=tkSX, ssy=tkSY, rot=0, dx=0;
+  if(WALK){const q=Math.cos(2*WALK.ph)*WALK.amt;ssy*=1+.035*q;ssx*=1-.025*q}       // squash and stretch on every step
   if((B.hop||[]).includes(id)){const hp=bt/.45; if(hp<1){const q=Math.sin(hp*Math.PI); ssy=1+.1*q; ssx=1-.07*q} else if(hp<1.3){const q=Math.sin((hp-1)/.3*Math.PI); ssy=1-.12*q; ssx=1+.1*q}}
   const fallDir=x<540?1:-1, fellBefore=j>0&&(s.beats[j-1].fall||[]).includes(id);
   if((B.fall||[]).includes(id)){rot=fallDir*84*eBounce(clamp(bt/.55)); if(bt>.4&&bt<1.2) fxs0+=dust(x+fallDir*330*sc,y,clamp((bt-.4)/.8))}
   else if(fellBefore){rot=fallDir*84*(1-sstep(bt/.5))}
   if((B.tremble||[]).includes(id)){dx=Math.sin(t*75)*7; rot+=Math.sin(t*63)*1.6}
-  const wrap=(ssx!==1||ssy!==1||rot||dx)?`translate(${(x+dx).toFixed(1)} ${y}) rotate(${rot.toFixed(2)}) scale(${ssx.toFixed(3)} ${ssy.toFixed(3)}) translate(${(-x).toFixed(1)} ${-y})`:'';
+  const wrap=(ssx!==1||ssy!==1||rot||dx||tkY)?`translate(${(x+dx).toFixed(1)} ${(y+tkY).toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${ssx.toFixed(3)} ${ssy.toFixed(3)}) translate(${(-x).toFixed(1)} ${-y})`:'';
   const body2=SB.paint===false?body:body.replace(/stroke="(#2A1A16|#1E1620|#1e1620)"( stroke-width=")([\d.]+)"/g,(m,c,sw,w)=>+w<=8?`stroke="#4a2e24"${sw}${(+w*.55).toFixed(1)}"`:m);   // finer, warmer outlines (painted look)
   let vis=c.hidden?0:1; for(let k=0;k<j;k++){const bb=s.beats[k]; if((bb.appear||[]).includes(id))vis=1; if((bb.vanish||[]).includes(id))vis=0}
   { const q=sstep(clamp((bt-(+B.fade_at||0))/.6)); if((B.appear||[]).includes(id)) vis=q; if((B.vanish||[]).includes(id)) vis=1-q; }

@@ -60,7 +60,8 @@ def validate_skit(sb):
             errs.append("shot 0: the first beat must be a spoken line, not a silent hold")
     for i, s in enumerate(scenes):
         tag = f"shot {i}"
-        if not s.get("bgjs") and s.get("set", "classroom") not in SKIT_SETS:
+        painted = {f.stem.replace("_night", "").replace("_day", "") for f in (ASSETS / "bg").glob("*.jpg")} if (ASSETS / "bg").exists() else set()
+        if not s.get("bgjs") and s.get("set", "classroom") not in SKIT_SETS | painted:
             errs.append(f"{tag}: unknown set {s.get('set')!r} (use {sorted(SKIT_SETS)})")
         ids = [c.get("id") for c in s.get("cast", [])]
         for q in s.get("props") or []:

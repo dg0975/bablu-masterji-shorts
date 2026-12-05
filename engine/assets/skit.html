@@ -417,6 +417,8 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  if(talk&&Pb!=='shock'){const a=(.45+lvs)*clamp(pr*1.6),g=Math.sin(t*2.3+id.length),h=Math.sin(t*1.8+1+id.length);R[2]=[R[2][0]+g*10*a,R[2][1]+h*9*a];R[1]=[R[1][0]+g*4*a,R[1][1]+h*4*a];L[2]=[L[2][0]+h*6*a,L[2][1]+g*6*a];L[1]=[L[1][0]+h*2.5*a,L[1][1]+g*2.5*a]}
  else{const a=clamp(pr*1.4),g=Math.sin(t*.9+id.length*1.7),h=Math.sin(t*1.15+id.length);R[2]=[R[2][0]+g*2.2*a,R[2][1]+h*2.4*a];L[2]=[L[2][0]-h*2.2*a,L[2][1]+g*2.4*a]}
  if(Pb==='angry'&&p>.5){R[2]=[R[2][0]+Math.sin(t*7)*5,R[2][1]+Math.sin(t*7)*4]}
+ const WK=act.walk||null, wA=WK?WK.amt:0, wS=WK?Math.sin(WK.ph):0, wD=WK?WK.dir:1;   // walk cycle: arms swing against the legs
+ if(wA>0){L[2]=[L[2][0]-wS*22*wA,L[2][1]-Math.abs(wS)*6*wA];L[1]=[L[1][0]-wS*9*wA,L[1][1]];R[2]=[R[2][0]+wS*22*wA,R[2][1]-Math.abs(wS)*6*wA];R[1]=[R[1][0]+wS*9*wA,R[1][1]]}
  // natural blinks (lid closes over ~0.16 s), at uneven intervals per character
  const bp=((t*1.0+id.length*.83)%(3.1+id.length*.21)), blink=bp<.16?1-Math.abs(bp/.08-1):0;
  const gx=act.gx||0, gy=act.gy||0;
@@ -426,15 +428,18 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  if(Math.abs(TH)>1e-3){const L2=turnArm(L,112,-1), R2=turnArm(R,208,1);for(let k=0;k<3;k++){L[k]=L2[k];R[k]=R2[k]}}
  let b='';
  // legs
- const kneeL=dance?wig*16:0, kneeR=dance?-wig*16:0;
+ // walking: the forward leg swings out and lifts, the knee bends; feet planted otherwise
+ const fxL=wS*27*wA, fyL=Math.max(0,wS)*20*wA, fxR=-wS*27*wA, fyR=Math.max(0,-wS)*20*wA;
+ const kneeL=dance?wig*16:fxL*.55+fyL*.7, kneeR=dance?-wig*16:fxR*.55+fyR*.7;
  if(S.saree){b+=`<path d="M100 330 Q96 400 84 422 L236 422 Q224 400 220 330 Z" fill="url(#sa_${id})" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M130 340 Q126 390 120 418 M176 340 Q182 392 190 418" stroke="${shade(S.saree,-.25)}" stroke-width="3" fill="none" opacity=".7"/><path d="M84 412 L236 412" stroke="${S.border}" stroke-width="12"/>
-   <ellipse cx="120" cy="426" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/><ellipse cx="200" cy="426" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/>`}
- else{const leg=(x,kx,c)=>`<path d="M${x} 330 L${x+kx} 376 L${x} 418" stroke="#4a2e28" stroke-width="33.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} 330 L${x+kx} 376 L${x} 418" stroke="${c}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x+7} 334 L${x+7+kx} 376 L${x+7} 414" stroke="${shade(c,-.25)}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`;
+   <ellipse cx="${120+fxL}" cy="${426-fyL}" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/><ellipse cx="${200+fxR}" cy="${426-fyR}" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/>`}
+ else{const leg=(x,kx,c)=>{const L_=x<160, fx=L_?fxL:fxR, fy=L_?fyL:fyR, ky=376-fy*.45, fy2=418-fy; return `<path d="M${x} 330 L${x+kx} ${ky} L${x+fx} ${fy2}" stroke="#4a2e28" stroke-width="33.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} 330 L${x+kx} ${ky} L${x+fx} ${fy2}" stroke="${c}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x+7} 334 L${x+7+kx} ${ky} L${x+7+fx} ${fy2-4}" stroke="${shade(c,-.25)}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`};
    if(S.shorts){b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<path d="M104 322 L216 322 L222 370 L166 370 L160 352 L154 370 L98 370 Z" fill="${S.pants}" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M196 326 L204 368" stroke="${shade(S.pants,.25)}" stroke-width="3" opacity=".6"/>`+
-     `<rect x="${118+kneeL*.6}" y="392" width="32" height="22" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+kneeR*.6}" y="392" width="32" height="22" rx="6" fill="#d2413a" stroke="${OL}" stroke-width="3"/>`}
-   else if(S.frock) b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<rect x="${118+kneeL*.6}" y="394" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+kneeR*.6}" y="394" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/>`;
+     `<rect x="${118+(dance?kneeL*.6:fxL)}" y="${392-fyL}" width="32" height="22" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+(dance?kneeR*.6:fxR)}" y="${392-fyR}" width="32" height="22" rx="6" fill="#d2413a" stroke="${OL}" stroke-width="3"/>`}
+   else if(S.frock) b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<rect x="${118+(dance?kneeL*.6:fxL)}" y="${394-fyL}" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+(dance?kneeR*.6:fxR)}" y="${394-fyR}" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/>`;
    else b+=leg(134,kneeL,S.pants)+leg(186,kneeR,S.pants);
-   b+=`<path d="M${96+kneeL*.2} 426 Q${100+kneeL*.2} 410 ${126+kneeL*.2} 410 Q${152+kneeL*.2} 410 ${156+kneeL*.2} 426 Z" fill="#2a2420" stroke="${OL}" stroke-width="3"/><path d="M${164+kneeR*.2} 426 Q${168+kneeR*.2} 410 ${194+kneeR*.2} 410 Q${220+kneeR*.2} 410 ${224+kneeR*.2} 426 Z" fill="#2a2420" stroke="${OL}" stroke-width="3"/><path d="M${108+kneeL*.2} 416 q14 -4 26 0 M${176+kneeR*.2} 416 q14 -4 26 0" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>`}
+   const sL=dance?kneeL*.2:fxL, sR=dance?kneeR*.2:fxR;
+   b+=`<path d="M${96+sL} ${426-fyL} Q${100+sL} ${410-fyL} ${126+sL} ${410-fyL} Q${152+sL} ${410-fyL} ${156+sL} ${426-fyL} Z" fill="#2a2420" stroke="${OL}" stroke-width="3"/><path d="M${164+sR} ${426-fyR} Q${168+sR} ${410-fyR} ${194+sR} ${410-fyR} Q${220+sR} ${410-fyR} ${224+sR} ${426-fyR} Z" fill="#2a2420" stroke="${OL}" stroke-width="3"/><path d="M${108+sL} ${416-fyL} q14 -4 26 0 M${176+sR} ${416-fyR} q14 -4 26 0" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>`}
  const legsSvg=b; b='';                       // legs stay planted; the upper body bends at the hips
  // torso (shaded cloth, collar, shadow under the chin)
  const cl=`url(#cl_${id})`;
@@ -883,7 +888,23 @@ function envAt(t){if(!TL.env)return .5;const i=Math.floor(t*TL.envFps);return TL
 function poseOf(si,j,id){const s=SC[si];let p=(s.cast.find(c=>c.id===id)||{}).pose||'idle';for(let k=0;k<=j;k++){const a=(s.beats[k].act||{})[id];if(a)p=a}return p}
 const FLOOR=1400;
 function charScale(s,c){return (c.scale||1)*(s.scale||1)*(c.id==='masterji'?1.72:1.85*(SPEC[c.id]?SPEC[c.id].scale:1))}
-function charPos(s,id){if(D3ON()){const p=S3D.screen(id);if(p)return [p.x,p.foot]}const c=s.cast.find(c=>c.id===id);return c?[c.x,c.y||FLOOR]:[540,FLOOR]}
+// where a cast member stands right now: "move" beats walk them there, "enter" left/right walks them in, "exit" walks them out
+// returns {x,y,sc,walk:{amt,ph,dir,away}|null}
+function movePos(s,c,j,bt,lt){const id=c.id;let px=c.x, py=c.y||FLOOR, ps=charScale(s,c), walk=null;
+  for(let k=0;k<=j&&k<s.beats.length;k++){const mv=(s.beats[k].move||{})[id]; if(!mv) continue;
+    const tx=mv.x!==undefined?mv.x:px, ty=mv.y!==undefined?mv.y:py, ts=mv.scale!==undefined?charScale(s,Object.assign({},c,{scale:mv.scale})):ps;
+    if(k<j){px=tx;py=ty;ps=ts} else {const d=+mv.dur||1.5, u=clamp((bt-(+mv.at||0))/d), q=sstep(u);
+      if(u>0&&u<1&&(Math.abs(tx-px)>4||Math.abs(ty-py)>4)){const amt=clamp(Math.min(u,1-u)*7), dist=Math.hypot(tx-px,(ty-py)*1.4);
+        walk={amt, ph:(bt-(+mv.at||0))*(mv.run?13:8.5), dir:Math.abs(tx-px)>8?Math.sign(tx-px):(Math.sign(c.x-540)||1)*-1, away:ty<py-30&&Math.abs(tx-px)<dist*.6}}
+      px=lerp(px,tx,q); py=lerp(py,ty,q); ps=lerp(ps,ts,q)}}
+  if(c.enter&&lt<1.1&&(c.enter==='left'||c.enter==='right')){const u=clamp(lt/1.1), q=1-Math.pow(1-u,2);px=lerp(c.enter==='left'?-260:1340,px,q);
+    walk={amt:clamp((1-u)*5), ph:lt*9, dir:c.enter==='left'?1:-1}}
+  if(c.enter==='drop'&&lt<.9)py=lerp(py-900,py,eOut(lt/.9));
+  if(c.enter==='pop'&&lt<.5)ps*=eBack(lt/.5);
+  return {x:px,y:py,sc:ps,walk}}
+let CUR={si:-1,j:0,bt:0,lt:0};
+function charPos(s,id){if(D3ON()){const p=S3D.screen(id);if(p)return [p.x,p.foot]}const c=s.cast.find(c=>c.id===id);if(!c)return [540,FLOOR];
+  if(CUR.s===s){const m=movePos(s,c,CUR.j,CUR.bt,CUR.lt);return [m.x,m.y]} return [c.x,c.y||FLOOR]}
 function headY(s,id){if(D3ON()){const p=S3D.screen(id);if(p)return p.top}const c=s.cast.find(c=>c.id===id);if(!c)return 700;if(typeof PUPPETS!=='undefined'&&PUPPETS[id])return (c.y||FLOOR)-((PUP_H[id]||440)+30)*charScale(s,c);return (c.y||FLOOR)-430*charScale(s,c)*.92}
 const eBack=x=>{x=clamp(x);const c1=1.25,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const eBounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
@@ -893,6 +914,7 @@ function rnd1(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(
 function renderAt(t){
  const D3=D3ON(); if(D3) S3D.render(t);
  const si=sceneAt(t), s=SC[si], T=TL.scenes[si], j=beatAt(si,t), B=s.beats[j], TB=T.beats[j], lt=t-T.start, bt=t-TB.start;
+ CUR={s,j,bt,lt};
  let EX=null, exT0=0; for(let k=0;k<=j;k++){const bb=s.beats[k]; if(bb.explain!==undefined){EX=bb.explain||null; exT0=T.beats[k].start}}   // a board stays up until a beat sets "explain": false
  { const hk=$('#hook'), hu=Number(SB.hook_until)||Math.min(3.2,Math.max(2.2,(TL.scenes[0].beats[0].audioEnd||2)+.4));
    if(!SB.hook||t>hu+.3) hk.style.opacity=0;
@@ -911,13 +933,8 @@ function renderAt(t){
   const id=c.id, Pb=poseOf(si,j,id), Pa=j>0?poseOf(si,j-1,id):Pb, p=Pa===Pb?1:clamp(bt/.5);
   const talk=(B.who===id&&t<TB.audioEnd)?1:0, lv=talk?envAt(t):0, lvs=talk?env3():0;
   let x=c.x, y=c.y||FLOOR, sc=charScale(s,c), flip=c.flip?-1:1;
-  { let px=x, py=y, ps=sc, walking=0;                 // "move":{"id":{"x","y","scale","dur"}}: walk/glide over the beat
-    for(let k=0;k<=j;k++){const mv=(s.beats[k].move||{})[id]; if(!mv) continue;
-      const tx=mv.x!==undefined?mv.x:px, ty=mv.y!==undefined?mv.y:py, ts=mv.scale!==undefined?charScale(s,Object.assign({},c,{scale:mv.scale})):ps;
-      if(k<j){px=tx;py=ty;ps=ts} else {const q=sstep(clamp(bt/(+mv.dur||1.5))); walking=q>0&&q<1?1:0; px=lerp(px,tx,q); py=lerp(py,ty,q); ps=lerp(ps,ts,q)}}
-    x=px; y=py-(walking?Math.abs(Math.sin(t*9))*10:0); sc=ps; }
-  if(c.enter&&lt<.9){const q=sstep(lt/.9);if(c.enter==='left')x=lerp(-300,x,q);if(c.enter==='right')x=lerp(1380,x,q);if(c.enter==='drop')y=lerp(y-900,y,eOut(lt/.9));if(c.enter==='pop')sc*=eSoft(lt/.5);
-   if(c.enter==='left'||c.enter==='right')y-=Math.abs(Math.sin(lt*11))*12*(1-q)}   // a bouncy walk-in, not a slide
+  const MP=movePos(s,c,j,bt,lt); x=MP.x; y=MP.y; sc=MP.sc; const WALK=MP.walk;
+  if(WALK) y-=Math.abs(Math.sin(WALK.ph))*9*WALK.amt;
   const hop=(B.hop||[]).includes(id)?Math.max(0,Math.sin(Math.min(1,bt/.45)*Math.PI)):0;
   // eyes: listeners look at whoever is talking; the speaker looks at the camera with small darts
   const sg=Math.floor(t/1.2+id.length);
@@ -936,10 +953,11 @@ function renderAt(t){
     const o=others.reduce((a,q)=>Math.abs(q.x-c.x)<Math.abs(a.x-c.x)?q:a);
     return Math.sign(o.x-c.x)*20};
   let th=faceAt(j); const th0=j>0?faceAt(j-1):th; th=lerp(th0,th,sstep(bt/.55));
+  if(WALK&&!(B.turn&&B.turn[id]!==undefined)) th=lerp(th,WALK.dir*(WALK.away?150:52),clamp(WALK.amt*1.6));   // face the way they walk (3/4 view; "away" = back view into the distance)
   if((B.spin||[]).includes(id)) th+=360*eIO(Math.min(1,bt/.75));
   if(c.flip) th=-th;
   if(id!=='masterji') defs+=charDefs(id);
-  const body=(id==='masterji'&&!(typeof PUPPETS!=='undefined'&&PUPPETS.masterji))?drawMasterji(Pa==='talk'?'idle':Pa,Pb==='talk'?'point':Pb,p,t,talk,hop,0,lv,lvs,vm):(typeof PUPPETS!=='undefined'&&PUPPETS[id]?drawPuppet:drawPerson)(id,Pa,Pb,p,t,talk,lv,{hop,gx,gy,lvs,vm,th,item:HANDS[id]||((B.item||{})[id]!==undefined?(B.item||{})[id]:c.item)});
+  const body=(id==='masterji'&&!(typeof PUPPETS!=='undefined'&&PUPPETS.masterji))?drawMasterji(Pa==='talk'?'idle':Pa,Pb==='talk'?'point':Pb,p,t,talk,hop,0,lv,lvs,vm):(typeof PUPPETS!=='undefined'&&PUPPETS[id]?drawPuppet:drawPerson)(id,Pa,Pb,p,t,talk,lv,{hop,gx,gy,lvs,vm,th,walk:WALK,item:HANDS[id]||((B.item||{})[id]!==undefined?(B.item||{})[id]:c.item)});
   let ssx=1, ssy=1, rot=0, dx=0;
   if((B.hop||[]).includes(id)){const hp=bt/.45; if(hp<1){const q=Math.sin(hp*Math.PI); ssy=1+.1*q; ssx=1-.07*q} else if(hp<1.3){const q=Math.sin((hp-1)/.3*Math.PI); ssy=1-.12*q; ssx=1+.1*q}}
   const fallDir=x<540?1:-1, fellBefore=j>0&&(s.beats[j-1].fall||[]).includes(id);

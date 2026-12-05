@@ -1,0 +1,591 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 2.2,
+ "max_pause": 0.3,
+ "autoturn": true,
+ "hook_top": 190,
+ "hook_until": 2.2,
+ "title": "Hostel ka missed call",
+ "hook": "Darwaze ke bahar *main*?!",
+ "series": "HOSTEL KA MISSED CALL · PART 2/3",
+ "post_title": "Hostel ka missed call 😱 Part 2/3 | Hindi Horror Story #shorts",
+ "endnote": "PART 3 (LAST)\n*KAL 6:30 PM* 👻",
+ "bg_extras": false,
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "narrator",
+   "offscreen": true,
+   "rate": 1
+  },
+  "pinky": {
+   "name": "Neha",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "young woman",
+   "rate": 1
+  },
+  "phone": {
+   "name": "Phone (Neha?)",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "ghost",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "bahar": {
+   "name": "Darwaze ke bahar se",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "style": "ghost",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "dadi": {
+   "name": "Amma (warden)",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "style": "dadi",
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nlet s=`<defs><radialGradient id=\"tl\"><stop offset=\"0\" stop-color=\"#cfe0ff\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#cfe0ff\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#6f86c8\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#6f86c8\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"1080\" height=\"1920\" fill=\"#08090e\"/>`;\ns+=`<polygon points=\"0,0 1080,0 620,700 460,700\" fill=\"#141620\"/><polygon points=\"0,1920 1080,1920 620,960 460,960\" fill=\"#1a1712\"/><polygon points=\"0,0 460,700 460,960 0,1920\" fill=\"#10121a\"/><polygon points=\"1080,0 620,700 620,960 1080,1920\" fill=\"#10121a\"/>`;\nconst D=[[40,420,190,1500],[250,600,330,1150],[830,600,750,1150]];\nfor(const [a,b,c,d] of D){s+=`<polygon points=\"${a},${b} ${c},${b+90} ${c},${d-40} ${a},${d}\" fill=\"#24180f\" stroke=\"#33241a\" stroke-width=\"5\"/>`;}\ns+=`<rect x=\"460\" y=\"700\" width=\"160\" height=\"260\" fill=\"#000\"/>`;\nconst fl=flick(4.6,1.3);\ns+=`<ellipse cx=\"540\" cy=\"330\" rx=\"330\" ry=\"160\" fill=\"url(#tl)\" opacity=\"${f(fl)}\"/><rect x=\"400\" y=\"300\" width=\"280\" height=\"20\" rx=\"10\" fill=\"#e8f0ff\" opacity=\"${f(.85*fl)}\"/>`;\ns+=`<polygon points=\"400,320 680,320 900,1920 180,1920\" fill=\"#cfe0ff\" opacity=\"${f(.05*fl)}\"/>`;\ns+=`<rect x=\"700\" y=\"520\" width=\"370\" height=\"880\" fill=\"#15100b\"/><rect x=\"716\" y=\"536\" width=\"338\" height=\"864\" fill=\"#04060c\"/>`;\ns+=`<ellipse cx=\"885\" cy=\"1000\" rx=\"${f(200+10*Math.sin(t*2))}\" ry=\"420\" fill=\"url(#dg)\"/>`;\ns+=`<rect x=\"760\" y=\"640\" width=\"130\" height=\"170\" fill=\"#0a1024\" stroke=\"#1d2236\" stroke-width=\"8\"/><circle cx=\"845\" cy=\"690\" r=\"22\" fill=\"#cfd6ea\" opacity=\".7\"/>`;\ns+=`<polygon points=\"1054,536 990,580 990,1360 1054,1400\" fill=\"#2c1d13\" stroke=\"#15100b\" stroke-width=\"6\"/><rect x=\"1000\" y=\"940\" width=\"14\" height=\"60\" rx=\"6\" fill=\"#b89a5a\"/>`;\ns+=`<rect x=\"830\" y=\"452\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"885\" y=\"494\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2c1d13\">214</text>`;\ns+=`<rect x=\"716\" y=\"1392\" width=\"338\" height=\"10\" fill=\"#6f86c8\" opacity=\"${f(.25+.15*Math.sin(t*3))}\"/>`;\nreturn s+motes()+fog(1650,.06);",
+   "scale": 1.0,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 880,
+     "y": 1250,
+     "scale": 0.75,
+     "ghost": true,
+     "alpha": 0.8,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "hold": 1.8,
+     "act": {
+      "pinky": "wave"
+     },
+     "move": {
+      "pinky": {
+       "x": 800,
+       "y": 1430,
+       "scale": 1.05,
+       "dur": 1.4
+      }
+     },
+     "flash": 0.5,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0
+      },
+      {
+       "s": "creak",
+       "at": 0.3,
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "hostel_room",
+   "night": true,
+   "scale": 0.95,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 860,
+     "pose": "shock",
+     "turn": 60
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "पिछली बार, नेहा को अपने ही नंबर से कॉल आया, और दरवाज़े के बाहर, वो ख़ुद खड़ी थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a quick hushed recap of last night, low and gripping, a chill on khud khadi thi",
+     "act": {
+      "pinky": "shock"
+     },
+     "turn": {
+      "pinky": 70
+     },
+     "move": {
+      "pinky": {
+       "x": 420,
+       "dur": 3.2,
+       "at": 0.6
+      }
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "sfx": [
+      {
+       "s": "knock",
+       "at": 0.2,
+       "gain": 0.8
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "bahar",
+     "say": "नेहा, दरवाज़ा खोलो ना। मैं हूँ।",
+     "style": "the same young woman's voice but hollow, coming through a closed door, sweet and pleading, wrong and eerie",
+     "act": {
+      "pinky": "shock"
+     },
+     "turn": {
+      "pinky": 70
+     },
+     "sfx": [
+      {
+       "s": "knock",
+       "at": 0.0
+      },
+      {
+       "s": "knock",
+       "at": 2.2,
+       "gain": 0.9
+      }
+     ],
+     "cam": {
+      "zoom": 1.18,
+      "on": "pinky"
+     }
+    },
+    {
+     "who": "pinky",
+     "say": "तुम मैं नहीं हो! चली जाओ!",
+     "style": "a young Indian college girl in a dark hostel, speaking softly, terrified, shouting in a shaky whisper, holding back tears",
+     "act": {
+      "pinky": "angry"
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "punch": "pinky",
+     "punch_at": 0.3,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0.25,
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "who": "narrator",
+     "say": "ठीक दो पंद्रह पर, दस्तक रुक गई।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. tense and slow, the silence after the knocks, footsteps going away",
+     "act": {
+      "pinky": "think"
+     },
+     "move": {
+      "pinky": {
+       "x": 700,
+       "dur": 2.2,
+       "at": 0.4
+      }
+     },
+     "turn": {
+      "pinky": 60
+     },
+     "sfx": [
+      {
+       "s": "steps",
+       "at": 2.0,
+       "gain": 0.8
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 280,
+     "enter": "left",
+     "pose": "shock"
+    },
+    {
+     "id": "dadi",
+     "x": 900,
+     "pose": "idle",
+     "turn": -30
+    }
+   ],
+   "beats": [
+    {
+     "who": "pinky",
+     "say": "अम्मा! कोई मेरी आवाज़ में, मेरा दरवाज़ा खटखटा रहा था!",
+     "style": "a young Indian college girl in a dark hostel, speaking softly, out of breath after running down the stairs, scared and fast",
+     "act": {
+      "pinky": "shock",
+      "dadi": "shock"
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "sfx": [
+      {
+       "s": "steps",
+       "at": 0,
+       "gain": 0.9
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "दो सौ चौदह? बीस साल पहले, वहाँ काव्या रहती थी। उसे भी अपने ही नंबर से कॉल आते थे।",
+     "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, she goes pale, remembering something she never wanted to talk about",
+     "act": {
+      "dadi": "think",
+      "pinky": "shock"
+     },
+     "move": {
+      "dadi": {
+       "x": 640,
+       "dur": 2.6,
+       "at": 0.3
+      }
+     },
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 3.2,
+       "gain": 0.5
+      }
+     ],
+     "cam": {
+      "zoom": 1.12,
+      "on": [
+       480,
+       960
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "fgjs": "const f=v=>(+v).toFixed(1), cl=x=>Math.max(0,Math.min(1,x)), C=(x=>x*x*(3-2*x))(cl((lt-0.5)/0.6)), sc=0.62;\nif(C<=0) return '';\nlet s=`<g opacity=\"${f(C)}\" transform=\"translate(${f(560+(1-C)*80)} 330) scale(${sc}) rotate(-3)\">`;\ns+=`<rect x=\"-8\" y=\"10\" width=\"520\" height=\"900\" rx=\"10\" fill=\"#000\" opacity=\".35\"/><rect x=\"0\" y=\"0\" width=\"520\" height=\"900\" rx=\"10\" fill=\"#5a3a22\"/><rect x=\"20\" y=\"20\" width=\"480\" height=\"860\" fill=\"#d9caa4\"/><rect x=\"20\" y=\"20\" width=\"480\" height=\"70\" fill=\"#c4b088\"/>`;\ns+=`<text x=\"260\" y=\"68\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"34\" fill=\"#4a3420\">HOSTEL REGISTER · 2006</text>`;\ns+=`<text x=\"45\" y=\"140\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"28\" fill=\"#6a5034\">ROOM   NAME      PHONE</text><line x1=\"30\" y1=\"155\" x2=\"490\" y2=\"155\" stroke=\"#8a7050\" stroke-width=\"3\"/>`;\nconst R=[['211','Sunita','98···  ·0211'],['212','Meena','97···  ·3312'],['213','Ritu','99···  ·7713'],['214','Kavya','98···  ·0214'],['215','Anjali','90···  ·5515'],['216','Pooja','96···  ·1116']];\nR.forEach((r,k)=>{const y=215+k*85, red=(k===3), c=red?'#7a1010':'#3a2a1a', w=red?700:500;\n s+=`<text x=\"45\" y=\"${y}\" font-family=\"Poppins\" font-weight=\"${w}\" font-size=\"30\" fill=\"${c}\">${r[0]}</text><text x=\"150\" y=\"${y}\" font-family=\"Poppins\" font-weight=\"${w}\" font-size=\"30\" fill=\"${c}\">${r[1]}</text><text x=\"300\" y=\"${y}\" font-family=\"Poppins\" font-weight=\"${w}\" font-size=\"28\" fill=\"${c}\">${r[2]}</text><line x1=\"30\" y1=\"${y+22}\" x2=\"490\" y2=\"${y+22}\" stroke=\"#b8a580\" stroke-width=\"2\"/>`;});\nconst R2=cl((lt-1.6)/0.4);\ns+=`<ellipse cx=\"385\" cy=\"465\" rx=\"${f(125*R2)}\" ry=\"${f(50*R2)}\" fill=\"none\" stroke=\"#e01818\" stroke-width=\"7\" opacity=\"${f(R2)}\"/>`;\ns+=`<g opacity=\"${f(R2)}\" transform=\"rotate(6 290 790)\"><rect x=\"140\" y=\"680\" width=\"300\" height=\"200\" rx=\"30\" fill=\"#08080c\" stroke=\"#3b3d48\" stroke-width=\"8\"/><rect x=\"156\" y=\"696\" width=\"268\" height=\"168\" rx=\"20\" fill=\"#17213f\"/><text x=\"290\" y=\"750\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"600\" font-size=\"28\" fill=\"#b8c6ff\">Neha (Me)</text><text x=\"290\" y=\"810\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"36\" fill=\"#ff4a4a\" opacity=\"${f(.75+.25*Math.sin(t*6))}\">98··· ·0214</text></g>`;\nreturn s+'</g>';",
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 220,
+     "pose": "think"
+    },
+    {
+     "id": "dadi",
+     "x": 500,
+     "pose": "point",
+     "turn": -40
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रजिस्टर में काव्या का नंबर, और नेहा का नंबर, एक ही था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow reveal, a cold whisper on ek hi tha",
+     "act": {
+      "dadi": "point",
+      "pinky": "think"
+     },
+     "sfx": [
+      {
+       "s": "heartbeat",
+       "at": 1.8
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "pinky",
+     "say": "ये तो मेरा नंबर है!",
+     "style": "a young Indian college girl in a dark hostel, speaking softly, a shocked frightened gasp, voice breaking",
+     "act": {
+      "pinky": "shock",
+      "dadi": "sad"
+     },
+     "tremble": [
+      "pinky"
+     ],
+     "punch": "pinky",
+     "punch_at": 0.3,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0.25,
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 300,
+     "pose": "shock"
+    },
+    {
+     "id": "dadi",
+     "x": 720,
+     "pose": "sad"
+    }
+   ],
+   "beats": [
+    {
+     "who": "dadi",
+     "say": "एक रात उसने दरवाज़ा खोल दिया। सुबह कमरा ख़ाली था, बस उसका फ़ोन बज रहा था।",
+     "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, slow and heavy, a sad secret, a shiver on khaali tha",
+     "act": {
+      "dadi": "sad",
+      "pinky": "shock"
+     },
+     "move": {
+      "dadi": {
+       "x": 560,
+       "dur": 2.4,
+       "at": 0.5
+      }
+     },
+     "cam": {
+      "zoom": 1.1,
+      "on": [
+       440,
+       960
+      ]
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "आज तू यहीं सो जा। फ़ोन बंद कर दे।",
+     "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, firm and protective, quiet",
+     "act": {
+      "dadi": "point",
+      "pinky": "sad"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 260,
+     "pose": "idle"
+    },
+    {
+     "id": "dadi",
+     "x": 840,
+     "pose": "idle",
+     "turn": -20
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात दो चौदह पर, अम्मा का फ़ोन बजा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. night falls, hushed, then sudden sharp tension on phone baja",
+     "act": {
+      "pinky": "think",
+      "dadi": "shock"
+     },
+     "flash": 0.3,
+     "sfx": [
+      {
+       "s": "thunder",
+       "at": 0.1,
+       "gain": 0.7
+      },
+      {
+       "s": "ding",
+       "at": 2.4,
+       "gain": 0.7
+      },
+      {
+       "s": "ding",
+       "at": 3.0,
+       "gain": 0.7
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "हैलो? नेहा, तेरे लिए है।",
+     "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, sleepy and confused at 2 AM, then uneasy, holding out the phone",
+     "act": {
+      "dadi": "point",
+      "pinky": "think"
+     },
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "dadi"
+     },
+     "move": {
+      "dadi": {
+       "x": 640,
+       "dur": 2.0,
+       "at": 0.6
+      },
+      "pinky": {
+       "x": 330,
+       "dur": 1.6,
+       "at": 0.9
+      }
+     },
+     "cam": {
+      "zoom": 1.05,
+      "on": [
+       460,
+       980
+      ]
+     }
+    },
+    {
+     "who": "phone",
+     "say": "तुम कमरे से बाहर क्यों आईं? अब दरवाज़ा खुला है।",
+     "style": "the same young woman's voice but hollow and far away, a slow eerie whisper, cold, almost sad, a terrible warning",
+     "sfx": "whisper",
+     "act": {
+      "pinky": "shock",
+      "dadi": "shock"
+     },
+     "tremble": [
+      "pinky",
+      "dadi"
+     ],
+     "show": {
+      "icon": "phone",
+      "where": "hand",
+      "on": "pinky"
+     },
+     "cam": {
+      "zoom": 1.35,
+      "on": "pinky"
+     }
+    }
+   ]
+  },
+  {
+   "bgjs": "const f=v=>(+v).toFixed(1), sst=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};\nconst fog=(y,o,c)=>{let s='';for(let k=0;k<4;k++){const x=((k*420+t*(22+k*9))%1700)-300;s+=`<ellipse cx=\"${f(x)}\" cy=\"${f(y+k*40+Math.sin(t*.7+k)*10)}\" rx=\"${360+k*50}\" ry=\"${55+k*10}\" fill=\"${c||'#b4c0e0'}\" opacity=\"${o}\"/>`}return s};\nconst stars=n=>{let s='';for(let k=0;k<n;k++){s+=`<circle cx=\"${(k*197+53)%1080}\" cy=\"${(k*131+37)%600+40}\" r=\"${2+(k%3)}\" fill=\"#fff\" opacity=\"${f(.35+.35*Math.sin(t*2.2+k*1.7))}\"/>`}return s};\nconst moon=(x,y,r)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"${r*2.2}\" fill=\"#dfe6ff\" opacity=\".08\"/><circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"#eef1f8\"/><circle cx=\"${f(x-r*.3)}\" cy=\"${f(y-r*.2)}\" r=\"${f(r*.18)}\" fill=\"#cfd4e0\"/><circle cx=\"${f(x+r*.35)}\" cy=\"${f(y+r*.3)}\" r=\"${f(r*.12)}\" fill=\"#cfd4e0\"/>`;\nconst flick=(sp,ph)=>{const r=Math.sin(t*sp+ph)*Math.sin(t*sp*2.7+ph*3);return r>.55?.25:1};\nconst motes=()=>{let s='';for(let k=0;k<14;k++){const y=((k*173-t*(12+k%5*4))%1500+1500)%1500+150;s+=`<circle cx=\"${f((k*233)%1080+Math.sin(t*.8+k)*20)}\" cy=\"${f(y)}\" r=\"${2+k%3}\" fill=\"#dfe6ff\" opacity=\".3\"/>`}return s};\n\nlet s=`<defs><radialGradient id=\"tl\"><stop offset=\"0\" stop-color=\"#cfe0ff\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#cfe0ff\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"dg\"><stop offset=\"0\" stop-color=\"#6f86c8\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#6f86c8\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"1080\" height=\"1920\" fill=\"#08090e\"/>`;\ns+=`<polygon points=\"0,0 1080,0 620,700 460,700\" fill=\"#141620\"/><polygon points=\"0,1920 1080,1920 620,960 460,960\" fill=\"#1a1712\"/><polygon points=\"0,0 460,700 460,960 0,1920\" fill=\"#10121a\"/><polygon points=\"1080,0 620,700 620,960 1080,1920\" fill=\"#10121a\"/>`;\nconst D=[[40,420,190,1500],[250,600,330,1150],[830,600,750,1150]];\nfor(const [a,b,c,d] of D){s+=`<polygon points=\"${a},${b} ${c},${b+90} ${c},${d-40} ${a},${d}\" fill=\"#24180f\" stroke=\"#33241a\" stroke-width=\"5\"/>`;}\ns+=`<rect x=\"460\" y=\"700\" width=\"160\" height=\"260\" fill=\"#000\"/>`;\nconst fl=flick(4.6,1.3);\ns+=`<ellipse cx=\"540\" cy=\"330\" rx=\"330\" ry=\"160\" fill=\"url(#tl)\" opacity=\"${f(fl)}\"/><rect x=\"400\" y=\"300\" width=\"280\" height=\"20\" rx=\"10\" fill=\"#e8f0ff\" opacity=\"${f(.85*fl)}\"/>`;\ns+=`<polygon points=\"400,320 680,320 900,1920 180,1920\" fill=\"#cfe0ff\" opacity=\"${f(.05*fl)}\"/>`;\ns+=`<rect x=\"700\" y=\"520\" width=\"370\" height=\"880\" fill=\"#15100b\"/><rect x=\"716\" y=\"536\" width=\"338\" height=\"864\" fill=\"#04060c\"/>`;\ns+=`<ellipse cx=\"885\" cy=\"1000\" rx=\"${f(200+10*Math.sin(t*2))}\" ry=\"420\" fill=\"url(#dg)\"/>`;\ns+=`<rect x=\"760\" y=\"640\" width=\"130\" height=\"170\" fill=\"#0a1024\" stroke=\"#1d2236\" stroke-width=\"8\"/><circle cx=\"845\" cy=\"690\" r=\"22\" fill=\"#cfd6ea\" opacity=\".7\"/>`;\ns+=`<polygon points=\"1054,536 990,580 990,1360 1054,1400\" fill=\"#2c1d13\" stroke=\"#15100b\" stroke-width=\"6\"/><rect x=\"1000\" y=\"940\" width=\"14\" height=\"60\" rx=\"6\" fill=\"#b89a5a\"/>`;\ns+=`<rect x=\"830\" y=\"452\" width=\"110\" height=\"56\" rx=\"8\" fill=\"#c8b48a\"/><text x=\"885\" y=\"494\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"700\" font-size=\"40\" fill=\"#2c1d13\">214</text>`;\ns+=`<rect x=\"716\" y=\"1392\" width=\"338\" height=\"10\" fill=\"#6f86c8\" opacity=\"${f(.25+.15*Math.sin(t*3))}\"/>`;\nreturn s+motes()+fog(1650,.06);",
+   "scale": 1.0,
+   "cast": [
+    {
+     "id": "pinky",
+     "x": 880,
+     "y": 1250,
+     "scale": 0.72,
+     "ghost": true,
+     "alpha": 0.8,
+     "hidden": true,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "उधर, दो सौ चौदह का दरवाज़ा, अपने आप खुल चुका था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread, final chilling line, almost silent",
+     "appear": [
+      "pinky"
+     ],
+     "fade_at": 1.2,
+     "move": {
+      "pinky": {
+       "x": 780,
+       "y": 1420,
+       "scale": 1.02,
+       "dur": 2.2,
+       "at": 1.4
+      }
+     },
+     "act": {
+      "pinky": "idle"
+     },
+     "sfx": [
+      {
+       "s": "creak",
+       "at": 0.2
+      },
+      {
+       "s": "heartbeat",
+       "at": 1.2
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "hold": 1.1,
+     "act": {
+      "pinky": "wave"
+     },
+     "punch": "pinky",
+     "flash": 0.05,
+     "sfx": "sting"
+    }
+   ]
+  }
+ ]
+}

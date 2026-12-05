@@ -135,7 +135,30 @@ the lead; never the same lead two days running. Do not use `masterji`.
   running in: start off screen x -120). Do not `punch` a character in the same shot after a move.
 - **Word-by-word subtitles** (the spoken word turns red) are automatic with `theme: horror`.
 
-**Sets:** the painted `train` with `"night":true` (add top-level `"bg_extras":false`), or a custom
+**Owner feedback 5 Dec 2026 ("visuals acche nahi, characters ek hi jagah par hil rahe hain, skit type
+banao"): every horror video now looks like the comedy skits.** Reference:
+`storyboards/2026-12-05-horror-missed-call-amma-p2-v2.json` (the remade Part 2). Rules:
+- **Painted sets first.** Use a painted set (`"set":"<name>","night":true`, top-level
+  `"bg_extras":false`) for every shot that has one: `hostel_room`, `warden_room` (also fine as any
+  old office / an elder's room at night), `bedroom`, `livingroom`, `kitchen`, `train`, `classroom`, ...
+  (all files in `engine/assets/bg/`). Hand-drawn `bgjs` sets only for places with no painting (e.g. the
+  corridor, a lift), at most 2 shots per video. New painted places: add a prompt to
+  `art/requests.json` (`items`) and push; if the art job fails (no image quota), ask the owner to make
+  it in the Gemini app, save it as `art/src/<name>.png` and run `scripts/make_bg.py`; meanwhile use the
+  nearest painted set. `scripts/make_night_sets.py` shows how a day set was turned into a night one.
+- **Movement in every shot.** Each shot has at least one real walk: `"move":{"id":{"x","y","scale",
+  "dur","at"}}` (legs stride, arms swing, the body turns the way it walks; `"run":true` for running;
+  `"at"` = seconds into the beat to start; set the beat `"turn"` to keep facing the door while backing
+  away), or a walk-in with `"enter":"left|right"` (not in shot 0). Into the distance: lower y and
+  scale. A ghost walks toward the camera (y up to 1430, scale up to 1.05). End positions at least
+  280 px apart (two people) so they do not overlap.
+- **Dialogue over narration.** At least half the lines are spoken by the characters on screen (or a
+  voice through a door / phone); the narrator only for the recap, time jumps and the final line.
+  Two or three people in most shots.
+- Vary the poses (not `shock` on every beat: `think`, `sad`, `point`, `angry`), and keep the camera
+  wide (zoom 1.0-1.15) unless it is a punch or a close-up line, so the painted set shows.
+
+**Sets (older notes):** the painted `train` with `"night":true` (add top-level `"bg_extras":false`), or a custom
 drawn set per shot: `"bgjs"` = a JS function body `(t,lt,j,bt)` returning SVG markup for the
 1080x1920 frame (floor line y 1400; keep the key detail at y 450-1150 so the hook and subtitles do
 not cover it), and optional `"fgjs"` for a front layer (fog, writing on glass). Copy the helpers

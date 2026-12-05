@@ -159,7 +159,7 @@ The daily format since 3 Dec 2026 (see the repo's `HORROR_RUN.md`; references
 - Cast `"ghost":true` (pale, glowing, see-through, floating, with a glitch jitter; `"alpha"` sets the
   see-through amount), `"hidden":true` + beat `"appear":["id"]` / `"vanish":["id"]` (fade over 0.6 s
   from `"fade_at"` seconds into the beat).
-- Beat `"move":{"id":{"x","y","scale","dur"}}`: walk/glide there during the beat with a bounce.
+- Beat `"move":{"id":{"x","y","scale","dur","at","run"}}`: walks there during the beat with a real walk cycle (5 Dec 2026: legs stride and lift, arms swing, the body turns the way it walks, a back view when walking away into the distance; `"at"` = start seconds into the beat, `"run":true` = faster steps). A beat `"turn"` for that id overrides the facing (backing away). `"enter":"left|right"` walks in the same way. Listeners and effects follow the walking position.
 - Storyboard cast entries may be `"offscreen":true` (narrator, a voice on the phone): they speak
   without being in the shot. `"rate":1` stops the comedy speed-up; `"fx":"ghost"` gives an echoing
   hollow voice; `"pitch":0.01` turns off the kid pitch shift.

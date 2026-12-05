@@ -35,7 +35,7 @@ Original story; halka spooky: calls, knocks, a double at the door, no gore, nobo
 - Hook: "Darwaze ke bahar *main*?!"
 - Recap: "पिछली बार, नेहा को रात दो बजकर चौदह मिनट पर अपने ही नंबर से कॉल आया था, और दरवाज़े के बाहर वो ख़ुद खड़ी थी।"
 - Shots: Neha does not open; the knocking stops at 2:15, the feet shadows under the door walk away ·
-  morning, she tells warden Amma; Amma goes quiet: "दो सौ चौदह? बीस साल पहले उस कमरे में कविता रहती थी।
+  morning, she tells warden Amma; Amma goes quiet: "दो सौ चौदह? बीस साल पहले उस कमरे में काव्या (Kavya) रहती थी।
   उसे भी अपने ही नंबर से कॉल आते थे।" · Amma's old register: Kavya's phone number is the same as Neha's
   (old numbers get given out again) · "एक रात उसने दरवाज़ा खोल दिया। सुबह कमरा खाली था, बस उसका फ़ोन बज रहा था।" ·
   that night Neha switches her phone off and sleeps in Amma's room; at 2:14 Amma's landline rings, Amma
@@ -47,7 +47,7 @@ Original story; halka spooky: calls, knocks, a double at the door, no gore, nobo
 - Hook: "Ab *number* badal diya, phir?"
 - Recap: one line (own-number calls, the double at the door, Kavya had the same number).
 - Shots: Neha and Amma at the open door with a torch; the room is empty, her switched-off phone rings on the
-  bed, the screen says "Kavya" · she answers; the voice (her own) tells the truth: "मैं कविता हूँ। जो दरवाज़े
+  bed, the screen says "Kavya" · she answers; the voice (her own) tells the truth: "मैं काव्या हूँ। जो दरवाज़े
   पर आता है, वो उसी की शक्ल ले लेता है जो अंदर है। मैं बस सबको रोकती हूँ।" · Neha gets a new SIM and leaves
   the hostel · a month later, new flat, 2:14: the phone rings, the caller is her NEW number · a knock on the
   new door; through the peephole, herself again.

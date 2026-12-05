@@ -116,7 +116,7 @@
     {
      "id": "pinky",
      "x": 860,
-     "pose": "shock",
+     "pose": "scared",
      "turn": 60
     }
    ],
@@ -126,7 +126,7 @@
      "say": "पिछली बार, दरवाज़े के बाहर, नेहा ख़ुद खड़ी थी।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a quick hushed recap of last night, low and gripping, a chill on khud khadi thi",
      "act": {
-      "pinky": "shock"
+      "pinky": "scared"
      },
      "turn": {
       "pinky": 70
@@ -135,7 +135,7 @@
       "pinky": {
        "x": 420,
        "dur": 2.4,
-       "at": 0.6
+       "at": 1.3
       }
      },
      "tremble": [
@@ -149,15 +149,23 @@
       }
      ],
      "cam": {
-      "zoom": 1.0
-     }
+      "zoom": 1.08,
+      "on": [
+       600,
+       1000
+      ]
+     },
+     "take": [
+      "pinky"
+     ],
+     "take_at": 0.25
     },
     {
      "who": "bahar",
      "say": "नेहा, दरवाज़ा खोलो ना। मैं हूँ।",
      "style": "the same young woman's voice but hollow, coming through a closed door, sweet and pleading, wrong and eerie",
      "act": {
-      "pinky": "shock"
+      "pinky": "scared"
      },
      "turn": {
       "pinky": 70
@@ -176,7 +184,10 @@
      "cam": {
       "zoom": 1.18,
       "on": "pinky"
-     }
+     },
+     "tremble": [
+      "pinky"
+     ]
     },
     {
      "who": "pinky",
@@ -203,17 +214,15 @@
      "say": "ठीक दो पंद्रह पर, दस्तक रुक गई।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. tense and slow, the silence after the knocks, footsteps going away",
      "act": {
-      "pinky": "think"
+      "pinky": "sneak"
      },
      "move": {
       "pinky": {
-       "x": 700,
-       "dur": 2.2,
-       "at": 0.4
+       "x": 720,
+       "dur": 2.4,
+       "at": 0.3,
+       "tiptoe": true
       }
-     },
-     "turn": {
-      "pinky": 60
      },
      "sfx": [
       {
@@ -223,7 +232,11 @@
       }
      ],
      "cam": {
-      "zoom": 1.0
+      "zoom": 1.08,
+      "on": [
+       640,
+       1000
+      ]
      }
     }
    ]
@@ -237,7 +250,7 @@
      "id": "pinky",
      "x": 280,
      "enter": "left",
-     "pose": "shock"
+     "pose": "scared"
     },
     {
      "id": "dadi",
@@ -252,7 +265,7 @@
      "say": "अम्मा! कोई मेरी आवाज़ में, मेरा दरवाज़ा खटखटा रहा था!",
      "style": "a young Indian college girl in a dark hostel, speaking softly, out of breath after running down the stairs, scared and fast",
      "act": {
-      "pinky": "shock",
+      "pinky": "scared",
       "dadi": "shock"
      },
      "tremble": [
@@ -275,7 +288,7 @@
      "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, she goes pale, remembering something she never wanted to talk about",
      "act": {
       "dadi": "think",
-      "pinky": "shock"
+      "pinky": "scared"
      },
      "move": {
       "dadi": {
@@ -343,21 +356,21 @@
      "say": "ये तो मेरा नंबर है!",
      "style": "a young Indian college girl in a dark hostel, speaking softly, a shocked frightened gasp, voice breaking",
      "act": {
-      "pinky": "shock",
+      "pinky": "scared",
       "dadi": "sad"
      },
-     "tremble": [
-      "pinky"
-     ],
-     "punch": "pinky",
-     "punch_at": 0.3,
+     "tremble": [],
      "sfx": [
       {
        "s": "sting",
        "at": 0.25,
        "gain": 0.8
       }
-     ]
+     ],
+     "take": [
+      "pinky"
+     ],
+     "take_at": 0.1
     }
    ]
   },
@@ -443,8 +456,8 @@
      "say": "रात दो चौदह पर, अम्मा का फ़ोन बजा।",
      "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. night falls, hushed, then sudden sharp tension on phone baja",
      "act": {
-      "pinky": "think",
-      "dadi": "shock"
+      "pinky": "scared",
+      "dadi": "scared"
      },
      "flash": 0.3,
      "sfx": [
@@ -466,7 +479,12 @@
      ],
      "cam": {
       "zoom": 1.0
-     }
+     },
+     "take": [
+      "pinky",
+      "dadi"
+     ],
+     "take_at": 2.35
     },
     {
      "who": "dadi",
@@ -474,7 +492,7 @@
      "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, sleepy and confused at 2 AM, then uneasy, holding out the phone",
      "act": {
       "dadi": "point",
-      "pinky": "think"
+      "pinky": "sneak"
      },
      "show": {
       "icon": "phone",
@@ -485,12 +503,13 @@
       "dadi": {
        "x": 640,
        "dur": 2.0,
-       "at": 0.6
+       "at": 0.4
       },
       "pinky": {
        "x": 330,
-       "dur": 1.6,
-       "at": 0.9
+       "dur": 1.8,
+       "at": 0.9,
+       "tiptoe": true
       }
      },
      "cam": {
@@ -507,8 +526,8 @@
      "style": "the same young woman's voice but hollow and far away, a slow eerie whisper, cold, almost sad, a terrible warning",
      "sfx": "whisper",
      "act": {
-      "pinky": "shock",
-      "dadi": "shock"
+      "pinky": "scared",
+      "dadi": "scared"
      },
      "tremble": [
       "pinky",

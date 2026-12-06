@@ -84,7 +84,7 @@
      "style": "shouting with pure joy, showing off, bouncing"
     },
     {
-     "hold": 1.8,
+     "hold": 3.0,
      "act": {
       "golu": "dance",
       "papa": "shock",
@@ -92,7 +92,7 @@
      },
      "sfx": "slide",
      "cam": {
-      "zoom": 1.45,
+      "zoom": 1.35,
       "on": "golu"
      },
      "fx": {
@@ -143,7 +143,7 @@
      "style": "cheeky and triumphant, giggling"
     },
     {
-     "hold": 0.7,
+     "hold": 1.8,
      "act": {
       "golu": "dance",
       "mummy": "angry",

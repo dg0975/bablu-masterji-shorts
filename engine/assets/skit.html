@@ -411,16 +411,55 @@ function arm(pts,skin,sleeve,sleeveLen){const [s,e,h]=pts,f=n=>n.toFixed(1);
   const ds=`M${f(s[0])} ${f(s[1])} Q${f(q1[0])} ${f(q1[1])} ${f(q2[0])} ${f(q2[1])}`;
   o+=`<path d="${ds}" stroke="#4a2e28" stroke-width="30.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${ds}" stroke="${sleeve}" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
  return o+handSvg(h,e,skin,h[0]>160?1:-1)}
+
+/* ===== full-body dance choreography (7 Dec 2026, owner: "proper motion, poora body naache") =====
+   4 moves cycle every 4 beats: step-touch with arm pumps, hands-up wave, bhangra knee lifts,
+   disco point. Returns hip shift, body bob/lean, head tilt, both arms [shoulder,elbow,hand]
+   and both legs {kx,ky (knee), fx,fy (foot)} in the 320-wide person box. */
+const DANCE_BPS=2.1;
+function danceMove(m,beat){
+ const sw=Math.sin(beat*Math.PI), bu=Math.abs(sw), fb=beat-Math.floor(beat), up=Math.sin(fb*Math.PI);
+ const side=Math.floor(beat)%2?1:-1, O={hx:0,hy:0,bob:0,lean:0,tilt:0,L:null,R:null,lk:[0,0],lf:[0,0],rk:[0,0],rf:[0,0]};
+ if(m===0){ // step-touch: weight shifts side to side, the free foot taps out, arms pump "raise the roof"
+   const a=Math.max(0,sw), b=Math.max(0,-sw);
+   O.hx=26*sw; O.hy=6*(1-bu); O.bob=6*(1-bu)-4; O.lean=-7*sw; O.tilt=8*sw;
+   O.lf=[-30*b,30*b]; O.lk=[-24*b,22*b]; O.rf=[30*a,30*a]; O.rk=[24*a,22*a];
+   O.L=[[112,212],[70,218-30*a],[74-6*a,166-70*a]]; O.R=[[208,212],[250,218-30*b],[246+6*b,166-70*b]];
+ } else if(m===1){ // both hands up, waving across, knees bounce on every beat
+   O.hx=18*sw; O.hy=14*(1-bu); O.bob=14*(1-bu)-6; O.lean=9*sw; O.tilt=-7*sw;
+   O.lk=[-16*(1-bu),14*(1-bu)]; O.rk=[16*(1-bu),14*(1-bu)];
+   O.L=[[112,212],[84+18*sw,150],[76+46*sw,82]]; O.R=[[208,212],[236+18*sw,150],[244+46*sw,82]];
+ } else if(m===2){ // bhangra: arms up and out, shoulders bounce, knees lift high one after the other
+   const lift=up*(side<0?1:0), lifr=up*(side>0?1:0);
+   O.hx=8*side*up; O.bob=-10*up+4; O.lean=6*side*up; O.tilt=-6*side*up;
+   O.lf=[-50*lift,44*lift]; O.lk=[-58*lift,30*lift]; O.rf=[50*lifr,44*lifr]; O.rk=[58*lifr,30*lifr];   // knee swings out to the side and up (reads in a front view)
+   const sh=12*up;
+   O.L=[[112,212],[64,170-sh],[60,104-sh*1.5]]; O.R=[[208,212],[256,170-sh],[260,104-sh*1.5]];
+ } else { // disco point: one arm points up across, the other hand on the hip; hips pop, knee pops in
+   const s2=Math.floor(beat/2)%2?1:-1, a=Math.max(0,sw), b=Math.max(0,-sw);
+   O.hx=22*sw; O.hy=8*(1-bu); O.bob=8*(1-bu)-4; O.lean=-6*s2-4*sw; O.tilt=10*s2;
+   O.lk=[18*a,16*a]; O.lf=[0,8*a]; O.rk=[-18*b,16*b]; O.rf=[0,8*b];
+   const up_=[[208,212],[250,160],[294,96]], hip=[[112,212],[68,262],[112,300]];
+   const mir=q=>q.map(v=>[320-v[0],v[1]]);
+   if(s2>0){O.R=up_;O.L=hip}else{O.L=mir(up_);O.R=mir(hip)}
+ }
+ return O}
+function danceRig(t,seed){
+ const beat=t*DANCE_BPS+seed, mv=Math.floor(beat/4)%4, fb=beat-4*Math.floor(beat/4);
+ const A=danceMove((mv+3)%4,beat), B=danceMove(mv,beat), w=sstep(clamp(fb/.45));
+ const mix=(x,y)=>Array.isArray(x)?x.map((v,i)=>mix(v,y[i])):lerp(x,y,w);
+ const O={};for(const k in B)O[k]=mix(A[k],B[k]);return O}
 function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  const S=SPEC[id], A=POSES[Pa]||POSES.idle, B=POSES[Pb]||POSES.idle, pr=p, pe=sstep(p); p=pe; const P=pe>.5?B:A, sk=`url(#sk_${id})`, skD=shade(S.skin,-.3), skL=shade(S.skin,-.48);
  const L=armBlend(A.l,B.l,pr,-1), R=armBlend(A.r,B.r,pr,1);
- const dance=Pb==='dance'&&p>.5, wig=Math.sin(t*9), lvs=act.lvs||0;
- if(dance){L[2]=[L[2][0]+wig*14,L[2][1]-Math.abs(wig)*10];R[2]=[R[2][0]-wig*12,R[2][1]+wig*16];R[1]=[R[1][0],R[1][1]+wig*8]}
+ const dance=false, wig=Math.sin(t*9), lvs=act.lvs||0;
+ const dw=Pb==='dance'?sstep(clamp(pr*1.4)):(Pa==='dance'?1-sstep(clamp(pr*1.4)):0), D=dw>0?danceRig(t,id.length*.37):null;
  if(talk&&Pb!=='shock'){const a=(.45+lvs)*clamp(pr*1.6),g=Math.sin(t*2.3+id.length),h=Math.sin(t*1.8+1+id.length);R[2]=[R[2][0]+g*10*a,R[2][1]+h*9*a];R[1]=[R[1][0]+g*4*a,R[1][1]+h*4*a];L[2]=[L[2][0]+h*6*a,L[2][1]+g*6*a];L[1]=[L[1][0]+h*2.5*a,L[1][1]+g*2.5*a]}
  else{const a=clamp(pr*1.4),g=Math.sin(t*.9+id.length*1.7),h=Math.sin(t*1.15+id.length);R[2]=[R[2][0]+g*2.2*a,R[2][1]+h*2.4*a];L[2]=[L[2][0]-h*2.2*a,L[2][1]+g*2.4*a]}
  if(Pb==='angry'&&p>.5){R[2]=[R[2][0]+Math.sin(t*7)*5,R[2][1]+Math.sin(t*7)*4]}
  const WK=act.walk||null, wA=WK?WK.amt:0, wS=WK?Math.sin(WK.ph):0, wD=WK?WK.dir:1;   // walk cycle: arms swing against the legs
  if(wA>0){L[2]=[L[2][0]-wS*22*wA,L[2][1]-Math.abs(wS)*6*wA];L[1]=[L[1][0]-wS*9*wA,L[1][1]];R[2]=[R[2][0]+wS*22*wA,R[2][1]-Math.abs(wS)*6*wA];R[1]=[R[1][0]+wS*9*wA,R[1][1]]}
+ if(D){for(let k=1;k<3;k++){L[k]=[lerp(L[k][0],D.L[k][0],dw),lerp(L[k][1],D.L[k][1],dw)];R[k]=[lerp(R[k][0],D.R[k][0],dw),lerp(R[k][1],D.R[k][1],dw)]}}
  // natural blinks (lid closes over ~0.16 s), at uneven intervals per character
  const bp=((t*1.0+id.length*.83)%(3.1+id.length*.21)), blink=bp<.16?1-Math.abs(bp/.08-1):0;
  const gx=act.gx||0, gy=act.gy||0;
@@ -432,16 +471,19 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  // legs
  // walking: the forward leg swings out and lifts, the knee bends; feet planted otherwise
  const tipK=WK&&WK.tip?2.3:1, strK=WK&&WK.tip?.7:1;
- const fxL=wS*27*wA*strK, fyL=Math.max(0,wS)*20*wA*tipK, fxR=-wS*27*wA*strK, fyR=Math.max(0,-wS)*20*wA*tipK;
- const kneeL=dance?wig*16:fxL*.55+fyL*.7, kneeR=dance?-wig*16:fxR*.55+fyR*.7;
+ let fxL=wS*27*wA*strK, fyL=Math.max(0,wS)*20*wA*tipK, fxR=-wS*27*wA*strK, fyR=Math.max(0,-wS)*20*wA*tipK;
+ let kneeL=fxL*.55+fyL*.7, kneeR=fxR*.55+fyR*.7, kyL=fyL*.45, kyR=fyR*.45;
+ const hx=D?D.hx*dw:0, hy=D?D.hy*dw:0;
+ if(D){fxL=lerp(fxL,D.lf[0],dw);fyL=lerp(fyL,D.lf[1],dw);fxR=lerp(fxR,D.rf[0],dw);fyR=lerp(fyR,D.rf[1],dw);
+   kneeL=lerp(kneeL,D.lk[0]+hx*.5,dw);kyL=lerp(kyL,D.lk[1]-hy*.4,dw);kneeR=lerp(kneeR,D.rk[0]+hx*.5,dw);kyR=lerp(kyR,D.rk[1]-hy*.4,dw)}
  if(S.saree){b+=`<path d="M100 330 Q96 400 84 422 L236 422 Q224 400 220 330 Z" fill="url(#sa_${id})" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M130 340 Q126 390 120 418 M176 340 Q182 392 190 418" stroke="${shade(S.saree,-.25)}" stroke-width="3" fill="none" opacity=".7"/><path d="M84 412 L236 412" stroke="${S.border}" stroke-width="12"/>
    <ellipse cx="${120+fxL}" cy="${426-fyL}" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/><ellipse cx="${200+fxR}" cy="${426-fyR}" rx="26" ry="8" fill="${S.skin}" stroke="${OL}" stroke-width="3"/>`}
- else{const leg=(x,kx,c)=>{const L_=x<160, fx=L_?fxL:fxR, fy=L_?fyL:fyR, ky=376-fy*.45, fy2=418-fy; return `<path d="M${x} 330 L${x+kx} ${ky} L${x+fx} ${fy2}" stroke="#4a2e28" stroke-width="33.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} 330 L${x+kx} ${ky} L${x+fx} ${fy2}" stroke="${c}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x+7} 334 L${x+7+kx} ${ky} L${x+7+fx} ${fy2-4}" stroke="${shade(c,-.25)}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`};
-   if(S.shorts){b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<path d="M104 322 L216 322 L222 370 L166 370 L160 352 L154 370 L98 370 Z" fill="${S.pants}" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M196 326 L204 368" stroke="${shade(S.pants,.25)}" stroke-width="3" opacity=".6"/>`+
-     `<rect x="${118+(dance?kneeL*.6:fxL)}" y="${392-fyL}" width="32" height="22" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+(dance?kneeR*.6:fxR)}" y="${392-fyR}" width="32" height="22" rx="6" fill="#d2413a" stroke="${OL}" stroke-width="3"/>`}
-   else if(S.frock) b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<rect x="${118+(dance?kneeL*.6:fxL)}" y="${394-fyL}" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+(dance?kneeR*.6:fxR)}" y="${394-fyR}" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/>`;
+ else{const leg=(x,kx,c)=>{const L_=x<160, fx=L_?fxL:fxR, fy=L_?fyL:fyR, ky=376-(L_?kyL:kyR), fy2=418-fy, hX=x+hx, hY=330+hy; return `<path d="M${hX} ${hY} L${x+kx} ${ky} L${x+fx} ${fy2}" stroke="#4a2e28" stroke-width="33.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${hX} ${hY} L${x+kx} ${ky} L${x+fx} ${fy2}" stroke="${c}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${hX+7} ${hY+4} L${x+7+kx} ${ky} L${x+7+fx} ${fy2-4}" stroke="${shade(c,-.25)}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`};
+   if(S.shorts){b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)})"><path d="M104 322 L216 322 L222 370 L166 370 L160 352 L154 370 L98 370 Z" fill="${S.pants}" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M196 326 L204 368" stroke="${shade(S.pants,.25)}" stroke-width="3" opacity=".6"/></g>`+
+     `<rect x="${118+fxL}" y="${392-fyL}" width="32" height="22" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+fxR}" y="${392-fyR}" width="32" height="22" rx="6" fill="#d2413a" stroke="${OL}" stroke-width="3"/>`}
+   else if(S.frock) b+=leg(134,kneeL,S.skin)+leg(186,kneeR,S.skin)+`<rect x="${118+fxL}" y="${394-fyL}" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><rect x="${170+fxR}" y="${394-fyR}" width="32" height="18" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/>`;
    else b+=leg(134,kneeL,S.pants)+leg(186,kneeR,S.pants);
-   const sL=dance?kneeL*.2:fxL, sR=dance?kneeR*.2:fxR;
+   const sL=fxL, sR=fxR;
    b+=`<path d="M${96+sL} ${426-fyL} Q${100+sL} ${410-fyL} ${126+sL} ${410-fyL} Q${152+sL} ${410-fyL} ${156+sL} ${426-fyL} Z" fill="#2a2420" stroke="${OL}" stroke-width="3"/><path d="M${164+sR} ${426-fyR} Q${168+sR} ${410-fyR} ${194+sR} ${410-fyR} Q${220+sR} ${410-fyR} ${224+sR} ${426-fyR} Z" fill="#2a2420" stroke="${OL}" stroke-width="3"/><path d="M${108+sL} ${416-fyL} q14 -4 26 0 M${176+sR} ${416-fyR} q14 -4 26 0" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>`}
  const legsSvg=b; b='';                       // legs stay planted; the upper body bends at the hips
  // torso (shaded cloth, collar, shadow under the chin)
@@ -562,9 +604,9 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  const bA0=BODYP[Pa]||[0,0,0], bB0=BODYP[Pb]||[0,0,0], hq=sstep((pr-.08)/.92), bodyY=lerp(bA0[0],bB0[0],pe), bodyLean=lerp(bA0[1],bB0[1],pe), headTilt=lerp(bA0[2],bB0[2],hq);
  const dip=Pa!==Pb?Math.sin(clamp(pr)*Math.PI)*4:0, sway=Math.sin(t*.85+id.length*1.3);
  const br=Math.sin(t*2.2+id.length), nod=talk?(lvs-.3)*6+Math.sin(t*3.6)*1.4*lvs:0;
- const bob=(dance?Math.abs(Math.sin(t*9))*-16:br*2.4)+bodyY+dip+(Pb==='laugh'&&p>.3?Math.abs(Math.sin(t*11))*-3:0), tilt=(talk?Math.sin(t*2.3)*2.4:Math.sin(t*1.1)*1.3)+(dance?wig*6:0)+headTilt+(gx*.35);
- const lean=dance?wig*4:(talk?Math.sin(t*1.3)*1.1:0)+bodyLean+sway*.9, hop=act&&act.hop?act.hop:0;
- return `<ellipse cx="160" cy="430" rx="${(110-hop*30).toFixed(1)}" ry="20" fill="url(#floorSh)"/><g transform="translate(0 ${(-hop*60).toFixed(1)})"><g transform="translate(160 0) scale(${fr(.62+.38*Math.abs(cT))} 1) translate(-160 0)">${legsSvg}</g><g transform="translate(0 ${bob.toFixed(2)}) rotate(${lean.toFixed(2)} 160 336)">${farArm}<g transform="translate(160 0) scale(${fr(.62+.38*Math.abs(cT))} 1) translate(-160 0)">${b}${backCover}</g>${props}<g transform="translate(160 330) scale(${(1+br*.008).toFixed(4)} ${(1+br*.014).toFixed(4)}) translate(-160 -330)">${armsSvg}${bangles}</g><g transform="translate(0 ${nod.toFixed(2)}) rotate(${tilt.toFixed(2)} 160 205)">${h}</g></g></g>`;
+ const bob=lerp(br*2.4+bodyY+dip+(Pb==='laugh'&&p>.3?Math.abs(Math.sin(t*11))*-3:0),D?D.bob+hy:0,dw), tilt=lerp((talk?Math.sin(t*2.3)*2.4:Math.sin(t*1.1)*1.3)+headTilt+(gx*.35),D?D.tilt:0,dw);
+ const lean=lerp((talk?Math.sin(t*1.3)*1.1:0)+bodyLean+sway*.9,D?D.lean:0,dw), hop=act&&act.hop?act.hop:0;
+ return `<ellipse cx="${(160+hx*.5).toFixed(1)}" cy="430" rx="${(110-hop*30).toFixed(1)}" ry="20" fill="url(#floorSh)"/><g transform="translate(0 ${(-hop*60).toFixed(1)})"><g transform="translate(160 0) scale(${fr(.62+.38*Math.abs(cT))} 1) translate(-160 0)">${legsSvg}</g><g transform="translate(${hx.toFixed(2)} ${bob.toFixed(2)}) rotate(${lean.toFixed(2)} 160 336)">${farArm}<g transform="translate(160 0) scale(${fr(.62+.38*Math.abs(cT))} 1) translate(-160 0)">${b}${backCover}</g>${props}<g transform="translate(160 330) scale(${(1+br*.008).toFixed(4)} ${(1+br*.014).toFixed(4)}) translate(-160 -330)">${armsSvg}${bangles}</g><g transform="translate(0 ${nod.toFixed(2)}) rotate(${tilt.toFixed(2)} 160 205)">${h}</g></g></g>`;
 }
 
 

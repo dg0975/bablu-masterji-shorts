@@ -328,7 +328,9 @@ def build_timeline(sb, clips):
         for j, b in enumerate(s["beats"]):
             d = len(clips[(i, j)]) / SR if (i, j) in clips else float(b.get("hold", 1.2))
             if skit and (i, j) not in clips and sb.get("theme") != "horror":
-                d = min(d, 0.75)
+                # dance moments may hold up to 4 s (full-body choreography); other reactions stay short
+                dancing = "dance" in (b.get("act") or {}).values()
+                d = min(d, 4.0 if dancing else 0.75)
             extra = float(b.get("pause", 0))
             beats.append({"start": round(t, 3), "audioEnd": round(t + d, 3), "end": round(t + d + gap + extra, 3)})
             t += d + gap + extra

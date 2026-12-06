@@ -1,0 +1,26 @@
+{
+ "storyboard": "storyboards/2026-12-06-horror-missed-call-amma-p3.json",
+ "storyboard_md5": "c7869a7db21681bfb243d3eff5fee27e",
+ "engine": "sarvam",
+ "model": "bulbul:v4-flash",
+ "speaker": "harpreet_pa_narration",
+ "pace": 0.97,
+ "ok": true,
+ "error": null,
+ "clips": {
+  "b0cb4e83ae8a6b90": "clips/b0cb4e83ae8a6b90.wav",
+  "5646461db3adb546": "clips/5646461db3adb546.wav",
+  "64dd66c8f20cad9d": "clips/64dd66c8f20cad9d.wav",
+  "235c16ea2ed9ec2d": "clips/235c16ea2ed9ec2d.wav",
+  "1fcf70b1526481cf": "clips/1fcf70b1526481cf.wav",
+  "97b2780be98d7dcf": "clips/97b2780be98d7dcf.wav",
+  "8225b1234368ac3f": "clips/8225b1234368ac3f.wav",
+  "55b378611509d1a5": "clips/55b378611509d1a5.wav",
+  "c32e6bed4ecae5b2": "clips/c32e6bed4ecae5b2.wav",
+  "2c4930f5901ae552": "clips/2c4930f5901ae552.wav",
+  "5ff6df10064a2b9b": "clips/5ff6df10064a2b9b.wav",
+  "dec2bdea896cabfe": "clips/dec2bdea896cabfe.wav",
+  "de08c95d1274e23f": "clips/de08c95d1274e23f.wav",
+  "2aa288cd71a74776": "clips/2aa288cd71a74776.wav"
+ }
+}

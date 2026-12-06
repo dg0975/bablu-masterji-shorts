@@ -14,7 +14,7 @@
  "outro": 2.2,
  "max_pause": 0.3,
  "autoturn": true,
- "hook_top": 190,
+ "hook_top": 270,
  "hook_until": 2.2,
  "title": "Hostel ka missed call",
  "hook": "Naya number, *phir bhi*?!",

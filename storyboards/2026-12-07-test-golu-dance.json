@@ -1,0 +1,159 @@
+{
+ "kind": "skit",
+ "series": "TEST · GOLU KA DANCE",
+ "title": "Golu ka samosa step",
+ "hook": "Golu ka *naya dance* 😂",
+ "handle": "@bablu.masterji",
+ "post_title": "Golu ka samosa step 😂 (test)",
+ "tts": "sarvam",
+ "outro": 0.7,
+ "music_style": "funky",
+ "music": 0.2,
+ "duck": 0.6,
+ "format": "skit",
+ "hook_top": 215,
+ "bg_info": {
+  "q": "Golu ka dance?",
+  "a": "Samosa gayab!",
+  "icon": "exclaim"
+ },
+ "cast": {
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian boy, excited and mischievous"
+  },
+  "mummy": {
+   "name": "Mummy",
+   "engine": "gemini",
+   "gvoice": "Kore",
+   "style": "an Indian mother, loud, dramatic and suspicious"
+  },
+  "papa": {
+   "name": "Papa",
+   "engine": "gemini",
+   "gvoice": "Algenib",
+   "style": "an Indian father in his 40s, deadpan and sarcastic"
+  }
+ },
+ "scenes": [
+  {
+   "set": "livingroom",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "papa",
+     "x": 220,
+     "pose": "hold"
+    },
+    {
+     "id": "mummy",
+     "x": 470,
+     "pose": "idle"
+    },
+    {
+     "id": "golu",
+     "x": 820,
+     "pose": "dance"
+    }
+   ],
+   "beats": [
+    {
+     "who": "golu",
+     "say": "मम्मी पापा, देखो मेरा नया डांस! समोसा स्टेप!",
+     "act": {
+      "golu": "dance",
+      "papa": "hold",
+      "mummy": "idle"
+     },
+     "cam": {
+      "zoom": 1.1,
+      "on": [
+       560,
+       900
+      ]
+     },
+     "hop": [
+      "golu"
+     ],
+     "fx": {
+      "kind": "lines"
+     },
+     "sfx": "boing",
+     "style": "shouting with pure joy, showing off, bouncing"
+    },
+    {
+     "hold": 1.8,
+     "act": {
+      "golu": "dance",
+      "papa": "shock",
+      "mummy": "shock"
+     },
+     "sfx": "slide",
+     "cam": {
+      "zoom": 1.45,
+      "on": "golu"
+     },
+     "fx": {
+      "kind": "stars",
+      "on": "golu"
+     }
+    },
+    {
+     "who": "papa",
+     "say": "ये डांस है, या बिजली का झटका?",
+     "act": {
+      "papa": "shock",
+      "golu": "dance",
+      "mummy": "think"
+     },
+     "punch": "papa",
+     "sfx": "boom",
+     "style": "deadpan, sarcastic, staring in disbelief"
+    },
+    {
+     "who": "mummy",
+     "say": "रुको! प्लेट में समोसे कहाँ गए?",
+     "act": {
+      "mummy": "angry",
+      "golu": "sly",
+      "papa": "think"
+     },
+     "punch": "mummy",
+     "sfx": "scratch",
+     "style": "suddenly suspicious, loud and dramatic",
+     "show": {
+      "icon": "question",
+      "label": "Samosa?"
+     }
+    },
+    {
+     "who": "golu",
+     "say": "<laugh> स्टेप भी मेरा, समोसा भी मेरा!",
+     "act": {
+      "golu": "dance",
+      "mummy": "angry",
+      "papa": "facepalm"
+     },
+     "hop": [
+      "golu"
+     ],
+     "sfx": "drum",
+     "style": "cheeky and triumphant, giggling"
+    },
+    {
+     "hold": 0.7,
+     "act": {
+      "golu": "dance",
+      "mummy": "angry",
+      "papa": "laugh"
+     },
+     "tremble": [
+      "mummy"
+     ]
+    }
+   ]
+  }
+ ]
+}

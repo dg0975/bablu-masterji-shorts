@@ -134,8 +134,8 @@
    "beats": [
     {
      "who": "narrator",
-     "say": "पिछली बार, काव्या का पुराना नंबर, नेहा का ही नंबर निकला, और दो सौ चौदह अपने आप खुल गया।",
-     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a quick hushed recap of last night, low and gripping, a chill on apne aap khul gaya",
+     "say": "पिछली बार, काव्या का पुराना नंबर, नेहा का ही नंबर निकला।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a quick hushed recap of last night, low and gripping, a chill on Neha ka hi number",
      "act": {
       "pinky": "scared",
       "dadi": "think"
@@ -163,7 +163,7 @@
     },
     {
      "who": "dadi",
-     "say": "धीरे चल, नेहा। मेरे पीछे रहना।",
+     "say": "दरवाज़ा अपने आप खुला है। धीरे चल, नेहा।",
      "style": "an old Indian hostel warden grandmother, low and quiet, very serious and worried, almost whispering, creeping into a dark room with a torch, tense and protective",
      "act": {
       "dadi": "sneak",
@@ -524,7 +524,7 @@
       },
       {
        "s": "riser",
-       "at": 1.6,
+       "at": 4.5,
        "gain": 0.5
       }
      ],
@@ -649,7 +649,7 @@
       },
       {
        "s": "riser",
-       "at": 2.6,
+       "at": 5.1,
        "gain": 0.6
       }
      ],

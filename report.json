@@ -1,0 +1,58 @@
+{
+ "url": "https://youtube.com/shorts/lTcYbUGKPDU",
+ "analysis": {
+  "summary": "A horror story about a man who hears knocking from his bedroom wall every night at midnight. He investigates, discovers a trapped entity beneath the floorboards, and confronts a haunting memory from his past.",
+  "art_style": "2D animated digital illustration with a sketchy, watercolor-texture aesthetic, resembling comic book or graphic novel art styles.",
+  "motion": "Primarily static illustrated images with subtle motion effects added in editing, such as zoom-ins, pans, slight character animation, and layered elements appearing/disappearing.",
+  "characters": "Consistent main male character with short dark hair, beard, and a maroon t-shirt, rendered in a 2D illustrated cartoon/comic style.",
+  "lighting_colour": "Muted, desaturated earth tones (yellowish-brown, grey, dark shadows) to create a creepy, gloomy horror atmosphere.",
+  "text_on_screen": "None.",
+  "audio": "Voiceover narration in Hindi with expressive tone, accompanied by horror sound effects (knocking, creaking, monster sounds) and suspenseful background music.",
+  "pace": "Medium-fast pace with frequent cuts between short shots, averaging about 2 to 3 seconds per shot.",
+  "shots": [
+   {
+    "t": "0-3s",
+    "what": "A wide shot of a man lying in bed staring nervously at a cracked wall and clock."
+   },
+   {
+    "t": "3-5s",
+    "what": "Medium shot of the man sitting up in bed looking terrified."
+   },
+   {
+    "t": "5-10s",
+    "what": "Close-up of a human-like figure trapped behind the plaster of the wall."
+   },
+   {
+    "t": "10-15s",
+    "what": "The man stands up in the room looking at the growing crack in the wall."
+   },
+   {
+    "t": "15-17s",
+    "what": "A creepy skeletal hand reaches out from the wall hole."
+   },
+   {
+    "t": "17-20s",
+    "what": "Close-up of a scary ghoul face peering through the wall."
+   },
+   {
+    "t": "20-22s",
+    "what": "A pair of glowing eyes and clawed hands under the bed."
+   },
+   {
+    "t": "22-25s",
+    "what": "The man breaks open the floorboards with a wooden stick."
+   },
+   {
+    "t": "25-27s",
+    "what": "A wooden treasure chest with old fabric is revealed under the floor."
+   },
+   {
+    "t": "27-30s",
+    "what": "The spooky ghost figure stands behind the frightened man, revealing a haunting past connection."
+   }
+  ],
+  "how_to_make_similar": "Use AI image generation tools like Midjourney or DALL-E 3 with prompts for 2D horror comic art style to generate key scenes. Animate characters and add camera pan/zoom effects using video editors like CapCut or Premiere Pro. Add professional voiceover and sound effects library tracks for the horror atmosphere."
+ },
+ "model": "gemini-2.5-flash",
+ "frames_error": "Command '['yt-dlp', '-q', '-f', 'best[height<=1280]/best', '-o', 'watchout/v.%(ext)s', 'https://youtube.com/shorts/lTcYbUGKPDU']' returned non-zero exit status 1."
+}

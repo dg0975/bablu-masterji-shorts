@@ -701,6 +701,21 @@ function drawPuppet(id,Pa,Pb,p,t,talk,lv,act){p=sstep(p);
 
 /* ================= props: scene objects (world coords) and things a character holds ================= */
 function propSvg(kind,t,sc){if(typeof kind==='string'&&kind.startsWith('icon:')) return iconSvg(kind.slice(5),0,-46,92);const f=v=>v.toFixed(1);sc=sc||1;
+ // old valve radio on a small wooden side table (7 Dec 2026, "Aadhi raat ka radio"); 'radio' = playing (dial glows, needle drifts, sound rings, tiny shake), 'radio_off' = dead
+ if(kind==='radio'||kind==='radio_off'){const on=kind==='radio', sh=on?Math.sin(t*37)*1.2:0, nd=on?(-40+30*Math.sin(t*.9)+8*Math.sin(t*3.1)):-55;
+  let w='';if(on){for(let k=0;k<3;k++){const q=(t*.8+k/3)%1;w+=`<path d="M${f(125+q*90)} ${f(-470-q*70)} q${f(40+q*30)} ${f(80+q*40)} 0 ${f(160+q*80)}" stroke="#ffcf7a" stroke-width="${f(7-q*4)}" fill="none" opacity="${f(.7*(1-q))}" stroke-linecap="round"/><path d="M${f(-125-q*90)} ${f(-470-q*70)} q${f(-40-q*30)} ${f(80+q*40)} 0 ${f(160+q*80)}" stroke="#ffcf7a" stroke-width="${f(7-q*4)}" fill="none" opacity="${f(.7*(1-q))}" stroke-linecap="round"/>`}}
+  const glow=on?`<ellipse cx="0" cy="-390" rx="${f(260+12*Math.sin(t*5))}" ry="190" fill="#ffb347" opacity="${f(.18+.06*Math.sin(t*7))}"/>`:'';
+  const dial=on?'#ffc35a':'#2a2418', dl=on?'#7a4a10':'#3a3328';
+  return `<g transform="scale(${sc})"><ellipse cx="0" cy="4" rx="150" ry="18" fill="#000" opacity=".35"/>
+  <rect x="-125" y="-300" width="250" height="26" rx="6" fill="#5a3a22" stroke="${OL}" stroke-width="4"/><rect x="-110" y="-276" width="20" height="276" fill="#4a2f1b" stroke="${OL}" stroke-width="3"/><rect x="90" y="-276" width="20" height="276" fill="#4a2f1b" stroke="${OL}" stroke-width="3"/><rect x="-100" y="-120" width="200" height="14" fill="#4a2f1b" stroke="${OL}" stroke-width="3"/>
+  ${glow}<g transform="translate(${f(sh)} 0)">
+  <path d="M-115 -300 V-440 Q-115 -500 -55 -505 H55 Q115 -500 115 -440 V-300 Z" fill="#7b4a26" stroke="${OL}" stroke-width="5"/>
+  <path d="M-100 -312 V-436 Q-100 -486 -52 -490 H52 Q100 -486 100 -436 V-312 Z" fill="#8f5a2f"/>
+  <rect x="-92" y="-470" width="92" height="140" rx="12" fill="#3b2a1c" stroke="${OL}" stroke-width="3"/>${[0,1,2,3,4,5].map(k=>`<line x1="-84" y1="${-458+k*22}" x2="-8" y2="${-458+k*22}" stroke="#6b5136" stroke-width="5"/>`).join('')}
+  <rect x="12" y="-470" width="80" height="62" rx="8" fill="${dial}" stroke="${OL}" stroke-width="3"/>${[0,1,2,3,4].map(k=>`<line x1="${22+k*15}" y1="-462" x2="${22+k*15}" y2="-452" stroke="${dl}" stroke-width="3"/>`).join('')}
+  <line x1="52" y1="-416" x2="${f(52+28*Math.sin(nd*Math.PI/180))}" y2="${f(-416-40*Math.cos(nd*Math.PI/180))}" stroke="#b02020" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="30" cy="-362" r="18" fill="#2b1d12" stroke="${OL}" stroke-width="3"/><circle cx="74" cy="-362" r="18" fill="#2b1d12" stroke="${OL}" stroke-width="3"/><line x1="74" y1="-362" x2="${f(74+12*Math.cos(t*(on?.6:0)))}" y2="${f(-362+12*Math.sin(t*(on?.6:0)))}" stroke="#c9b07a" stroke-width="3"/>
+  ${on?`<circle cx="0" cy="-326" r="6" fill="#ff5030" opacity="${f(.5+.5*(Math.sin(t*4)>0))}"/>`:''}</g>${w}</g>`}
  if(kind==='matka'){const drip=[0,1,2].map(k=>{const q=((t*.5+k/3)%1);return `<ellipse cx="${f(-38+k*36)}" cy="${f(-10+q*70)}" rx="4" ry="6" fill="#8fd3ff" opacity="${(.8*(1-q)).toFixed(2)}"/>`}).join('');
   return `<g transform="scale(${sc})"><ellipse cx="0" cy="92" rx="70" ry="12" fill="#000" opacity=".2"/><path d="M-70 92 L-50 40 L50 40 L70 92 Z" fill="#6b4a2e" stroke="${OL}" stroke-width="4"/>
   <path d="M-34 -96 Q-62 -60 -66 -10 Q-66 50 0 58 Q66 50 66 -10 Q62 -60 34 -96 Z" fill="#b8643a" stroke="${OL}" stroke-width="5"/>

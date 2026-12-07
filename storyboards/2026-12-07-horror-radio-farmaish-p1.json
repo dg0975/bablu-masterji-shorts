@@ -1,0 +1,616 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.25,
+ "gap": 0.22,
+ "outro": 2.2,
+ "max_pause": 0.3,
+ "autoturn": true,
+ "hook_top": 270,
+ "hook_until": 2.2,
+ "title": "Aadhi raat ka radio",
+ "hook": "Kharab radio *khud* chala!",
+ "series": "AADHI RAAT KA RADIO · PART 1/3",
+ "post_title": "Aadhi raat ka radio 😱 Part 1/3 | Hindi Horror Story #shorts",
+ "endnote": "PART 2\n*KAL 4 PM* 👻",
+ "bg_extras": false,
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "style": "narrator",
+   "offscreen": true,
+   "rate": 1
+  },
+  "raju": {
+   "name": "Raju",
+   "engine": "gemini",
+   "gvoice": "Iapetus",
+   "style": "young man",
+   "rate": 1
+  },
+  "dadi": {
+   "name": "Dadi",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "style": "dadi",
+   "rate": 1
+  },
+  "radio": {
+   "name": "Radio",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "style": "announcer",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "dadaji": {
+   "name": "Dadaji?",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "style": "old man",
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "props": [
+    {
+     "kind": "radio",
+     "x": 880,
+     "y": 1390,
+     "scale": 0.8
+    }
+   ],
+   "cast": [
+    {
+     "id": "raju",
+     "x": 620,
+     "pose": "scared",
+     "turn": 60
+    },
+    {
+     "id": "dadaji",
+     "x": 270,
+     "pose": "point",
+     "ghost": true
+    }
+   ],
+   "beats": [
+    {
+     "hold": 1.7,
+     "act": {
+      "raju": "scared",
+      "dadaji": "point"
+     },
+     "tremble": [
+      "raju"
+     ],
+     "punch": "dadaji",
+     "punch_at": 0.35,
+     "flash": 0.4,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0.3
+      },
+      {
+       "s": "choir",
+       "at": 0.35,
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "livingroom",
+   "night": true,
+   "scale": 0.85,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 300,
+     "enter": "left",
+     "pose": "happy"
+    },
+    {
+     "id": "dadi",
+     "x": 790,
+     "pose": "idle",
+     "turn": -30
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "दादाजी का पुराना रेडियो, बीस साल से ख़राब पड़ा है। फिर भी उस रात, वो बज उठा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. opening line, low and gripping, a chill on bij utha",
+     "act": {
+      "raju": "happy",
+      "dadi": "think"
+     },
+     "move": {
+      "raju": {
+       "x": 380,
+       "dur": 1.6,
+       "at": 2.2
+      }
+     },
+     "sfx": [
+      {
+       "s": "wind",
+       "at": 0.2,
+       "gain": 0.5
+      },
+      {
+       "s": "creak",
+       "at": 3.0,
+       "gain": 0.7
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "राजू बेटा, रात को दादाजी के कमरे में मत जाना।",
+     "style": "an old Indian grandmother, low and quiet, very serious, almost whispering, warning her grandson, serious and worried",
+     "act": {
+      "dadi": "point",
+      "raju": "think"
+     },
+     "move": {
+      "dadi": {
+       "x": 700,
+       "dur": 1.4,
+       "at": 0.1
+      }
+     },
+     "cam": {
+      "zoom": 1.08,
+      "on": [
+       560,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "raju",
+     "say": "क्यों दादी? वहाँ ऐसा क्या है?",
+     "style": "a young Indian college boy, about twenty, in his grandmother's old house at night, speaking softly, a light nervous laugh, curious, not taking it seriously",
+     "act": {
+      "raju": "laugh",
+      "dadi": "sad"
+     },
+     "cam": {
+      "zoom": 1.08,
+      "on": [
+       560,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "dadi",
+     "say": "बस, मत जाना। वो कमरा, बीस साल से बंद है।",
+     "style": "an old Indian grandmother, low and quiet, very serious, almost whispering, sad and final, she does not want to talk about it",
+     "act": {
+      "dadi": "sad",
+      "raju": "think"
+     },
+     "move": {
+      "dadi": {
+       "x": 1300,
+       "dur": 2.6,
+       "at": 0.9
+      }
+     },
+     "sfx": [
+      {
+       "s": "musicbox",
+       "at": 0.3,
+       "gain": 0.45
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "set": "bedroom",
+   "night": true,
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 560,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "ठीक बारह बजे, बगल के कमरे से, एक आवाज़ आई।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, a clock ticking, dread creeping in",
+     "act": {
+      "raju": "think"
+     },
+     "move": {
+      "raju": {
+       "x": 420,
+       "dur": 1.8,
+       "at": 0.4
+      }
+     },
+     "hush": true,
+     "sfx": [
+      {
+       "s": "ticktock",
+       "at": 0.1,
+       "gain": 0.8
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "radio",
+     "say": "नमस्कार! आधी रात की फ़रमाइश में, आपका स्वागत है।",
+     "style": "an old Indian radio announcer from the 1980s, warm velvety formal announcer voice, slow, but hollow, crackling and far away, like a voice from another time, eerie, the opening greeting of a midnight radio request show",
+     "act": {
+      "raju": "scared"
+     },
+     "take": [
+      "raju"
+     ],
+     "take_at": 0.15,
+     "sfx": [
+      {
+       "s": "static",
+       "at": 0.0,
+       "gain": 0.7
+      },
+      {
+       "s": "hit",
+       "at": 0.15,
+       "gain": 0.7
+      }
+     ],
+     "cam": {
+      "zoom": 1.12,
+      "on": [
+       440,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "raju",
+     "say": "इतनी रात को, रेडियो कौन चला रहा है?",
+     "style": "a young Indian college boy, about twenty, in his grandmother's old house at night, speaking softly, a scared whisper, creeping toward the door",
+     "act": {
+      "raju": "sneak"
+     },
+     "turn": {
+      "raju": 80
+     },
+     "move": {
+      "raju": {
+       "x": 1250,
+       "dur": 2.8,
+       "at": 0.5,
+       "tiptoe": true
+      }
+     },
+     "sfx": [
+      {
+       "s": "breath",
+       "at": 0.2,
+       "gain": 0.6
+      },
+      {
+       "s": "creak",
+       "at": 2.4,
+       "gain": 0.7
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "props": [
+    {
+     "kind": "radio",
+     "x": 880,
+     "y": 1390,
+     "scale": 0.8
+    }
+   ],
+   "cast": [
+    {
+     "id": "raju",
+     "x": 300,
+     "enter": "left",
+     "pose": "sneak"
+    }
+   ],
+   "beats": [
+    {
+     "who": "radio",
+     "say": "आज की पहली फ़रमाइश, राजू के लिए, दादी के घर से।",
+     "style": "an old Indian radio announcer from the 1980s, warm velvety formal announcer voice, slow, but hollow, crackling and far away, like a voice from another time, eerie, reading the first request of the night, slow and warm, wrong and eerie",
+     "act": {
+      "raju": "sneak"
+     },
+     "show": {
+      "icon": "bulb",
+      "where": "hand",
+      "on": "raju"
+     },
+     "move": {
+      "raju": {
+       "x": 560,
+       "dur": 2.4,
+       "at": 0.3,
+       "tiptoe": true
+      }
+     },
+     "sfx": [
+      {
+       "s": "static",
+       "at": 0.0,
+       "gain": 0.6
+      },
+      {
+       "s": "choir",
+       "at": 0.8,
+       "gain": 0.5
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "raju",
+     "say": "मेरा नाम? पर ये रेडियो तो ख़राब है!",
+     "style": "a young Indian college boy, about twenty, in his grandmother's old house at night, speaking softly, sudden fright, a sharp gasp, voice shaking",
+     "act": {
+      "raju": "scared"
+     },
+     "take": [
+      "raju"
+     ],
+     "take_at": 0.1,
+     "show": {
+      "icon": "bulb",
+      "where": "hand",
+      "on": "raju"
+     },
+     "sfx": [
+      {
+       "s": "hit",
+       "at": 0.1,
+       "gain": 0.7
+      }
+     ],
+     "cam": {
+      "zoom": 1.12,
+      "on": [
+       600,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "raju",
+     "say": "इसका तो प्लग भी नहीं लगा!",
+     "style": "a young Indian college boy, about twenty, in his grandmother's old house at night, speaking softly, pointing at the radio, terrified disbelief, almost crying",
+     "act": {
+      "raju": "point"
+     },
+     "turn": {
+      "raju": 70
+     },
+     "tremble": [
+      "raju"
+     ],
+     "sfx": [
+      {
+       "s": "strings",
+       "at": 0.6,
+       "gain": 0.5
+      }
+     ],
+     "cam": {
+      "zoom": 1.05,
+      "on": [
+       680,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "radio",
+     "say": "गाना वही, जो दादाजी रोज़ सुनते थे।",
+     "style": "an old Indian radio announcer from the 1980s, warm velvety formal announcer voice, slow, but hollow, crackling and far away, like a voice from another time, eerie, softer, nostalgic, a little sad",
+     "act": {
+      "raju": "shock"
+     },
+     "move": {
+      "raju": {
+       "x": 470,
+       "dur": 1.8,
+       "at": 0.4
+      }
+     },
+     "turn": {
+      "raju": 70
+     },
+     "sfx": [
+      {
+       "s": "musicbox",
+       "at": 0.2,
+       "gain": 0.55
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "set": "warden_room",
+   "night": true,
+   "scale": 0.85,
+   "props": [
+    {
+     "kind": "radio",
+     "x": 880,
+     "y": 1390,
+     "scale": 0.8
+    }
+   ],
+   "cast": [
+    {
+     "id": "raju",
+     "x": 520,
+     "pose": "scared",
+     "turn": 70
+    },
+    {
+     "id": "dadaji",
+     "x": 230,
+     "pose": "idle",
+     "ghost": true,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "who": "radio",
+     "say": "और राजू, एक बार, पीछे मुड़कर देखो।",
+     "style": "an old Indian radio announcer from the 1980s, warm velvety formal announcer voice, slow, but hollow, crackling and far away, like a voice from another time, eerie, slow, quiet and personal, as if the announcer can see him",
+     "act": {
+      "raju": "scared"
+     },
+     "tremble": [
+      "raju"
+     ],
+     "turn": {
+      "raju": 70
+     },
+     "move": {
+      "raju": {
+       "x": 600,
+       "dur": 1.6,
+       "at": 0.2,
+       "tiptoe": true
+      }
+     },
+     "hush": true,
+     "sfx": [
+      {
+       "s": "static",
+       "at": 0.0,
+       "gain": 0.5
+      },
+      {
+       "s": "heartbeat",
+       "at": 0.6,
+       "gain": 0.9
+      }
+     ],
+     "cam": {
+      "zoom": 1.05,
+      "on": [
+       560,
+       1000
+      ]
+     }
+    },
+    {
+     "who": "narrator",
+     "say": "राजू ने धीरे से, पीछे मुड़कर देखा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. very slow, almost silent, holding the breath",
+     "act": {
+      "raju": "sneak"
+     },
+     "turn": {
+      "raju": -90
+     },
+     "appear": [
+      "dadaji"
+     ],
+     "fade_at": 1.0,
+     "sfx": [
+      {
+       "s": "riser",
+       "at": 0.4,
+       "gain": 0.55
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     }
+    },
+    {
+     "who": "dadaji",
+     "say": "फ़रमाइश सुनोगे, बेटा?",
+     "style": "a very old Indian man, soft breathy voice, hollow and distant, gentle but chilling, a slow eerie whisper, smiling, too close",
+     "act": {
+      "dadaji": "point",
+      "raju": "scared"
+     },
+     "turn": {
+      "raju": -90
+     },
+     "punch": "dadaji",
+     "punch_at": 0.05,
+     "flash": 0.08,
+     "take": [
+      "raju"
+     ],
+     "take_at": 0.1,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0.0
+      },
+      {
+       "s": "hit",
+       "at": 0.08,
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

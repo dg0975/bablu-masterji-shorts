@@ -21,7 +21,7 @@ to override; `"hook_top"` = its top edge in px, default 300, e.g. 120 to keep a 
 visible below it), while the series badge waits; shot 0 has no `enter` and starts with a spoken line,
 which lands on frame 1. `"series"` = "<SERIES> · PART N" (see SKIT_RUN.md 2c). Skits 20-25 s (since 28 Nov 2026),
 `outro` 0.7, rendered with `--min 18 --max 27`.
-Props: scene `"props":[{"kind":"matka|bottle|glass|chai|spoon|straw|balloon|balloonsmall","x":..,"y":..,"scale":..}]` (world
+Props: scene `"props":[{"kind":"matka|bottle|glass|chai|spoon|straw|balloon|balloonsmall|radio|radio_off","x":..,"y":..,"scale":..}]` (world
 coords; floor is y 1400) and a held `"item"` per cast member or per beat (`"item":{"golu":"glass"}`).
 Joke rules: `SKIT_RUN.md` section 2a (three laughs, punch word last, callback ending,
 character-driven, specific desi detail, reaction after every punch).
@@ -169,6 +169,8 @@ The daily format since 3 Dec 2026 (see the repo's `HORROR_RUN.md`; references
 - Cast `"ghost":true` (pale, glowing, see-through, floating, with a glitch jitter; `"alpha"` sets the
   see-through amount), `"hidden":true` + beat `"appear":["id"]` / `"vanish":["id"]` (fade over 0.6 s
   from `"fade_at"` seconds into the beat).
+- Scene prop `radio` (7 Dec 2026): an old valve radio on a small wooden side table, playing (dial glows,
+  needle drifts, sound rings, tiny shake); `radio_off` = the same radio dead. Floor point x/y, scale about 0.8.
 - Beat `"move":{"id":{"x","y","scale","dur","at","run"}}`: walks there during the beat with a real walk cycle (5 Dec 2026: legs stride and lift, arms swing, the body turns the way it walks, a back view when walking away into the distance; `"at"` = start seconds into the beat, `"run":true` = faster steps). A beat `"turn"` for that id overrides the facing (backing away). `"enter":"left|right"` walks in the same way. Listeners and effects follow the walking position.
 - Cartoon acting (5 Dec 2026, owner: "Tom and Jerry jaisa 2D"): `"tiptoe":true` in a move = sneaking walk (high slow steps, crouched; use pose `sneak`); beat `"take":["id"]` (+`"take_at"` s) = classic fear take: squash down, shoot up stretched, hang, drop, squash on landing (use pose `scared`: hands at the chin, huge eyes, tiny pupils); every step squashes and stretches; the ponytail swings with steps and jumps.
 - Storyboard cast entries may be `"offscreen":true` (narrator, a voice on the phone): they speak

@@ -29,7 +29,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          ART_FREE: "1"   # free image service (no key) when the Google image models have no quota
         run: python3 scripts/art_job.py
       - name: Publish art branch
         run: |

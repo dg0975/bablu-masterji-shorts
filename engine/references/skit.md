@@ -162,7 +162,7 @@ The daily format since 3 Dec 2026 (see the repo's `HORROR_RUN.md`; references
   teaser), `"max_pause":0.3`, `"music_style":"horror"` (original dark drone) and horror sfx
   `sting heartbeat whisper creak knock steps thunder wind drip`.
 - `"endnote"`: big card in the last `endnote_secs` (default 2.4 s), `*word*` red, `\n` new line,
-  e.g. `"PART 2\n*KAL 6:30 PM* 👻"`; give `"outro"` about 2.2.
+  e.g. `"PART 2\n*KAL 4 PM* 👻"`; give `"outro"` about 2.2.
 - Beat `"flash": <s>`: lightning flash that many seconds into the beat (never at 0 on frame 1).
 - Shot `"bgjs"`: JS function body `(t,lt,j,bt)` returning SVG markup for the 1080x1920 set (replaces
   `set`; floor line y 1400); `"fgjs"` the same for a layer in front of the cast (fog, writing).

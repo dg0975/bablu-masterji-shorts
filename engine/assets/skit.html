@@ -1050,10 +1050,43 @@ function renderAt(t){
  $('#ex').innerHTML=EX&&EX.kind?explainSvg(EX,t-exT0,t):'';
  const BI=!D3&&bgKey(s)?BGIMG[bgKey(s)]:null;
  // illustrated stories: shot "image" (a still picture) with a slow camera move "kb":[cx0,cy0,zoom0,cx1,cy1,zoom1] (centre 0-1, zoom >=1)
- if(s._img&&!D3){const K=s.kb||[.5,.5,1.06,.5,.5,1.16], dur=Math.max(.5,T.end-T.start), q=sstep(clamp(lt/dur)), z=lerp(K[2],K[5],q);
+ // and "layers" that bring the picture to life (coordinates in the picture's own pixels, "iw"/"ih", default 768x1376):
+ //  cut (moving cut-out png: breathe, sway, rot, scale, jitter, op), cover (png painted over something: op, glitch),
+ //  glow (pulsing light), flicker (a lamp or screen), wave (curtains moving), scan (CCTV/TV screen), shadowfig (a dark figure), fog
+ if(s._img&&!D3){const K=s.kb||[.5,.5,1.06,.5,.5,1.16], dur=Math.max(.5,T.end-T.start), u=clamp(lt/dur), q=sstep(u), z=lerp(K[2],K[5],q);
    let cx=lerp(K[0],K[3],q)*1080, cy=lerp(K[1],K[4],q)*1920; const hx=540/z, hy=960/z; cx=Math.max(hx,Math.min(1080-hx,cx)); cy=Math.max(hy,Math.min(1920-hy,cy));
    cx+=Math.sin(t*.7)*3/z; cy+=Math.cos(t*.55)*3/z;
-   s.bgjs=null; s._kbSvg=`<g transform="translate(540 960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})"><image href="${s._img}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/></g>`}
+   const IW=s.iw||768, IH=s.ih||1376, sc=1080/IW, oy=(1920-IH*sc)/2, F=v=>(+v).toFixed(2);
+   const kf=(a,d)=>{if(!a)return d;if(typeof a==='number')return a;let v=a[0][1];for(let k=0;k<a.length;k++){if(u>=a[k][0])v=a[k][1];if(k+1<a.length&&u>=a[k][0]&&u<a[k+1][0]){const w=(u-a[k][0])/(a[k+1][0]-a[k][0]);v=lerp(a[k][1],a[k+1][1],sstep(w))}}return v};
+   const pts=P=>P.map(p=>p.join(',')).join(' ');
+   let L='', D='';
+   (s.layers||[]).forEach((ly,i)=>{const id='ly'+si+'_'+i; let op=kf(ly.op,1);
+     if(ly.glitch){const g=rnd1(Math.floor(t*14)+i*31); op*=g>.55?1:g>.35?.4:0}
+     if(op<=.001) return;
+     if(ly.type==='cut'||ly.type==='cover'){let tr='';
+       if(ly.breathe){const B=ly.breathe,p=B.p,k=1+(B.a||.015)*Math.sin(2*Math.PI*(B.f||.3)*t);tr+=`translate(${p[0]} ${p[1]}) scale(1 ${F(k)}) translate(${-p[0]} ${-p[1]}) `}
+       if(ly.rot){const R=ly.rot,w=sstep(clamp((u-R.u[0])/(R.u[1]-R.u[0])));tr+=`rotate(${F(lerp(R.from||0,R.to,w))} ${R.p[0]} ${R.p[1]}) `}
+       if(ly.sway){const W=ly.sway;tr+=`rotate(${F(W.deg*Math.sin(2*Math.PI*(W.f||.2)*t))} ${W.p[0]} ${W.p[1]}) `}
+       if(ly.scale){const Z=ly.scale,w=sstep(clamp((u-Z.u[0])/(Z.u[1]-Z.u[0]))),k=lerp(1,Z.to,w);tr+=`translate(${Z.p[0]} ${Z.p[1]}) scale(${F(k)}) translate(${-Z.p[0]} ${-Z.p[1]}) `}
+       if(ly.jitter){const j=ly.jitter;tr+=`translate(${F(Math.sin(t*61+i)*j)} ${F(Math.cos(t*53+i)*j*.6)}) `}
+       L+=`<g opacity="${F(op)}" transform="${tr}"><image href="${ly._src}" x="0" y="0" width="${IW}" height="${IH}"/></g>`}
+     else if(ly.type==='glow'){const fl=ly.flick?(rnd1(Math.floor(t*16)+i)>.85?.35:1):1, pu=1+(ly.pulse||.25)*Math.sin(t*(ly.f||3)+i);
+       D+=`<radialGradient id="${id}"><stop offset="0" stop-color="${ly.c||'#cfe6ff'}" stop-opacity="1"/><stop offset="1" stop-color="${ly.c||'#cfe6ff'}" stop-opacity="0"/></radialGradient>`;
+       L+=`<circle cx="${ly.x}" cy="${ly.y}" r="${F(ly.r*pu)}" fill="url(#${id})" opacity="${F(op*(ly.a||.5)*fl)}" style="mix-blend-mode:screen"/>`}
+     else if(ly.type==='flicker'){const r=rnd1(Math.floor(t*18)+i*7), v=r>.9?.05:r>.8?.6:1;
+       L+=`<polygon points="${pts(ly.poly)}" fill="${ly.c||'#ffffff'}" opacity="${F(op*(ly.a||.25)*v)}" style="mix-blend-mode:screen"/>`+(r>.9?`<polygon points="${pts(ly.poly)}" fill="#000" opacity="${F(op*.35)}"/>`:'')}
+     else if(ly.type==='wave'){const amp=ly.amp||6, sp=ly.speed||25;
+       D+=`<clipPath id="${id}c"><polygon points="${pts(ly.poly)}"/></clipPath><filter id="${id}f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${ly.fx||.018} ${ly.fy||.004}" numOctaves="2" seed="${i+3}"/><feOffset dx="${F(t*sp%400-200)}" dy="${F(Math.sin(t*.7)*20)}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${F(amp*2*(.7+.3*Math.sin(t*1.3+i)))}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+       L+=`<g clip-path="url(#${id}c)" opacity="${F(op)}"><g filter="url(#${id}f)"><image href="${s._img}" x="0" y="0" width="${IW}" height="${IH}"/></g></g>`}
+     else if(ly.type==='scan'){const roll=((t*(ly.roll||90))%(IH*.5)), r=rnd1(Math.floor(t*20)+i);
+       D+=`<clipPath id="${id}c"><polygon points="${pts(ly.poly)}"/></clipPath><pattern id="${id}p" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="2" fill="#000" opacity=".35"/></pattern><filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".9" seed="${Math.floor(t*24)%97}"/><feColorMatrix type="matrix" values="0 0 0 0 .8 0 0 0 0 .85 0 0 0 0 .8 0 0 0 .6 0"/></filter>`;
+       const ys=ly.poly.map(p=>p[1]), y0=Math.min(...ys), y1=Math.max(...ys);
+       L+=`<g clip-path="url(#${id}c)" opacity="${F(op)}"><rect x="0" y="0" width="${IW}" height="${IH}" fill="url(#${id}p)"/><rect x="0" y="0" width="${IW}" height="${IH}" filter="url(#${id}n)" opacity=".22" style="mix-blend-mode:screen"/><rect x="0" y="${F(y0+roll%(y1-y0+60)-60)}" width="${IW}" height="60" fill="#dfe8e0" opacity=".12"/>${r>.92?`<rect x="0" y="0" width="${IW}" height="${IH}" fill="#fff" opacity=".18"/>`:''}</g>`}
+     else if(ly.type==='shadowfig'){const h=ly.h||80, x=ly.x, y=ly.y;
+       L+=`<g opacity="${F(op)}" filter="url(#lkBlur1)"><ellipse cx="${x}" cy="${F(y-h*.88)}" rx="${F(h*.08)}" ry="${F(h*.1)}" fill="#050505"/><circle cx="${x}" cy="${F(y-h*1.0)}" r="${F(h*.05)}" fill="#050505"/><path d="M${F(x-h*.12)} ${y} L${F(x-h*.09)} ${F(y-h*.72)} Q${x} ${F(y-h*.84)} ${F(x+h*.09)} ${F(y-h*.72)} L${F(x+h*.13)} ${y} Z" fill="#050505"/></g>`}
+     else if(ly.type==='fog'){for(let k=0;k<3;k++){const x=((k*300+t*(ly.speed||14))%(IW+600))-300;L+=`<ellipse cx="${F(x)}" cy="${(ly.y||1200)+k*30}" rx="${IW*.45}" ry="40" fill="#cfd6e6" opacity="${F(op*(ly.a||.1))}"/>`}}
+   });
+   s.bgjs=null; s._kbSvg=`<defs><filter id="lkBlur1"><feGaussianBlur stdDeviation="1.2"/></filter>${D}</defs><g transform="translate(540 960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})"><g transform="translate(0 ${F(oy)}) scale(${F(sc)})"><image href="${s._img}" x="0" y="0" width="${IW}" height="${IH}"/>${L}</g></g>`}
  const CBG=s._img&&!D3?s._kbSvg:s.bgjs?(s._bg||(s._bg=new Function('t','lt','j','bt',s.bgjs)))(t,lt,j,bt):null;
  const set=D3?'':CBG!==null?CBG:BI?bgImageSvg(BI):(SETS[s.set]||SETS.classroom)(t,s);
  let chars='', defs=GDEFS, fxs0='', STK=[];

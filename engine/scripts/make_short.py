@@ -845,6 +845,11 @@ def write_page(sb, tl, out):
             ip = Path(sc["image"]);  ip = ip if ip.is_absolute() else (HERE.parent.parent / ip)
             if not ip.exists(): sys.exit(f"ERROR: image not found: {sc['image']}")
             sc["_img"] = f"file://{ip.resolve()}"
+            for L in sc.get("layers", []):         # animation layers over the picture (cut-outs, covers)
+                if L.get("src"):
+                    lp = Path(L["src"]); lp = lp if lp.is_absolute() else (HERE.parent.parent / lp)
+                    if not lp.exists(): sys.exit(f"ERROR: layer not found: {L['src']}")
+                    L["_src"] = f"file://{lp.resolve()}"
     data = "const SB=" + json.dumps(sb, ensure_ascii=False).replace("</", "<\\/") + ";\nconst TL=" + json.dumps(tl) + ";"
     if sb.get("kind") == "skit":                  # image puppets (Firefly-designed cast), when the storyboard opts in
         pup = {}

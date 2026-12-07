@@ -38,7 +38,7 @@ SKIT_ICONS = set(__import__("re").findall(r"^ (\w+):`", (Path(__file__).resolve(
 SKIT_PROPS = {"matka", "bottle", "glass", "chai", "straw", "spoon", "woodspoon", "balloon", "balloonsmall", "report", "radio", "radio_off"}
 SFX_NAMES = {"boing", "ding", "whoosh", "drum", "pop", "crash", "bell", "slide", "scratch", "boom", "thud",
              "heartbeat", "knock", "creak", "sting", "whisper", "thunder", "wind", "steps", "drip",
-             "musicbox", "riser", "hit", "strings", "ticktock", "phonering", "buzz", "static", "breath", "choir", "chime"}
+             "doorbell", "musicbox", "riser", "hit", "strings", "ticktock", "phonering", "buzz", "static", "breath", "choir", "chime"}
 
 
 def validate_skit(sb):
@@ -648,6 +648,11 @@ def sfx(name):
     def put(out, sig, at, g=1.0):
         a = int(at * SR); e = min(len(out), a + len(sig))
         if a < len(out): out[a:e] += sig[:e - a] * g
+    if name == "doorbell":                  # ding-dong
+        out = np.zeros(int(2.2 * SR))
+        for at, f0 in ((0, 660), (.5, 523)):
+            x = t(1.5); put(out, (np.sin(2 * np.pi * f0 * x) + .4 * np.sin(2 * np.pi * f0 * 2 * x) + .2 * np.sin(2 * np.pi * f0 * 3.01 * x)) * np.exp(-x * 2.6) * np.minimum(x / .005, 1), at, .5)
+        return out
     if name == "musicbox":                  # an out-of-tune music box playing a sad little tune that slows down
         notes = [659.3, 587.3, 523.3, 493.9, 523.3, 440.0, 415.3, 440.0, 329.6]
         out = np.zeros(int(5.2 * SR)); at = 0.0
@@ -835,6 +840,11 @@ def write_page(sb, tl, out):
         for wgt, name in ((400, "Regular"), (500, "Medium"), (700, "Bold")) if (fdir / f"Poppins-{name}.ttf").exists())
     if (fdir / "Kalam-Bold.ttf").exists():
         faces += f"@font-face{{font-family:'Kalam';font-weight:700;src:url('file://{fdir}/Kalam-Bold.ttf')}}\n"
+    for sc in sb.get("scenes", []):            # illustrated stories: "image" = a still picture for the shot (path from the repo root or absolute)
+        if sc.get("image"):
+            ip = Path(sc["image"]);  ip = ip if ip.is_absolute() else (HERE.parent.parent / ip)
+            if not ip.exists(): sys.exit(f"ERROR: image not found: {sc['image']}")
+            sc["_img"] = f"file://{ip.resolve()}"
     data = "const SB=" + json.dumps(sb, ensure_ascii=False).replace("</", "<\\/") + ";\nconst TL=" + json.dumps(tl) + ";"
     if sb.get("kind") == "skit":                  # image puppets (Firefly-designed cast), when the storyboard opts in
         pup = {}

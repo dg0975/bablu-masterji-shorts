@@ -15,6 +15,8 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;fo
 #sub{position:absolute;left:60px;right:60px;top:1452px;min-height:150px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px}
 #sub .who{font-weight:700;font-size:32px;padding:4px 20px;border-radius:24px;border:3px solid #1e1620;color:#1e1620}
 /* looks (7 Dec 2026): "look": "silhouette" | "comic" | "papercut" */
+.look-illustrated #htint{opacity:.06}
+.look-illustrated #hvig{background:radial-gradient(ellipse 80% 65% at 50% 48%,rgba(0,0,0,0) 52%,rgba(0,0,0,.7) 100%)}
 .look-silhouette #htint{opacity:.28}
 .look-silhouette #hvig{background:radial-gradient(ellipse 80% 62% at 50% 46%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%)}
 .look-comic #htint{opacity:.3}
@@ -1047,7 +1049,12 @@ function renderAt(t){
    $('#title').style.opacity=(SB.hook&&t<hu)||EX?0:1; }
  $('#ex').innerHTML=EX&&EX.kind?explainSvg(EX,t-exT0,t):'';
  const BI=!D3&&bgKey(s)?BGIMG[bgKey(s)]:null;
- const CBG=s.bgjs?(s._bg||(s._bg=new Function('t','lt','j','bt',s.bgjs)))(t,lt,j,bt):null;
+ // illustrated stories: shot "image" (a still picture) with a slow camera move "kb":[cx0,cy0,zoom0,cx1,cy1,zoom1] (centre 0-1, zoom >=1)
+ if(s._img&&!D3){const K=s.kb||[.5,.5,1.06,.5,.5,1.16], dur=Math.max(.5,T.end-T.start), q=sstep(clamp(lt/dur)), z=lerp(K[2],K[5],q);
+   let cx=lerp(K[0],K[3],q)*1080, cy=lerp(K[1],K[4],q)*1920; const hx=540/z, hy=960/z; cx=Math.max(hx,Math.min(1080-hx,cx)); cy=Math.max(hy,Math.min(1920-hy,cy));
+   cx+=Math.sin(t*.7)*3/z; cy+=Math.cos(t*.55)*3/z;
+   s.bgjs=null; s._kbSvg=`<g transform="translate(540 960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})"><image href="${s._img}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/></g>`}
+ const CBG=s._img&&!D3?s._kbSvg:s.bgjs?(s._bg||(s._bg=new Function('t','lt','j','bt',s.bgjs)))(t,lt,j,bt):null;
  const set=D3?'':CBG!==null?CBG:BI?bgImageSvg(BI):(SETS[s.set]||SETS.classroom)(t,s);
  let chars='', defs=GDEFS, fxs0='', STK=[];
  const spk=B.who&&t<TB.audioEnd?B.who:null, spkX=spk?charPos(s,spk)[0]:null;

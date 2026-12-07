@@ -1,0 +1,393 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "illustrated",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.15,
+ "gap": 0.12,
+ "outro": 1.4,
+ "max_pause": 0.3,
+ "autocam": false,
+ "parallax": false,
+ "hook_top": 190,
+ "hook_until": 2.6,
+ "title": "Raat 3 baje ki ghanti",
+ "hook": "Raat 3 baje *ghanti*?!",
+ "series": "RAAT KI KAHANI · TRIAL",
+ "post_title": "Raat 3 baje ki ghanti 😱 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "watchman": {
+   "name": "Chaukidaar",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "offscreen": true,
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "image": "art/stories/raat-3-baje/06_bed.jpg",
+   "kb": [
+    0.72,
+    0.3,
+    1.7,
+    0.72,
+    0.29,
+    2.0
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "hold": 1.3,
+     "flash": 0.35,
+     "sfx": [
+      {
+       "s": "sting",
+       "at": 0
+      },
+      {
+       "s": "choir",
+       "at": 0.05,
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/01_sofa.jpg",
+   "kb": [
+    0.5,
+    0.5,
+    1.04,
+    0.52,
+    0.47,
+    1.14
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात के ठीक तीन बजे, रोहन के फ़्लैट की घंटी बजी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, a chill on ghanti baji",
+     "sfx": [
+      {
+       "s": "doorbell",
+       "at": 2.2,
+       "gain": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/01_sofa.jpg",
+   "kb": [
+    0.3,
+    0.2,
+    1.9,
+    0.6,
+    0.47,
+    2.0
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "वो अकेला रहता था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. low, uneasy, a question hanging in the dark",
+     "sfx": [
+      {
+       "s": "ticktock",
+       "at": 0,
+       "gain": 0.7
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/02_peephole.jpg",
+   "kb": [
+    0.5,
+    0.5,
+    1.0,
+    0.5,
+    0.47,
+    1.12
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "बाहर, कोई नहीं था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispered, slow, tense",
+     "sfx": [
+      {
+       "s": "creak",
+       "at": 0.2,
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/02_peephole.jpg",
+   "kb": [
+    0.5,
+    0.45,
+    1.25,
+    0.5,
+    0.42,
+    1.9
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "तभी घंटी, फिर से बजी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. sudden sharp tension",
+     "sfx": [
+      {
+       "s": "doorbell",
+       "at": 0.9
+      },
+      {
+       "s": "heartbeat",
+       "at": 1.6,
+       "gain": 0.8
+      }
+     ],
+     "shake": true
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/03_phone.jpg",
+   "kb": [
+    0.4,
+    0.56,
+    1.2,
+    0.42,
+    0.52,
+    1.32
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "उसने डोरबेल का कैमरा खोला।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, confused, holding breath",
+     "sfx": [
+      {
+       "s": "buzz",
+       "at": 0.2,
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/03_phone.jpg",
+   "kb": [
+    0.42,
+    0.5,
+    1.45,
+    0.6,
+    0.3,
+    1.95
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "पर फ़ोन के काँच में, उसके ठीक पीछे, कोई खड़ा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow dread building to a terrible reveal on koi khada tha",
+     "sfx": [
+      {
+       "s": "riser",
+       "at": 0.6,
+       "gain": 0.6
+      },
+      {
+       "s": "hit",
+       "at": 3.2,
+       "gain": 0.8
+      }
+     ],
+     "flash": 3.2
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/04_turn.jpg",
+   "kb": [
+    0.45,
+    0.45,
+    1.08,
+    0.5,
+    0.4,
+    1.22
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "वो पलटा। कमरा ख़ाली था। बस पर्दा हिल रहा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. breathless, fast then slowing down",
+     "sfx": [
+      {
+       "s": "wind",
+       "at": 0.4,
+       "gain": 0.7
+      },
+      {
+       "s": "breath",
+       "at": 2.0,
+       "gain": 0.5
+      }
+     ],
+     "shake": true
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/05_cctv.jpg",
+   "kb": [
+    0.5,
+    0.45,
+    1.04,
+    0.46,
+    0.38,
+    1.3
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "सुबह, चौकीदार ने रिकॉर्डिंग दिखाई।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. calmer morning, but uneasy",
+     "sfx": [
+      {
+       "s": "static",
+       "at": 0.3,
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/05_cctv.jpg",
+   "kb": [
+    0.45,
+    0.35,
+    1.6,
+    0.56,
+    0.3,
+    2.1
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "watchman",
+     "say": "साहब, कल रात आप अकेले नहीं आए थे।",
+     "style": "an old Indian building watchman, low, scared, almost whispering, very serious",
+     "sfx": [
+      {
+       "s": "strings",
+       "at": 1.8,
+       "gain": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/06_bed.jpg",
+   "kb": [
+    0.5,
+    0.5,
+    1.04,
+    0.46,
+    0.52,
+    1.14
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "उस रात, रोहन सो गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. deceptively calm, soft",
+     "sfx": [
+      {
+       "s": "musicbox",
+       "at": 0,
+       "gain": 0.5
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/06_bed.jpg",
+   "kb": [
+    0.6,
+    0.45,
+    1.3,
+    0.72,
+    0.3,
+    1.9
+   ],
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "क्योंकि जिसे आना था, वो पहले से अंदर थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. final chilling line, slow, almost silent",
+     "sfx": [
+      {
+       "s": "riser",
+       "at": 0.5,
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "hold": 1.2,
+     "flash": 0.05,
+     "sfx": [
+      {
+       "s": "hit",
+       "at": 0,
+       "gain": 0.9
+      },
+      {
+       "s": "strings",
+       "at": 0.05,
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

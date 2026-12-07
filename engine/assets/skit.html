@@ -449,6 +449,26 @@ function danceRig(t,seed){
  const A=danceMove((mv+3)%4,beat), B=danceMove(mv,beat), w=sstep(clamp(fb/.45));
  const mix=(x,y)=>Array.isArray(x)?x.map((v,i)=>mix(v,y[i])):lerp(x,y,w);
  const O={};for(const k in B)O[k]=mix(A[k],B[k]);return O}
+
+/* ===== full-body acting for every pose (7 Dec 2026, owner: "is tarah ka animation horror mein bhi") =====
+   Hips, knees and feet act with the pose instead of staying planted: scared = knees knock and the
+   body crouches and shivers, sneak = deep crouch, shock = feet jump apart, angry = wide stance,
+   think = weight on one leg, laugh = knees bounce, sad = knees give a little, idle/talk = slow
+   weight shift with the free knee relaxing. Faded out while walking or dancing. */
+function poseRig(pose,t,seed){
+ const O={hx:0,hy:0,lean:0,lk:[0,0],lf:[0,0],rk:[0,0],rf:[0,0]}, w=Math.sin(t*.9+seed);
+ if(pose==='scared'){const k=Math.sin(t*21+seed);O.hy=16;O.lk=[16+11*k,10];O.rk=[-16-11*k,10];O.lf=[-12,0];O.rf=[12,0];O.hx=2.4*Math.sin(t*29+seed);O.lean=1.6*Math.sin(t*25)}
+ else if(pose==='sneak'){O.hy=20;O.lk=[-18,14];O.rk=[18,14];O.lf=[-8,0];O.rf=[8,0];O.lean=3}
+ else if(pose==='shock'){O.hy=5;O.lk=[-10,4];O.rk=[10,4];O.lf=[-16,0];O.rf=[16,0]}
+ else if(pose==='angry'){O.hy=4;O.lk=[-14,4];O.rk=[14,4];O.lf=[-18,0];O.rf=[18,0]}
+ else if(pose==='sad'){O.hy=7;O.lk=[6,6];O.rk=[-6,6];O.lean=1}
+ else if(pose==='think'){O.hx=9;O.rk=[-12,10];O.rf=[-4,0];O.lk=[4,0]}
+ else if(pose==='laugh'){const b=Math.abs(Math.sin(t*11));O.hy=7*b;O.lk=[-9*b,7*b];O.rk=[9*b,7*b]}
+ else if(pose==='dance'){}
+ else {const a=Math.max(0,w),b=Math.max(0,-w);O.hx=7*w;O.hy=2*Math.abs(w);O.lk=[7*b,9*b];O.rk=[-7*a,9*a]}
+ return O}
+function bodyRig(Pa,Pb,pe,t,seed){const A=poseRig(Pa,t,seed),B=poseRig(Pb,t,seed);
+ const mix=(x,y)=>Array.isArray(x)?x.map((v,i)=>mix(v,y[i])):lerp(x,y,pe);const O={};for(const k in B)O[k]=mix(A[k],B[k]);return O}
 function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  const S=SPEC[id], A=POSES[Pa]||POSES.idle, B=POSES[Pb]||POSES.idle, pr=p, pe=sstep(p); p=pe; const P=pe>.5?B:A, sk=`url(#sk_${id})`, skD=shade(S.skin,-.3), skL=shade(S.skin,-.48);
  const L=armBlend(A.l,B.l,pr,-1), R=armBlend(A.r,B.r,pr,1);
@@ -473,7 +493,10 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  const tipK=WK&&WK.tip?2.3:1, strK=WK&&WK.tip?.7:1;
  let fxL=wS*27*wA*strK, fyL=Math.max(0,wS)*20*wA*tipK, fxR=-wS*27*wA*strK, fyR=Math.max(0,-wS)*20*wA*tipK;
  let kneeL=fxL*.55+fyL*.7, kneeR=fxR*.55+fyR*.7, kyL=fyL*.45, kyR=fyR*.45;
- const hx=D?D.hx*dw:0, hy=D?D.hy*dw:0;
+ const RG=bodyRig(Pa,Pb,pe,t,id.length*.61), rw=(1-Math.min(1,wA))*(1-dw)*(S.ghost||act.ghost?0:1);
+ const hx=(D?D.hx*dw:0)+RG.hx*rw, hy=(D?D.hy*dw:0)+RG.hy*rw, rhy=RG.hy*rw;
+ fxL+=RG.lf[0]*rw;fyL+=RG.lf[1]*rw;fxR+=RG.rf[0]*rw;fyR+=RG.rf[1]*rw;
+ kneeL+=(RG.lk[0]+RG.hx*.5)*rw;kyL+=(RG.lk[1]-RG.hy*.4)*rw;kneeR+=(RG.rk[0]+RG.hx*.5)*rw;kyR+=(RG.rk[1]-RG.hy*.4)*rw;
  if(D){fxL=lerp(fxL,D.lf[0],dw);fyL=lerp(fyL,D.lf[1],dw);fxR=lerp(fxR,D.rf[0],dw);fyR=lerp(fyR,D.rf[1],dw);
    kneeL=lerp(kneeL,D.lk[0]+hx*.5,dw);kyL=lerp(kyL,D.lk[1]-hy*.4,dw);kneeR=lerp(kneeR,D.rk[0]+hx*.5,dw);kyR=lerp(kyR,D.rk[1]-hy*.4,dw)}
  if(S.saree){b+=`<path d="M100 330 Q96 400 84 422 L236 422 Q224 400 220 330 Z" fill="url(#sa_${id})" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M130 340 Q126 390 120 418 M176 340 Q182 392 190 418" stroke="${shade(S.saree,-.25)}" stroke-width="3" fill="none" opacity=".7"/><path d="M84 412 L236 412" stroke="${S.border}" stroke-width="12"/>
@@ -604,8 +627,8 @@ function drawPerson(id,Pa,Pb,p,t,talk,lv,act){
  const bA0=BODYP[Pa]||[0,0,0], bB0=BODYP[Pb]||[0,0,0], hq=sstep((pr-.08)/.92), bodyY=lerp(bA0[0],bB0[0],pe), bodyLean=lerp(bA0[1],bB0[1],pe), headTilt=lerp(bA0[2],bB0[2],hq);
  const dip=Pa!==Pb?Math.sin(clamp(pr)*Math.PI)*4:0, sway=Math.sin(t*.85+id.length*1.3);
  const br=Math.sin(t*2.2+id.length), nod=talk?(lvs-.3)*6+Math.sin(t*3.6)*1.4*lvs:0;
- const bob=lerp(br*2.4+bodyY+dip+(Pb==='laugh'&&p>.3?Math.abs(Math.sin(t*11))*-3:0),D?D.bob+hy:0,dw), tilt=lerp((talk?Math.sin(t*2.3)*2.4:Math.sin(t*1.1)*1.3)+headTilt+(gx*.35),D?D.tilt:0,dw);
- const lean=lerp((talk?Math.sin(t*1.3)*1.1:0)+bodyLean+sway*.9,D?D.lean:0,dw), hop=act&&act.hop?act.hop:0;
+ const bob=lerp(rhy+br*2.4+bodyY+dip+(Pb==='laugh'&&p>.3?Math.abs(Math.sin(t*11))*-3:0),D?D.bob+hy:0,dw), tilt=lerp((talk?Math.sin(t*2.3)*2.4:Math.sin(t*1.1)*1.3)+headTilt+(gx*.35),D?D.tilt:0,dw);
+ const lean=lerp((talk?Math.sin(t*1.3)*1.1:0)+bodyLean+sway*.9+RG.lean*rw,D?D.lean:0,dw), hop=act&&act.hop?act.hop:0;
  return `<ellipse cx="${(160+hx*.5).toFixed(1)}" cy="430" rx="${(110-hop*30).toFixed(1)}" ry="20" fill="url(#floorSh)"/><g transform="translate(0 ${(-hop*60).toFixed(1)})"><g transform="translate(160 0) scale(${fr(.62+.38*Math.abs(cT))} 1) translate(-160 0)">${legsSvg}</g><g transform="translate(${hx.toFixed(2)} ${bob.toFixed(2)}) rotate(${lean.toFixed(2)} 160 336)">${farArm}<g transform="translate(160 0) scale(${fr(.62+.38*Math.abs(cT))} 1) translate(-160 0)">${b}${backCover}</g>${props}<g transform="translate(160 330) scale(${(1+br*.008).toFixed(4)} ${(1+br*.014).toFixed(4)}) translate(-160 -330)">${armsSvg}${bangles}</g><g transform="translate(0 ${nod.toFixed(2)}) rotate(${tilt.toFixed(2)} 160 205)">${h}</g></g></g>`;
 }
 

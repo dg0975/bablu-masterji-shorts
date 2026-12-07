@@ -77,6 +77,10 @@ channel voice). A beat may override with `"voice"`. Render with
   arms swing, body bounces and leans. A silent dance beat may hold up to 4 s (`"hold": 2.5`, with
   `"act":{"golu":"dance"}`); other silent holds are still capped at 0.75 s. Give the dancer a
   close-up (`"cam":{"zoom":1.35,"on":"golu"}`) so the moves read.
+- Full-body acting for every pose (7 Dec 2026): hips, knees and feet move with the pose (scared =
+  knees knock + crouch + shiver, sneak = deep crouch, shock = feet jump apart, angry = wide stance,
+  think = weight on one leg, laugh = knees bounce, sad = knees give, idle/talk = weight shift).
+  Automatic (`poseRig` in assets/skit.html); fades out while walking or dancing.
 - Poses: idle, talk, shock, happy, laugh, angry (Mummy's belan), sad, point, think, sly, dance,
   hand (raise hand), facepalm, hold (Papa's newspaper), wave. Masterji also uses his own poses.
 - `explain`: animated science board at the top of the screen, `{"kind":"evaporation","title":"Matka thanda kyun?","labels":["..."]}`.

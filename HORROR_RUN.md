@@ -163,6 +163,16 @@ banao"): every horror video now looks like the comedy skits.** Reference:
   voice through a door / phone); the narrator only for the recap, time jumps and the final line.
   Two or three people in most shots.
 - **Cartoon acting like classic 2D cartoons** (owner: "Tom and Jerry jaisa"): at least one `"take"` (fear jump, pose `scared`) on the biggest scare of the shot, `"tiptoe":true` + pose `sneak` when someone creeps toward a door or a sound, backing away with a beat `"turn"`. See engine/references/skit.md.
+- **Full-body animation** (owner 7 Dec 2026, after the Golu dance test: "is tarah ke animation
+  horror mein bhi hone chahiye"). Nobody stands stiff with only the arms moving. The engine moves
+  hips, knees and feet with every pose (`scared`: knees knock, body crouches and shivers; `sneak`:
+  deep crouch; `shock`: feet jump apart; `angry`: wide stance; `think`: weight on one leg; `laugh`:
+  knees bounce; `sad`: knees give; idle/talk: slow weight shift; `dance`: full choreography). Use it:
+  in every shot each on-screen character changes between at least 2-3 different full-body poses
+  over the beats, at least one walk / run / tiptoe, and a `take` or `tremble` on the scare. Keep the
+  whole body in frame for these moments (zoom 1.0-1.25, `cam.on` around y 1000, not a face close-up),
+  and check on the frames that legs and knees visibly move. A ghost or possessed character may use
+  `dance` for a creepy moment.
 - **Short horror music cues** (owner 6 Dec: "zyada horror ke liye chhote background tune"), all made
   in code, as beat `sfx` (`{"s":name,"at":s,"gain":g}`): `hit` (big scare hit, with every `take`),
   `riser` (2.4 s tension rising, place it so it ends on the scare: at = beat length - 2.4),

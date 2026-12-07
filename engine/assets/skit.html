@@ -14,6 +14,20 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;fo
 #title .ep{color:#fff;font-weight:700;font-size:40px;text-shadow:0 4px 0 #1e1620,0 0 14px rgba(0,0,0,.6);max-width:1000px}
 #sub{position:absolute;left:60px;right:60px;top:1452px;min-height:150px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px}
 #sub .who{font-weight:700;font-size:32px;padding:4px 20px;border-radius:24px;border:3px solid #1e1620;color:#1e1620}
+/* looks (7 Dec 2026): "look": "silhouette" | "comic" | "papercut" */
+.look-silhouette #htint{opacity:.28}
+.look-silhouette #hvig{background:radial-gradient(ellipse 80% 62% at 50% 46%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%)}
+.look-comic #htint{opacity:.3}
+.look-comic #hvig{opacity:.55}
+.look-comic #sub .who{display:none}
+.look-comic #sub .line{font-family:Kalam,Poppins;font-weight:700;font-size:50px;color:#141018!important;background:#fffdf4;border:6px solid #141018;border-radius:46px;box-shadow:8px 9px 0 #141018;padding:16px 34px}
+.look-comic #sub.cap .line{background:#ffe14d;border-radius:4px;transform:rotate(-1.2deg)}
+.look-comic #sub .line span,.look-comic #sub .line span.on{color:#141018!important}
+.look-comic #sub .line span.cur{color:#d8141a!important}
+.look-papercut #htint{opacity:.38}
+.look-papercut #sub .line{background:#f4ead2;color:#2a2016!important;border-radius:6px;box-shadow:6px 8px 0 rgba(0,0,0,.45);font-family:Kalam,Poppins;font-weight:700}
+.look-papercut #sub .line span,.look-papercut #sub .line span.on{color:#2a2016!important}
+.look-papercut #sub .line span.cur{color:#b3261e!important}
 #sub .line{background:rgba(14,14,22,.86);color:#fff;font-weight:600;font-size:46px;line-height:1.35;text-align:center;padding:14px 30px;border-radius:26px;max-width:960px}
 #card{position:absolute;left:70px;right:70px;top:430px;z-index:7;background:#fffaf0;border:6px solid #1e1620;border-radius:40px;padding:44px 50px;box-shadow:0 18px 0 #1e1620;opacity:0;text-align:center}
 #card .k{display:inline-block;background:#2bd67b;color:#0b2416;font-weight:700;font-size:34px;padding:6px 24px;border-radius:26px;margin-bottom:22px}
@@ -994,7 +1008,34 @@ const eBounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*
 function dust(x,y,q){let o='';for(let k=0;k<7;k++){const a=k/6*Math.PI, r=30+q*120;o+=`<circle cx="${(x+Math.cos(a)*r*1.6).toFixed(1)}" cy="${(y-14-Math.sin(a)*r*.5).toFixed(1)}" r="${(22+q*34).toFixed(1)}" fill="#e9dfcf" stroke="#b9a98f" stroke-width="3" opacity="${(.9*(1-q)).toFixed(2)}"/>`}return o}
 const D3ON=()=>SB.look==='3d'&&!!window.S3D;
 function rnd1(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const LOOKDEFS=`<filter id="lkSil" x="-15%" y="-10%" width="130%" height="120%" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0" result="L"/>
+ <feComponentTransfer in="L" result="T"><feFuncR type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1"/><feFuncG type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1"/><feFuncB type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
+ <feColorMatrix in="T" type="matrix" values=".02 0 0 0 .01 0 .02 0 0 .01 0 0 .03 0 .02 0 0 0 1 0" result="BLK"/>
+ <feColorMatrix in="T" type="luminanceToAlpha" result="EA"/><feFlood flood-color="#f4f7ff"/><feComposite in2="EA" operator="in" result="EYE"/>
+ <feGaussianBlur in="EYE" stdDeviation="7" result="EG"/>
+ <feOffset in="SourceAlpha" dx="-5" dy="-2" result="SH"/><feComposite in="SourceAlpha" in2="SH" operator="out" result="RIM0"/><feFlood flood-color="#9db4ff"/><feComposite in2="RIM0" operator="in" result="RIM"/>
+ <feMerge><feMergeNode in="BLK"/><feMergeNode in="RIM"/><feMergeNode in="EG"/><feMergeNode in="EG"/><feMergeNode in="EYE"/></feMerge></filter>
+<filter id="lkSilBg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".25 .45 .1 0 .02 .3 .55 .15 0 .05 .4 .7 .3 0 .12 0 0 0 1 0"/></filter>
+<radialGradient id="lkBack" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".85"/><stop offset=".45" stop-color="#7f9be0" stop-opacity=".35"/><stop offset="1" stop-color="#0a1030" stop-opacity="0"/></radialGradient>
+<filter id="lkComic" x="-10%" y="-8%" width="120%" height="116%" color-interpolation-filters="sRGB">
+ <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="D"/><feFlood flood-color="#120c10"/><feComposite in2="D" operator="in" result="OUT"/>
+ <feOffset in="OUT" dx="9" dy="9" result="OS"/><feColorMatrix in="SourceGraphic" type="saturate" values="1.35" result="SAT"/>
+ <feComponentTransfer in="SAT" result="CON"><feFuncR type="linear" slope="1.15" intercept="-.04"/><feFuncG type="linear" slope="1.15" intercept="-.04"/><feFuncB type="linear" slope="1.15" intercept="-.04"/></feComponentTransfer>
+ <feMerge><feMergeNode in="OS"/><feMergeNode in="OUT"/><feMergeNode in="CON"/></feMerge></filter>
+<filter id="lkComicBg" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3" result="S"/><feComponentTransfer in="S"><feFuncR type="linear" slope="1.2" intercept="-.06"/><feFuncG type="linear" slope="1.2" intercept="-.06"/><feFuncB type="linear" slope="1.2" intercept="-.06"/></feComponentTransfer></filter>
+<pattern id="lkDots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="6" cy="6" r="2.6" fill="#1a1020"/></pattern>
+<filter id="lkPaperC" x="-15%" y="-10%" width="135%" height="125%" color-interpolation-filters="sRGB">
+ <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="D"/><feFlood flood-color="#fbf6ea"/><feComposite in2="D" operator="in" result="BORDER"/>
+ <feGaussianBlur in="D" stdDeviation="5" result="DB"/><feOffset in="DB" dx="12" dy="14" result="DS"/><feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="DS" operator="in" result="SHAD"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="N"/><feColorMatrix in="N" type="matrix" values="0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 .35 0 0 0 -.05" result="NT"/>
+ <feMerge result="M"><feMergeNode in="SHAD"/><feMergeNode in="BORDER"/><feMergeNode in="SourceGraphic"/></feMerge>
+ <feComposite in="NT" in2="D" operator="in" result="NTX"/><feBlend in="NTX" in2="M" mode="multiply"/></filter>
+<filter id="lkPaperBg" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="N"/><feColorMatrix in="N" type="matrix" values="0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 .3 0 0 0 0" result="NT"/><feBlend in="NT" in2="SourceGraphic" mode="multiply"/></filter>`;
 function renderAt(t){
+ const LK=SB.look&&SB.look!=='3d'?SB.look:'';
+ if(LK&&!renderAt._lk){document.getElementById('frame').classList.add('look-'+LK);renderAt._lk=1}
+ if(LK==='papercut') t=Math.floor(t*10+1e-6)/10;          // stop-motion: the paper cut-outs move 10 times a second
  const D3=D3ON(); if(D3) S3D.render(t);
  const si=sceneAt(t), s=SC[si], T=TL.scenes[si], j=beatAt(si,t), B=s.beats[j], TB=T.beats[j], lt=t-T.start, bt=t-TB.start;
  CUR={s,j,bt,lt};
@@ -1059,6 +1100,7 @@ function renderAt(t){
   if((B.fall||[]).includes(id)){rot=fallDir*84*eBounce(clamp(bt/.55)); if(bt>.4&&bt<1.2) fxs0+=dust(x+fallDir*330*sc,y,clamp((bt-.4)/.8))}
   else if(fellBefore){rot=fallDir*84*(1-sstep(bt/.5))}
   if((B.tremble||[]).includes(id)){dx=Math.sin(t*75)*7; rot+=Math.sin(t*63)*1.6}
+  if(LK==='papercut') rot+=Math.sin(Math.floor(t*10)*1.7+id.length)*1.4;
   const wrap=(ssx!==1||ssy!==1||rot||dx||tkY)?`translate(${(x+dx).toFixed(1)} ${(y+tkY).toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${ssx.toFixed(3)} ${ssy.toFixed(3)}) translate(${(-x).toFixed(1)} ${-y})`:'';
   const body2=SB.paint===false?body:body.replace(/stroke="(#2A1A16|#1E1620|#1e1620)"( stroke-width=")([\d.]+)"/g,(m,c,sw,w)=>+w<=8?`stroke="#4a2e24"${sw}${(+w*.55).toFixed(1)}"`:m);   // finer, warmer outlines (painted look)
   let vis=c.hidden?0:1; for(let k=0;k<j;k++){const bb=s.beats[k]; if((bb.appear||[]).includes(id))vis=1; if((bb.vanish||[]).includes(id))vis=0}
@@ -1083,7 +1125,10 @@ function renderAt(t){
    if(wh==='floor'){let fx2=o.x;if(fx2===undefined){const others=s.cast.filter(c=>c.id!==who);fx2=others.length?(cx+others.reduce((a,c)=>Math.abs(c.x-cx)<Math.abs(a.x-cx)?c:a).x)/2:cx+side*260}
      objs+=worldObj(o.icon,fx2,FLOOR-50,o.size||175,q,t,'floor')}
    else objs+=worldObj(o.icon,o.x!==undefined?o.x:cx+side*165,o.y!==undefined?o.y:(who?headY(s,who)+(s.card?240:-30):700),o.size||125,q,t,'float')}
- $('#w').innerHTML=D3?'':`<defs>${defs}${BGDEFS}</defs><g id="bgL">${CBG!==null?set:`<g filter="url(#${BI?'bgsoft2':'bgsoft'})">${set}${SB.bg_extras===false?'':BI?bgImageExtras(BI,t,s):(SETX[s.set]||(()=>''))(t,s)}</g>`}</g>`+(s.props||[]).map(q=>`<g transform="translate(${q.x} ${q.y})">${propSvg(q.kind,t,q.scale||1)}</g>`).join('')+back+chars+objs+(s.fgjs?(s._fg||(s._fg=new Function('t','lt','j','bt',s.fgjs)))(t,lt,j,bt):'')+fxs0+fxs;
+ const LKB=LK==='silhouette'?'lkSilBg':LK==='comic'?'lkComicBg':LK==='papercut'?'lkPaperBg':'', LKC=LK==='silhouette'?'lkSil':LK==='comic'?'lkComic':LK==='papercut'?'lkPaperC':'';
+ const LKBACK=LK==='silhouette'?`<rect x="-200" y="0" width="1480" height="1920" fill="url(#lkBack)"/>`:'';
+ const LKTOP=LK==='comic'?`<rect x="-200" y="-200" width="1480" height="2320" fill="url(#lkDots)" opacity=".13"/>`:'';
+ $('#w').innerHTML=D3?'':`<defs>${defs}${BGDEFS}${LK?LOOKDEFS:''}</defs>${LKB?`<g filter="url(#${LKB})">`:''}<g id="bgL">${CBG!==null?set:`<g filter="url(#${BI?'bgsoft2':'bgsoft'})">${set}${SB.bg_extras===false?'':BI?bgImageExtras(BI,t,s):(SETX[s.set]||(()=>''))(t,s)}</g>`}</g>${LKB?'</g>':''}${LKBACK}${LKTOP}`+(s.props||[]).map(q=>`<g transform="translate(${q.x} ${q.y})">${propSvg(q.kind,t,q.scale||1)}</g>`).join('')+back+(LKC?`<g filter="url(#${LKC})">${chars}</g>`:chars)+objs+(s.fgjs?(s._fg||(s._fg=new Function('t','lt','j','bt',s.fgjs)))(t,lt,j,bt):'')+fxs0+fxs;
   // camera: per-beat framing; glides from the last beat's framing; "punch" = crash zoom on a face
  const exOn=jj=>{let e=null;for(let k=0;k<=jj;k++){const bb=s.beats[k];if(bb.explain!==undefined)e=bb.explain||null}return !!(e&&e.kind)};
  const camFor=(jj,btj)=>{const BB=s.beats[jj], TBj=T.beats[jj]; let auto=null;
@@ -1130,6 +1175,7 @@ function renderAt(t){
  // subtitles
  const showSub=B.who&&(B.caption||B.say);
  $('#sub').style.opacity=showSub?1:0;
+ if(LK) $('#sub').className=(B.who&&CAST[B.who]&&CAST[B.who].offscreen)?'cap':'talk';
  if(showSub){const w=$('#sub .who');w.textContent=(CAST[B.who]&&CAST[B.who].name)||NAME[B.who]||B.who;w.style.background=TAG[B.who]||'#fff';const txt=(B.caption||B.say).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   if(!D3&&SB.theme!=='horror') $('#sub .line').textContent=txt;
   else{const ws=txt.split(' '),tot=ws.reduce((a,x)=>a+x.length+1,0),pr=clamp((t-TB.start)/Math.max(.3,TB.audioEnd-TB.start));let acc=0;

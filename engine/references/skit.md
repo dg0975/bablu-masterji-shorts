@@ -180,3 +180,16 @@ The daily format since 3 Dec 2026 (see the repo's `HORROR_RUN.md`; references
 - Short horror music cues (6 Dec 2026), beat `sfx`: `hit riser strings musicbox choir chime ticktock
   phonering buzz static breath`; beat `"hush": true|<seconds>` (+ `"hush_at"`) silences the music bed
   for that stretch (fades out 0.15 s, back in 0.6 s).
+
+## Looks (7 Dec 2026, samples for the owner)
+Top-level `"look"` changes the whole style (cast, set and subtitles); leave it out for the normal look.
+- `"silhouette"`: the cast as black shadows with glowing eyes and a blue rim light, a moonlit
+  backlight behind them, the set tinted blue. Note: anything near white (Amma's white saree) also
+  turns into a glowing shape, so pick dark-clothed cast or accept it.
+- `"comic"`: bold black outline with an offset shadow round each character, punchier colours, a
+  halftone dot screen, Kalam comic lettering: speech bubbles for people on screen, yellow caption
+  boxes for the narrator and off-screen voices; use `fx` `pop` with `text` for sound words
+  ("KHAT! KHAT!", `"at":[x,y]` well inside the frame).
+- `"papercut"`: paper cut-out cast (white paper border, cast shadow, paper grain, a little wobble),
+  stop-motion timing (10 poses a second), paper subtitles; pair with a paper diorama `bgjs` set
+  (flat paper layers with `feDropShadow`, see the sample in the session notes). Renders about 3x slower.

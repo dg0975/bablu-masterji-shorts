@@ -1,0 +1,27 @@
+name: watch
+# Style research on a reference video (watch-request.txt): Gemini description + frames, published on the `watch` branch.
+on:
+  push:
+    branches: [main]
+    paths: ["watch-request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Watch
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+        run: python3 scripts/watch_video.py
+      - name: Publish watch branch
+        run: |
+          cd watchout
+          git init -q -b watch
+          git add -A
+          git -c user.name="Bablu Masterji bot" -c user.email="bot@users.noreply.github.com" commit -q -m "watch ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" watch:watch

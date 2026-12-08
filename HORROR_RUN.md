@@ -18,7 +18,8 @@ The first narrated-only versions (same names without `-v2`) are not the format a
 SKIT_RUN.md (comedy skits) is paused but kept. DAILY_RUN.md still holds the posting (4, 4b, 4c),
 monetisation (1b, except where this file differs) and report (5) rules.
 
-Run starts 15:21 IST; the post goes live about 4:00-4:30 PM IST (owner moved it on 7 Dec 2026; was 6:30 PM). One post per day.
+Since 9 Dec 2026: the run starts about 4:10 PM IST and the part goes live about **6:00 PM IST on YouTube and Facebook only**
+(ANIM_RUN.md top box; was 4 PM on all three platforms). One post per day.
 
 ## 0. Check first
 1. **Pre-approved video:** if `ready/<today>-*.json` exists and its `slug` is not yet in
@@ -66,13 +67,13 @@ see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the se
   CAPS> · PART N/3"`; `"post_title"` like "Hostel ka missed call 😱 Part 1/3 | Hindi Horror Story #shorts".
 - Part 2 and 3: after the teaser shot, the narrator opens with a 1-line recap (4-6 s,
   "पिछली बार, नेहा को रात दो बजकर चौदह मिनट पर अपने ही नंबर से कॉल आया था।"), then new events only.
-- Endnote card in the last 2.4 s (engine field, horror theme): Part 1 `"endnote":"PART 2\n*KAL 4 PM* 👻"`,
-  Part 2 `"endnote":"PART 3 (LAST)\n*KAL 4 PM* 👻"`, Part 3 `"endnote":"NAYI KAHANI\n*KAL 4 PM* 👻"`;
+- Endnote card in the last 2.4 s (engine field, horror theme): Part 1 `"endnote":"PART 2\n*KAL 6 PM* 👻"`,
+  Part 2 `"endnote":"PART 3 (LAST)\n*KAL 6 PM* 👻"`, Part 3 `"endnote":"NAYI KAHANI\n*KAL 6 PM* 👻"`;
   set `"outro": 2.2` so it shows over a still, scary last frame.
-- Captions: line 2 "Part N/3 · Raat ki Kahani"; Part 1 and 2 add "Part N+1 kal shaam 4 baje 👻",
+- Captions: line 2 "Part N/3 · Raat ki Kahani"; Part 1 and 2 add "Part N+1 kal shaam 6 baje 👻",
   Part 2 and 3 add "Pichhla part profile par hai 👆". Comment question: Part 1/2 "Aapko kya lagta
   hai, Part N+1 mein kya hoga? 👇"; Part 3 an A/B or "aap hote to kya karte?" question. First comment:
-  Part 1/2 "Part N+1 kal 4 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
+  Part 1/2 "Part N+1 kal 6 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
   ho? A) ... B) ... C) ... 👇". YouTube tags add the story title words and "part 1/2/3".
 - Log `series_part` as `<story-slug> N/3`.
 - Part 2 and 3 YouTube description: second line "⏮️ Pichhla part: <previous part's youtube_url from

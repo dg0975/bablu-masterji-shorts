@@ -2,8 +2,8 @@
 # Put today's video and cover on GitHub Pages so Instagram (via Windsor.ai) can fetch them.
 # usage: scripts/publish_pages.sh path/to/video.mp4 path/to/cover.jpg <slug> [video2.mp4 cover2.jpg <slug2> ...]
 # The gh-pages branch is replaced with a single fresh commit each time, so old videos
-# do not pile up in the repo. Give every video that must stay reachable today in ONE call
-# (since 9 Dec 2026 the daily run publishes the explainer and the horror part together).
+# do not pile up in the repo. Every call replaces what was there; give several videos in one call when
+# more than one must stay reachable at the same time.
 # Prints PUBLIC_URL and COVER_URL once the files are live (one pair per video, in order).
 set -euo pipefail
 if [ $(( $# % 3 )) -ne 0 ] || [ $# -lt 3 ]; then echo "usage: $0 video cover slug [video cover slug ...]" >&2; exit 2; fi

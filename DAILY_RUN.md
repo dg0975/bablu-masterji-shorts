@@ -1,10 +1,11 @@
 # Daily run: one Bablu Masterji short, made and posted
 
-> **Back since 9 Dec 2026 (night), Instagram only.** The owner: "instagram pr jo sabse phle science explain
-> wale video dalta tha wo hi dalna". The daily scheduled task makes one explainer by this file (sections 0-3,
-> 4, 5) and posts it **on Instagram only, live about 4:00 PM IST**: skip 4b (YouTube) and 4c (Facebook) for
-> the explainer; those platforms get the horror part made by `ANIM_RUN.md` in the same run. Read the top of
-> `ANIM_RUN.md` for the order of the run and the single `publish_pages.sh` call for both videos.
+> **Back since 9 Dec 2026 (night): Instagram + YouTube Shorts, live 4:00 PM IST.** The owner: "instagram pr jo
+> sabse phle science explain wale video dalta tha wo hi dalna", then "ise youtube shorts mai v daal dena instagram
+> k sath sath, instagram ka time 4pm". Its own scheduled task makes one explainer by this file (sections 0-3,
+> 4, 4b, 5) and posts it on **Instagram (4) and YouTube Shorts (4b)** at 4 PM; skip 4c (Facebook). The horror
+> series goes to YouTube and Facebook at 6 PM by its own run (top of `ANIM_RUN.md`, which also says how the
+> two runs share the `voice` and `gh-pages` branches).
 > (21 Nov - 9 Dec the explainer was paused.) Sections 1b, 4, 4b, 4c and 5 also hold the posting rules the other
 > runs point to.
 
@@ -18,8 +19,9 @@ Language: Hindi narration, Hinglish on-screen text. Mascot: Bablu Masterji.
 gh-pages push, no Instagram or YouTube post), log nothing, and send the user the video and
 post text.
 
-**Posting time (since 9 Dec 2026):** the daily run starts about 11:40 IST; the Instagram post goes live
-about 4:00 PM IST, together with the horror part on YouTube and Facebook. If a run finishes late, still post;
+**Posting time (since 9 Dec 2026):** the run starts about 1:10 PM IST; Instagram and YouTube go live about
+4:00 PM IST (Instagram at 15:58-16:02, YouTube scheduled with Metricool for 16:00). Never publish to gh-pages after
+5:30 PM (the horror run uses it then): a video not posted by then waits, and you tell the owner. If a run finishes late, still post;
 never hold a finished video for the next day.
 
 ## 0. Setup
@@ -81,7 +83,7 @@ narration pattern); Instagram expects original content. Every video must be clea
   stays false (animated explainer, not realistic footage of real people or events).
 - **Never:** health or medical advice, political or religious topics, dangerous stunts, real
   people or brand logos, other creators' clips, copied music or images, misleading titles or
-  thumbnails, more than one post per day, re-uploading an old video, more than 5 hashtags.
+  thumbnails, more than one explainer per day, re-uploading an old video, more than 5 hashtags.
 - **Audience:** general audience (students and adults), so YouTube `madeForKids` stays false;
   do not write in nursery or kids-only style.
 
@@ -225,8 +227,8 @@ video (if any) plus one line saying which gate failed.
 ## 4. Post to Instagram (Windsor.ai for Social Media)
 
 1. `bash scripts/publish_pages.sh work/short.mp4 work/cover.jpg <YYYY-MM-DD>-<slug>`
-   prints `PUBLIC_URL` once the video is live on GitHub Pages. When the run also posts the horror part,
-   give both videos in this one call (see the top of `ANIM_RUN.md`).
+   prints `PUBLIC_URL` once the video is live on GitHub Pages. Use the same PUBLIC_URL for Instagram and
+   YouTube.
 2. Windsor tools: `get_connectors` (connector `instagram`, account `bablu.masterji`), then
    `execute_action` with action `create_video_post`, params:
    `video_url` = PUBLIC_URL, `caption` = keyword title as the first line, then the caption
@@ -242,7 +244,8 @@ video (if any) plus one line saying which gate failed.
 
 ## 4b. Post to YouTube Shorts (Metricool)
 
-**Not for the explainer since 9 Dec 2026** (YouTube gets the horror part). Kept for the runs that point here.
+**The explainer posts here again since 9 Dec 2026 (2 AM)**, scheduled for 16:00 IST (not now + 6 minutes). Category
+`EDUCATION`. YouTube also gets the horror part at 6 PM from the other run.
 
 Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
 
@@ -265,7 +268,7 @@ Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
 
 ## 4c. Post to Facebook Reels (Windsor.ai), when a Page is connected
 
-**Not for the explainer since 9 Dec 2026** (Facebook gets the horror part). Kept for the runs that point here.
+**Not for the explainer since 9 Dec 2026** (Facebook gets only the horror part). Kept for the runs that point here.
 
 Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
 1. Windsor `get_connectors` (include_options false): if `facebook_organic` has no `accounts`,

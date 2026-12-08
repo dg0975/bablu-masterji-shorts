@@ -21,7 +21,7 @@ PREV = ROOT / "voiceprev"     # previous voice branch, if the workflow checked i
 def newest_storyboard():
     names = subprocess.run(["git", "log", "-1", "--format=", "--name-only", "--diff-filter=AM", "--", "storyboards/"],
                            cwd=ROOT, capture_output=True, text=True).stdout.split()
-    names = [n for n in names if n.endswith(".json")]
+    names = [n for n in names if n.endswith(".json") and (ROOT / n).exists()]   # skip storyboards deleted in that commit
     if names:
         return ROOT / names[0]
     files = sorted((ROOT / "storyboards").glob("*.json"))

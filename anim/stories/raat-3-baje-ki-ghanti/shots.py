@@ -45,30 +45,42 @@ class SofaShot(Base):
         self.snap = p.snapshot()
 
     def pose(self, t):
+        """Wakes with a jolt at the bell, then sits up like a person: chin tucks, the hand finds the seat, the back
+        curls up while the hand pushes, the hips hinge, the back unrolls with a little overshoot, the knees come up
+        and the hand settles on the knee. All keys are smooth (rigs.track keeps the speed continuous)."""
         ev = self.ev
         breath = 0.5 + 0.5 * math.sin(2 * math.pi * t / 3.3)
-        sit, look, eyes, mouth, hop = 0.0, 0.0, 'closed', 'closed', 0.0
+        q = dict(sit=0.0, lift=0.0, knees=0.0, push=0.0, hug=0.0, look=0.0, hop=0.0)
+        eyes, mouth = 'closed', 'closed'
         if t >= ev['ding']:
             u = t - ev['ding']
-            sit = 15 * ease_out(u / 0.14) - 5 * ease((u - 0.14) / 0.4)
-            hop = -22 * math.sin(math.pi * min(1.0, u / 0.25)) if u < 0.25 else 0.0
+            q['lift'] = 0.40 * ease_out(min(1.0, u / 0.13)) - 0.14 * ease((u - 0.13) / 0.5)
+            q['knees'] = 0.22 * ease_out(min(1.0, u / 0.15)) - 0.06 * ease((u - 0.15) / 0.5)
+            q['hop'] = -20 * math.sin(math.pi * min(1.0, u / 0.24)) if u < 0.24 else 0.0
             eyes, mouth = 'wide', ('open' if u < 1.4 else 'closed')
             breath = 0.5 + 0.5 * math.sin(2 * math.pi * t / 0.9)
         if t >= ev['up']:
             u = t - ev['up']
-            sit = 10 + 58 * ease(u / 0.9)
+            K = [(0.0, dict(sit=0.0, lift=0.26, knees=0.16, push=0.0, hug=0.0)),
+                 (0.24, dict(sit=2.0, lift=0.46, knees=0.24, push=0.8, hug=0.0)),
+                 (0.72, dict(sit=44.0, lift=0.80, knees=0.60, push=1.0, hug=0.0)),
+                 (1.08, dict(sit=84.0, lift=0.32, knees=0.84, push=1.0, hug=0.3)),
+                 (1.42, dict(sit=78.0, lift=0.16, knees=0.80, push=1.0, hug=1.0)),
+                 (2.10, dict(sit=79.0, lift=0.20, knees=0.80, push=1.0, hug=1.0))]
+            q.update(track(u, K))
         if t >= ev['look']:
             u = t - ev['look']
-            look = track(u, [(0, 0), (0.45, -18), (1.1, -18), (1.6, 16), (2.3, 16), (2.8, 0)])
-        return sit, look, eyes, mouth, breath, hop
+            q['look'] = track(u, [(0, 0), (0.45, -18), (1.1, -18), (1.6, 16), (2.3, 16), (2.8, 0)])
+        return q, eyes, mouth, breath
 
     def draw(self, t):
         p, cam = self.p, self.cam
         p.restore(self.snap, seed=11)
-        sit, look, eyes, mouth, breath, hop = self.pose(t)
-        T = self.T.sub(0, hop / self.T.s)
+        pz, eyes, mouth, breath = self.pose(t)
+        T = self.T.sub(0, pz['hop'] / self.T.s)
         with p.collect() as fig:
-            r = rigs.rohan_lying_anim(p, T, sit=sit, breath=breath, eyes=eyes, mouth=mouth, look=look)
+            r = rigs.rohan_lying_anim(p, T, sit=pz['sit'], breath=breath, eyes=eyes, mouth=mouth, look=pz['look'],
+                                      lift=pz['lift'], knees=pz['knees'], push=pz['push'], hug=pz['hug'])
         # foreground: low table with a steel glass and plate, chappals
         fs = sets.box_faces(cam, -1.05, -0.15, 0.36, 0.42, 2.6, 3.05)
         for k in ('left', 'right', 'front', 'top'):
@@ -96,9 +108,12 @@ class SofaShot(Base):
             p.outline(sh, w=1.6)
         px, py = r['phone']
         k = 1.0 if t < self.ev['ding'] else 1.25
-        p.lamp(px, py - 30, 520, (0.32, 0.68, 0.9), k=1.2 * k, power=1.7)
-        p.lamp(px, py - 40, 170, (0.5, 0.9, 1.0), k=0.9, power=1.2)
-        p.glow(px, py - 6, 80, (0.5, 0.85, 1.0), k=0.8)
+        up = min(1.0, pz['sit'] / 70.0)             # sitting up: the phone light stays small, on him, not a halo
+        p.lamp(px, py - 30, 520 - 200 * up, (0.32, 0.68, 0.9), k=(1.2 - 0.5 * up) * k, power=1.7)
+        p.lamp(px, py - 40, 170, (0.5, 0.9, 1.0), k=0.9 - 0.3 * up, power=1.2)
+        p.glow(px, py - 6, 80 - 40 * up, (0.5, 0.85, 1.0), k=0.8 - 0.4 * up)
+        fx, fy = r['face']
+        p.lamp(fx, fy, 230, (0.45, 0.75, 1.0), k=0.55 * up, power=1.4)
         p.rim(fig.mask, dx=-8, color=(0.4, 0.5, 0.85), k=0.7, soft=2.5)
         return self.finish(p)
 

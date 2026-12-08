@@ -84,7 +84,20 @@ Engine (`anim/gn`), what the example uses:
   stretch, squash on landing, settle, tremble; squash and stretch about the floor or hips, never about
   the head).
 
-Rules that keep it smooth (the owner rejected separate-moving parts on 8 Dec):
+Rules that keep it smooth (the owner rejected separate-moving parts and a stiff, board-like sit-up on
+8 Dec):
+- Backs bend. Build every torso on a `rigs.Spine` (hips to neck; `rohan_side` and `rohan_lying_anim` show
+  how): lean spreads up the back, `curl` rounds the upper back, the head and shoulders ride on the spine.
+  A torso must never turn as one rigid board about the hips.
+- Act every move like a cartoon animator: a small anticipation (the opposite move first), the main move,
+  a small overshoot, a settle; the head and hands follow a few frames late. `rigs.track` keeps the speed
+  continuous through all keys (monotone cubic), so give each action 4-6 keys instead of one long ease.
+  Good example: `SofaShot.pose` (bell: jolt; sit-up: chin tucks, hand finds the seat, back curls up while
+  the hand pushes, hips hinge, back unrolls with an overshoot, knees come up, hand settles on the knee).
+- Legs and arms react: when someone sits up, the knees come up; hands that touch something (seat, door,
+  knee) are IK targets that stay put (`_ik(..., bend=-1)` for elbows that point back).
+- Phone and torch light sits on the character's face and hands; never a big glow behind the body (it
+  reads as a halo).
 - Arms and legs only with `limb_chain`, never two separate pieces. Sleeves, pants and saree are part of
   the body outline; skin comes out of them.
 - A foot on the floor never slides: drive legs by ankle targets, keep the planted target fixed in world

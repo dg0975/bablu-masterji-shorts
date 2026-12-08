@@ -284,3 +284,26 @@ def plop():
     f = 950 * np.exp(-t / 0.035) + 280
     x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.03) * 0.6
     return np.stack([x, x])
+
+
+def crickets(d):
+    """Night insects: thin pulsing chirps, two layers a little apart."""
+    t = t_axis(d)
+    out = []
+    for f0, rate, per, ph in ((4300.0, 27.0, 0.93, 0.0), (4850.0, 31.0, 1.31, 0.4)):
+        gate = ((np.sin(2 * np.pi * rate * t) > 0.1) & (((t + ph) % per) < per * 0.45)).astype(float)
+        out.append(np.sin(2 * np.pi * f0 * t) * lp(gate, 400) * 0.035)
+    return np.stack([out[0] + out[1] * 0.5, out[1] + out[0] * 0.5])
+
+
+def anklet():
+    """Payal: two quick shakes of small bells (chhan-chhan)."""
+    d = 0.7
+    t = t_axis(d)
+    x = np.zeros(len(t))
+    for t0 in (0.0, 0.05, 0.11, 0.3, 0.34, 0.41):
+        for f in (3100.0, 4250.0, 5600.0, 7100.0):
+            tt = np.clip(t - t0 - rng.uniform(0, 0.012), 0, None)
+            x += np.sin(2 * np.pi * f * (1 + rng.uniform(-0.01, 0.01)) * tt) * np.exp(-tt / 0.07) * (tt > 0) * 0.12
+    return reverb(x, 0.3, IR_HALL)
+

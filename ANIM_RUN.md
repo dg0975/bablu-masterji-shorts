@@ -182,6 +182,20 @@ graphics, animation and movement. `anim/gn/toon.py` + `anim/stories/tapakti-chha
   or a lit window; a lantern that has gone out = `room_inside(lit=False)` and no glow). A ghost is an ordinary
   Villager with `hollow=1` (black eyes) who stands almost still. Other looks a Villager can have:
   `lower_kind='saree' | 'pants'`, `hair_style='bun'`, `glasses`, `straps` (backpack).
+- Owner feedback on that film (9 Dec): "same background, same character" and "bilkul darawna nahi". So for
+  every new story in this look:
+  - Build a new place. Do not reuse the hut / room sets of an earlier film.
+  - Make the people look different in shape, not only in clothes: `Villager(face='long', eye=0.7,
+    stubble=True, collar=...)`, a different view (`toon.back_view`, the walker seen from behind with a torch),
+    and a ghost that is not a Villager at all (`toon.ghost`, a tall figure in white with hair over the face;
+    `toon.ghost_face` for the close-up).
+  - Scare with staging, not with a cute character in blue light: keep most of the frame dark, show the
+    figure only in lightning flashes and nearer each time, kill the light source, cut the sound to silence
+    before the scare, then one sudden close face with a hit. HORROR_RUN.md content rules still apply
+    (no blood, gore, violence or death on screen).
+  - Example: `anim/stories/sunsaan-sadak` (30.4 s). `toon.Road` is a night road in perspective
+    (`Road.pt(x, y, z)` gives the screen point, banyan and street lamp are optional), `sfx.crickets` and
+    `sfx.anklet` are its sounds. Quiet shots must still move (slow camera creep, breathing, a shaking torch).
 - This look is a sample, not the daily post: the daily horror series keeps the look described above until
   the owner says otherwise.
 

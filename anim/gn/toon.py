@@ -281,11 +281,13 @@ class Villager:
     front of the chest), hold = 'umbrella' in the right hand, step (-1..1, walking: the feet lift in turn),
     wet (drops running off the head), hollow (0..1: the eyes turn into black hollows, for a ghost). flip=True mirrors
     the whole figure (he faces the other way). Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun',
-    glasses, straps (colour of a backpack's straps)."""
+    glasses, straps (colour of a backpack's straps), face 'round' | 'long', eye (eye size, 1 = big cartoon eyes),
+    stubble, collar (colour of a jacket collar). Mix these so two people never look like the same doll."""
 
     def __init__(self, skin='#c98d5f', kurta='#2f7fc1', lower='#f4f0e6', hair='#1c1512', turban=None, moustache=None,
-                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None):
+                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None, face='round', eye=1.0, stubble=False, collar=None):
         self.hair_style, self.glasses, self.straps = hair_style, glasses, straps
+        self.face, self.eye, self.stubble, self.collar = face, eye, stubble, collar
         self.skin, self.kurta, self.lower, self.hair = skin, kurta, lower, hair
         self.turban, self.moustache, self.scarf, self.old = turban, moustache, scarf, old
         self.sleeves, self.lower_kind = sleeves, lower_kind
@@ -347,6 +349,10 @@ class Villager:
         for py in (-740, -690, -640):
             c.oval(*U(8, py), w(5), w(5), mixc(self.kurta, '#ffffff', 0.6), 1.5)
         c.stroke(M(U, [(96, -420), (100, -352)]), 2.2, self.kurta_sh)
+        if self.collar:
+            for sg in (-1, 1):
+                c.blob(M(U, [(sg * 6, -770), (sg * 64, -806), (sg * 84, -760), (sg * 40, -700)]), self.collar, 3, n=4)
+            c.stroke(M(U, [(0, -760), (0, -360)]), 4, self.collar)
         if self.straps:
             for sg in (-1, 1):
                 c.tube(M(U, [(sg * 70, -792), (sg * 84, -640), (sg * 110, -520)]), w(20), self.straps, 2.5)
@@ -364,7 +370,12 @@ class Villager:
             c.oval(*Hd(sg * 90, 8), w(8), w(15), self.skin_sh, 0)
         face = [(0, -108), (62, -100), (90, -50), (92, 10), (80, 62), (48, 100), (0, 114), (-48, 100), (-80, 62), (-92, 10), (-90, -50),
                 (-62, -100)]
+        if self.face == 'long':
+            face = [(0, -112), (56, -104), (82, -54), (82, 14), (70, 72), (42, 118), (0, 134), (-42, 118), (-70, 72), (-82, 14), (-82, -54),
+                    (-56, -104)]
         c.blob(M(Hd, face), self.skin, 3, n=6)
+        if self.stubble:
+            c.blob(M(Hd, [(-74, 40), (-58, 98), (0, 128), (58, 98), (74, 40), (48, 72), (0, 62), (-48, 72)]), mixc(self.skin, '#2a2226', 0.3), 0, n=5)
         c.blob(M(Hd, [(-90, -40), (-70, -10), (-66, 50), (-40, 96), (-48, 100), (-80, 62), (-92, 10)]), self.skin_sh, 0, n=5)
         if self.old:
             for py in (-74, -60):
@@ -404,12 +415,13 @@ class Villager:
                 c.oval(*Hd(ex, ey), w(23), w(27), '#0d0a0e', 3)
                 c.oval(*Hd(ex, ey + 2), w(4.5 * (hollow - 0.5) * 2), w(4.5 * (hollow - 0.5) * 2), '#e9eef7', 0)
                 continue
+            es = self.eye
             if op < 0.2:
-                c.stroke(M(Hd, [(ex - 20, ey), (ex, ey + 6), (ex + 20, ey)]), 3.5)
+                c.stroke(M(Hd, [(ex - 20 * es, ey), (ex, ey + 6 * es), (ex + 20 * es, ey)]), 3.5)
             else:
-                c.oval(*Hd(ex, ey), w(21), w(24 * op), '#fffdf6', 3)
-                c.oval(*Hd(ex + look * 8, ey + 2), w(10.5), w(min(12, 24 * op - 2)), '#2a1a12', 0)
-                c.oval(*Hd(ex + look * 8 - 3, ey - 3), w(3.4), w(3.4), '#ffffff', 0)
+                c.oval(*Hd(ex, ey), w(21 * es), w(24 * op * es), '#fffdf6', 3)
+                c.oval(*Hd(ex + look * 8 * es, ey + 2), w(10.5 * es), w(min(12, 24 * op - 2) * es), '#2a1a12', 0)
+                c.oval(*Hd(ex + look * 8 * es - 3, ey - 3), w(3.4 * es), w(3.4 * es), '#ffffff', 0)
             c.tube(M(Hd, [(sg * 16, -46 - 13 * brow), (sg * 40, -52 - 3 * abs(brow)), (sg * 62, -44 + 7 * brow)]), w(8), bc, 0)
         c.stroke(M(Hd, [(-3, 6), (-13, 34), (5, 40)]), 3, self.skin_sh)
         if self.glasses:
@@ -503,3 +515,162 @@ def night(img, k=1.0, tint=(0.46, 0.55, 0.90), vignette=0.6, glows=()):
         d = np.sqrt((X * w / 2 + w / 2 - gx) ** 2 + (Y * h / 2 + h / 2 - gy) ** 2) / max(1.0, r)
         light += (np.clip(1 - d, 0, 1) ** 2)[..., None] * np.array(col, np.float32) * st
     return np.clip(x * light, 0, 255).astype(np.uint8)
+
+
+# ======================================================================= a lonely road at night, and what walks on it
+class Road:
+    """A straight road at night seen from a walker's eyes (simple perspective). dist = metres walked so far: the
+    centre-line dashes and the bushes slide towards the camera, a banyan tree and a lamp post stand at fixed spots.
+    Draw it in ordinary colours, then darken it with night(); pt() gives the screen point of a place on the road."""
+    F, HOR, CAMH = 1150.0, 800.0, 1.55
+
+    def __init__(self, seed=1, tree=(-7.0, 34.0), lamp=(3.7, 22.0)):
+        self.seed, self.tree, self.lamp = seed, tree, lamp
+
+    def pt(self, x, y, z):
+        return (540 + x * self.F / z, self.HOR + (self.CAMH - y) * self.F / z)
+
+    def draw(self, c, t, dist=0.0, lamp_on=1.0):
+        P, HOR = self.pt, self.HOR
+        c.vgrad(0, HOR, '#172446', '#3a4d7c')
+        c.oval(830, 250, 150, 150, '#4a5f92', 0)
+        c.oval(830, 250, 78, 78, '#e6ecf7', 0)
+        for k, (cx, cy, r) in enumerate(((700, 300, 190), (980, 210, 150), (300, 160, 220), (90, 330, 170), (560, 90, 200))):
+            c.oval(cx + (6 * t + 37 * k) % 50 - 25, cy, r * 1.3, r * 0.42, '#1d2a4c', 0)
+        c.blob([(-40, HOR + 6), (-40, HOR - 50), (140, HOR - 78), (330, HOR - 44), (520, HOR - 70), (700, HOR - 40), (900, HOR - 84),
+                (1120, HOR - 52), (1120, HOR + 6)], '#101a2c', 0)
+        c.poly([(0, HOR), (1080, HOR), (1080, 1920), (0, 1920)], '#1f3528', 0)
+        c.poly([P(-3.4, 0, 1.25), P(3.4, 0, 1.25), P(3.4, 0, 500), P(-3.4, 0, 500)], '#2c3a30', 0)
+        c.poly([P(-2.7, 0, 1.25), P(2.7, 0, 1.25), P(2.7, 0, 500), P(-2.7, 0, 500)], '#4a4d58', 0)
+        for sg in (-1, 1):
+            c.stroke([P(sg * 2.7, 0, 1.25), P(sg * 2.7, 0, 500)], 3, '#6a6d78')
+        for k in range(44):                           # centre-line dashes sliding towards the walker
+            z0 = k * 5.0 - (dist % 5.0) + 1.6
+            if z0 > 1.5:
+                c.poly([P(-0.09, 0, z0), P(0.09, 0, z0), P(0.09, 0, z0 + 2.0), P(-0.09, 0, z0 + 2.0)], '#b9b6a8', 0)
+        things = []
+        r = np.random.default_rng(self.seed)
+        offs, sides, size = r.uniform(0, 7, 26), r.integers(0, 2, 26) * 2 - 1, r.uniform(0.9, 1.9, 26)
+        base = math.floor(dist / 7.0)
+        for k in range(26):
+            j = int(base + k) % 26                    # the same bush keeps its place and size as it comes closer
+            z = (base + k) * 7.0 + offs[j] - dist + 2.0
+            if z > 2.2:
+                things.append((z, 'bush', sides[j] * (4.3 + 1.5 * (j % 3)), size[j]))
+        if self.tree:
+            things.append((self.tree[1] - dist, 'tree', self.tree[0], 1.0))
+        if self.lamp:
+            things.append((self.lamp[1] - dist, 'lamp', self.lamp[0], 1.0))
+        info = {}
+        for z, kind, x, sz in sorted(things, reverse=True):
+            if z < 1.6:
+                continue
+            k = self.F / z
+            if kind == 'bush':
+                bx, by = P(x, 0, z)
+                c.oval(bx, by - 0.55 * sz * k, 1.3 * sz * k, 0.75 * sz * k, '#15281d', 2.5, '#0b1610')
+                c.oval(bx + 0.8 * sz * k, by - 0.4 * sz * k, 0.8 * sz * k, 0.5 * sz * k, '#132419', 2.5, '#0b1610')
+            elif kind == 'tree':                      # an old banyan: thick trunk, heavy crown, roots hanging down
+                tx, ty = P(x, 0, z)
+                c.poly([(tx - 1.0 * k, ty), (tx + 1.0 * k, ty), (tx + 0.7 * k, ty - 5.2 * k), (tx - 0.7 * k, ty - 5.2 * k)], '#2a2622', 3, '#0d0b0a')
+                for dx, dy, rr in ((0, 7.4, 4.6), (-3.6, 6.3, 3.4), (3.8, 6.5, 3.6), (-1.6, 9.2, 3.2), (2.2, 9.0, 3.0), (5.6, 5.4, 2.4)):
+                    c.oval(tx + dx * k, ty - dy * k, rr * k, rr * 0.78 * k, '#14271b', 3, '#0a140e')
+                for q in range(9):
+                    rx_ = tx + (-4.4 + q * 1.15) * k
+                    c.stroke([(rx_, ty - 4.6 * k), (rx_ + 0.12 * k * math.sin(t * 0.9 + q), ty - (1.4 + 0.5 * (q % 3)) * k)], max(1.5, 0.05 * k), '#0d0b0a')
+            else:                                     # lamp post leaning over the road
+                lx, ly = P(x, 0, z)
+                c.tube([(lx, ly), (lx, ly - 5.0 * k), (lx - 0.9 * k, ly - 5.5 * k), (lx - 1.6 * k, ly - 5.3 * k)], max(2.0, 0.14 * k), '#3a3d46', 2, '#14161c')
+                hx, hy = lx - 1.7 * k, ly - 5.2 * k
+                c.oval(hx, hy, 0.34 * k, 0.16 * k, mixc('#4a4a44', '#fff0b8', lamp_on), 2, '#14161c')
+                info['lamp'] = (hx, hy, k, P(x - 1.7, 0, z))
+        return info
+
+
+def ghost(c, x, y, h, t=0.0, tilt=0.0, lift=0.0):
+    """She: a tall thin woman in white, her hair hanging over her face. (x, y) = the ground under her, h = her height
+    in pixels, tilt = how far her head hangs to one side (deg), lift = how far she floats above the ground."""
+    u = h / 1000.0
+    sway = 10 * math.sin(2 * math.pi * t / 3.3)
+    a = math.radians(tilt)
+
+    def L(px, py):
+        return (x + (px + sway * (-py / 1000.0)) * u, y + (py - lift) * u)
+
+    def Hd(px, py):
+        dx, dy = px, py + 790
+        return L(dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a) - 790)
+
+    M = lambda F, pts: [F(px, py) for px, py in pts]
+    for sg in (-1, 1):                                # long thin arms, long fingers
+        c.tube(M(L, [(sg * 80, -745), (sg * 104, -500), (sg * 96, -250)]), 30 * u, '#c3cbd9', 2.5)
+        for k in (-1, 0, 1):
+            c.stroke(M(L, [(sg * 96 + k * 9, -250), (sg * 98 + k * 13, -170)]), max(1.5, 5 * u), '#aab3c6')
+    dress = [(-72, -770), (72, -770), (112, -420), (150, -60), (124, -8), (64, -34), (0, -6), (-64, -34), (-124, -8), (-150, -60), (-112, -420)]
+    c.blob(M(L, dress), '#d9deea', 3, n=4)
+    c.blob(M(L, [(20, -760), (72, -770), (112, -420), (150, -60), (124, -8), (70, -30), (60, -400)]), '#aeb6ca', 0, n=4)
+    for px in (-70, -20, 34, 86):
+        c.stroke(M(L, [(px * 0.5, -700), (px * 0.9, -380), (px * 1.2, -40)]), max(1.5, 3 * u), '#99a2b8')
+    c.oval(*Hd(0, -868), 62 * u, 80 * u, '#c8d0de', 2.5)
+    hair = [(-84, -930), (-44, -966), (44, -966), (84, -930), (104, -700), (86, -470), (44, -540), (10, -440), (-30, -530), (-74, -450), (-104, -700)]
+    c.blob(M(Hd, hair), '#0a0a10', 2.5, n=5)
+    for px, py in ((-60, -430), (-12, -400), (36, -470), (78, -420)):
+        c.stroke(M(Hd, [(px * 0.8, -760), (px, -560), (px + 6 * math.sin(t * 1.3 + px), py)]), max(1.5, 6 * u), '#0a0a10')
+
+
+def ghost_face(c, cx, cy, s, grin=0.0, t=0.0, tilt=0.0):
+    """Her face, close: long and pale, eyes like two black holes with a pinprick of light, a mouth that opens far too
+    wide (grin 0..1), wet black hair hanging across it."""
+    a = math.radians(tilt)
+
+    def F(px, py):
+        return (cx + (px * math.cos(a) - py * math.sin(a)) * s, cy + (px * math.sin(a) + py * math.cos(a)) * s)
+
+    M = lambda pts: [F(px, py) for px, py in pts]
+    c.blob(M([(0, -470), (250, -420), (380, -120), (400, 300), (330, 760), (0, 800), (-330, 760), (-400, 300), (-380, -120), (-250, -420)]),
+           '#08080d', 0, n=6)
+    face = [(0, -310), (150, -280), (212, -120), (204, 70), (156, 240), (74, 350), (0, 384), (-74, 350), (-156, 240), (-204, 70),
+            (-212, -120), (-150, -280)]
+    c.blob(M(face), '#cdd5e2', 4, n=6)
+    c.blob(M([(-204, 70), (-156, 240), (-74, 350), (0, 384), (74, 350), (156, 240), (204, 70), (120, 220), (0, 300), (-120, 220)]), '#a9b2c4', 0, n=5)
+    for sg in (-1, 1):
+        c.oval(*F(sg * 92, -60), 92 * s, 118 * s, '#8e97ab', 0, rot=a + sg * 0.18)
+        c.oval(*F(sg * 92, -66), 72 * s, 96 * s, '#08080d', 3.5, rot=a + sg * 0.18)
+        jx, jy = 3 * math.sin(t * 31 + sg), 3 * math.cos(t * 27)
+        c.oval(*F(sg * 92 + jx, -60 + jy), 15 * s, 15 * s, '#8fa6ff', 0)
+        c.oval(*F(sg * 92 + jx, -60 + jy), 8 * s, 8 * s, '#ffffff', 0)
+        c.stroke(M([(sg * 150, 60), (sg * 120, 110), (sg * 132, 170)]), 2.5, '#8e97ab')
+    for sg in (-1, 1):
+        c.oval(*F(sg * 16, 96), 7 * s, 16 * s, '#3a3f4e', 0, rot=a - sg * 0.3)
+    d = 150 * grin
+    mouth = [(-172, 150), (-90, 186), (0, 194), (90, 186), (172, 150), (130, 214 + d), (0, 250 + d * 1.25), (-130, 214 + d)]
+    c.blob(M(mouth), '#06060a', 4, n=6)
+    for k in range(-5, 6):                            # a row of small uneven teeth along the top lip
+        tx = k * 27
+        ty = 192 - 44 * (tx / 172.0) ** 2
+        c.poly(M([(tx - 10, ty - 4), (tx + 10, ty - 4), (tx + 7, ty + 20 + 6 * (k % 2)), (tx - 7, ty + 20 + 6 * (k % 2))]), '#e4e6dc', 1.5)
+    for pts, wd in (([(-150, -330), (-222, 0), (-186, 420), (-236, 760)], 64), ([(176, -310), (240, 20), (214, 420), (252, 760)], 56),
+                    ([(-10, -330), (-24, -190), (0, -40), (-14, 60)], 13), ([(-178, -300), (-150, -110), (-168, 120), (-140, 330)], 18),
+                    ([(150, -300), (176, -60), (160, 200)], 12)):
+        c.tube(M(pts), wd * s, '#08080d', 0)
+
+
+def back_view(c, bob=0.0, turn=0.0, torch=True, jacket='#24424e', hair='#15131a', skin='#b67d54'):
+    """The walker seen from just behind: back of the head, shoulders, the arm holding a torch. bob = up/down of his
+    walk (pixels), turn = how far he has swung round (-1..1 slides him sideways out of the way)."""
+    ox, oy = turn * 520, bob
+    Q = lambda pts: [(px + ox, py + oy) for px, py in pts]
+    c.blob(Q([(40, 1960), (70, 1740), (190, 1630), (330, 1596), (480, 1596), (620, 1630), (740, 1740), (770, 1960)]), jacket, 4, n=5)
+    c.blob(Q([(300, 1620), (400, 1560), (510, 1620), (470, 1680), (340, 1680)]), mixc(jacket, '#000000', 0.3), 3, n=5)
+    c.tube(Q([(404, 1600), (404, 1540)]), 110, skin, 3)
+    for sg in (-1, 1):
+        c.oval(404 + sg * 134 + ox, 1440 + oy, 22, 36, skin, 3)
+    c.blob(Q([(404, 1270), (500, 1290), (546, 1380), (540, 1480), (492, 1560), (404, 1584), (316, 1560), (268, 1480), (262, 1380), (308, 1290)]),
+           hair, 4, n=6)
+    for px in (-70, -20, 36, 84):
+        c.stroke(Q([(404 + px * 0.6, 1300), (404 + px, 1420), (404 + px * 0.9, 1540)]), 3, mixc(hair, '#ffffff', 0.14))
+    if torch:
+        c.tube(Q([(760, 1960), (800, 1760), (806, 1690)]), 84, jacket, 4)
+        c.tube(Q([(806, 1690), (822, 1610)]), 48, '#3c4048', 3)
+        c.oval(826 + ox, 1596 + oy, 40, 22, '#fff3c4', 3, rot=0.2)
+        c.oval(800 + ox, 1700 + oy, 40, 34, skin, 3)

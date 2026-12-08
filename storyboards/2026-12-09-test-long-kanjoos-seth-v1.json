@@ -124,31 +124,6 @@
      "who": "bhola",
      "say": "छाँव का भी पैसा? पेड़ तो पूरे गाँव का है!",
      "style": "a thin, tired old Indian village farmer, gentle and a little grumbly. astonished, offended"
-    },
-    {
-     "who": "seth",
-     "say": "पेड़ गाँव का, पर ज़मीन मेरी दुकान की। एक रुपया, एक घंटा!",
-     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. smug, like a businessman"
-    },
-    {
-     "who": "golu",
-     "say": "काका, सेठ जी तो कल हवा का भी किराया लेंगे!",
-     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. giggling, cheeky"
-    },
-    {
-     "who": "seth",
-     "say": "चुप कर गोलू! आइडिया मत दे।",
-     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. annoyed, then thinking it is a good idea"
-    },
-    {
-     "who": "narrator",
-     "say": "बेचारे काका उठकर, सामने कमला की चाय की टपरी पर चले गए।",
-     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. a little sad"
-    },
-    {
-     "who": "kamla",
-     "say": "आओ काका, बैठो। पहले चाय पियो, पैसे बाद में।",
-     "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty. welcoming, warm"
     }
    ]
   }

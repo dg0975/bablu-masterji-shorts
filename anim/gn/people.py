@@ -316,18 +316,23 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
         # the arm: one tube from the shoulder (hidden in the sleeve) to the wrist at the phone
-        limb_chain(p, T, M(mid5((176, 248), (200, 466), (88, 410))), [98, 104, 82, 86, 64], SKIN, sh_side=sx, sh_op=0.38)
-        # the short sleeve is part of the shirt: it sits on the shoulder and covers the top of the arm
-        out_edge = [(118, 170), (168, 194), (200, 238), (218, 320), (216, 352)]
-        hem = [(216, 352), (180, 362), (146, 348)]
-        slv = catmull(out_edge + hem[1:] + [(144, 282), (126, 208)], closed=True, n=6)
+        S, E, Wr = np.array([168.0, 236.0]), np.array([196.0, 466.0]), np.array([70.0, 418.0])
+        limb_chain(p, T, M(mid5(S, E, Wr)), [96, 102, 82, 84, 62], SKIN, sh_side=sx, sh_op=0.38)
+        # the sleeve is built round the arm itself, so the arm comes out of its hem (never beside it)
+        u = (E - S) / np.linalg.norm(E - S)
+        nv = np.array([u[1], -u[0]])                     # outward
+        hem_c = S + (E - S) * 0.42
+        top_o, top_i = S - u * 58 + nv * 52, S - u * 40 - nv * 46
+        hem_o, hem_i = hem_c + nv * 64, hem_c - nv * 62
+        slv = catmull([tuple(top_i), tuple(top_o), tuple(S + nv * 62), tuple(hem_o), tuple(hem_c + u * 6), tuple(hem_i),
+                       tuple(S - nv * 52)], closed=True, n=5)
         p.fill(T(M(slv)), SHIRT)
         p.stains(T(M(slv)), GRIME, cover=0.3, scale='S', opacity=0.3)
-        p.shade(T(M(catmull([(200, 238), (218, 320), (216, 352), (186, 358), (190, 298)], closed=True, n=5))), SHIRT_SH,
-                opacity=0.42)
-        p.line(T(M(catmull(out_edge, n=6))), w=W(2.2), sketch=1)
-        p.line(T(M(catmull(hem, n=5))), w=W(1.9))
-        p.line(T(M(catmull([(146, 348), (144, 292)], n=4))), w=W(1.3), alpha=0.6)
+        p.shade(T(M(catmull([tuple(S + nv * 40), tuple(S + nv * 62), tuple(hem_o), tuple(hem_c + nv * 20)], closed=True, n=4))),
+                SHIRT_SH, opacity=0.4)
+        p.line(T(M(catmull([tuple(top_o), tuple(S + nv * 62), tuple(hem_o)], n=5))), w=W(2.2), sketch=1)
+        p.line(T(M(catmull([tuple(hem_o), tuple(hem_c + u * 6), tuple(hem_i)], n=4))), w=W(1.9))
+        p.line(T(M(catmull([tuple(hem_i), tuple(S - nv * 52)], n=3))), w=W(1.3), alpha=0.6)
     # phone, back towards the viewer
     phone = rrect(-48, -100, 48, 100, 12)
     p.fill(PT(phone), '#1c1f26')
@@ -337,23 +342,23 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
         p.fill(PT(ellipse(cx, cy, 5, 5)), '#0a0b0e', wobble=0.2)
         p.fill(PT(ellipse(cx - 1.2, cy - 1.2, 1.3, 1.3)), '#9aa4b8', wobble=0, edge=0)
     p.outline(PT(phone), w=W(2.4))
-    # hands: palm on each side, fingers curling over the back of the phone
+    # hands: one piece each (wrist, palm and fingers curling over the back of the phone), joined to the forearm
     hands = []
     for sx in (-1, 1):
-        palm = catmull([(sx * 46, -50), (sx * 70, -36), (sx * 78, 30), (sx * 66, 70), (sx * 48, 66)], closed=True, n=6)
-        hands.append(PT(palm))
-        p.fill(PT(palm), SKIN)
-        p.shade(PT(palm), SKIN_SH, opacity=0.45)
-        p.outline(PT(palm), w=W(1.8))
-        for k, fy in enumerate((-30, -6, 18, 42)):
-            L = 30 - abs(k - 1.5) * 4
-            spine = [(sx * 54, fy), (sx * 44, fy - 1), (sx * (46 - L), fy + 2)]
-            fing = ribbon(spine, 21, 17)
-            hands.append(PT(fing))
-            p.fill(PT(fing), SKIN)
-            p.shade(PT(ribbon([(x, y + 4) for x, y in spine], 6, 4)), SKIN_SH, opacity=0.5)
-            p.outline(PT(fing), w=W(1.4))
-            p.fill(PT(ellipse(sx * (46 - L) + sx * 4, fy + 1, 3.6, 3.0)), '#d9b9a0', wobble=0.2)
+        M = (lambda q: q) if sx > 0 else mir
+        hand = catmull(M([(78, 96), (82, 40), (78, -20), (70, -44), (52, -54), (24, -46), (20, -28), (26, -6), (22, 18),
+                          (26, 40), (36, 62), (50, 80), (56, 100)]), closed=True, n=6)
+        hands.append(PT(hand))
+        p.fill(PT(hand), SKIN)
+        p.shade(PT(M(catmull([(78, 96), (82, 40), (78, -20), (66, -20), (64, 60), (60, 100)], closed=True, n=5))), SKIN_SH,
+                opacity=0.4)
+        p.line(PT(catmull(M([(56, 100), (50, 80), (36, 62), (26, 40), (22, 18), (26, -6), (20, -28), (24, -46), (52, -54),
+                             (70, -44), (78, -20), (82, 40), (78, 96)]), n=6)), w=W(1.8))
+        for fy in (-24, 0, 24):                          # gaps between the fingers
+            p.line(PT(catmull(M([(46, fy - 2), (32, fy + 1), (22, fy + 4)]), n=4)), w=W(1.3), alpha=0.8, taper=0.5)
+        for fy in (-36, -12, 12, 36):                    # nails
+            p.fill(PT(ellipse(sx * 27, fy, 4.0, 3.2)), '#c9a58a', wobble=0.2)
+        p.line(PT(catmull(M([(70, 70), (66, 40), (68, 10)]), n=4)), w=W(1.0), alpha=0.5)
     return dict(phone=PT(phone), center=PT.pt(0, 0), top=PT.pt(0, -100), hands=hands)
 
 

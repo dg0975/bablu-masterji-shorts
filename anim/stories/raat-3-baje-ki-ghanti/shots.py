@@ -524,7 +524,7 @@ class TurnShot(Base):
         p.shadow(p.ramp(0, ty + 250, 0, H) * fig.mask, k=0.75, soft=0)
         phone_only = p.mask(ph) * (1 - p.mask(r['hands']))
         p.light_reset(phone_only, (0.10, 0.12, 0.17), soft=1)
-        p.light_reset(r['hands'], (0.16, 0.2, 0.28), soft=1.5)
+        # hands share the arm's light, so hand and forearm read as one
         ring = np.clip(p.mask(ph) - cv2.erode(p.mask(ph), np.ones((7, 7), np.uint8)), 0, 1)
         p.glow_shape(ring, (0.45, 0.8, 1.0), k=0.9, soft=3)
         p.glow_shape(ph, (0.25, 0.5, 0.8), k=0.18, soft=40)

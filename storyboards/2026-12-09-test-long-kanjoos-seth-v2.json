@@ -1,0 +1,131 @@
+{
+ "kind": "skit",
+ "theme": "village",
+ "look": "toon",
+ "format": "kahani",
+ "long": true,
+ "handle": "@bablu.masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Kanjoos Seth ki Chhaon",
+ "hook": "Chhaon ka *kiraya*",
+ "series": "RAVIVAAR KI KAHANI",
+ "post_title": "Kanjoos Seth ki Chhaon | Gaon ki Mazedaar Kahani | Hindi Cartoon Story",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively",
+   "offscreen": true
+  },
+  "seth": {
+   "name": "Seth Dhaniram",
+   "engine": "gemini",
+   "gvoice": "Fenrir",
+   "rate": 1,
+   "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic"
+  },
+  "kamla": {
+   "name": "Kamla",
+   "engine": "gemini",
+   "gvoice": "Kore",
+   "rate": 1,
+   "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty"
+  },
+  "bhola": {
+   "name": "Bhola Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1,
+   "style": "a thin, tired old Indian village farmer, gentle and a little grumbly"
+  },
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "rate": 1,
+   "style": "a cheeky 10-year-old Indian village boy, quick and mischievous"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "seth",
+    "kamla",
+    "bhola",
+    "golu"
+   ],
+   "beats": [
+    {
+     "who": "seth",
+     "say": "पेड़ गाँव का, पर ज़मीन मेरी दुकान की। एक रुपया, एक घंटा!",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. smug, like a businessman"
+    },
+    {
+     "who": "golu",
+     "say": "काका, सेठ जी तो कल हवा का भी किराया लेंगे!",
+     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. giggling, cheeky"
+    },
+    {
+     "who": "seth",
+     "say": "चुप कर गोलू! आइडिया मत दे।",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. annoyed, then thinking it is a good idea"
+    },
+    {
+     "who": "narrator",
+     "say": "बेचारे काका उठकर, सामने कमला की चाय की टपरी पर चले गए।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. a little sad"
+    },
+    {
+     "who": "kamla",
+     "say": "आओ काका, बैठो। पहले चाय पियो, पैसे बाद में।",
+     "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty. welcoming, warm"
+    },
+    {
+     "who": "bhola",
+     "say": "कमला बिटिया, आज तो जेब ख़ाली है।",
+     "style": "a thin, tired old Indian village farmer, gentle and a little grumbly. embarrassed, soft"
+    },
+    {
+     "who": "kamla",
+     "say": "तो क्या हुआ? यहाँ चाय और प्यार, दोनों उधार मिलते हैं।",
+     "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty. laughing, kind"
+    },
+    {
+     "who": "golu",
+     "say": "और मेरे लिए? एक कप, आधी चीनी, पूरा प्यार!",
+     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. cheeky, sweet"
+    },
+    {
+     "who": "kamla",
+     "say": "ले, शैतान!",
+     "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty. laughing fondly"
+    },
+    {
+     "who": "seth",
+     "say": "कमला! तेरी बेंच पर भी मेरे पेड़ की छाँव गिरती है। आधा किराया दे!",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. shouting across the chowk, greedy"
+    },
+    {
+     "who": "kamla",
+     "say": "सेठ जी, शाम को मेरी टपरी की छाँव, आपकी दुकान पर गिरती है। हिसाब बराबर!",
+     "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty. sweetly sharp, winning the argument"
+    },
+    {
+     "who": "golu",
+     "say": "सेठ जी, हिसाब में हार गए!",
+     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. laughing loudly"
+    },
+    {
+     "who": "narrator",
+     "say": "सेठ जी दूर से देखते, और बड़बड़ाते।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. funny"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+__pycache__/
+out/
+stories/*/frames*/
+stories/*/scenes/
+stories/*/stills/
+stories/*/out/
+stories/*/work/
+stories/*/voice/*.wav
+*.mp4
+stories/*/mix.wav
+stories/*/*.log

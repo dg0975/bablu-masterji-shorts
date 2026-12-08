@@ -1,0 +1,236 @@
+"""Horror sounds made in code (no samples): drone bed, doorbell, sting, strings stab, hit, riser,
+whoosh, heartbeat, static, wind, choir, plus voice treatment (reverb, ghost whisper)."""
+import numpy as np
+from scipy.signal import fftconvolve, butter, sosfilt
+
+SR = 48000
+rng = np.random.default_rng(7)
+
+
+def t_axis(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def env_ad(n, a, d, curve=4.0):
+    """Attack (s) then exponential decay over the rest."""
+    t = np.arange(n) / SR
+    e = np.where(t < a, t / max(a, 1e-4), np.exp(-(t - a) * curve / max(d, 1e-3)))
+    return e
+
+
+def bp(x, lo, hi, order=2):
+    sos = butter(order, [lo, hi], btype='band', fs=SR, output='sos')
+    return sosfilt(sos, x)
+
+
+def lp(x, f, order=2):
+    return sosfilt(butter(order, f, btype='low', fs=SR, output='sos'), x)
+
+
+def hp(x, f, order=2):
+    return sosfilt(butter(order, f, btype='high', fs=SR, output='sos'), x)
+
+
+def reverb_ir(seconds=1.6, decay=3.5, seed=1):
+    r = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    ir = r.normal(0, 1, (2, n)) * np.exp(-t * decay)
+    ir[:, :int(0.012 * SR)] *= np.linspace(0, 1, int(0.012 * SR))
+    ir = np.stack([lp(ir[0], 6000), lp(ir[1], 5200)])
+    return ir / np.abs(ir).sum(axis=1, keepdims=True) * 18
+
+
+IR_ROOM = reverb_ir(1.1, 5.0, 1)
+IR_HALL = reverb_ir(3.0, 2.2, 2)
+
+
+def reverb(mono, wet=0.25, ir=IR_ROOM):
+    """mono -> stereo with a little room."""
+    dry = np.stack([mono, mono])
+    w = np.stack([fftconvolve(mono, ir[0])[:len(mono) + len(ir[0]) - 1],
+                  fftconvolve(mono, ir[1])[:len(mono) + len(ir[1]) - 1]])
+    out = np.zeros((2, w.shape[1]))
+    out[:, :len(mono)] += dry * (1 - wet)
+    out += w * wet
+    return out
+
+
+def saw(f, t):
+    return 2 * ((f * t) % 1.0) - 1
+
+
+# ----------------------------------------------------------------- one-shots (stereo arrays)
+def doorbell():
+    out = []
+    for f0, d in ((659.3, 0.5), (523.3, 1.6)):
+        t = t_axis(d)
+        tone = (np.sin(2 * np.pi * f0 * t) + 0.35 * np.sin(2 * np.pi * f0 * 2.01 * t)
+                + 0.15 * np.sin(2 * np.pi * f0 * 3.02 * t)) * env_ad(len(t), 0.004, d * 0.9, 3.0)
+        out.append(tone)
+    x = np.concatenate([out[0], out[1]]) * 0.5
+    return reverb(x, 0.3, IR_ROOM)
+
+
+def sting():
+    t = t_axis(1.8)
+    fs = [311.1, 329.6, 349.2, 466.2, 493.9, 622.3]
+    x = sum(saw(f * (1 + 0.004 * i), t) for i, f in enumerate(fs)) / len(fs)
+    x = hp(x, 300) * env_ad(len(t), 0.008, 1.2, 3.5)
+    n = rng.normal(0, 1, len(t)) * env_ad(len(t), 0.002, 0.25, 6) * 0.5
+    x = x + hp(n, 1500)
+    return reverb(x * 0.55, 0.35, IR_HALL)
+
+
+def strings():
+    """Screeching high violin cluster (psycho-style stab, a little longer)."""
+    t = t_axis(1.6)
+    x = np.zeros_like(t)
+    for f in (1760, 1864, 1975, 2093, 2217):
+        vib = 1 + 0.012 * np.sin(2 * np.pi * 7.3 * t + f)
+        ph = 2 * np.pi * np.cumsum(f * vib) / SR
+        x += np.sign(np.sin(ph)) * 0.4 + np.sin(ph) * 0.6
+    x = bp(x / 5, 1200, 7000) * env_ad(len(t), 0.02, 1.4, 2.5)
+    return reverb(x * 0.4, 0.3, IR_HALL)
+
+
+def hit():
+    t = t_axis(3.0)
+    f = 38 + 90 * np.exp(-t * 9)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(t), 0.004, 2.6, 2.4)
+    n = lp(rng.normal(0, 1, len(t)), 900) * env_ad(len(t), 0.002, 0.6, 5) * 0.8
+    metal = hp(rng.normal(0, 1, len(t)), 3000) * env_ad(len(t), 0.001, 0.15, 7) * 0.25
+    x = np.tanh((boom * 1.4 + n + metal) * 1.3) * 0.85
+    return reverb(x, 0.3, IR_HALL)
+
+
+def riser(d=2.4):
+    t = t_axis(d)
+    f = 180 * (2 ** (t / d * 3))
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    n = bp(rng.normal(0, 1, len(t)), 800, 6000)
+    e = (t / d) ** 2.2
+    x = (tone * 0.35 + n * 0.5) * e
+    return reverb(x * 0.6, 0.25, IR_ROOM)
+
+
+def whoosh(d=0.7):
+    t = t_axis(d)
+    n = rng.normal(0, 1, len(t))
+    u = np.clip(t / d, 0, 1)
+    x = bp(n, 200, 900) * (1 - u) + bp(n, 1500, 6000) * u
+    e = np.sin(np.pi * u) ** 1.5
+    return reverb(x * e * 0.6, 0.2)
+
+
+def heartbeat(n=4, bpm=78):
+    beat = 60 / bpm
+    t = t_axis(beat * n + 0.6)
+    x = np.zeros_like(t)
+    for k in range(n):
+        for off, amp in ((0.0, 1.0), (0.22, 0.7)):
+            s = int((k * beat + off) * SR)
+            tt = t_axis(0.35)
+            th = np.sin(2 * np.pi * (48 + 30 * np.exp(-tt * 20)) * tt) * env_ad(len(tt), 0.005, 0.25, 6)
+            x[s:s + len(tt)] += th[:len(x) - s] * amp
+    return reverb(lp(x, 220) * 0.9, 0.12)
+
+
+def static(d):
+    t = t_axis(d)
+    n = bp(rng.normal(0, 1, len(t)), 1800, 7000)
+    am = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 3.1 * t)) * (rng.random(len(t)) > 0.002)
+    hum = 0.25 * np.sin(2 * np.pi * 50 * t) + 0.12 * np.sin(2 * np.pi * 100 * t)
+    x = (n * am * 0.18 + hum * 0.2)
+    return np.stack([x, x * 0.9])
+
+
+def wind(d, strength=1.0):
+    t = t_axis(d)
+    n = rng.normal(0, 1, len(t))
+    x = bp(n, 250, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * t + 1) ** 2)
+    x += bp(n, 1200, 2400) * 0.25 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.37 * t) ** 2)
+    e = np.sin(np.pi * np.clip(t / d, 0, 1))
+    return np.stack([x * e, np.roll(x, 400) * e]) * 0.35 * strength
+
+
+def choir(d=2.6):
+    t = t_axis(d)
+    x = np.zeros_like(t)
+    for f in (220, 261.6, 311.1, 329.6, 440):
+        for det in (-1.5, 0, 1.4):
+            ph = 2 * np.pi * np.cumsum(f + det + 0.8 * np.sin(2 * np.pi * 5 * t)) / SR
+            x += saw(1, ph / (2 * np.pi)) * 0.3
+    x = bp(x, 500, 1600) + bp(x, 2200, 3200) * 0.4
+    e = np.clip(t / 0.8, 0, 1) * np.clip((d - t) / 0.9, 0, 1)
+    return reverb(x / 15 * e, 0.45, IR_HALL)
+
+
+def drone(d, hush=None):
+    """Low dissonant bed for the whole video; hush = list of (t0, t1) where it drops away."""
+    t = t_axis(d)
+    x = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 58.27 * t) * 0.45
+         + np.sin(2 * np.pi * 110.3 * t) * 0.18 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t)))
+    glass = np.sin(2 * np.pi * (1318 + 6 * np.sin(2 * np.pi * 4.2 * t)) * t) * 0.025 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t))
+    air = bp(rng.normal(0, 1, len(t)), 120, 500) * 0.18 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
+    m = x * 0.55 + glass + air
+    g = np.ones_like(t)
+    for (a, b) in (hush or []):
+        ramp = np.clip(np.minimum((t - a) / 0.25, (b - t) / 0.4), 0, 1)
+        g *= 1 - 0.85 * ramp
+    m *= g
+    st = np.stack([m, np.roll(m, 300)])
+    return st
+
+
+# ----------------------------------------------------------------- voice treatment
+def voice(mono):
+    warm = mono + lp(mono, 220) * 0.6
+    warm = warm / (np.abs(warm).max() + 1e-6) * 0.9
+    return reverb(warm, 0.14, IR_ROOM)
+
+
+def ghost_whisper(mono):
+    """Pitched-down, breathy, wide, with a reversed-reverb swell before the word."""
+    k = 1.16
+    idx = np.arange(0, len(mono) - 1, 1 / k)
+    low = np.interp(idx, np.arange(len(mono)), mono)
+    envl = lp(np.abs(low), 30)
+    breath = bp(rng.normal(0, 1, len(low)), 1500, 6000) * envl * 1.6
+    x = low * 0.7 + breath
+    x = x / (np.abs(x).max() + 1e-6) * 0.8
+    wet = reverb(x, 0.55, IR_HALL)
+    pre = reverb(x[::-1], 1.0, IR_HALL)[:, ::-1] * 0.35
+    out = np.zeros((2, pre.shape[1] + wet.shape[1]))
+    out[:, :pre.shape[1]] += pre
+    start = pre.shape[1] - len(x)
+    out[:, start:start + wet.shape[1]] += wet
+    out[0] *= 1.0
+    out[1] = np.roll(out[1], 900)
+    return out, start / SR
+
+
+def footstep(gain=1.0):
+    t = t_axis(0.35)
+    th = np.sin(2 * np.pi * (70 + 40 * np.exp(-t * 30)) * t) * env_ad(len(t), 0.003, 0.12, 7)
+    n = bp(rng.normal(0, 1, len(t)), 150, 1200) * env_ad(len(t), 0.002, 0.06, 8) * 0.5
+    return reverb((th * 0.8 + n) * 0.5 * gain, 0.18)
+
+
+def click():
+    t = t_axis(0.08)
+    x = hp(rng.normal(0, 1, len(t)), 2000) * env_ad(len(t), 0.0005, 0.02, 8)
+    return reverb(x * 0.4, 0.1)
+
+
+def beep():
+    t = t_axis(0.25)
+    x = np.sin(2 * np.pi * 1760 * t) * env_ad(len(t), 0.005, 0.2, 3)
+    return reverb(x * 0.25, 0.15)
+
+
+def buzz(d):
+    t = t_axis(d)
+    x = (np.sign(np.sin(2 * np.pi * 100 * t)) * 0.3 + np.sin(2 * np.pi * 50 * t) * 0.5) * 0.12
+    x = lp(x, 1800) * (0.7 + 0.3 * (rng.random(len(t)) > 0.0005))
+    return np.stack([x, x])

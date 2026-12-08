@@ -1,0 +1,133 @@
+# ANIM_RUN.md: daily "Raat ki Kahani" in the code-drawn 2D style
+
+Source of truth for the daily horror post from 9 Dec 2026. The owner approved this look on 8 Dec 2026
+("Raat 3 baje ki ghanti" v3, posted 8 Dec): painted graphic-novel scenes drawn entirely by code in
+`anim/` (no AI images, nothing paid), characters acting with full-body cartoon motion, Gemini voices from
+the repo's voice workflow, word-by-word red subtitles, code-made horror sound. The old
+`engine/make_short.py` render is no longer used for the daily post. HORROR_RUN.md still holds the
+story rules (no gore, no child in danger, "halka spooky"), voice table, captions and posting details;
+where it talks about storyboards, sets, poses or `make_short.py`, this file replaces it.
+
+## Owner decisions (8 Dec 2026)
+- **Series:** every story runs as a series, one part a day, until the story is complete (normally 3
+  parts; 2-4 if the story needs it). Each part ends on a cliffhanger. The radio-farmaish story is
+  dropped after Part 1: start a new story on 9 Dec.
+- **Post time:** live around 4:00 PM IST on Instagram, YouTube and Facebook.
+- **Look and motion:** like `anim/stories/raat-3-baje-ki-ghanti` (watch its shots before writing new
+  ones). Classic 2D cartoon, never 3D. Bodies move as one piece: arms and legs are single bending
+  tubes (`limb_chain`), feet stay planted while the body moves (IK), sleeves and clothes are part of the
+  body outline, the head follows the body a moment late. 30 drawings per second. Textures and ink
+  never flicker on still parts.
+- Everything free. Never ask for, print or handle API keys.
+
+## 0. Today's job
+1. `ready/<today>-*.json` (owner-approved video) and the "already posted today" check work exactly
+   as HORROR_RUN.md section 0.
+2. Find the running story: the newest `topics/horror_series/<slug>.md` whose parts are not all in
+   `topics/horror_used.csv` (ignore radio-farmaish). Today's part = next part number. If none is
+   running, write a new story plan in `topics/horror_series/<slug>.md` (title, cast with names and
+   voices, places, one paragraph per part with its cliffhanger, the twist in the last part), commit it,
+   and make Part 1. Prefer stories the existing cast and sets can carry (a young man like Rohan, the
+   old woman in the white saree, living room, building hallway with a door and peephole, bedroom,
+   watchman cabin with CCTV); new characters and places are fine, but draw each with the same parts,
+   colours and ink so they belong in the same world, and reuse them in the later parts.
+
+## 1. Script and voices
+- 9-12 short Hindi lines (Devanagari), 40-48 s of speech, leaving 8-12 s for silent acting, scares and
+  the end card (total 55-62 s). Narrator Gemini `Algieba` (off-screen) plus 1-2 character voices from
+  the HORROR_RUN.md table, each line with a `style`. Parts 2+ open with a one-line narrator recap.
+- Voice storyboard: copy `storyboards/2026-12-08-horror-trial-raat-3-baje.json`, keep its structure,
+  replace the beats' lines, voices and styles (only the lines, cast voices and styles are used now), save
+  as `storyboards/<date>-horror-<slug>-p<N>.json`, commit and push to `main` (that starts the voice
+  job), then:
+  ```
+  bash scripts/get_voice.sh storyboards/<file>.json work/voice_raw
+  python3 anim/tools/voice_prep.py storyboards/<file>.json work/voice_raw anim/stories/<slug>-p<N>/voice
+  ```
+  `voice/lines.json` then lists L1, L2 ... with durations and word timings for the subtitles.
+
+## 2. Pictures and motion (the main work)
+Make `anim/stories/<slug>-p<N>/` by copying the example folder `anim/stories/raat-3-baje-ki-ghanti/`
+(Part 2+ copies the previous part's folder so the sets and characters stay identical). Files:
+- `shots.py`: one class per shot; `__init__` paints the still plate once and stores `p.snapshot()`;
+  `draw(t)` starts with `p.restore(self.snap, seed=...)`, draws the moving characters and light, and
+  returns `self.finish(p)` (1080x1920 RGB). `scenes.py` holds the example's helper pictures (phone feed,
+  reflection, CCTV figures).
+- `film.py`: `plan()` (shot list with durations and event times, and when each voice line starts),
+  `make_shot()` (shot id -> class), `cam_keys()` (camera push/pan per shot), `SUB_Y` (subtitle height per
+  shot), `hook_img()` (hook text on the first frames), `Composer` (badge, handle, end card text and
+  background), `mix()` (voice lines, sound effects from `anim/video/sfx.py`, ducking). Commands:
+  `python3 film.py plan | draw | stills t1,t2,... | video`.
+
+Engine (`anim/gn`), what the example uses:
+- `core.Painter(W, H, seed, ambient)`: `fill`, `shade`, `outline`, `line`, `hatch`, `dots`, `stains`,
+  `shadow_hatch`, lights `lamp`, `light_add`, `light_reset`, `rim`, `glow`, `glow_shape`, `emissive`,
+  `shadow`, `defocus`, `with p.collect() as fig:` (mask of what was drawn), `snapshot`/`restore`,
+  `finish`. After `restore()` every drawing call gets a random stream keyed by where it is called from,
+  so textures stay attached to their part; keep it that way (never pass a time-based seed to it).
+- `geom`: `Cam(eye, target, f, cx, cy)` (3D -> screen, `scale_at`, `line`), `catmull`, `ellipse`,
+  `rect`, `rrect`, `soft_poly`. `sets`: `living_room`, `corridor`, `curtain` (sways), `wall_texture`,
+  `quad`, `box_faces`, `clock`, `crack`, `cobweb`, `moon_patch`; the example's `shots.hall_set` and
+  `shots.build_bedroom` show how to build a new room.
+- `people`: `Tx` (affine frame: `sub`, `about`, `pt`, `w`), colours, Rohan's heads (front, profile,
+  back), `rohan_torso_front`, `rohan_in_bed`, the old woman (`woman_head_front`, `woman_standing` with
+  `reach` and `face`), `limb_chain(p, T, joints, widths, color, ...)` for every arm and leg (one tube
+  through shoulder-elbow-wrist or hip-knee-ankle; the root end hides in the sleeve or hips), `ribbon`,
+  hands.
+- `rigs`: `side_pose(...)` + `rohan_side(p, T, P)` (full body, side view; legs solved by IK from ankle
+  targets `fnx, fny, ffx, ffy` in the rig frame, floor `FLOOR = 982`), `rohan_lying_anim` (sofa,
+  sitting up), `track(t, keys)` (eased keyframes of numbers or pose dicts), `ease`, `ease_out`,
+  `wobble` (fear tremble).
+- Walking: copy `HallShot.approach` (gait in world metres, feet planted at fixed world spots and
+  converted with `HallShot.foot(T, x)`, body bob and lean tied to the step phase, arms swinging against
+  the legs, a settling last step). Jumps and takes: `HallShot.jump` and `TurnShot` (anticipation,
+  stretch, squash on landing, settle, tremble; squash and stretch about the floor or hips, never about
+  the head).
+
+Rules that keep it smooth (the owner rejected separate-moving parts on 8 Dec):
+- Arms and legs only with `limb_chain`, never two separate pieces. Sleeves, pants and saree are part of
+  the body outline; skin comes out of them.
+- A foot on the floor never slides: drive legs by ankle targets, keep the planted target fixed in world
+  space; only the swinging foot moves, on an arc.
+- Move the whole figure with one transform; heads attach at the neck and only add a small delayed tilt.
+- Every motion is eased keyframes (`track`) or continuous functions: no pose jumps, no popping between
+  frames. Keep `AFPS = 30`.
+- 6-9 shots per part; something on screen moves in every shot (characters act; POV shots like a
+  peephole, phone screen or CCTV get camera drift, flicker or a slow push). One big cartoon fear take
+  per part; ghosts fade in and out and move slowly.
+- Before the full render, draw 6-8 single frames at the busiest moments (call the shot classes
+  directly, or `film.py stills`) and look at them; also look at 4-6 consecutive frames of a walk or take.
+
+## 3. Render
+```
+cd anim/stories/<slug>-p<N>
+setsid nohup python3 film.py draw > draw.log 2>&1 < /dev/null &     # about 15-25 min, poll it
+python3 film.py video                                               # about 4 min
+ffmpeg -v error -y -i out/<name>.mp4 -c:v libx264 -preset veryfast -crf 22 -maxrate 9M -bufsize 18M \
+  -pix_fmt yuv420p -c:a copy -movflags +faststart work/short.mp4
+```
+Frames are cached as JPEGs in `frames/<shot>/` (drawing skips files that exist; after changing a shot,
+draw it into a fresh folder or rename the old one; do not delete with wildcards). Checks before
+posting: 55-63 s, 1080x1920 at 30 fps, audio present (about -14 LUFS), no black or broken frames,
+and 4 frames viewed from the final file (hook, a walk or take, the scare, the end card).
+
+## 4. Post (about 4 PM IST)
+Exactly as HORROR_RUN.md section 4: `scripts/publish_pages.sh`, Instagram (Windsor `create_video_post`
++ first comment), YouTube Short (Metricool brand 8158859, `ENTERTAINMENT`, `madeForKids` false,
+`isAiGeneratedContent` false), Facebook Reel (Windsor `create_reel`). Title, caption and tags as
+HORROR_RUN.md says, with "Raat ki Kahani, Part N" and the part in the title ("... 😱 Part 1 | Hindi
+Horror Story #shorts"). End card: Parts before the last say `PART N+1` / `KAL SHAAM 4 BAJE`; the last
+part says `NAYI KAHANI` / `KAL SHAAM 4 BAJE`.
+- Ready before 15:55 IST: schedule the YouTube post for 16:00 with Metricool and post Instagram and
+  Facebook at 15:58-16:02.
+- Not ready by 17:30 IST, or a check fails: do not post; send the owner the video (if any) and the
+  reason.
+
+## 5. Log, commit, report
+- `topics/horror_used.csv`: `date,slug,idea,status,instagram_media_id,youtube_url,series_part`
+  (`series_part` = `<slug> N/<parts>`).
+- Commit the part folder (code, `voice/lines.json`; frames, WAVs and MP4s are ignored by
+  `anim/.gitignore`), the storyboard and the log; push to `main`.
+- Report to the owner in short Hinglish (SendUserMessage + SendUserFile): the MP4 and length, live
+  links, story title and part (N/total), what happens and the cliffhanger, the voices used, and the
+  channel performance lines from DAILY_RUN.md step 5.

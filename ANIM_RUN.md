@@ -164,6 +164,22 @@ Rules that keep it smooth (the owner rejected separate-moving parts and a stiff,
   blending `p.c` before and after they are drawn. `sfx.vibrate` (phone buzzing), `sfx.phone_voice` (a
   voice from a phone speaker) and `film.ghost_voice` (hollow voice, no pitch change) are its sounds.
 
+## 2c. Flat cartoon look (sample, 9 Dec 2026)
+The owner showed a bright flat-colour village cartoon ("Hindi kahani" style) and asked for the same kind of
+graphics, animation and movement. `anim/gn/toon.py` + `anim/stories/tapakti-chhat` (28.6 s) is the sample:
+- `toon.Canvas` draws solid colours with clean outlines (no watercolour, no light map), `toon.Villager` is a
+  front-view villager (kurta, dhoti, turban, moustache, scarf) posed by arm angles, lean, head tilt, brows,
+  smile, blink, mouth, walking `step`; `toon.village_outside`, `toon.room_inside`, `toon.rain`, `toon.bolt`,
+  `toon.umbrella` are the sets and weather. Original characters and stories only: never copy another
+  channel's characters, artwork or story.
+- Acting is `rigs.track` keys per character plus `alive()` (breathing, sway, blinks); mouths follow the voice
+  (`toon.talk_curve`); shots cut between a wide view and close-ups of whoever speaks (`camera()`).
+- `film.py plan | stills | video` draws straight into the video (about 0.2 s a frame, the whole film in
+  about 3 minutes, nothing cached). Voices come from the same voice job; non-horror storyboards get the quick
+  "sketch pace" automatically. Sounds: `sfx.rain`, `sfx.thunder`, `sfx.plop`.
+- This look is a sample, not the daily post: the daily horror series keeps the look described above until
+  the owner says otherwise.
+
 ## 3. Render
 ```
 cd anim/stories/<slug>-p<N>

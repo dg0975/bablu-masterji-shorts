@@ -253,3 +253,34 @@ def phone_voice(mono):
     x = bp(mono, 420, 3300, order=3)
     x = np.tanh(x / (np.abs(x).max() + 1e-6) * 2.2) * 0.62
     return np.stack([x, x])
+
+
+def rain(d, inside=False):
+    """Steady rain: a wide hiss with a slow swell (muffled when heard from inside a room)."""
+    out = []
+    t = t_axis(d)
+    for k in range(2):
+        x = rng.normal(0, 1, len(t))
+        x = bp(x, 700, 6500) * 0.5 + hp(x, 5000) * 0.18
+        if inside:
+            x = lp(x, 1700) * 1.4
+        out.append(x * (0.82 + 0.18 * np.sin(2 * np.pi * t / 3.7 + k)) * 0.16)
+    return np.stack(out)
+
+
+def thunder(d=3.4):
+    """A crack, then a long rolling rumble."""
+    t = t_axis(d)
+    crack = bp(rng.normal(0, 1, len(t)), 150, 2400) * np.exp(-t / 0.09) * 0.9
+    roll = lp(rng.normal(0, 1, len(t)), 150, order=3) * 9.0
+    roll *= np.clip(t / 0.05, 0, 1) * np.exp(-t / 1.1) * (0.6 + 0.4 * np.sin(2 * np.pi * 5.3 * t) * np.sin(2 * np.pi * 0.9 * t))
+    x = crack + roll
+    return reverb(x / (np.abs(x).max() + 1e-6) * 0.8, 0.35, IR_HALL)
+
+
+def plop():
+    """One water drop landing."""
+    t = t_axis(0.12)
+    f = 950 * np.exp(-t / 0.035) + 280
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.03) * 0.6
+    return np.stack([x, x])

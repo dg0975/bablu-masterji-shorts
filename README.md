@@ -35,6 +35,7 @@ has no scheduled task; the science skits (`SKIT_RUN.md`) are paused.
 | Path | What it holds |
 |---|---|
 | `ANIM_RUN.md` | How the daily videos are drawn, voiced, rendered, checked and posted; the horror run |
+| `LONG_RUN.md` | The weekend ~5-minute YouTube videos (Saturday full horror story, Sunday new story), 6 PM |
 | `KAHANI_RUN.md` | The daily normal-story run ("Gaon ki Kahani") |
 | `anim/` | The drawing code: `gn/toon.py` (flat cartoon engine), `video/` (text, sound), `tools/`, `stories/<story>/film.py` |
 | `topics/kahani_ideas.md`, `topics/kahani_series/`, `topics/kahani_used.csv` | Idea queue, 3-part plans and post log of the normal stories |

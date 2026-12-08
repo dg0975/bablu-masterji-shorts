@@ -282,10 +282,12 @@ class Villager:
     wet (drops running off the head), hollow (0..1: the eyes turn into black hollows, for a ghost). flip=True mirrors
     the whole figure (he faces the other way). Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun',
     glasses, straps (colour of a backpack's straps), face 'round' | 'long', eye (eye size, 1 = big cartoon eyes),
-    stubble, collar (colour of a jacket collar). Mix these so two people never look like the same doll."""
+    stubble, collar (colour of a jacket collar), belly (0..1: a round, stout tummy, e.g. a fat shopkeeper). Mix these so two
+    people never look like the same doll."""
 
     def __init__(self, skin='#c98d5f', kurta='#2f7fc1', lower='#f4f0e6', hair='#1c1512', turban=None, moustache=None,
-                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None, face='round', eye=1.0, stubble=False, collar=None):
+                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None, face='round', eye=1.0, stubble=False, collar=None, belly=0.0):
+        self.belly = belly
         self.hair_style, self.glasses, self.straps = hair_style, glasses, straps
         self.face, self.eye, self.stubble, self.collar = face, eye, stubble, collar
         self.skin, self.kurta, self.lower, self.hair = skin, kurta, lower, hair
@@ -342,8 +344,14 @@ class Villager:
         # ---- kurta
         body = [(-112, -770), (-60, -800), (60, -800), (112, -770), (124, -640), (118, -500), (136, -352), (0, -338), (-136, -352),
                 (-118, -500), (-124, -640)]
+        if self.belly:                                # stout: the tummy pushes the kurta out at the waist
+            bw = self.belly
+            body = [(-112 - 14 * bw, -770), (-60, -800), (60, -800), (112 + 14 * bw, -770), (124 + 40 * bw, -640), (118 + 78 * bw, -500),
+                    (136 + 50 * bw, -352), (0, -338 + 10 * bw), (-136 - 50 * bw, -352), (-118 - 78 * bw, -500), (-124 - 40 * bw, -640)]
         c.blob(M(U, body), self.kurta, 3, n=5)
-        c.blob(M(U, [(-112, -760), (-70, -770), (-64, -520), (-76, -352), (-136, -352), (-118, -500), (-124, -640)]), self.kurta_sh, 0, n=5)
+        bw = self.belly
+        c.blob(M(U, [(-112 - 14 * bw, -760), (-70, -770), (-64, -520), (-76, -352), (-136 - 50 * bw, -352), (-118 - 78 * bw, -500),
+                     (-124 - 40 * bw, -640)]), self.kurta_sh, 0, n=5)
         c.blob(M(U, body), None, 3, n=5)
         c.stroke(M(U, [(0, -786), (0, -600)]), 2.5, self.kurta_sh)
         for py in (-740, -690, -640):
@@ -451,7 +459,7 @@ class Villager:
         # ---- arms (one tube each), sleeves, hands
         hand = {}
         for sg, a1, a2 in ((-1, la1, la2), (1, ra1, ra2)):
-            S = np.array([sg * 110.0, -SHO])
+            S = np.array([sg * (110.0 + 18 * self.belly), -SHO])
             r1, r2 = math.radians(a1), math.radians(a1 + a2)
             E = S + UA * np.array([sg * math.sin(r1), math.cos(r1)])
             Wr = E + FA * np.array([sg * math.sin(r2), math.cos(r2)])

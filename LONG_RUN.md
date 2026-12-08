@@ -1,0 +1,68 @@
+# LONG_RUN.md: the weekend 5-minute YouTube videos
+
+Owner decisions, 9 Dec 2026 (2 AM): twice a week a ~4-5 minute video goes to YouTube (a normal video, not a Short),
+because long videos earn the watch hours YouTube counts for monetisation and Shorts do not.
+
+| Day | Video | Live (IST) |
+|---|---|---|
+| **Saturday** | "Raat ki Kahani: Poori Kahani": the full horror story whose 3 parts finished most recently, retold as one film | 6:00 PM |
+| **Sunday** | "Ravivaar ki Kahani": a new, complete normal story (village, funny, warm), never a series | 6:00 PM |
+
+- On Saturday and Sunday there is **no horror Short**: this video takes the 6 PM slot ("Sham 6 bje shorts saturday
+  or sunday ko band kr de, us din 5 min wali hi video jayegi"). The 4 PM explainer still runs every day.
+- The owner did not want a 5-minute science explainer ("5 min ki explainer video nhi chaiye, koi v achhi story ya
+  horror story chaiye").
+- YouTube only (Metricool, `"type":"video"`, category `FILM_ANIMATION`, `madeForKids` false,
+  `isAiGeneratedContent` false). Not Instagram or Facebook unless the owner asks.
+- Vertical 1080x1920 like the Shorts (the engine draws vertical); over 3 minutes YouTube treats it as a normal video.
+- The approved demo is `anim/stories/kanjoos-seth-ki-chhaon` (script in `script.py`, film in `film.py`). Copy its
+  structure: `script.py` holds every line with who, feeling, shot and pauses, and writes the voice storyboard, so
+  the timeline and the voices never drift apart.
+- Everything else as ANIM_RUN.md: flat cartoon look (`anim/gn/toon.py`), code-drawn, Gemini voices, original stories
+  only, new place and new people for every story, no 3D, nothing paid.
+
+## Timing with the other runs
+The weekend run starts about 1:40 PM IST. The explainer run (1:10 PM) uses the `voice` branch first: push your first
+voice batch only after `topics/used.csv` has today's row or after 3:00 PM IST, whichever is first, and call
+`scripts/publish_pages.sh` only after 5:35 PM IST (the explainer is posted by then). Schedule the YouTube post for
+18:00 IST. Not ready by 7:30 PM: do not post; send the owner the video (if any) and the reason.
+
+## Length and voices
+- 4-5 minutes: 45-55 spoken lines, about 450-550 words (the Gemini sketch pace is about 3 words a second), plus
+  silent acting beats (an arrival, a storm, a chase, a reveal) and the pauses.
+- Voices as KAHANI_RUN.md section 3 (narrator `Sulafat` for the normal story; for horror the narrator `Algieba`
+  and the HORROR_RUN.md voices, the same people with the same voices as in the 3 parts).
+- **Gemini is slow on the free tier** (rate limits: about 40-60 s a line). The voice job stops after 25 minutes, so
+  make the voices in batches of at most 13 lines: write `storyboards/<date>-long-<slug>-v1.json` with lines 0-13
+  (`python3 anim/stories/<slug>/script.py <file> 0 13`), push, `get_voice.sh`; then `-v2` with 13-26, `-v3` with
+  26-39, and finally the full storyboard `storyboards/<date>-long-<slug>.json` (the earlier clips are reused, only
+  the rest is made). Never put a storyboard deletion in the same commit as a new storyboard. Then
+  `anim/tools/voice_prep.py <full storyboard> <clips dir> anim/stories/<slug>/voice`.
+
+## Saturday: the full horror story
+- Read `topics/horror_used.csv`: the newest story whose 3 parts are all posted and that has no row in
+  `topics/long_used.csv`. Its folders are `anim/stories/<slug>-p1`, `-p2`, `-p3`.
+- Make `anim/stories/<slug>-full/`: one film from the three parts' places, people and shots, with **new material
+  so it is not a re-upload** (YouTube "reused content"): a new cold open, the recaps and "Part N" end cards
+  removed, scenes between the parts that the Shorts skipped (2-4 new scenes, 60-90 s), a longer ending. Re-voice
+  every line (one storyboard, batches as above); never splice the Shorts' audio.
+- Title: "<Story title> | Poori Kahani | Hindi Horror Story". Thumbnail: the scariest frame.
+- If no complete story is waiting, make a new complete 4-5 minute horror story in the same way as Sunday.
+
+## Sunday: a new story
+- A complete original story in one video: a clear start, a problem, a turn, a funny or warm ending (one short
+  lesson line at most). Village and small-town life, family, friends, shopkeepers, school. Never a series.
+- Ideas queue: `topics/long_ideas.md` (take the first unused, mark it used); log in `topics/long_used.csv`.
+
+## Checks, post, log
+- Stills of 12-16 moments before the full render (faces clear, nobody covering a speaker's face, signs and boards
+  readable, the storm or the scare on screen), then the full render (`python3 film.py video`, about 25-40 minutes
+  for 5 minutes; run it detached with `setsid nohup ... &` and poll).
+- `ffmpeg ... -crf 22` to `work/long.mp4`; `frame_check.py` (ignore its 55-63 s length rule; check 200-330 s).
+- `scripts/publish_pages.sh work/long.mp4 work/cover.jpg <date>-long-<slug>`; Metricool `createScheduledPost`,
+  brand 8158859, providers youtube, `youtubeData.type` = `video`, `category` `FILM_ANIMATION`, title, description
+  (2-3 lines of story teaser without the ending, the comment question, "🎙️ AI voice · Kahani kaalpanik hai"),
+  6-10 tags, `firstCommentText` = the comment question, `publicationDate` 18:00 IST.
+- Log `topics/long_used.csv`: `date,day,slug,title,status,youtube_url`. Commit the story folder (`script.py`,
+  `film.py`, `voice/lines.json`), the storyboards and the log; push to `main`.
+- Report to the owner in short Hinglish: the MP4, its length, the YouTube link, the story in two lines.

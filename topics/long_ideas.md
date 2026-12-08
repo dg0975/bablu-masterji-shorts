@@ -1,0 +1,11 @@
+# Sunday story ideas ("Ravivaar ki Kahani", ~5 min, complete in one video), used top to bottom; log in long_used.csv
+# Format: slug: place; who; the problem; the turn; the ending (original stories only, funny or warm, no series)
+
+- kanjoos-seth-ki-chhaon: village chowk with a neem tree; stingy shopkeeper Seth Dhaniram, tea-stall Kamla, old Bhola Kaka, boy Golu; the Seth charges rent for the tree's shade; a storm blows his roof off and the people he charged save his grain; board: free shade and tea, "sirf Ravivaar" (demo, 9 Dec 2026)
+- dakiya-babu-ki-cycle: hill village post office; old postman Ramdeen and his squeaky cycle; the village wants him to retire because letters are late; the day the phone towers fail before a wedding, only his cycle can carry the news over the hill; they fix his cycle together, it still squeaks
+- pehalwan-aur-patang: riverside village; a proud wrestler who never lost and a shy girl who flies kites; he mocks her kite; at the Makar Sankranti-style kite day his pride gets him tangled in a tree; she cuts him free with her kite string skill; he asks her to teach him
+- naya-tv-purana-radio: small town house; grandfather's old radio vs the family's new smart TV; a power cut during the cricket final; only the battery radio works and the whole street gathers around it; the TV is the one that sulks
+- bhains-ka-chunav: village fair; two farmers bragging whose buffalo is better; a buffalo beauty contest goes wrong when both buffaloes run off together; the farmers chase them across the fair and end up sharing the prize
+- chashme-wali-teacher: government school; a strict new teacher whose glasses keep going missing; the naughtiest boy is blamed; a crow is the real thief; the class finds the crow's nest full of shiny things and the boy becomes class monitor
+- ghadi-wale-dadaji: old haveli lane; a grandfather whose pocket watch is always 10 minutes slow; his grandson tries to fix it secretly and breaks it; the watchmaker's story shows why Dadaji kept it slow; ending: they set it slow again together
+- samosa-competition: railway station tea stall; two rival samosa sellers on opposite platforms; a train is stuck for hours and the hungry passengers make them cook together; their joint "jodi samosa" becomes famous

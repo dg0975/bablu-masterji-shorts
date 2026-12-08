@@ -177,6 +177,11 @@ graphics, animation and movement. `anim/gn/toon.py` + `anim/stories/tapakti-chha
 - `film.py plan | stills | video` draws straight into the video (about 0.2 s a frame, the whole film in
   about 3 minutes, nothing cached). Voices come from the same voice job; non-horror storyboards get the quick
   "sketch pace" automatically. Sounds: `sfx.rain`, `sfx.thunder`, `sfx.plop`.
+- Horror in this look: `anim/stories/raat-ka-mehmaan` (29 s). Draw the scene in its normal colours, then
+  `toon.night(img, k, glows=[...])` makes it night (cool tint, dark edges, warm light put back at the lantern
+  or a lit window; a lantern that has gone out = `room_inside(lit=False)` and no glow). A ghost is an ordinary
+  Villager with `hollow=1` (black eyes) who stands almost still. Other looks a Villager can have:
+  `lower_kind='saree' | 'pants'`, `hair_style='bun'`, `glasses`, `straps` (backpack).
 - This look is a sample, not the daily post: the daily horror series keeps the look described above until
   the owner says otherwise.
 

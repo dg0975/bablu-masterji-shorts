@@ -179,7 +179,7 @@ def village_outside(c, t, flash=0.0, bolt_on=False):
     c.flash(flash * 0.35)
 
 
-def room_inside(c, t, flash=0.0):
+def room_inside(c, t, flash=0.0, shelf=True, lantern_x=390.0, lit=True):
     """Inside a village house: plastered wall, wooden beam, a window and an open door with the rain outside, a cot,
     a shelf with brass pots, a hanging lantern."""
     c.vgrad(0, 1300, '#e9c684', '#deb46c')
@@ -212,21 +212,24 @@ def room_inside(c, t, flash=0.0):
         c.stroke([(xm, 338), (xm, 716)], 2.5, '#5a3d25')
     c.poly([(584, 306), (956, 306), (956, 334), (584, 334)], '#6b4a2e', 3)
     c.poly([(584, 696), (956, 696), (956, 730), (584, 730)], '#6b4a2e', 3)
-    # shelf with brass pots
-    c.poly([(250, 640), (520, 640), (520, 662), (250, 662)], '#7a5636', 3)
-    for x, r in ((300, 38), (385, 46), (470, 34)):
-        c.oval(x, 640 - r * 0.8, r, r * 0.8, '#d9a730', 3)
-        c.oval(x, 640 - r * 1.5, r * 0.6, r * 0.2, '#b98a22', 3)
-        c.oval(x - r * 0.35, 640 - r * 0.95, r * 0.16, r * 0.3, '#f3d77a', 0)
-    # hanging lantern with a warm glow on the wall
+    if shelf:                                        # shelf with brass pots
+        c.poly([(250, 640), (520, 640), (520, 662), (250, 662)], '#7a5636', 3)
+        for x, r in ((300, 38), (385, 46), (470, 34)):
+            c.oval(x, 640 - r * 0.8, r, r * 0.8, '#d9a730', 3)
+            c.oval(x, 640 - r * 1.5, r * 0.6, r * 0.2, '#b98a22', 3)
+            c.oval(x - r * 0.35, 640 - r * 0.95, r * 0.16, r * 0.3, '#f3d77a', 0)
+    # hanging lantern with a warm glow on the wall (lit=False: it has gone out)
+    lx = lantern_x
     g = 1 + 0.04 * math.sin(t * 7.0) + 0.02 * math.sin(t * 17.0)
-    c.oval(390, 330, 150 * g, 150 * g, '#f1d28f', 0)
-    c.oval(390, 330, 96 * g, 96 * g, '#f8e2a6', 0)
-    c.stroke([(390, 96), (390, 262)], 3, '#3a2c22')
-    c.poly([(362, 262), (418, 262), (410, 284), (370, 284)], '#3a2c22', 3)
-    c.blob([(368, 284), (412, 284), (424, 330), (410, 372), (370, 372), (356, 330)], '#ffe9a3', 3)
-    c.blob([(383, 362), (390, 318 - 6 * math.sin(t * 9)), (397, 362)], '#f08a24', 0, n=4)
-    c.poly([(364, 372), (416, 372), (422, 394), (358, 394)], '#3a2c22', 3)
+    if lit:
+        c.oval(lx, 330, 150 * g, 150 * g, '#f1d28f', 0)
+        c.oval(lx, 330, 96 * g, 96 * g, '#f8e2a6', 0)
+    c.stroke([(lx, 96), (lx, 262)], 3, '#3a2c22')
+    c.poly([(lx - 28, 262), (lx + 28, 262), (lx + 20, 284), (lx - 20, 284)], '#3a2c22', 3)
+    c.blob([(lx - 22, 284), (lx + 22, 284), (lx + 34, 330), (lx + 20, 372), (lx - 20, 372), (lx - 34, 330)], '#ffe9a3' if lit else '#8d8573', 3)
+    if lit:
+        c.blob([(lx - 7, 362), (lx, 318 - 6 * math.sin(t * 9)), (lx + 7, 362)], '#f08a24', 0, n=4)
+    c.poly([(lx - 26, 372), (lx + 26, 372), (lx + 32, 394), (lx - 32, 394)], '#3a2c22', 3)
     # the cot with a folded blanket
     for x in (640, 1050):
         c.tube([(x, 1250), (x, 1400)], 26, '#8a6238', 3)
@@ -276,10 +279,13 @@ class Villager:
     +1 worried), smile (-1..1), la1/la2 and ra1/ra2 (left / right arm on screen: upper-arm angle from hanging down,
     then the elbow bend, degrees; positive swings away from the body and up, a negative bend brings the hand in
     front of the chest), hold = 'umbrella' in the right hand, step (-1..1, walking: the feet lift in turn),
-    wet (drops running off the head). flip=True mirrors the whole figure (he faces the other way)."""
+    wet (drops running off the head), hollow (0..1: the eyes turn into black hollows, for a ghost). flip=True mirrors
+    the whole figure (he faces the other way). Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun',
+    glasses, straps (colour of a backpack's straps)."""
 
     def __init__(self, skin='#c98d5f', kurta='#2f7fc1', lower='#f4f0e6', hair='#1c1512', turban=None, moustache=None,
-                 scarf=None, old=False, sleeves='half', lower_kind='dhoti'):
+                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None):
+        self.hair_style, self.glasses, self.straps = hair_style, glasses, straps
         self.skin, self.kurta, self.lower, self.hair = skin, kurta, lower, hair
         self.turban, self.moustache, self.scarf, self.old = turban, moustache, scarf, old
         self.sleeves, self.lower_kind = sleeves, lower_kind
@@ -287,7 +293,7 @@ class Villager:
         self.kurta_sh = mixc(kurta, '#1a1420', 0.25)
 
     def draw(self, c, x, y, s=1.0, flip=False, lean=0.0, bob=0.0, head=0.0, look=0.0, blink=0.0, mouth=0.0, brow=0.0,
-             smile=0.2, la1=8.0, la2=6.0, ra1=8.0, ra2=6.0, hold=None, wet=0.0, step=0.0, t=0.0):
+             smile=0.2, la1=8.0, la2=6.0, ra1=8.0, ra2=6.0, hold=None, wet=0.0, step=0.0, hollow=0.0, t=0.0):
         f = -1.0 if flip else 1.0
         la, ha = math.radians(lean), math.radians(head)
         cl, sl, ch, sh = math.cos(la), math.sin(la), math.cos(ha), math.sin(ha)
@@ -319,6 +325,14 @@ class Villager:
             c.blob(M(U, dh[:2]) + M(G, dh[2:]), self.lower, 3, n=5)
             for px in (-66, -30, 30, 66):
                 c.stroke(M(G, [(px * 0.8, -420), (px, -300), (px * 0.92, -176)]), 2.2, mixc(self.lower, '#6b6257', 0.45))
+        elif self.lower_kind == 'saree':
+            for sg in (-1, 1):
+                c.blob(M(G, [(sg * 26, -20), (sg * 86, -22), (sg * 98, 0), (sg * 22, 2)]), self.skin, 3, n=4)
+            sk = [(-112, -452), (112, -452), (124, -240), (142, -24), (60, -12), (0, -20), (-60, -12), (-142, -24), (-124, -240)]
+            c.blob(M(U, sk[:2]) + M(G, sk[2:]), self.lower, 3, n=5)
+            for px in (-84, -50, -16, 18, 52, 86):
+                c.stroke(M(G, [(px * 0.7, -430), (px * 0.9, -220), (px * 1.15, -22)]), 2.2, mixc(self.lower, '#4a4654', 0.4))
+            c.stroke(M(G, [(-138, -48), (0, -42), (138, -48)]), 3, mixc(self.lower, '#4a4654', 0.55))
         else:
             for sg in (-1, 1):
                 c.tube([U(sg * 50, -440)] + M(G, [(sg * 54, -220), (sg * 52, -30)]), w(74), self.lower, 3)
@@ -333,6 +347,9 @@ class Villager:
         for py in (-740, -690, -640):
             c.oval(*U(8, py), w(5), w(5), mixc(self.kurta, '#ffffff', 0.6), 1.5)
         c.stroke(M(U, [(96, -420), (100, -352)]), 2.2, self.kurta_sh)
+        if self.straps:
+            for sg in (-1, 1):
+                c.tube(M(U, [(sg * 70, -792), (sg * 84, -640), (sg * 110, -520)]), w(20), self.straps, 2.5)
         # ---- neck, scarf
         c.tube(M(U, [(0, -820), (0, -772)]), w(58), self.skin, 3)
         c.blob(M(U, [(-30, -790), (0, -770), (30, -790), (16, -752), (-16, -752)]), self.skin, 0, n=4)
@@ -365,6 +382,14 @@ class Villager:
                         [(-112, -100), (-50, -86), (10, -60)], [(30, -176), (80, -130), (104, -76)]):
                 c.stroke(M(Hd, pts), 3, dk)
             c.blob(M(Hd, [(84, -150), (122, -176), (134, -132), (104, -112)]), self.turban, 3, n=4)
+        elif self.hair_style == 'bun':
+            c.oval(*Hd(10, -150), w(44), w(36), hc, 3)
+            hair = [(-98, 0), (-100, -76), (-60, -128), (0, -140), (60, -128), (100, -76), (98, 0), (84, -44), (50, -84), (0, -108),
+                    (-50, -84), (-84, -44)]
+            c.blob(M(Hd, hair), hc, 3, n=6)
+            c.stroke(M(Hd, [(0, -138), (0, -106)]), 2.5, mixc(hc, '#3a3a44', 0.5))
+            for sg in (-1, 1):
+                c.stroke(M(Hd, [(sg * 10, -128), (sg * 52, -104), (sg * 86, -52)]), 2, mixc(hc, '#3a3a44', 0.4))
         else:
             hair = [(-96, -20), (-98, -84), (-56, -132), (10, -142), (72, -120), (100, -64), (96, -16), (82, -56), (48, -84), (-6, -76),
                     (-52, -86), (-82, -58)]
@@ -375,6 +400,10 @@ class Villager:
         for sg in (-1, 1):
             ex, ey = sg * 38, -10
             op = max(0.0, 1 - blink)
+            if hollow > 0.5:
+                c.oval(*Hd(ex, ey), w(23), w(27), '#0d0a0e', 3)
+                c.oval(*Hd(ex, ey + 2), w(4.5 * (hollow - 0.5) * 2), w(4.5 * (hollow - 0.5) * 2), '#e9eef7', 0)
+                continue
             if op < 0.2:
                 c.stroke(M(Hd, [(ex - 20, ey), (ex, ey + 6), (ex + 20, ey)]), 3.5)
             else:
@@ -383,6 +412,10 @@ class Villager:
                 c.oval(*Hd(ex + look * 8 - 3, ey - 3), w(3.4), w(3.4), '#ffffff', 0)
             c.tube(M(Hd, [(sg * 16, -46 - 13 * brow), (sg * 40, -52 - 3 * abs(brow)), (sg * 62, -44 + 7 * brow)]), w(8), bc, 0)
         c.stroke(M(Hd, [(-3, 6), (-13, 34), (5, 40)]), 3, self.skin_sh)
+        if self.glasses:
+            for sg in (-1, 1):
+                c.oval(*Hd(sg * 38, -8), w(31), w(31), None, 4, '#2a2024')
+            c.stroke(M(Hd, [(-8, -10), (8, -10)]), 4)
         # mouth (and moustache over it)
         my = 76
         if mouth < 0.1:
@@ -450,3 +483,23 @@ def talk_curve(wav, sr, fps=30):
         prev = out[i - 1] if i else 0.0
         out[i] = prev + (m[i] - prev) * (0.75 if m[i] > prev else 0.5)
     return out
+
+
+_VIG = {}
+
+
+def night(img, k=1.0, tint=(0.46, 0.55, 0.90), vignette=0.6, glows=()):
+    """Night grade for a finished frame: a cool tint and darker edges. glows = [(x, y, r, (r, g, b), strength)] in
+    screen pixels put warm light back where a lamp or a lit window is."""
+    h, w = img.shape[:2]
+    if (h, w) not in _VIG:
+        X, Y = np.meshgrid(np.linspace(-1, 1, w, dtype=np.float32), np.linspace(-1, 1, h, dtype=np.float32))
+        _VIG[(h, w)] = (np.clip((np.sqrt(X * X + (Y * 0.85) ** 2) - 0.45) / 0.9, 0, 1) ** 1.5, X, Y)
+    vg, X, Y = _VIG[(h, w)]
+    x = img.astype(np.float32)
+    light = np.ones((h, w, 3), np.float32) * (1 - k * (1 - np.array(tint, np.float32)))
+    light *= (1 - vignette * k * vg)[..., None]
+    for gx, gy, r, col, st in glows:
+        d = np.sqrt((X * w / 2 + w / 2 - gx) ** 2 + (Y * h / 2 + h / 2 - gy) ** 2) / max(1.0, r)
+        light += (np.clip(1 - d, 0, 1) ** 2)[..., None] * np.array(col, np.float32) * st
+    return np.clip(x * light, 0, 255).astype(np.uint8)

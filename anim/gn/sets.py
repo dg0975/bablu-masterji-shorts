@@ -31,14 +31,26 @@ def edge(p, cam, a, b, w=INK_W, ref=3.0, **kw):
     p.line(pts, w=w, wprof=prof, **kw)
 
 
-def wall_texture(p, shape, base, dark, rng, damp=True, peel=0, scale='L'):
-    p.stains(shape, dark, cover=0.45, scale=scale, opacity=0.22, soft=0.9)
-    p.stains(shape, dark, cover=0.3, scale='M', opacity=0.16, soft=0.7)
+WALL, WALL_DARK = '#a39474', '#4a4032'          # old ochre plaster and its damp / dirt colour (reference art)
+WALL_SIDE, CEILING = '#8e8166', '#7d7767'
+
+
+def wall_texture(p, shape, base, dark, rng, damp=True, peel=0, scale='L', cracks=0):
+    """Old plaster: a few large damp patches with clear edges, dirt, vertical drip streaks, flaked paint and
+    hairline cracks (cracks = how many)."""
+    p.stains(shape, dark, cover=0.36, scale=scale, opacity=0.2, soft=0.3)
+    p.stains(shape, dark, cover=0.22, scale='M', opacity=0.13, soft=0.35)
     if damp:
-        p.stains(shape, dark, cover=0.22, scale='V', opacity=0.18, soft=0.6)
+        p.stains(shape, dark, cover=0.22, scale='V', opacity=0.17, soft=0.5)
     if peel:
         m = p.noise_mask(shape, cover=0.03 * peel, scale='S', soft=0.08)
         p.wash(m, '#efe6d3', opacity=0.35, wobble=1.0, edge=0.9)
+    if cracks:
+        q = np.asarray(shape, float)
+        x0, y0, x1, y1 = q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()
+        for _ in range(cracks):
+            cx, cy = rng.uniform(x0, x1), rng.uniform(y0, y0 + (y1 - y0) * 0.7)
+            crack(p, cx, cy, rng.uniform(70, 190), rng.uniform(50, 130), rng, w=1.0)
 
 
 def crack(p, x, y, length, ang, rng, w=0.9, depth=2):
@@ -244,7 +256,7 @@ def clock(p, x, y, r, hour=3.0, minute=0.0, lit=0.0):
     return face
 
 
-def curtain(p, top_l, top_r, bot_l, bot_r, rng, folds=6, color='#8b7d93', sway=0.0, sway_dir=1):
+def curtain(p, top_l, top_r, bot_l, bot_r, rng, folds=6, color='#b5b0a3', sway=0.0, sway_dir=1):
     """A thin cotton curtain panel (2D corners) with folds; sway>0 billows it sideways."""
     def P(u, v):
         a = lerp(top_l, top_r, u)
@@ -263,7 +275,7 @@ def curtain(p, top_l, top_r, bot_l, bot_r, rng, folds=6, color='#8b7d93', sway=0
         u = (k + 0.5) / folds
         spine = [P(u + 0.03 * math.sin(v * 3 + k), v) for v in np.linspace(0, 1, 12)]
         from .people import ribbon
-        p.shade(ribbon(spine, 6, 34), '#2c2638', opacity=0.5)
+        p.shade(ribbon(spine, 6, 34), '#3b3a40', opacity=0.42)
         p.line(spine, w=1.6, taper=0.5, alpha=0.8)
     p.outline(poly, w=2.0, sketch=1)
     return poly
@@ -276,19 +288,19 @@ def living_room(p, cam, rng, clock_time=(3, 0), sway=0.0, rug=True, lights=True,
     SOFA = (-1.55, 0.35, 3.45, 4.12)        # sofa x0, x1, z0, z1
     # ceiling + back wall
     ceil = quad(cam, (X0, Y1, 0.4), (X1, Y1, 0.4), (X1, Y1, Z1), (X0, Y1, Z1), 4)
-    p.fill(ceil, '#555a66')
-    p.stains(ceil, '#2a2d36', cover=0.4, scale='L', opacity=0.3, soft=0.9)
+    p.fill(ceil, CEILING)
+    p.stains(ceil, '#3b372f', cover=0.34, scale='L', opacity=0.2, soft=0.35)
     wall = quad(cam, (X0, 0, Z1), (X1, 0, Z1), (X1, Y1, Z1), (X0, Y1, Z1))
-    p.fill(wall, '#6d7480')
-    wall_texture(p, wall, '#6d7480', '#353a47', rng, peel=1)
+    p.fill(wall, WALL)
+    wall_texture(p, wall, WALL, WALL_DARK, rng, peel=1, cracks=5)
     # left wall
     lw = quad(cam, (X0, 0, 0.2), (X0, 0, Z1), (X0, Y1, Z1), (X0, Y1, 0.2), 4)
-    p.fill(lw, '#5d6370')
-    wall_texture(p, lw, '#5d6370', '#2c3039', rng)
+    p.fill(lw, WALL_SIDE)
+    wall_texture(p, lw, WALL_SIDE, '#3d3529', rng, cracks=2)
     # floor
     fl = quad(cam, (X0, 0, 0.2), (X1, 0, 0.2), (X1, 0, Z1), (X0, 0, Z1), 4)
     p.fill(fl, '#7c6b58')
-    p.stains(fl, '#3a3026', cover=0.4, scale='M', opacity=0.25, soft=0.8)
+    p.stains(fl, '#3a3026', cover=0.3, scale='L', opacity=0.16, soft=0.35)
     for i in range(-6, 7):
         edge(p, cam, (i * 0.45, 0, 0.3), (i * 0.45, 0, Z1), w=1.1, alpha=0.4, sketch=0, over=0)
     z = 0.45
@@ -366,14 +378,14 @@ def living_room(p, cam, rng, clock_time=(3, 0), sway=0.0, rug=True, lights=True,
                     p.shade(poly, sh, opacity=0.3)
                 p.outline(poly, w=2.0, sketch=1)
         return fs
-    sofa_c = '#7b5c3c'
+    sofa_c = '#7d6a4c'
     shadow_floor = quad(cam, (sx0 - 0.3, 0.002, sz0 - 0.15), (sx1 + 0.3, 0.002, sz0 - 0.15), (sx1 + 0.3, 0.002, sz1), (sx0 - 0.3, 0.002, sz1))
     p.spot_black(shadow_floor, opacity=0.55)
     fbox(sx0, sx1, 0.38, 0.95, sz1 - 0.24, sz1, sofa_c)                     # backrest
     fbox(sx0, sx1, 0.08, 0.40, sz0, sz1, sofa_c)                            # base
     for k in range(2):
         a = sx0 + (sx1 - sx0) * k / 2
-        fbox(a + 0.01, a + (sx1 - sx0) / 2 - 0.01, 0.40, 0.53, sz0 + 0.02, sz1 - 0.24, '#8a6a46', bulge=0.08)
+        fbox(a + 0.01, a + (sx1 - sx0) / 2 - 0.01, 0.40, 0.53, sz0 + 0.02, sz1 - 0.24, '#8c7856', bulge=0.08)
     fbox(sx0 - 0.2, sx0, 0.08, 0.68, sz0 - 0.02, sz1, sofa_c, bulge=0.05)    # armrests
     fbox(sx1, sx1 + 0.2, 0.08, 0.68, sz0 - 0.02, sz1, sofa_c, bulge=0.05)
     for x in (sx0 - 0.15, sx1 + 0.15):
@@ -389,9 +401,9 @@ def living_room(p, cam, rng, clock_time=(3, 0), sway=0.0, rug=True, lights=True,
     # rug
     if rug:
         rg = quad(cam, (-1.4, 0.003, 1.6), (0.7, 0.003, 1.6), (0.7, 0.003, 3.3), (-1.4, 0.003, 3.3), 3)
-        p.fill(rg, '#6b3b36')
+        p.fill(rg, '#6b4a3c')
         inner = quad(cam, (-1.25, 0.004, 1.72), (0.55, 0.004, 1.72), (0.55, 0.004, 3.18), (-1.25, 0.004, 3.18), 3)
-        p.shade(inner, '#3a1e22', opacity=0.5)
+        p.shade(inner, '#33231e', opacity=0.45)
         p.outline(inner, w=1.4, alpha=0.7)
         p.outline(rg, w=1.8)
     # ceiling fan (still)

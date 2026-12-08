@@ -6,7 +6,12 @@ How a frame is made (same order a comic artist works in):
                      mottling, granulation, darker rim where pigment pools)
   3. ink             sketchy tapered ink lines, hatching and spot blacks on top
   4. light           the finished drawing is multiplied by a light map (dark ambient night,
-                     moonlight shafts, phone / tube-light glows), emissive screens stay bright
+                     moonlight shafts, phone / tube-light glows), emissive screens stay bright.
+                     The light is compressed first (Painter.TONE), the way a graphic-novel artist paints
+                     night: shadows are a cool grey wash you can still read the drawing through, never black
+  4b. figures        every character is drawn inside `with p.figure(...)`: when the block ends the whole
+                     figure gets a soft form shadow on the side away from the light, ink hatching in
+                     that shadow and one bold ink contour round its silhouette
   5. finish          tone curve, muted colour grade, vignette, paper texture and grain
 
 No AI and no network: numpy + OpenCV only.
@@ -20,6 +25,7 @@ import cv2
 from .geom import resample, bez
 
 F = np.float32
+LUM = np.array([0.3, 0.59, 0.11], F)
 
 
 def col(c):
@@ -52,7 +58,8 @@ def smooth1d(n, sigma, rng):
     v = rng.normal(0, 1, n + int(6 * sigma) + 2).astype(F)
     v = cv2.GaussianBlur(v.reshape(1, -1), (0, 0), sigma).ravel()
     v = v[int(3 * sigma):int(3 * sigma) + n]
-    return v / (v.std() + 1e-6)
+    v = v - v.mean()          # a very short line is a nearly flat piece of the noise: without this its wobble
+    return np.clip(v / (v.std() + 1e-3), -2.5, 2.5)     # blew up and threw the stroke far from where it belongs
 
 
 def blur(m, sigma):
@@ -74,10 +81,14 @@ def smoothstep(a, b, x):
 
 _NOISE = {}
 _FINISH = {}
+_QUANT = {}
 
 
 class Painter:
     PAD = 256
+    INK_GAIN = 1.3                 # every inked line this much heavier (graphic-novel line weight)
+    TONE = (0.27, 0.62, 0.42)      # light response: floor, gamma, how much of the light's colour is removed.
+    #                                None = plain multiply (the old, much darker look)
 
     def __init__(self, w=1080, h=1920, seed=7, paper='#efe7d6', ink='#15110f',
                  ambient=(0.30, 0.32, 0.40)):
@@ -112,6 +123,8 @@ class Painter:
         self._keyc = {}
         self._fseed = seed
         self.anchor = False
+        self.tone = self.TONE
+        self.ink_gain = self.INK_GAIN
 
     # ------------------------------------------------------------ animation helpers
     def snapshot(self):
@@ -193,17 +206,35 @@ class Painter:
         d = np.sqrt((self.X - cx) ** 2 + (self.Y - cy) ** 2) / r
         return np.clip(1 - d, 0, 1) ** power
 
-    def noise_mask(self, shape, cover=0.5, scale='M', soft=0.25):
-        """Blotchy random patches inside a shape (stains, damp, dirt). scale V = vertical streaks."""
+    def noise_mask(self, shape, cover=0.5, scale='M', soft=0.25, origin=None):
+        """Blotchy random patches inside a shape (stains, damp, dirt). scale V = vertical streaks.
+        origin=(x, y): a canvas point that moves with the shape (a character's hips, say); the patches are then
+        fixed to that point, so stains ride on a moving character instead of sliding across it."""
         m = self.mask(shape)
         field = {'L': self.nL, 'M': self.nM, 'S': self.nS, 'V': self.nV}[scale]
-        n = self._crop(field, 0, 0, self.w, self.h)
-        thr = np.quantile(n, 1 - cover)
-        return m * smoothstep(thr - soft, thr + soft, n)
+        if origin is None:
+            n = self._crop(field, 0, 0, self.w, self.h)
+            thr = np.quantile(n, 1 - cover)
+            return m * smoothstep(thr - soft, thr + soft, n)
+        ox, oy = self._rc().integers(0, self.PAD, 2)
+        out = np.zeros((self.h, self.w), F)
+        bb = self._bb(m, 0)
+        if bb is None:
+            return out
+        x0, y0, x1, y1 = bb
+        fh, fw = field.shape
+        ix = (np.arange(x0, x1) - int(round(origin[0])) + fw // 2 + int(ox)) % fw
+        iy = (np.arange(y0, y1) - int(round(origin[1])) + fh // 2 + int(oy)) % fh
+        qk = (self.seed, scale, round(float(cover), 3))
+        thr = _QUANT.get(qk)
+        if thr is None:
+            thr = _QUANT[qk] = float(np.quantile(field[::4, ::4], 1 - cover))
+        out[y0:y1, x0:x1] = m[y0:y1, x0:x1] * smoothstep(thr - soft, thr + soft, field[np.ix_(iy, ix)])
+        return out
 
     # ------------------------------------------------------------ washes
     def wash(self, shape, color, opacity=1.0, knock=False, wobble=2.5, bleed=0.9, edge=0.35,
-             var=0.22, gran=0.06, flat=False):
+             var=0.11, gran=0.05, flat=False):
         """Watercolour wash. knock=True paints the object opaque over what is behind it."""
         if knock:
             self.flush()
@@ -252,8 +283,8 @@ class Painter:
         kw.setdefault('edge', 0.25)
         self.wash(shape, color, opacity=opacity, **kw)
 
-    def stains(self, shape, color, cover=0.35, scale='M', opacity=0.5, soft=0.5, **kw):
-        self.wash(self.noise_mask(shape, cover, scale, soft), color, opacity=opacity, wobble=0, **kw)
+    def stains(self, shape, color, cover=0.35, scale='M', opacity=0.5, soft=0.5, origin=None, **kw):
+        self.wash(self.noise_mask(shape, cover, scale, soft, origin), color, opacity=opacity, wobble=0, **kw)
 
     def gradient_wash(self, shape, color, p0, p1, opacity=0.7, **kw):
         m = self.mask(shape) * self.ramp(*p0, *p1)
@@ -305,6 +336,7 @@ class Painter:
         tang /= np.linalg.norm(tang, axis=1, keepdims=True) + 1e-6
         nrm = np.stack([-tang[:, 1], tang[:, 0]], 1)
         R = self._rc()
+        w = w * self.ink_gain
         for k in range(1 + sketch):
             ww = w if k == 0 else w * R.uniform(0.45, 0.7)
             aa = alpha if k == 0 else alpha * 0.55
@@ -448,6 +480,133 @@ class Painter:
         """with p.collect() as g: ...  -> g.mask is the union of every object painted inside."""
         return Painter._Group(self)
 
+    # ------------------------------------------------------------ figures (characters)
+    _HF = {}
+
+    def hatch_field(self, dens, angle=58, sp=6.0, w=1, alpha=0.5, anchor=(0.0, 0.0), seg=(14, 46), gap=(3, 14),
+                    jit=0.6, key=0):
+        """Ink hatching inside a density map (0-1). The strokes sit on a fixed lattice round `anchor` (a point
+        that moves with the character, like the hips), so the pattern rides with the figure and never
+        flickers when its outline changes from frame to frame."""
+        bb = self._bb(dens, 2)
+        if bb is None:
+            return
+        x0, y0, x1, y1 = bb
+        a = math.radians(angle)
+        d = np.array([math.cos(a), math.sin(a)])
+        nv = np.array([-d[1], d[0]])
+        A = np.asarray(anchor, float)
+        cr = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], float) - A
+        kn, ks = cr @ nv, cr @ d
+        i0, i1 = int(math.floor(kn.min() / sp)), int(math.ceil(kn.max() / sp))
+        s0, s1 = ks.min(), ks.max()
+        PER = 1536.0
+        tmp = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        thick = max(1, int(round(w)))
+        org = np.array([x0, y0], float)
+        for i in range(i0, i1 + 1):
+            ck = (angle, sp, seg, gap, jit, key, i)
+            pat = Painter._HF.get(ck)
+            if pat is None:
+                G = np.random.default_rng([977, int(key), i + 100000])
+                off = (i + G.uniform(-0.2, 0.2)) * sp
+                s, dashes = G.uniform(0, seg[1]), []
+                while s < PER:
+                    L = G.uniform(*seg)
+                    dashes.append((s, s + L, G.normal(0, jit * 2)))
+                    s += L + G.uniform(*gap)
+                pat = Painter._HF[ck] = (off, dashes)
+            off, dashes = pat
+            base = A + nv * off - org
+            for per in range(int(math.floor(s0 / PER)), int(math.floor(s1 / PER)) + 1):
+                for a0, a1, j in dashes:
+                    a0, a1 = a0 + per * PER, a1 + per * PER
+                    if a1 < s0 or a0 > s1:
+                        continue
+                    p0, p1 = base + d * a0, base + d * a1
+                    mid = (p0 + p1) / 2 + nv * j
+                    pts = np.round(np.array(bez(p0, mid, p1, 5)) * 16).astype(np.int32)
+                    cv2.polylines(tmp, [pts], False, 255, thick, cv2.LINE_AA, 4)
+        val = tmp.astype(F) / 255 * dens[y0:y1, x0:x1] * alpha
+        sub = self.ink[y0:y1, x0:x1]
+        np.maximum(sub, (np.clip(val, 0, 1) * 255).astype(np.uint8), out=sub)
+        self._dirty = True
+
+    def contour(self, m, w=3.0, light=(-0.55, -0.83), var=0.4, alpha=1.0, min_len=50):
+        """One bold ink line round the silhouette of a mask (a whole figure, holes included): heavier on the
+        side away from the light, lighter towards it. No wobble, so it is rock steady from frame to frame."""
+        mb = (cv2.GaussianBlur(m, (0, 0), 1.0) > 0.5).astype(np.uint8)
+        cs, _ = cv2.findContours(mb, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+        lx, ly = light
+        for c in cs:
+            if len(c) < min_len:
+                continue
+            q = c[:, 0, :].astype(float)
+            k = 9
+            ker = np.ones(k) / k
+            qs = np.stack([np.convolve(np.r_[q[-(k // 2):, i], q[:, i], q[:k // 2, i]], ker, 'valid') for i in (0, 1)], 1)
+            t = np.roll(qs, -3, 0) - np.roll(qs, 3, 0)
+            t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-6
+            n = np.stack([t[:, 1], -t[:, 0]], 1)
+            pr = qs[::max(1, len(qs) // 24)] + n[::max(1, len(qs) // 24)] * 4
+            xi = np.clip(pr[:, 0].astype(int), 0, self.w - 1)
+            yi = np.clip(pr[:, 1].astype(int), 0, self.h - 1)
+            if m[yi, xi].mean() > 0.5:                   # n must point out of the shape
+                n = -n
+            wd = w * self.ink_gain * np.clip(1 + var * -(n[:, 0] * lx + n[:, 1] * ly), 0.45, 1.6)
+            keep = (q[:, 0] > 1) & (q[:, 0] < self.w - 2) & (q[:, 1] > 1) & (q[:, 1] < self.h - 2)
+            if keep.sum() > 2:
+                self._stamp(qs[keep], wd[keep], alpha, 0)
+
+    def model(self, m, light=(-0.55, -0.83), form=0.5, hatch=0.42, contour=3.0, color='#2b2833', r=None,
+              anchor=None, angle=58, sp=5.5, key=0):
+        """Give a finished figure (mask m) its volume: a soft form shadow along the side away from the light,
+        ink hatching in the deeper part of that shadow, and a bold contour. light = direction TO the light
+        in screen pixels (x right, y down), e.g. (-0.55, -0.83) = from the upper left."""
+        self.flush()
+        bb = self._bb(m, 4)
+        if bb is None:
+            return
+        x0, y0, x1, y1 = bb
+        mm = m[y0:y1, x0:x1]
+        if r is None:
+            r = float(np.clip(math.sqrt(float(mm.sum())) / 15.0, 7.0, 34.0))
+        lx, ly = light
+        nl = math.hypot(lx, ly) + 1e-6
+        lx, ly = lx / nl, ly / nl
+        if form or hatch:
+            b = blur(mm, r)
+            gy, gx = np.gradient(b)
+            d = np.clip((gx * lx + gy * ly) * r * 2.6, 0, 1) * mm
+            full = np.zeros((self.h, self.w), F)
+            if form:
+                full[y0:y1, x0:x1] = d
+                self.wash(full, color, opacity=form, wobble=0, bleed=0, flat=True)
+            if hatch:
+                full[y0:y1, x0:x1] = smoothstep(0.28, 0.8, d)
+                if anchor is None:
+                    ys, xs = np.nonzero(mm > 0.5)
+                    anchor = (x0 + float(xs.mean()), y0 + float(ys.mean())) if len(xs) else (x0, y0)
+                self.hatch_field(full, angle=angle, sp=sp, alpha=hatch, anchor=anchor, key=key)
+        if contour:
+            self.contour(m, w=contour, light=(lx, ly))
+
+    class _Figure(_Group):
+        def __init__(self, painter, kw):
+            super().__init__(painter)
+            self.kw = kw
+
+        def __exit__(self, *a):
+            super().__exit__(*a)
+            if a[0] is None:
+                self.p.model(self.mask, **self.kw)
+
+    def figure(self, **kw):
+        """with p.figure(light=(-0.55, -0.83), anchor=hips_xy) as fig: draw one character.  Like collect()
+        (fig.mask = its silhouette), and when the block ends the figure gets form shadow, hatching and a bold
+        contour (see model()). Draw every character inside one of these so they all share the same look."""
+        return Painter._Figure(self, kw)
+
     def light_reset(self, shape, color, soft=1.5):
         """Replace the light inside a shape (so room lights do not fall on a foreground figure)."""
         m = blur(self.mask(shape), soft)[..., None]
@@ -503,7 +662,14 @@ class Painter:
     # ------------------------------------------------------------ output
     def lit(self):
         self.flush()
-        return self.c * self.light + self.emit
+        L = self.light
+        if self.tone:
+            floor, g, ds = self.tone
+            L = np.maximum(L, 0)
+            lum = (L @ LUM)[..., None]
+            L = lum + (L - lum) * (1 - ds)
+            L = floor + (1 - floor) * np.power(L, g)
+        return self.c * L + self.emit
 
     def finish(self, img=None, exposure=1.0, desat=0.22, lift='#0e1119', contrast=1.06,
                vignette=0.5, grain=0.014, bloom=0.25, tint_shadow=(0.0, 0.01, 0.035),

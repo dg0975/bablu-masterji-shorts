@@ -28,6 +28,26 @@ where it talks about storyboards, sets, poses or `make_short.py`, this file repl
   with `people.mid5(...)` so they bulge like real arms and legs (biceps, forearm, thigh, calf), with widths
   like Rohan's (upper arm about 110, thigh about 210 rig units for a man about 1900 units tall), a chest
   about 280 deep in profile, broad sloping shoulders and big enough hands. Never stick-thin limbs.
+- **Reference-art look (8 Dec, night):** the owner asked for frames that look "real", like the Gemini
+  reference pictures in `art/stories/raat-3-baje/` (`00_cast.jpg` ... `06_bed.jpg`), still drawn only by
+  code. What that means in every shot from now on:
+  - Night is painted, not blacked out: old ochre plaster walls (`sets.WALL`, `sets.WALL_SIDE`,
+    `sets.CEILING`) with damp patches, drip streaks and cracks (`sets.wall_texture(..., cracks=n)`), grey
+    cotton curtains, and a light map that is compressed before it is applied (`Painter.TONE`), so shadows
+    are a cool grey wash and the drawing can always be read. Keep the ambient values the example uses
+    (about `(0.13, 0.15, 0.23)`); never set `p.tone = None` (that is the old, near-black look).
+  - Bold ink: every line is heavier (`Painter.INK_GAIN`) and every character gets one strong contour, a
+    soft form shadow and ink hatching on the side away from the light. All three come from drawing the
+    character inside `with p.figure(light=(dx, dy), anchor=<hips on screen>) as fig:` (use it wherever
+    the older shots used `p.collect()` for a character; `fig.mask` is still the silhouette for lights).
+  - Real clothes and hands: the t-shirt hangs loose over the track pants, cloth has folds
+    (`people.fold`) and knee / elbow creases (`limb_chain(..., cloth=1.0)`), dirt is a few large soft
+    patches that travel with the body (`people.grime(p, T, shape, colour, k, origin)`), hands have
+    fingers (`people.hand_side`: `relaxed`, `flat`, `fist`), hair is solid ink (`**people.INKY`) with a
+    few blue-grey strands. The old woman is stooped, with saree pleats, a pallu and bony hands.
+  - Check a character against the reference before drawing shots:
+    `python3 anim/tools/cast_sheet.py work/cast` draws every rig in flat light on a grey card
+    (`cast_side`, `cast_front`, `cast_woman`, `cast_lying`). Add a panel there for each new character.
 - Everything free. Never ask for, print or handle API keys.
 
 ## 0. Today's job
@@ -60,8 +80,9 @@ where it talks about storyboards, sets, poses or `make_short.py`, this file repl
 Make `anim/stories/<slug>-p<N>/` by copying the example folder `anim/stories/raat-3-baje-ki-ghanti/`
 (Part 2+ copies the previous part's folder so the sets and characters stay identical). Files:
 - `shots.py`: one class per shot; `__init__` paints the still plate once and stores `p.snapshot()`;
-  `draw(t)` starts with `p.restore(self.snap, seed=...)`, draws the moving characters and light, and
-  returns `self.finish(p)` (1080x1920 RGB). `scenes.py` holds the example's helper pictures (phone feed,
+  `draw(t)` starts with `p.restore(self.snap, seed=...)`, draws each moving character inside
+  `with p.figure(light=..., anchor=...) as fig:`, then the lights, and returns `self.finish(p)`
+  (1080x1920 RGB). `scenes.py` holds the example's helper pictures (phone feed,
   reflection, CCTV figures).
 - `film.py`: `plan()` (shot list with durations and event times, and when each voice line starts),
   `make_shot()` (shot id -> class), `cam_keys()` (camera push/pan per shot), `SUB_Y` (subtitle height per
@@ -70,20 +91,23 @@ Make `anim/stories/<slug>-p<N>/` by copying the example folder `anim/stories/raa
   `python3 film.py plan | draw | stills t1,t2,... | video`.
 
 Engine (`anim/gn`), what the example uses:
-- `core.Painter(W, H, seed, ambient)`: `fill`, `shade`, `outline`, `line`, `hatch`, `dots`, `stains`,
-  `shadow_hatch`, lights `lamp`, `light_add`, `light_reset`, `rim`, `glow`, `glow_shape`, `emissive`,
-  `shadow`, `defocus`, `with p.collect() as fig:` (mask of what was drawn), `snapshot`/`restore`,
-  `finish`. After `restore()` every drawing call gets a random stream keyed by where it is called from,
+- `core.Painter(W, H, seed, ambient)`: `fill`, `shade`, `outline`, `line`, `hatch`, `dots`, `stains`
+  (`origin=` ties the patches to a moving point), `shadow_hatch`, lights `lamp`, `light_add`,
+  `light_reset`, `rim`, `glow`, `glow_shape`, `emissive`, `shadow`, `defocus`,
+  `with p.figure(light, anchor) as fig:` (one character: mask + form shadow, hatching, contour; options
+  `form`, `hatch`, `contour`, `key`), `with p.collect() as fig:` (mask only, for props and furniture),
+  `hatch_field` (hatching on a lattice fixed to an anchor point), `snapshot`/`restore`, `finish`. After `restore()` every drawing call gets a random stream keyed by where it is called from,
   so textures stay attached to their part; keep it that way (never pass a time-based seed to it).
 - `geom`: `Cam(eye, target, f, cx, cy)` (3D -> screen, `scale_at`, `line`), `catmull`, `ellipse`,
   `rect`, `rrect`, `soft_poly`. `sets`: `living_room`, `corridor`, `curtain` (sways), `wall_texture`,
   `quad`, `box_faces`, `clock`, `crack`, `cobweb`, `moon_patch`; the example's `shots.hall_set` and
   `shots.build_bedroom` show how to build a new room.
 - `people`: `Tx` (affine frame: `sub`, `about`, `pt`, `w`), colours, Rohan's heads (front, profile,
-  back), `rohan_torso_front`, `rohan_in_bed`, the old woman (`woman_head_front`, `woman_standing` with
-  `reach` and `face`), `limb_chain(p, T, joints, widths, color, ...)` for every arm and leg (one tube
-  through shoulder-elbow-wrist or hip-knee-ankle; the root end hides in the sleeve or hips), `ribbon`,
-  hands.
+  back), `rohan_torso_front`, `rohan_in_bed`, the old woman (`woman_head_front`, `woman_head_profile`,
+  `woman_standing` with `reach` and `face`), `limb_chain(p, T, joints, widths, color, ...)` for every
+  arm and leg (one tube through shoulder-elbow-wrist or hip-knee-ankle; the root end hides in the
+  sleeve or hips; `cloth=` adds creases, `dark=` shades the far limb), `ribbon`, `grime`, `fold`,
+  `hand_side`.
 - `rigs`: `side_pose(...)` + `rohan_side(p, T, P)` (full body, side view; legs solved by IK from ankle
   targets `fnx, fny, ffx, ffy` in the rig frame, floor `FLOOR = 982`), `rohan_lying_anim` (sofa,
   sitting up), `track(t, keys)` (eased keyframes of numbers or pose dicts), `ease`, `ease_out`,
@@ -110,6 +134,11 @@ Rules that keep it smooth (the owner rejected separate-moving parts and a stiff,
   reads as a halo).
 - Arms and legs only with `limb_chain`, never two separate pieces. Sleeves, pants and saree are part of
   the body outline; skin comes out of them.
+- Nothing painted on a character may be tied to the screen: dirt goes on with `people.grime` (or
+  `p.stains(..., origin=<a point on the body>)`), never plain `p.stains`; hatching on a moving figure
+  comes from `p.figure` (give it `anchor=` a point that moves with the body, normally the hips), not
+  from `p.hatch` over the whole figure. Otherwise the pattern slides or boils as the character moves.
+- Shirt over pants: draw the hips and the near leg first, then the shirt, so its hem lies on the hip.
 - A foot on the floor never slides: drive legs by ankle targets, keep the planted target fixed in world
   space; only the swinging foot moves, on an arc.
 - Move the whole figure with one transform; heads attach at the neck and only add a small delayed tilt.
@@ -120,6 +149,8 @@ Rules that keep it smooth (the owner rejected separate-moving parts and a stiff,
   per part; ghosts fade in and out and move slowly.
 - Before the full render, draw 6-8 single frames at the busiest moments (call the shot classes
   directly, or `film.py stills`) and look at them; also look at 4-6 consecutive frames of a walk or take.
+  Put one of them next to the matching reference picture: walls, ink weight, clothes and faces should
+  read as the same artist's work. A frame that is mostly black, or a figure without its contour, is wrong.
 
 ## 3. Render
 ```

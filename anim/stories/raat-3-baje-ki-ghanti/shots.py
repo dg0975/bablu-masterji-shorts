@@ -78,7 +78,7 @@ class SofaShot(Base):
         p.restore(self.snap, seed=11)
         pz, eyes, mouth, breath = self.pose(t)
         T = self.T.sub(0, pz['hop'] / self.T.s)
-        with p.collect() as fig:
+        with p.figure(light=(0.6, -0.8), anchor=T.pt(880, 20)) as fig:
             r = rigs.rohan_lying_anim(p, T, sit=pz['sit'], breath=breath, eyes=eyes, mouth=mouth, look=pz['look'],
                                       lift=pz['lift'], knees=pz['knees'], push=pz['push'], hug=pz['hug'])
         # foreground: low table with a steel glass and plate, chappals
@@ -133,16 +133,16 @@ def hall_set(p, cam, rng):
     X1, Z1, Y1 = 1.2, 2.6, 2.9
     q = sets.quad
     ceil = q(cam, (-4, Y1, -1), (X1, Y1, -1), (X1, Y1, Z1), (-4, Y1, Z1), 4)
-    p.fill(ceil, '#474b57')
+    p.fill(ceil, sets.CEILING)
     back = q(cam, (-4, 0, Z1), (X1, 0, Z1), (X1, Y1, Z1), (-4, Y1, Z1), 4)
-    p.fill(back, '#566070')
-    sets.wall_texture(p, back, '#566070', '#262b36', rng, peel=1)
+    p.fill(back, sets.WALL)
+    sets.wall_texture(p, back, sets.WALL, sets.WALL_DARK, rng, peel=1, cracks=4)
     right = q(cam, (X1, 0, -1), (X1, 0, Z1), (X1, Y1, Z1), (X1, Y1, -1), 4)
-    p.fill(right, '#4c5462')
-    sets.wall_texture(p, right, '#4c5462', '#222731', rng)
+    p.fill(right, sets.WALL_SIDE)
+    sets.wall_texture(p, right, sets.WALL_SIDE, '#3d3529', rng, cracks=2)
     fl = q(cam, (-4, 0, -1), (X1, 0, -1), (X1, 0, Z1), (-4, 0, Z1), 4)
     p.fill(fl, '#6a5a48')
-    p.stains(fl, '#2c241d', cover=0.4, scale='M', opacity=0.3)
+    p.stains(fl, '#2c241d', cover=0.3, scale='L', opacity=0.16, soft=0.35)
     for i in range(-9, 4):
         sets.edge(p, cam, (i * 0.45, 0, -0.5), (i * 0.45, 0, Z1), w=1.0, alpha=0.35, sketch=0, over=0)
     z = -0.4
@@ -353,7 +353,7 @@ class HallShot(Base):
         T = self.place(x, lift)
         P = dict(P)
         P['fnx'], P['fny'], P['ffx'], P['ffy'], P['foot_n'], P['foot_f'] = feet(T)
-        with p.collect() as fig:
+        with p.figure(light=(0.5, -0.85), anchor=T.pt(P['x'], P['y'])) as fig:
             r = rigs.rohan_side(p, T, P)
         gx, gy = self.gap_c
         p.light_reset(fig.mask, (0.17, 0.17, 0.24))
@@ -375,8 +375,8 @@ class PhoneShot(Base):
         self.ev = ev
         rng = np.random.default_rng(7)
         p = self.p = Painter(W, H, seed=7, ambient=(0.13, 0.14, 0.2))
-        p.fill(rect(0, 0, W, H), '#4a5062')
-        sets.wall_texture(p, rect(0, 0, W, H), '#4a5062', '#20232d', rng)
+        p.fill(rect(0, 0, W, H), sets.WALL_SIDE)
+        sets.wall_texture(p, rect(0, 0, W, H), sets.WALL_SIDE, '#3d3529', rng, cracks=3)
         door = rect(600, -40, 1120, 1500)
         p.fill(door, '#5a3d27')
         p.stains(door, '#20140c', cover=0.4, scale='M', opacity=0.3, soft=0.8)
@@ -401,7 +401,7 @@ class PhoneShot(Base):
         shiver = wobble(t, 3.0, 8.0) if t > ev['reveal'] else wobble(t, 0.8, 3.0)
         tilt = track(t, [(0, 0), (0.6, 3.5), (ev['reveal'], 4.5), (ev['reveal'] + 0.15, 1.0)])
         T = Tx(300, 560, 2.0)
-        with p.collect() as fig:
+        with p.figure(light=(0.6, -0.6), anchor=T.pt(0, 110)) as fig:
             b = pp.rohan_head_back(p, T.about(0, 110, tilt), np.random.default_rng(8))
         G = Tx(shiver, dy + shiver * 0.6)            # phone + hand group
         quad = G([(500, 820), (890, 860), (862, 1600), (458, 1550)])
@@ -436,7 +436,7 @@ class PhoneShot(Base):
         TH_ = G.sub(930, 1380, 1.0, -26 * tap)
         thumb = TH_(pp.ribbon([(0, 0), (-40, -80), (-58, -150), (-50, -200)], 54, 42))
         tips = [G(ellipse(452 + 4 * k, 1160 + k * 80, 15, 19, rot=0.2)) for k in range(3)]
-        with p.collect() as handg:
+        with p.figure(light=(-0.6, -0.6), anchor=G.pt(900, 1500), hatch=0.3) as handg:
             for t_ in tips:
                 p.fill(t_, pp.SKIN)
                 p.outline(t_, w=2.0)
@@ -510,7 +510,7 @@ class TurnShot(Base):
         if 0.14 < t < 0.9:
             lag = -5.0 * math.sin(math.pi * min(1.0, (t - 0.14) / 0.6)) * (1 - ease((t - 0.5) / 0.4))
         hrot = lag + 0.45 * gx + 1.2 * math.sin(2 * math.pi * t / 2.6)
-        with p.collect() as fig:
+        with p.figure(light=(-0.55, -0.83), anchor=T.pt(0, 400)) as fig:
             r = pp.rohan_torso_front(p, T, np.random.default_rng(2))
             head = pp.rohan_head_front(p, T.about(0, 130, hrot), expr='scared', rng=np.random.default_rng(1),
                                        shade_side=-1, gaze=(gx, -1))
@@ -525,7 +525,7 @@ class TurnShot(Base):
         phone_only = p.mask(ph) * (1 - p.mask(r['hands']))
         p.light_reset(phone_only, (0.10, 0.12, 0.17), soft=1)
         # hands share the arm's light, so hand and forearm read as one
-        ring = np.clip(p.mask(ph) - cv2.erode(p.mask(ph), np.ones((7, 7), np.uint8)), 0, 1)
+        ring = np.clip(p.mask(ph) - cv2.erode(p.mask(ph), np.ones((7, 7), np.uint8)), 0, 1) * (1 - p.mask(r['hands']))
         p.glow_shape(ring, (0.45, 0.8, 1.0), k=0.9, soft=3)
         p.glow_shape(ph, (0.25, 0.5, 0.8), k=0.18, soft=40)
         p.rim(fig.mask * (1 - p.ramp(0, ty, 0, ty + 300)), dx=-11, color=(0.5, 0.6, 0.92), k=1.3, soft=3)
@@ -728,7 +728,7 @@ class CCTVShot(Base):
         press = 8 * math.sin(math.pi * min(1, max(0, (t - ev['play'] + 0.15) / 0.3)))
         tap = 6 * abs(math.sin((t - ev['point']) * 9)) if ev['point'] < t < ev['point'] + 0.9 else 0
         ang = track(t, [(0, -18), (0.75, -16), (ev['point'] + 0.1, -32)])
-        with p.collect() as hg:
+        with p.figure(light=(-0.4, -0.9), anchor=(hx, hy), hatch=0.3) as hg:
             watchman_hand(p, hx - press, hy + tap, ang)
         p.light_reset(hg.mask, (0.32, 0.31, 0.3))
         p.rim(hg.mask, dx=-8, color=(0.7, 0.68, 0.6), k=0.6, soft=2.5)
@@ -773,7 +773,7 @@ class BedShot(Base):
         if t < ev['appear']:
             return self.empty
         p.restore(self.snap, seed=16)
-        with p.collect() as wom:
+        with p.figure(light=(0.7, -0.6), anchor=tuple(self.cam((-2.33, 0.7, 3.28)))) as wom:
             wq = self.woman(p, t)
         img = self.light_and_finish(p, (wom, wq), t)
         a = ease((t - ev['appear']) / 1.4)
@@ -800,16 +800,16 @@ def build_bedroom(p, rng):
     p._cam = cam
     X0, X1, Z1, Y1 = -2.8, 1.6, 4.4, 3.0
     q = sets.quad
-    p.fill(q(cam, (X0, Y1, 1.0), (X1, Y1, 1.0), (X1, Y1, Z1), (X0, Y1, Z1), 4), '#4b4f5c')
+    p.fill(q(cam, (X0, Y1, 1.0), (X1, Y1, 1.0), (X1, Y1, Z1), (X0, Y1, Z1), 4), sets.CEILING)
     wall = q(cam, (X0, 0, Z1), (X1, 0, Z1), (X1, Y1, Z1), (X0, Y1, Z1))
-    p.fill(wall, '#5d6472')
-    sets.wall_texture(p, wall, '#5d6472', '#2a2e38', rng, peel=1)
+    p.fill(wall, sets.WALL)
+    sets.wall_texture(p, wall, sets.WALL, sets.WALL_DARK, rng, peel=1, cracks=4)
     lw = q(cam, (X0, 0, 1.0), (X0, 0, Z1), (X0, Y1, Z1), (X0, Y1, 1.0), 4)
-    p.fill(lw, '#4d5361')
-    sets.wall_texture(p, lw, '#4d5361', '#23262f', rng)
+    p.fill(lw, sets.WALL_SIDE)
+    sets.wall_texture(p, lw, sets.WALL_SIDE, '#3d3529', rng, cracks=2)
     fl = q(cam, (X0, 0, 1.0), (X1, 0, 1.0), (X1, 0, Z1), (X0, 0, Z1), 4)
     p.fill(fl, '#6b5d4e')
-    p.stains(fl, '#2e261f', cover=0.4, scale='M', opacity=0.3)
+    p.stains(fl, '#2e261f', cover=0.3, scale='L', opacity=0.16, soft=0.35)
     for a_, b_ in (((X0, 0, Z1), (X1, 0, Z1)), ((X0, Y1, Z1), (X1, Y1, Z1)), ((X0, 0, Z1), (X0, Y1, Z1))):
         sets.edge(p, cam, a_, b_, w=2.4)
     wx0, wx1, wy0, wy1 = -2.0, -0.7, 1.0, 2.25
@@ -832,7 +832,7 @@ def build_bedroom(p, rng):
     p.outline(glass, w=2.4)
     p.outline(frame, w=2.8, sketch=1)
     sets.curtain(p, cam((wx1 - 0.1, wy1 + 0.2, Z1 - 0.05)), cam((wx1 + 0.4, wy1 + 0.2, Z1 - 0.05)),
-                 cam((wx1 - 0.05, 0.3, Z1 - 0.05)), cam((wx1 + 0.4, 0.3, Z1 - 0.05)), rng, folds=4, color='#6f6478')
+                 cam((wx1 - 0.05, 0.3, Z1 - 0.05)), cam((wx1 + 0.4, 0.3, Z1 - 0.05)), rng, folds=4)
     cal = q(cam, (0.0, 1.45, Z1 - 0.01), (0.35, 1.45, Z1 - 0.01), (0.35, 1.95, Z1 - 0.01), (0.0, 1.95, Z1 - 0.01))
     p.fill(cal, '#a49c88')
     p.outline(cal, w=1.6)

@@ -103,7 +103,7 @@ Engine (`anim/gn`), what the example uses:
   `quad`, `box_faces`, `clock`, `crack`, `cobweb`, `moon_patch`; the example's `shots.hall_set` and
   `shots.build_bedroom` show how to build a new room.
 - `people`: `Tx` (affine frame: `sub`, `about`, `pt`, `w`), colours, Rohan's heads (front, profile,
-  back), `rohan_torso_front`, `rohan_in_bed`, the old woman (`woman_head_front`, `woman_head_profile`,
+  back), `rohan_torso_front` (`hold_phone=False` = arms hanging by his sides), `rohan_in_bed`, the old woman (`woman_head_front`, `woman_head_profile`,
   `woman_standing` with `reach` and `face`), `limb_chain(p, T, joints, widths, color, ...)` for every
   arm and leg (one tube through shoulder-elbow-wrist or hip-knee-ankle; the root end hides in the
   sleeve or hips; `cloth=` adds creases, `dark=` shades the far limb), `ribbon`, `grime`, `fold`,
@@ -151,6 +151,18 @@ Rules that keep it smooth (the owner rejected separate-moving parts and a stiff,
   directly, or `film.py stills`) and look at them; also look at 4-6 consecutive frames of a walk or take.
   Put one of them next to the matching reference picture: walls, ink weight, clothes and faces should
   read as the same artist's work. A frame that is mostly black, or a figure without its contour, is wrong.
+
+## 2b. One-off short story (when the owner asks for one, e.g. "30 second ki kahani")
+`anim/stories/dadi-ka-call` (8 Dec 2026, 30 s) is the example. Same engine and rules, but:
+- A complete story in one video: 4-6 lines, about 20 s of speech, 4 shots plus the teaser and end card.
+  The voices set the length (Algieba speaks about 2 words a second), so count words before the voice job.
+- Storyboard `storyboards/<date>-horror-<slug>-30s.json`, folder `anim/stories/<slug>/` (no `-p<N>`),
+  **no** file in `topics/horror_series/` and no row in `topics/horror_used.csv` (the daily series must
+  not pick it up). Not posted unless the owner says so.
+- Its `CloseShot` (Rohan from the front, the old woman fading in from a dark doorway behind his
+  shoulder, her hand fading in on his shoulder) is the model for a close-up scare; ghosts fade in by
+  blending `p.c` before and after they are drawn. `sfx.vibrate` (phone buzzing), `sfx.phone_voice` (a
+  voice from a phone speaker) and `film.ghost_voice` (hollow voice, no pitch change) are its sounds.
 
 ## 3. Render
 ```

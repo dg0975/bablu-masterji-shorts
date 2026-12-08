@@ -234,3 +234,22 @@ def buzz(d):
     x = (np.sign(np.sin(2 * np.pi * 100 * t)) * 0.3 + np.sin(2 * np.pi * 50 * t) * 0.5) * 0.12
     x = lp(x, 1800) * (0.7 + 0.3 * (rng.random(len(t)) > 0.0005))
     return np.stack([x, x])
+
+
+def vibrate(n=3, on=0.55, off=0.35):
+    """A phone vibrating on cloth: n short motor buzzes with a soft rattle (an incoming call at night)."""
+    d = n * (on + off)
+    t = t_axis(d)
+    ph = np.mod(t, on + off)
+    gate = np.clip(ph / 0.03, 0, 1) * np.clip((on - ph) / 0.05, 0, 1)
+    motor = np.sin(2 * np.pi * 168 * t) * 0.6 + np.sign(np.sin(2 * np.pi * 84 * t)) * 0.18
+    rattle = bp(rng.normal(0, 1, len(t)), 900, 3200) * (0.5 + 0.5 * np.sin(2 * np.pi * 168 * t)) * 0.25
+    x = lp((motor + rattle) * gate, 3500) * 0.5
+    return reverb(x, 0.1, IR_ROOM)
+
+
+def phone_voice(mono):
+    """A voice heard from a phone speaker: thin and a little harsh, close, no room."""
+    x = bp(mono, 420, 3300, order=3)
+    x = np.tanh(x / (np.abs(x).max() + 1e-6) * 2.2) * 0.62
+    return np.stack([x, x])

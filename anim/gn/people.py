@@ -20,7 +20,7 @@ OLD_SKIN = '#ad8c74'
 GREY_HAIR = '#bdbab2'
 PANTS_SH = '#3c3b38'
 GRIME = '#6b5524'
-HAIR_HI = '#2b3040'
+HAIR_HI = '#1f2333'
 INKY = dict(var=0.03, gran=0.0)          # solid black hair, like brushed ink (no watercolour mottling)
 
 
@@ -302,7 +302,8 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
         p.shade(T(M(catmull([(178, 290), (136, 330), (118, 520), (128, 900), (158, 900), (152, 580), (170, 356)], closed=True, n=6))),
                 SHIRT_SH, opacity=op)
     p.shade(T(catmull([(-44, 160), (44, 160), (64, 214), (0, 232), (-64, 214)], closed=True, n=6)), SHIRT_SH, opacity=0.2)
-    p.shade(T(catmull([(-80, 452), (80, 452), (66, 520), (0, 536), (-66, 520)], closed=True, n=6)), SHIRT_SH, opacity=0.18)   # under the hands
+    if hold_phone:
+        p.shade(T(catmull([(-80, 452), (80, 452), (66, 520), (0, 536), (-66, 520)], closed=True, n=6)), SHIRT_SH, opacity=0.18)   # under the hands
     collar = catmull([(-46, 148), (-24, 166), (0, 172), (24, 166), (46, 148), (54, 156), (26, 181), (0, 189), (-26, 181), (-54, 156)],
                      closed=True, n=6)
     p.fill(T(collar), '#9c7630')
@@ -316,19 +317,21 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
         fold(p, T, pts, w=1.6, color=SHIRT_SH, op=0.26, side=sd, width=15)
     p.line(T(catmull([(-x, y) for x, y in R[4:]], n=8)), w=W(2.6), sketch=1)
     p.line(T(catmull(R[4:], n=8)), w=W(2.2), sketch=1)
-    if not hold_phone:
-        for sx in (-1, 1):
-            M = (lambda q: q) if sx > 0 else mir
-            p.line(T(M(catmull(R[:5], n=6))), w=W(2.4))
-        return None
     PT = T.sub(0, 360, 1.0, -3)
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
-        # the arm: one tube from the shoulder (hidden in the sleeve) to the wrist at the phone
-        S, E, Wr = np.array([170.0, 240.0]), np.array([198.0, 470.0]), np.array([72.0, 420.0])
+        # the arm: one tube from the shoulder (hidden in the sleeve) to the wrist (at the phone, or hanging by the side)
+        if hold_phone:
+            S, E, Wr = np.array([170.0, 240.0]), np.array([198.0, 470.0]), np.array([72.0, 420.0])
+        else:
+            S, E, Wr = np.array([170.0, 240.0]), np.array([206.0, 494.0]), np.array([212.0, 736.0])
         limb_chain(p, T, M(mid5(S, E, Wr)), [98, 104, 84, 86, 64], SKIN, sh_side=sx, sh_op=0.36)
-        p.line(T(M(catmull([(214, 452), (226, 474), (216, 494)], n=4))), w=W(1.1), alpha=0.5, taper=0.6)      # elbow
-        p.line(T(M(catmull([(176, 400), (184, 436)], n=3))), w=W(1.0), alpha=0.35, taper=0.8)                # biceps edge
+        if hold_phone:
+            p.line(T(M(catmull([(214, 452), (226, 474), (216, 494)], n=4))), w=W(1.1), alpha=0.5, taper=0.6)  # elbow
+            p.line(T(M(catmull([(176, 400), (184, 436)], n=3))), w=W(1.0), alpha=0.35, taper=0.8)            # biceps edge
+        else:
+            p.line(T(M(catmull([(246, 476), (254, 496), (246, 516)], n=4))), w=W(1.1), alpha=0.5, taper=0.6)  # elbow
+            hand_side(p, T.sub(sx * 212, 730, 1.3, sx * -3, sx=-float(sx)), 'relaxed')
         # the sleeve is part of the shirt: the shoulder slope rounds into it and the arm comes out of its loose hem
         slv = catmull([(120, 174), (176, 190), (212, 214), (231, 262), (241, 332), (184, 354), (114, 338), (116, 292), (114, 232)],
                       closed=True, n=6)
@@ -343,6 +346,8 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
         p.line(T(M(catmull([(241, 332), (184, 354), (118, 338)], n=5))), w=W(2.0))
         p.line(T(M(catmull([(238, 320), (184, 341), (122, 326)], n=5))), w=W(0.9), alpha=0.5)                # hem stitch
         p.line(T(M(catmull([(118, 338), (132, 300), (140, 262)], n=4))), w=W(1.3), alpha=0.6, taper=0.7)      # armpit crease
+    if not hold_phone:
+        return None
     # phone, back towards the viewer
     phone = rrect(-48, -100, 48, 100, 12)
     p.fill(PT(phone), '#1c1f26')

@@ -1,0 +1,90 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Raat ka mehmaan",
+ "hook": "Raat ka *mehmaan*",
+ "series": "RAAT KI KAHANI · TOON SAMPLE",
+ "post_title": "Raat ka mehmaan 😱 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "amma": {
+   "name": "Amma",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "rate": 1
+  },
+  "vikram": {
+   "name": "Vikram",
+   "engine": "gemini",
+   "gvoice": "Puck",
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "तूफ़ानी रात में, विक्रम को एक झोपड़ी दिखी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, rain and dread"
+    }
+   ]
+  },
+  {
+   "image": "",
+   "cast": [
+    "vikram",
+    "amma"
+   ],
+   "beats": [
+    {
+     "who": "amma",
+     "say": "आ जा बेटा, बाहर बहुत बारिश है।",
+     "style": "a very old, frail Indian village grandmother, soft and kind, welcoming a stranger in from the rain, slow and a little too calm"
+    },
+    {
+     "who": "vikram",
+     "say": "अम्मा, इस तस्वीर पर हार क्यों चढ़ा है?",
+     "style": "a young Indian man, a tired traveller, curious and slightly uneasy, asking carefully, voice low"
+    },
+    {
+     "who": "amma",
+     "say": "क्योंकि इस घर में, दस साल से कोई नहीं रहता।",
+     "style": "the same very old grandmother, now eerily calm and slow, almost smiling, a cold whisper on the last words"
+    }
+   ]
+  },
+  {
+   "image": "",
+   "cast": [
+    "vikram"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "बिजली चमकी, और अम्मा वहाँ नहीं थीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. sudden, breathless, then a stunned hush"
+    },
+    {
+     "who": "narrator",
+     "say": "पर तस्वीर, अब मुस्कुरा रही थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. final chilling line, slow, almost silent"
+    }
+   ]
+  }
+ ]
+}

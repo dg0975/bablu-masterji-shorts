@@ -28,7 +28,7 @@ story ("Next part kab?": "Kal shaam 7 baje 😊"; never a spooky line there).
      in a run; vary openings). Answer what they actually said.
    - Guess / theory about the story: tease, never confirm or spoil ("Hmm, sahi raaste par ho 👀
      Part 3 mein pata chalega").
-   - "Next part kab?": "Kal shaam 6 baje 👻" (only if a next part exists per `topics/horror_used.csv`).
+   - "Next part kab?": "Kal shaam 6 baje 👻" (Friday to Sunday: "Somvaar shaam 6 baje 👻") (only if a next part exists per `topics/horror_used.csv`).
    - Scared / loved it: thank and invite them back ("Light jala ke sona aaj 😅 kal ka part aur darawna hai").
    - A quiz answer (A/B/C): react to the answer; reveal nothing about upcoming parts.
    - Story idea or real "experience": thank them, say it may inspire a kahani; never claim it is true.

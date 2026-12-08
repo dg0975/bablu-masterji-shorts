@@ -23,6 +23,11 @@ with no memory of earlier runs; everything it needs is in this repo.
 > 5:30 PM; the horror run pushes its storyboard (voice) any time after it starts, but calls `publish_pages.sh` only
 > once the explainer run has logged today's row in `topics/used.csv` or it is after 5:35 PM IST (fetch `origin/main`
 > and check; wait in 5-minute steps).
+>
+> **Weekends (owner, 9 Dec 2026, 2:20 AM):** no horror Short on Saturday and Sunday; the 6 PM slot gets a ~5-minute
+> YouTube video instead (Saturday: the full horror story of the week, Sunday: a new normal story; `LONG_RUN.md`). So
+> the daily horror series runs Monday-Friday; a Friday part ends on "SOMVAAR SHAAM 6 BAJE" instead of "KAL SHAAM 6
+> BAJE", and its caption says "Part N+1 Somvaar shaam 6 baje". The 4 PM explainer runs every day.
 
 
 **Owner decision, 9 Dec 2026:** every daily video is made in the **flat cartoon look** (`anim/gn/toon.py`; the
@@ -192,7 +197,8 @@ T['card'] = <when the last picture has been held for a moment>;  T['end'] = T['c
 self.card = EndText('PART 2', 'KAL SHAAM 6 BAJE')                                    # Composer.__init__
 if t >= T['card']: out = self.card.draw(out, t - T['card'])      # Composer.frame: after the picture, before the handle
 ```
-Horror: Part 1 `PART 2`, Part 2 `PART 3`, last part `NAYI KAHANI`, each with `KAL SHAAM 6 BAJE`. No subtitles
+Horror: Part 1 `PART 2`, Part 2 `PART 3`, last part `NAYI KAHANI`, each with `KAL SHAAM 6 BAJE` (on a Friday:
+`SOMVAAR SHAAM 6 BAJE`, since weekends have no horror Short). No subtitles
 and no final fade to black while the card shows.
 
 **Look at single frames before the video:** `python3 film.py stills <8-10 times>` at the busiest moments (they

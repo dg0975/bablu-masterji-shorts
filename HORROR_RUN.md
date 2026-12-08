@@ -19,7 +19,8 @@ SKIT_RUN.md (comedy skits) is paused but kept. DAILY_RUN.md still holds the post
 monetisation (1b, except where this file differs) and report (5) rules.
 
 Since 9 Dec 2026: the run starts about 4:10 PM IST and the part goes live about **6:00 PM IST on YouTube and Facebook only**
-(ANIM_RUN.md top box; was 4 PM on all three platforms). One post per day.
+(ANIM_RUN.md top box; was 4 PM on all three platforms). One post per weekday, Monday-Friday only (weekends get the
+5-minute video, `LONG_RUN.md`); on a Friday every "kal" in the end card and caption becomes "Somvaar".
 
 ## 0. Check first
 1. **Pre-approved video:** if `ready/<today>-*.json` exists and its `slug` is not yet in

@@ -24,6 +24,11 @@ Both use the `voice` branch (replaced by every voice job) and the `gh-pages` bra
 once the explainer run has logged today's row in `topics/used.csv` or it is after 5:35 PM IST (fetch `origin/main`
 and check; wait in 5-minute steps).
 
+**Weekends (owner, 9 Dec 2026, 2:20 AM):** no horror Short on Saturday and Sunday; the 6 PM slot gets a ~5-minute
+YouTube video instead (Saturday: the full horror story of the week, Sunday: a new normal story; `LONG_RUN.md`). So
+the daily horror series runs Monday-Friday; a Friday part ends on "SOMVAAR SHAAM 6 BAJE" instead of "KAL SHAAM 6
+BAJE", and its caption says "Part N+1 Somvaar shaam 6 baje". The 4 PM explainer runs every day.
+
 Scheduled tasks: "Bablu Masterji daily explainer ..." (DAILY_RUN.md) and "Bablu Masterji daily horror ..." (ANIM_RUN.md). "Gaon ki Kahani" (`KAHANI_RUN.md`)
 has no scheduled task; the science skits (`SKIT_RUN.md`) are paused.
 

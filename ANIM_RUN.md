@@ -1,18 +1,222 @@
-# ANIM_RUN.md: daily "Raat ki Kahani" in the code-drawn 2D style
+# ANIM_RUN.md: the channel's daily code-drawn videos (flat cartoon look)
 
-Source of truth for the daily horror post from 9 Dec 2026. The owner approved this look on 8 Dec 2026
-("Raat 3 baje ki ghanti" v3, posted 8 Dec): painted graphic-novel scenes drawn entirely by code in
-`anim/` (no AI images, nothing paid), characters acting with full-body cartoon motion, Gemini voices from
-the repo's voice workflow, word-by-word red subtitles, code-made horror sound. The old
-`engine/make_short.py` render is no longer used for the daily post. HORROR_RUN.md still holds the
-story rules (no gore, no child in danger, "halka spooky"), voice table, captions and posting details;
-where it talks about storyboards, sets, poses or `make_short.py`, this file replaces it.
+Source of truth for how the daily videos are drawn, voiced, rendered and posted. Each run is a fresh session
+with no memory of earlier runs; everything it needs is in this repo.
 
-## Owner decisions (8 Dec 2026)
-- **Series:** every story runs as a series, one part a day, until the story is complete (normally 3
-  parts; 2-4 if the story needs it). Each part ends on a cliffhanger. The radio-farmaish story is
-  dropped after Part 1: start a new story on 9 Dec.
-- **Post time:** live around 4:00 PM IST on Instagram, YouTube and Facebook.
+**Owner decision, 9 Dec 2026:** every daily video is made in the **flat cartoon look** (`anim/gn/toon.py`; the
+owner approved the samples `anim/stories/tapakti-chhat` and `anim/stories/sunsaan-sadak`), and the channel posts
+**two videos a day**:
+
+| Daily video | Run file | Live at (IST) |
+|---|---|---|
+| "Raat ki Kahani", horror series | this file, sections 0-5 | about 4:00 PM |
+| "Gaon ki Kahani", normal story series | `KAHANI_RUN.md` (it uses sections 2, 3 and 5 of this file) | about 7:00 PM |
+
+Both are 55-62 s long, and every story is a 3-part series, one part a day. Everything is drawn by code (no AI
+images, nothing paid), with Gemini voices from the repo's voice workflow, word-by-word subtitles and code-made
+sound.
+
+The painted graphic-novel look of 8 Dec (`anim/gn/core.py`, `anim/stories/raat-3-baje-ki-ghanti`) is not the daily
+look any more; its notes are in the appendix at the end, for when the owner asks for that look. The old
+`engine/make_short.py` render is not used. HORROR_RUN.md still holds the horror story rules (no gore, no child in
+danger), the voice table, captions and posting details; where it talks about storyboards, sets, poses or
+`make_short.py`, this file replaces it.
+
+## Owner decisions
+- **Look (9 Dec 2026):** the flat cartoon look for every daily video: solid colours, clean dark outlines,
+  big-headed characters who act with the whole body, cuts between a wide view and close-ups of whoever speaks.
+  The owner's reference was a bright Hindi village cartoon ("Hindi kahani" style); he asked for "same animation,
+  graphics, movement" and said of the sample "han ye shi hai". Classic 2D cartoon, never 3D. Original
+  characters, artwork and stories only: never copy another channel's.
+- **Two posts a day (9 Dec 2026):** one horror part (this file) and one normal story part (`KAHANI_RUN.md`),
+  made by two separate runs. Both use the `voice` and `gh-pages` branches, which are replaced on every use, so
+  the runs must not overlap (KAHANI_RUN.md section 0 has the check).
+- **Length and series (9 Dec 2026):** 55-62 s a part; every story is a 3-part series, one part a day, each part
+  ending on a cliffhanger. (8 Dec: the radio-farmaish story is dropped after Part 1.)
+- **Post time:** horror live around 4:00 PM IST on Instagram, YouTube and Facebook (8 Dec). The normal story
+  goes live around 7:00 PM IST: the owner asked for "alag-alag time" on 9 Dec without naming one, so 7 PM was
+  set by the session that wrote this; change it here and in KAHANI_RUN.md when he names a time.
+- **A new place and new people for every story (9 Dec 2026).** The owner rejected a film that reused the last
+  film's hut and the same doll in new clothes ("same background rakha, same character, kyu?"). So each *story*
+  gets a place drawn for it and people who differ in shape, not only in colour. The three parts of one story
+  keep the same places and people. Never the place, or the lead's look, of the previous story of either series.
+- **Horror must frighten (9 Dec 2026).** Of a cute cartoon in blue light the owner said "horror video darawna
+  bilkul bhi nahi hai". Section 2 has the staging he then approved (`sunsaan-sadak`: "bahut badhiya").
+- Everything free. Never ask for, print or handle API keys.
+
+## 0. Today's job (horror)
+1. `ready/<today>-*.json` (owner-approved video) and the "already posted today" check work exactly as
+   HORROR_RUN.md section 0. Files named `ready/<today>-kahani-*.json` belong to the other run: leave them.
+2. Find the running story: the newest `topics/horror_series/<slug>.md` whose parts are not all in
+   `topics/horror_used.csv` (ignore radio-farmaish). Today's part = next part number. If none is running, take
+   the next idea as HORROR_RUN.md section 1 says, write the story plan in `topics/horror_series/<slug>.md`
+   (title, the people with names, looks and voices, the place or places, one paragraph per part with its
+   cliffhanger, the twist in the last part), commit it, and make Part 1.
+3. The folders in `anim/stories/` without `-p<N>` (`sunsaan-sadak`, `raat-ka-mehmaan`, `dadi-ka-call`,
+   `tapakti-chhat`, `raat-3-baje-ki-ghanti`) are finished samples, not running series: copy their code, never
+   continue or retell their stories, and do not reuse their places or people.
+
+## 1. Script and voices
+- 9-12 short Hindi lines (Devanagari), 40-48 s of speech, leaving 8-12 s for silent acting, the scares and the
+  end card (total 55-62 s). The voices set the length: the horror narrator speaks about 2 words a second, so
+  count the words (80-95) before the voice job. Narrator Gemini `Algieba` (off-screen) plus 1-2 character voices
+  from the HORROR_RUN.md table, each line with a `style`. The people on screen speak wherever they can
+  (HORROR_RUN.md: dialogue over narration). Parts 2+ open with a one-line narrator recap.
+- Voice storyboard: copy `storyboards/2026-12-09-horror-sunsaan-sadak-30s.json` and keep its top-level fields
+  (`"kind":"skit","theme":"horror","look":"toon"`). Set `title`, `hook`, `series` (`"<STORY TITLE> · PART N/3"`)
+  and `post_title`, the cast voices, and the beats' `who`, `say` and `style` (only these are used; the pictures
+  come from `film.py`). Save as `storyboards/<date>-horror-<slug>-p<N>.json`, commit and push to `main` (that
+  starts the voice job), then:
+  ```
+  bash scripts/get_voice.sh storyboards/<file>.json work/voice_raw
+  python3 anim/tools/voice_prep.py storyboards/<file>.json work/voice_raw anim/stories/<slug>-p<N>/voice
+  ```
+  `voice/lines.json` then lists L1, L2 ... with durations and word timings for the subtitles and the mouths.
+  Do not edit the storyboard between the push and the clips arriving (`get_voice.sh` matches its md5).
+
+## 2. Pictures and motion: the flat cartoon look (the main work)
+Make `anim/stories/<slug>-p<N>/film.py`. Part 1 starts from the nearest sample's `film.py`; Part 2+ copies the
+previous part's folder, so the places and people stay identical. Watch the samples before writing:
+- `anim/stories/sunsaan-sadak` (horror, 30 s): a night road seen from behind the walker, a figure nearer in
+  every flash of lightning, the torch dying, silence, a sudden face. **The model for horror.**
+- `anim/stories/tapakti-chhat` (normal story, 29 s): two villagers in a rainy lane and a room, dialogue,
+  close-ups, a running gag. **The model for normal stories.**
+- `anim/stories/raat-ka-mehmaan` (29 s): only for its technique (`toon.night`, a lantern going out). The owner
+  rejected it as a film (reused place and doll, not frightening).
+
+A daily part is twice as long as the samples: 8-12 shots instead of 5-7.
+
+`film.py`, top to bottom:
+- `plan()`: the timeline `T` (when each voice line and each event starts, built from the line lengths in
+  `voice/lines.json` plus the pauses), the shot list (`id`, `start`, `end`) and the lines with who speaks.
+- The looks: one `toon.Villager(...)` per person, and the places.
+- The acting: one `<name>_pose(t)` per person, returning a pose from `rigs.track(t, keys)` (eased keyframes on
+  the timeline; give each action 4-6 keys: a small anticipation, the move, a small overshoot, a settle), plus
+  `alive()` (breathing, sway, blinks) and `mouth()` (the mouth follows that person's clip, `toon.talk_curve`).
+- `camera(s, t)`: zoom and centre per shot, always drifting a little. `scene(t)`: draws time `t` on a
+  `toon.Canvas` (the place, then the people from back to front, then the weather).
+- `Composer.frame(t)`: `scene(t)`, then the grade (`toon.night` for night), flashes and fades, the badge, the
+  title on the first seconds, word-by-word subtitles (the spoken word in red), the end card and the handle.
+- `mix()`: voices, an ambience bed, sound effects from `anim/video/sfx.py`, ducking under the voices.
+- `main`: `python3 film.py plan | stills t1,t2,... | video`.
+
+The engine, `anim/gn/toon.py` (plain OpenCV drawing at 2x, scaled down; about 0.2 s a frame):
+- `Canvas(W, H)`: `cam(z, cx, cy)`, `poly`, `blob` (rounded), `oval`, `stroke`, `tube` (a limb, a trunk),
+  `vgrad` (sky), `flash`, `out()`. Colours are hex strings; outlines are dark (`toon.INK`) and about 3 wide.
+- `Villager(skin, kurta, lower, hair, turban, moustache, scarf, old, sleeves, lower_kind='dhoti'|'pants'|'saree',
+  hair_style='short'|'bun', glasses, straps, face='round'|'long', eye, stubble, collar)` is a person seen from the
+  front; `.draw(c, x, y, s, flip, lean, bob, head, look, blink, mouth, brow, smile, la1, la2, ra1, ra2, hold,
+  wet, step, hollow, t)` poses and draws them (the class docstring explains every value) and returns where the
+  head, hands and mouth ended up, for props, drips and light.
+- Places drawn so far: `village_outside` (lane and hut under a rain sky), `room_inside` (hut room with a
+  lantern), `Road` (a night road in perspective; `Road.pt(x, y, z)` gives the screen point of a spot on it; the
+  banyan and the street lamp are optional). Weather and light: `rain`, `bolt`, `flash_at`, `umbrella`, and
+  `night(img, k, tint, vignette, glows)`: draw the scene in its normal colours, then make it night and put the
+  warm light back at a lamp, torch or window.
+- Other figures: `back_view` (a walker seen from behind with a torch), `ghost` (a tall figure in white, hair
+  over the face), `ghost_face` (her face, close). Helpers: `blink_at`, `talk_curve`.
+- `anim/video/build.py`: fonts, `pill`, `plain`, `layout_words`, `render_text_block`, `blit`, `EndText` (the end
+  card), `write_wav`, `smooth`.
+- `anim/video/sfx.py`: `voice`, `footstep`, `whoosh`, `click`, `rain`, `thunder`, `plop`, `crickets`, `wind`,
+  `anklet`, `vibrate`, `phone_voice`, `doorbell`; the horror cues `drone`, `riser`, `hit`, `strings`, `sting`,
+  `heartbeat`, `choir`, `static`; and `tune(d, style, seed)`, a light background tune for the normal stories.
+
+**A new place for every story.** Write a function that draws it (in `film.py`; move it into `toon.py` when a
+later story could use it): the sky with `vgrad`, far shapes first, the ground, then the things people stand
+between. A full figure at scale 0.9-1.0 stands with `y` near 1600; keep the key detail between y 450 and
+y 1150, clear of the title and the subtitles. Something in every place moves with `t` (clouds, leaves, a flame,
+water, a swinging bulb). Do not reuse `village_outside`, `room_inside` or `Road` as they are for a new story.
+
+**New people for every story.** Give each person a silhouette of their own, not only new colours: mix `face`,
+`eye`, `old`, `turban`, `moustache`, `stubble`, `glasses`, `hair_style`, `lower_kind`, `scarf`, `collar`, `straps`
+and height (the draw scale). When these do not give a clearly new person (a child, a stout shopkeeper, a woman
+with a long braid), add the option to `Villager` or write a new figure function, and leave the defaults alone
+so the older films still draw the same. A ghost or any other frightening figure is never a `Villager` in pale
+colours: draw it as a figure of its own, as `toon.ghost` is.
+
+**Movement.**
+- Nobody stands frozen: `alive()` on everyone; a real walk or run in most shots (`step=` lifts the feet in
+  turn; move `x`, `y` and the scale together for depth); hands that act out the line; a jump or a duck on a
+  shock; the listener reacts (brows, head, a step back) while the other speaks.
+- Cut between a wide view and close-ups of whoever speaks. Every shot has a slow camera drift or push.
+- Quiet shots must still move (a creeping camera, breathing, a shaking torch): section 3 checks for frozen
+  stretches.
+
+**Horror staging** (the staging the owner approved on 9 Dec):
+- Most of the frame is dark and can be read only where light falls (a torch, a lamp, lightning).
+- The frightening figure is shown rarely and never fully: far away in one flash, nearer in the next, gone in
+  the third.
+- Take the light away (the torch dies, the lamp goes out), then the sound: silence, then a whisper at the ear.
+- One sudden close image with `sfx.hit` + `sfx.strings` and a short shake is the part's scariest moment, just
+  before the end card; Parts 1 and 2 use it as the cliffhanger. Never a white flash on the first frames.
+- Sound carries half the fear: a bed (`crickets`, `wind`, `drone`), one small sound that comes back louder and
+  nearer each time (anklets, a knock, a ring), `heartbeat`, a `riser` into the scare.
+- HORROR_RUN.md content rules still hold: no blood, gore, violence, death on screen, religious symbols or
+  children in danger. Fear comes from the dark, the wait and the sound, not from injury.
+
+**End card**, the last 2.6 s of every part (`build.EndText`):
+```python
+from build import EndText
+T['card'] = <when the last picture has been held for a moment>;  T['end'] = T['card'] + EndText.LEN     # plan()
+self.card = EndText('PART 2', 'KAL SHAAM 4 BAJE')                                    # Composer.__init__
+if t >= T['card']: out = self.card.draw(out, t - T['card'])      # Composer.frame: after the picture, before the handle
+```
+Horror: Part 1 `PART 2`, Part 2 `PART 3`, last part `NAYI KAHANI`, each with `KAL SHAAM 4 BAJE`. No subtitles
+and no final fade to black while the card shows.
+
+**Look at single frames before the video:** `python3 film.py stills <8-10 times>` at the busiest moments (they
+land in `stills/`). Faces not cut off, nobody overlapping, no subtitle across a face, the frightening or funny
+detail on screen, a dark frame still readable, the end card. Also look at 4-6 frames in a row of one walk.
+
+## 2b. One-off short story (when the owner asks for one, e.g. "30 second ki kahani")
+The samples are the examples (`sunsaan-sadak`, `tapakti-chhat`). Same engine and rules, but:
+- A complete story in one video: 4-6 lines, about 17-22 s of speech, 5-7 shots, no end card.
+- Storyboard `storyboards/<date>-horror-<slug>-30s.json` or `<date>-kahani-<slug>-30s.json`, folder
+  `anim/stories/<slug>/` (no `-p<N>`), **no** file in `topics/horror_series/` or `topics/kahani_series/` and no
+  row in `topics/horror_used.csv` or `topics/kahani_used.csv` (the daily series must not pick it up). Not posted
+  unless the owner says so.
+
+## 3. Render and check
+```
+cd anim/stories/<slug>-p<N>
+python3 film.py video                         # draws straight into the video: about 6 min for 60 s, nothing is cached
+mkdir -p work
+ffmpeg -v error -y -i out/<name>.mp4 -c:v libx264 -preset veryfast -crf 22 -maxrate 9M -bufsize 18M \
+  -pix_fmt yuv420p -c:a copy -movflags +faststart work/short.mp4
+python3 ../../tools/frame_check.py work/short.mp4          # size, length (55-63 s), loudness, frozen or black stretches
+python3 film.py stills 1.5 && cp stills/t01.50.jpg work/cover.jpg      # the cover: a frame with the title on it
+```
+`frame_check.py` must end with `OK`; a reported frozen stretch means a shot where nothing moves: fix the shot
+(a held end card or a deliberate black beat under 2 s is fine). Then view 5 frames taken from `work/short.mp4`
+itself: the title, a walk, a close-up, the scare (or the turn of the story), the end card. Never post a silent
+or broken video. Nobody can listen to the audio in a run: say so in the report.
+
+## 4. Post (about 4 PM IST)
+Exactly as HORROR_RUN.md section 4: `scripts/publish_pages.sh`, Instagram (Windsor `create_video_post`
++ first comment), YouTube Short (Metricool brand 8158859, `ENTERTAINMENT`, `madeForKids` false,
+`isAiGeneratedContent` false), Facebook Reel (Windsor `create_reel`). Title, caption and tags as
+HORROR_RUN.md says, with "Raat ki Kahani, Part N" and the part in the title ("... 😱 Part 1 | Hindi
+Horror Story #shorts").
+- Ready before 15:55 IST: schedule the YouTube post for 16:00 with Metricool and post Instagram and
+  Facebook at 15:58-16:02.
+- Not ready by 17:30 IST, or a check fails: do not post; send the owner the video (if any) and the
+  reason. (The normal-story run starts after 17:30 and uses the same `voice` and `gh-pages` branches.)
+
+## 5. Log, commit, report
+- `topics/horror_used.csv`: `date,slug,idea,status,instagram_media_id,youtube_url,series_part`
+  (`series_part` = `<slug> N/<parts>`).
+- Commit the part folder (`film.py`, `voice/lines.json`; WAVs, stills and MP4s are ignored by
+  `anim/.gitignore`), the storyboard, the story plan and the log; push to `main`.
+- Report to the owner in short Hinglish (SendUserMessage + SendUserFile): the MP4 and length, live
+  links, story title and part (N/total), what happens and the cliffhanger, the voices used, that the audio
+  was checked by loudness only, and the channel performance lines from DAILY_RUN.md step 5.
+
+## Appendix: the painted graphic-novel look (8 Dec 2026)
+Not the daily look since 9 Dec 2026. Use it only when the owner asks for that look by name ("graphic novel",
+"painted", "Raat 3 baje jaisa"). Engine `anim/gn/core.py`, `people.py`, `rigs.py`, `sets.py`, `geom.py`; examples
+`anim/stories/raat-3-baje-ki-ghanti` (60 s) and `anim/stories/dadi-ka-call` (30 s).
+
+### Look decisions of 8 Dec
 - **Look and motion:** like `anim/stories/raat-3-baje-ki-ghanti` (watch its shots before writing new
   ones). Classic 2D cartoon, never 3D. Bodies move as one piece: arms and legs are single bending
   tubes (`limb_chain`), feet stay planted while the body moves (IK), sleeves and clothes are part of the
@@ -48,35 +252,8 @@ where it talks about storyboards, sets, poses or `make_short.py`, this file repl
   - Check a character against the reference before drawing shots:
     `python3 anim/tools/cast_sheet.py work/cast` draws every rig in flat light on a grey card
     (`cast_side`, `cast_front`, `cast_woman`, `cast_lying`). Add a panel there for each new character.
-- Everything free. Never ask for, print or handle API keys.
 
-## 0. Today's job
-1. `ready/<today>-*.json` (owner-approved video) and the "already posted today" check work exactly
-   as HORROR_RUN.md section 0.
-2. Find the running story: the newest `topics/horror_series/<slug>.md` whose parts are not all in
-   `topics/horror_used.csv` (ignore radio-farmaish). Today's part = next part number. If none is
-   running, write a new story plan in `topics/horror_series/<slug>.md` (title, cast with names and
-   voices, places, one paragraph per part with its cliffhanger, the twist in the last part), commit it,
-   and make Part 1. Prefer stories the existing cast and sets can carry (a young man like Rohan, the
-   old woman in the white saree, living room, building hallway with a door and peephole, bedroom,
-   watchman cabin with CCTV); new characters and places are fine, but draw each with the same parts,
-   colours and ink so they belong in the same world, and reuse them in the later parts.
-
-## 1. Script and voices
-- 9-12 short Hindi lines (Devanagari), 40-48 s of speech, leaving 8-12 s for silent acting, scares and
-  the end card (total 55-62 s). Narrator Gemini `Algieba` (off-screen) plus 1-2 character voices from
-  the HORROR_RUN.md table, each line with a `style`. Parts 2+ open with a one-line narrator recap.
-- Voice storyboard: copy `storyboards/2026-12-08-horror-trial-raat-3-baje.json`, keep its structure,
-  replace the beats' lines, voices and styles (only the lines, cast voices and styles are used now), save
-  as `storyboards/<date>-horror-<slug>-p<N>.json`, commit and push to `main` (that starts the voice
-  job), then:
-  ```
-  bash scripts/get_voice.sh storyboards/<file>.json work/voice_raw
-  python3 anim/tools/voice_prep.py storyboards/<file>.json work/voice_raw anim/stories/<slug>-p<N>/voice
-  ```
-  `voice/lines.json` then lists L1, L2 ... with durations and word timings for the subtitles.
-
-## 2. Pictures and motion (the main work)
+### Files and engine
 Make `anim/stories/<slug>-p<N>/` by copying the example folder `anim/stories/raat-3-baje-ki-ghanti/`
 (Part 2+ copies the previous part's folder so the sets and characters stay identical). Files:
 - `shots.py`: one class per shot; `__init__` paints the still plate once and stores `p.snapshot()`;
@@ -152,7 +329,7 @@ Rules that keep it smooth (the owner rejected separate-moving parts and a stiff,
   Put one of them next to the matching reference picture: walls, ink weight, clothes and faces should
   read as the same artist's work. A frame that is mostly black, or a figure without its contour, is wrong.
 
-## 2b. One-off short story (when the owner asks for one, e.g. "30 second ki kahani")
+### One-off story in this look
 `anim/stories/dadi-ka-call` (8 Dec 2026, 30 s) is the example. Same engine and rules, but:
 - A complete story in one video: 4-6 lines, about 20 s of speech, 4 shots plus the teaser and end card.
   The voices set the length (Algieba speaks about 2 words a second), so count words before the voice job.
@@ -164,42 +341,7 @@ Rules that keep it smooth (the owner rejected separate-moving parts and a stiff,
   blending `p.c` before and after they are drawn. `sfx.vibrate` (phone buzzing), `sfx.phone_voice` (a
   voice from a phone speaker) and `film.ghost_voice` (hollow voice, no pitch change) are its sounds.
 
-## 2c. Flat cartoon look (sample, 9 Dec 2026)
-The owner showed a bright flat-colour village cartoon ("Hindi kahani" style) and asked for the same kind of
-graphics, animation and movement. `anim/gn/toon.py` + `anim/stories/tapakti-chhat` (28.6 s) is the sample:
-- `toon.Canvas` draws solid colours with clean outlines (no watercolour, no light map), `toon.Villager` is a
-  front-view villager (kurta, dhoti, turban, moustache, scarf) posed by arm angles, lean, head tilt, brows,
-  smile, blink, mouth, walking `step`; `toon.village_outside`, `toon.room_inside`, `toon.rain`, `toon.bolt`,
-  `toon.umbrella` are the sets and weather. Original characters and stories only: never copy another
-  channel's characters, artwork or story.
-- Acting is `rigs.track` keys per character plus `alive()` (breathing, sway, blinks); mouths follow the voice
-  (`toon.talk_curve`); shots cut between a wide view and close-ups of whoever speaks (`camera()`).
-- `film.py plan | stills | video` draws straight into the video (about 0.2 s a frame, the whole film in
-  about 3 minutes, nothing cached). Voices come from the same voice job; non-horror storyboards get the quick
-  "sketch pace" automatically. Sounds: `sfx.rain`, `sfx.thunder`, `sfx.plop`.
-- Horror in this look: `anim/stories/raat-ka-mehmaan` (29 s). Draw the scene in its normal colours, then
-  `toon.night(img, k, glows=[...])` makes it night (cool tint, dark edges, warm light put back at the lantern
-  or a lit window; a lantern that has gone out = `room_inside(lit=False)` and no glow). A ghost is an ordinary
-  Villager with `hollow=1` (black eyes) who stands almost still. Other looks a Villager can have:
-  `lower_kind='saree' | 'pants'`, `hair_style='bun'`, `glasses`, `straps` (backpack).
-- Owner feedback on that film (9 Dec): "same background, same character" and "bilkul darawna nahi". So for
-  every new story in this look:
-  - Build a new place. Do not reuse the hut / room sets of an earlier film.
-  - Make the people look different in shape, not only in clothes: `Villager(face='long', eye=0.7,
-    stubble=True, collar=...)`, a different view (`toon.back_view`, the walker seen from behind with a torch),
-    and a ghost that is not a Villager at all (`toon.ghost`, a tall figure in white with hair over the face;
-    `toon.ghost_face` for the close-up).
-  - Scare with staging, not with a cute character in blue light: keep most of the frame dark, show the
-    figure only in lightning flashes and nearer each time, kill the light source, cut the sound to silence
-    before the scare, then one sudden close face with a hit. HORROR_RUN.md content rules still apply
-    (no blood, gore, violence or death on screen).
-  - Example: `anim/stories/sunsaan-sadak` (30.4 s). `toon.Road` is a night road in perspective
-    (`Road.pt(x, y, z)` gives the screen point, banyan and street lamp are optional), `sfx.crickets` and
-    `sfx.anklet` are its sounds. Quiet shots must still move (slow camera creep, breathing, a shaking torch).
-- This look is a sample, not the daily post: the daily horror series keeps the look described above until
-  the owner says otherwise.
-
-## 3. Render
+### Render in this look
 ```
 cd anim/stories/<slug>-p<N>
 setsid nohup python3 film.py draw > draw.log 2>&1 < /dev/null &     # about 15-25 min, poll it
@@ -211,24 +353,3 @@ Frames are cached as JPEGs in `frames/<shot>/` (drawing skips files that exist; 
 draw it into a fresh folder or rename the old one; do not delete with wildcards). Checks before
 posting: 55-63 s, 1080x1920 at 30 fps, audio present (about -14 LUFS), no black or broken frames,
 and 4 frames viewed from the final file (hook, a walk or take, the scare, the end card).
-
-## 4. Post (about 4 PM IST)
-Exactly as HORROR_RUN.md section 4: `scripts/publish_pages.sh`, Instagram (Windsor `create_video_post`
-+ first comment), YouTube Short (Metricool brand 8158859, `ENTERTAINMENT`, `madeForKids` false,
-`isAiGeneratedContent` false), Facebook Reel (Windsor `create_reel`). Title, caption and tags as
-HORROR_RUN.md says, with "Raat ki Kahani, Part N" and the part in the title ("... 😱 Part 1 | Hindi
-Horror Story #shorts"). End card: Parts before the last say `PART N+1` / `KAL SHAAM 4 BAJE`; the last
-part says `NAYI KAHANI` / `KAL SHAAM 4 BAJE`.
-- Ready before 15:55 IST: schedule the YouTube post for 16:00 with Metricool and post Instagram and
-  Facebook at 15:58-16:02.
-- Not ready by 17:30 IST, or a check fails: do not post; send the owner the video (if any) and the
-  reason.
-
-## 5. Log, commit, report
-- `topics/horror_used.csv`: `date,slug,idea,status,instagram_media_id,youtube_url,series_part`
-  (`series_part` = `<slug> N/<parts>`).
-- Commit the part folder (code, `voice/lines.json`; frames, WAVs and MP4s are ignored by
-  `anim/.gitignore`), the storyboard and the log; push to `main`.
-- Report to the owner in short Hinglish (SendUserMessage + SendUserFile): the MP4 and length, live
-  links, story title and part (N/total), what happens and the cliffhanger, the voices used, and the
-  channel performance lines from DAILY_RUN.md step 5.

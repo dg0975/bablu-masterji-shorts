@@ -307,3 +307,21 @@ def anklet():
             x += np.sin(2 * np.pi * f * (1 + rng.uniform(-0.01, 0.01)) * tt) * np.exp(-tt / 0.07) * (tt > 0) * 0.12
     return reverb(x, 0.3, IR_HALL)
 
+
+def tune(d, style='desi', seed=1):
+    """A light, original background tune for the stories that are not horror, made in code by the older skit engine
+    (`engine/scripts/make_short.py`): 'desi' = tabla-style taps, bouncy bass and a plucked melody, 'lofi' = slow and
+    soft, 'funky' = playful. Stereo, peak 1.0: mix it at about 0.10-0.16 and duck it under the voices. A different
+    `seed` gives a different key and tempo, so every story can have its own tune."""
+    import importlib.util
+    from pathlib import Path
+    from scipy.signal import resample_poly
+    path = Path(__file__).resolve().parents[2] / 'engine' / 'scripts' / 'make_short.py'
+    spec = importlib.util.spec_from_file_location('_skit_engine', path)
+    ms = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ms)
+    fn = {'desi': ms.music_lively, 'lofi': ms.music_lofi, 'funky': ms.music_funky}[style]
+    x = np.asarray(fn(int(d * ms.SR) + ms.SR, seed=seed), np.float64)
+    x = resample_poly(x, SR, ms.SR)[:int(d * SR)]
+    x = x / (np.abs(x).max() + 1e-9)
+    return np.stack([x, x])

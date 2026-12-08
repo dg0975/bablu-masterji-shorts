@@ -432,6 +432,34 @@ class EndCard:
         return (out.astype(np.float32) * fade).astype(np.uint8)
 
 
+class EndText:
+    """End card for any film (flat cartoon look included): the picture under it goes dark and soft, a big line
+    pops in, a red line follows.
+
+        card = EndText('PART 2', 'KAL SHAAM 4 BAJE')        # last part: EndText('NAYI KAHANI', 'KAL SHAAM 4 BAJE')
+        out = card.draw(out, t - T['card'])                  # in Composer.frame, for t >= T['card'] (2.6 s long)
+
+    Draw it after the picture and before the handle; no subtitles while it shows."""
+    LEN = 2.6
+
+    def __init__(self, big, sub, sub_fg=RED, y=800):
+        size = 230 if len(big) <= 7 else 170 if len(big) <= 11 else 130
+        self.big = plain(big, font(ANTON, size), fg=(245, 242, 235, 255), stroke=6)
+        self.sub = plain(sub, font(ANTON, 86), fg=tuple(sub_fg) + (255,), stroke=5)
+        self.y = y
+
+    def draw(self, frame, u):
+        a = min(1.0, max(0.0, u / 0.35))
+        x = frame.astype(np.float32)
+        soft = cv2.GaussianBlur(x, (0, 0), 1 + 13 * a)
+        out = np.ascontiguousarray((soft * (1 - 0.62 * a)).astype(np.uint8))
+        s = 1.0 + 0.04 * max(0.0, u)
+        big = cv2.resize(self.big, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
+        blit(out, big, W // 2 - big.shape[1] // 2, self.y - big.shape[0] // 2, min(1.0, max(0.0, u / 0.3)))
+        blit(out, self.sub, W // 2 - self.sub.shape[1] // 2, self.y + 150, min(1.0, max(0.0, (u - 0.35) / 0.3)))
+        return out
+
+
 # ================================================================== overlays shared by all scenes
 class Overlay:
     def __init__(self, shots):

@@ -6,6 +6,12 @@ accounts, no comments on our own videos pretending to be viewers, no follow/unfo
 other creators' videos. Only the channel's own account replies to real people.
 Runs at 10:17, 19:17 and 23:17 IST (scheduled task "Bablu Masterji comment replies").
 
+**Two series since 9 Dec 2026.** The channel posts the horror series "Raat ki Kahani" (about 4 PM IST, log
+`topics/horror_used.csv`) and the normal story series "Gaon ki Kahani" (about 7 PM IST, log
+`topics/kahani_used.csv`). Find out which video a comment is on (its `media_id` / video id against the two
+logs) and answer in that series' voice: spooky storyteller on a horror video, warm and cheerful on a normal
+story ("Next part kab?": "Kal shaam 7 baje 😊"; never a spooky line there).
+
 ## 1. Instagram comments (Windsor, connector `instagram`, account `17841447594425526`)
 1. `get_data` fields `comment_id, comment_text, comment_username, comment_timestamp, media_id`,
    `date_preset` `last_3dT`.
@@ -38,7 +44,8 @@ per run. If read-only: skip, and on Mondays add one line to the report asking th
 at https://onboard.windsor.ai/app/youtube with every permission ticked.
 
 ## 3. Playlist + next-part links (19:17 run only, after the evening post)
-Only with YouTube write access. Read `topics/horror_used.csv`:
+Only with YouTube write access. Read `topics/horror_used.csv`, and do the same with `topics/kahani_used.csv`
+at the 23:17 run (the normal story goes live about 7 PM, often after the 19:17 run):
 - If today's row is Part 2/3 or 3/3 and has a `youtube_url`: `update_video_details` on the previous
   part's video (id from its `youtube_url`) with its current description plus a new first line
   "▶️ Agla part: <today's youtube_url>" (keep the rest unchanged; only once, check it is not there

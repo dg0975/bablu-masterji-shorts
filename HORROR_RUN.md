@@ -1,7 +1,9 @@
 # Horror run: one "Raat ki Kahani" horror story, every evening
 
-> **From 9 Dec 2026 the daily post is made with the code-drawn 2D engine: follow ANIM_RUN.md.** This file still
-> holds the story, voice, caption and posting rules that ANIM_RUN.md points to.
+> **From 9 Dec 2026 the daily horror post is made in the code-drawn flat cartoon look: follow ANIM_RUN.md.**
+> This file still holds the story, voice, caption and posting rules that ANIM_RUN.md points to. The owner now
+> wants horror that really frightens (ANIM_RUN.md, "Horror staging"), still inside the content rules below.
+> A second daily video, the normal story "Gaon ki Kahani", has its own run: KAHANI_RUN.md.
 
 Owner decision, 3 Dec 2026: the channel's daily post is now a **60-second Hindi horror story**
 ("pure horror story", "halka spooky"), because the science skits stopped getting views.

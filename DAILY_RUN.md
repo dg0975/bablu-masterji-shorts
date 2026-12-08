@@ -1,7 +1,8 @@
 # Daily run: one Bablu Masterji short, made and posted
 
-> **Since 3 Dec 2026 the daily post is the horror story series (`HORROR_RUN.md`).** Sections 1b,
-> 4, 4b, 4c and 5 of this file still apply to it.
+> **Since 9 Dec 2026 the channel posts two code-drawn cartoon videos a day:** the horror story series
+> (`ANIM_RUN.md`, with `HORROR_RUN.md`) and the normal story series (`KAHANI_RUN.md`). Sections 1b,
+> 4, 4b, 4c and 5 of this file still apply to both.
 
 > **Paused since 21 Nov 2026:** the owner now posts only the evening skit (`SKIT_RUN.md`). The
 > explainer scheduled task is turned off. Keep this file: SKIT_RUN.md uses its posting (4, 4b),

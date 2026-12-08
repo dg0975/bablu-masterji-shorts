@@ -3,15 +3,22 @@
 Daily 1-minute Hindi shorts for **@bablu.masterji**, made and posted automatically
 (Instagram Reel and Facebook Reel via Windsor.ai, YouTube Short via Metricool).
 
-**Current format (since 3 Dec 2026): "Raat ki Kahani" horror stories.** Each story runs as a
-3-part series, one part per day at about 6:30-7:00 PM IST (from 4 Dec). The drawn cast acts the
-story, a narrator tells it, ghosts are pale see-through cast members. The scheduled task follows
-`HORROR_RUN.md`. The science skits (`SKIT_RUN.md`) and explainers (`DAILY_RUN.md`) are paused, but
-`DAILY_RUN.md` still holds the posting, monetisation and report rules.
+**Current format (since 9 Dec 2026): two code-drawn cartoon videos a day**, both in the flat cartoon look
+(`anim/gn/toon.py`), each 55-62 s, each story a 3-part series, one part a day:
+- **"Raat ki Kahani"** horror series, live about 4:00 PM IST. The scheduled task follows `ANIM_RUN.md`
+  (story, caption and posting rules in `HORROR_RUN.md`).
+- **"Gaon ki Kahani"** normal story series, live about 7:00 PM IST. The scheduled task follows `KAHANI_RUN.md`.
+
+The science skits (`SKIT_RUN.md`) and explainers (`DAILY_RUN.md`) are paused, but `DAILY_RUN.md` still holds the
+posting, monetisation and report rules.
 
 | Path | What it holds |
 |---|---|
-| `HORROR_RUN.md` | The daily horror run: which part today, story rules, cast, sets, render, post, report |
+| `ANIM_RUN.md` | How the daily videos are drawn, voiced, rendered, checked and posted; the horror run |
+| `KAHANI_RUN.md` | The daily normal-story run ("Gaon ki Kahani") |
+| `anim/` | The drawing code: `gn/toon.py` (flat cartoon engine), `video/` (text, sound), `tools/`, `stories/<story>/film.py` |
+| `topics/kahani_ideas.md`, `topics/kahani_series/`, `topics/kahani_used.csv` | Idea queue, 3-part plans and post log of the normal stories |
+| `HORROR_RUN.md` | Horror story rules, which part today, voices, captions, posting (its sets and render notes are the old engine) |
 | `topics/horror_ideas.md` | Story idea queue (one line each, used top to bottom) |
 | `topics/horror_series/<story>.md` | The 3-part plan of each story, written on its Part 1 day |
 | `topics/horror_used.csv` | Log of every horror post (`series_part` = `<story> N/3`) |
@@ -24,14 +31,9 @@ story, a narrator tells it, ghosts are pale see-through cast members. The schedu
 | `scripts/publish_pages.sh` | Puts the video on GitHub Pages so Instagram, YouTube and Facebook can fetch it |
 | `SKIT_RUN.md`, `DAILY_RUN.md` | The paused comedy-skit and explainer runs |
 
-Flow each evening: part decided (continue the running story or plan a new one) → storyboard →
-push (the voice workflow makes the clips) → tighten → check → render → frame and audio checks →
-GitHub Pages → Instagram + YouTube + Facebook → log → report to the owner.
-
-Horror engine features (`"kind":"skit","theme":"horror"`, details in `engine/references/skit.md`):
-dark grade with flicker and lightning, custom drawn sets (`bgjs`/`fgjs`), ghost cast members
-(`ghost`, `appear`, `vanish`, echo voice `fx: ghost`), walking (`move`), off-screen narrator,
-word-by-word subtitles, teaser cold open, end card (`endnote`), horror music and sound effects.
+Flow of each run: part decided (continue the running story or plan a new one) → script → storyboard pushed
+(the voice workflow makes the clips) → `film.py` drawn in code → frames checked → video rendered → `frame_check.py`
+→ GitHub Pages → Instagram + YouTube + Facebook → log → report to the owner.
 
 Videos live only on the `gh-pages` branch, which is replaced every day, so the repo stays small.
 No passwords or API keys are stored here.

@@ -10,6 +10,20 @@
  "voice": "hi-IN-MadhurNeural",
  "rate": "-2%",
  "pitch": "-3Hz",
+ "cast": {
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian schoolboy, worried and dramatic, natural spoken Hindi"
+  }
+ },
  "scenes": [
   {
    "color": "cyan",
@@ -24,12 +38,16 @@
      "say": "बर्फ़ पानी पर तैरती क्यों है? पत्थर तो सीधा डूब जाता है!",
      "pose": "shock",
      "bubble": "Aisa kyun?!",
-     "pause": 0.3
+     "pause": 0.3,
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. amazed and dramatic"
     },
     {
      "say": "शिकंजी में बर्फ़ तो, फ़्रंट बेंच के टॉपर जैसी ऊपर बैठी रहती है!",
      "pose": "happy",
-     "bubble": "front bench topper!"
+     "bubble": "front bench topper!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. pleased and playful, a little joke in the voice"
     }
    ]
   },
@@ -64,13 +82,17 @@
    "beats": [
     {
      "say": "ज़्यादातर चीज़ें जमकर सिकुड़ती हैं, और डूब जाती हैं।",
-     "pose": "point"
+     "pose": "point",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with excitement"
     },
     {
      "say": "पर पानी उल्टा चलता है। जमते ही फैल जाता है!",
      "pose": "shock",
      "bubble": "Ulta chor!",
-     "pause": 0.3
+     "pause": 0.3,
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. amazed and dramatic"
     }
    ]
   },
@@ -85,17 +107,23 @@
    "beats": [
     {
      "say": "देखो, पानी के अणु हाइड्रोजन बॉन्ड से हाथ पकड़ते हैं।",
-     "pose": "point"
+     "pose": "point",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with excitement"
     },
     {
      "say": "जमते ही वो छह कोने का जाल बनाते हैं, बीच में खाली जगह!",
      "pose": "think",
-     "bubble": "6 kone ka jaal"
+     "bubble": "6 kone ka jaal",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. curious, asking the class"
     },
     {
      "say": "जैसे पीटी में हाथ फैलाकर खड़े बच्चे, लाइन लंबी!",
      "pose": "happy",
-     "bubble": "Haath phailao!"
+     "bubble": "Haath phailao!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. pleased and playful, a little joke in the voice"
     }
    ]
   },
@@ -119,12 +147,16 @@
     {
      "say": "जमने पर पानी लगभग नौ प्रतिशत फैल जाता है।",
      "pose": "point",
-     "pause": 0.3
+     "pause": 0.3,
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with excitement"
     },
     {
      "say": "जगह ज़्यादा, वज़न उतना ही, तो बर्फ़ हल्की हुई, और तैरने लगी। ये एक्ज़ाम में आएगा!",
      "pose": "happy",
-     "bubble": "Exam mein aayega!"
+     "bubble": "Exam mein aayega!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. pleased and playful, a little joke in the voice"
     }
    ]
   },
@@ -138,17 +170,21 @@
    },
    "beats": [
     {
-     "say": "बंटी बोला, सर, सर्दी में तो पूरी झील जमकर मछलियाँ भी जम जाएँगी!",
+     "who": "bunty",
+     "say": "सर, सर्दी में तो पूरी झील जम जाएगी, मछलियाँ भी!",
      "pose": "think",
      "friend": "poori jheel jam jayegi?",
-     "friendPose": "shock"
+     "friendPose": "shock",
+     "style": "a cheeky 10-year-old Indian schoolboy, worried and dramatic, natural spoken Hindi"
     },
     {
      "say": "बिल्कुल ग़लत! बर्फ़ ऊपर कंबल बन जाती है, और नीचे मछलियाँ आराम से तैरती हैं।",
      "pose": "shock",
      "bubble": "Bilkul galat, beta!",
      "friend": "kambal?!",
-     "friendPose": "think"
+     "friendPose": "think",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. amazed and dramatic"
     }
    ]
   },
@@ -184,12 +220,16 @@
     {
      "say": "जमकर फैलना, यही बर्फ़ के तैरने का राज़ है। सेव करो!",
      "pose": "point",
-     "bubble": "Save karo!"
+     "bubble": "Save karo!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with excitement"
     },
     {
      "say": "कमेंट करो, आपकी शिकंजी में बर्फ़ कितनी, एक या तीन? प्रेज़ेंट लगाओ!",
      "pose": "wave",
-     "bubble": "Present lagao!"
+     "bubble": "Present lagao!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. cheerful sign-off"
     }
    ]
   }

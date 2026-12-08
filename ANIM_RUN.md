@@ -18,6 +18,12 @@ where it talks about storyboards, sets, poses or `make_short.py`, this file repl
   tubes (`limb_chain`), feet stay planted while the body moves (IK), sleeves and clothes are part of the
   body outline, the head follows the body a moment late. 30 drawings per second. Textures and ink
   never flicker on still parts.
+- **Character look (8 Dec):** characters are drawn by code to look like the owner's Gemini reference art,
+  `art/stories/raat-3-baje/00_cast.jpg`: realistic lean proportions, detailed faces (almond eyes with heavy
+  lids, thick worried brows, long nose, stubble, big ears), messy wavy hair, worn clothes with grime stains
+  (`p.stains(..., people.GRIME)`), bare feet with toes, muted colours (the palette at the top of
+  `anim/gn/people.py`), fine ink with light hatching in the shadows. Rohan and the old woman in
+  `people.py` / `rigs.py` are the models; every new character follows the same rules.
 - Everything free. Never ask for, print or handle API keys.
 
 ## 0. Today's job

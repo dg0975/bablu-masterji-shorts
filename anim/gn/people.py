@@ -8,16 +8,19 @@ import numpy as np
 
 from .geom import catmull, ellipse, bez, tf, lerp, rrect
 
-SKIN = '#b98463'
-SKIN_SH = '#5a3a35'
-HAIR = '#16110f'
-SHIRT = '#c0922e'
-SHIRT_SH = '#4f3a2c'
-PANTS = '#4c4f58'
-SAREE = '#e4e0d4'
-SAREE_SH = '#6b7186'
-OLD_SKIN = '#c9b3a0'
-GREY_HAIR = '#a9a7a2'
+SKIN = '#ae8669'
+SKIN_SH = '#573f33'
+HAIR = '#121013'
+SHIRT = '#b38a3a'
+SHIRT_SH = '#5a4321'
+PANTS = '#6f6d68'
+SAREE = '#ddd7c9'
+SAREE_SH = '#7f7a6e'
+OLD_SKIN = '#ad8c74'
+GREY_HAIR = '#bdbab2'
+PANTS_SH = '#3c3b38'
+GRIME = '#6b5524'
+HAIR_HI = '#5c6170'
 
 
 class Tx:
@@ -105,201 +108,226 @@ def scallop(pts, amp=6.0, every=26.0, closed=True, rng=None):
 
 
 # ======================================================================= ROHAN: front head
-def rohan_head_front(p, T, expr='scared', rng=None, shade_side=-1, wet=True, gaze=(0, 0)):
-    """Front view head, local frame: eyes at y=-8, chin at y=122, crown about y=-150."""
+def rohan_head_front(p, T, expr='scared', rng=None, shade_side=-1, wet=False, gaze=(0, 0)):
+    """Front view head (Gemini look): lean face, tired almond eyes, thick worried brows, long nose, stubble, big
+    ears, long neck, messy wavy hair. Local frame: eyes at y=-10, chin at y=121, crown about y=-160."""
     rng = rng or np.random.default_rng(1)
     W = T.w
     side = shade_side
-    # neck
-    neck = catmull([(-40, 70), (-42, 140), (-50, 200), (50, 200), (43, 140), (41, 70)], n=8)
+    wide = expr == 'scared'
+    sleep = expr == 'sleep'
+    # neck: long and lean; its bottom follows the t-shirt collar
+    neck = catmull([(-35, 60), (-37, 128), (-44, 150), (0, 176), (44, 150), (37, 128), (35, 60)], closed=True, n=7)
     p.fill(T(neck), SKIN)
-    p.shade(T(catmull([(-44, 70), (44, 70), (46, 132), (0, 150), (-46, 132)], closed=True, n=6)), SKIN_SH, opacity=0.8)
-    p.shade(T(neck), SKIN_SH, opacity=0.4)
-    p.line(T([(-41, 95), (-43, 150), (-49, 198)]), w=W(2.8))
-    p.line(T([(41, 95), (44, 150), (50, 198)]), w=W(2.2))
-    # ears (small, close to the head)
-    ear = catmull([(64, -22), (74, -32), (82, -20), (81, 6), (74, 30), (63, 34)], n=8)
-    inner = catmull([(68, -14), (76, -18), (76, 4), (70, 22)], n=6)
+    p.shade(T(catmull([(-40, 74), (40, 74), (40, 126), (0, 146), (-40, 126)], closed=True, n=6)), SKIN_SH, opacity=0.75)
+    p.shade(T([(side * 36, 70), (side * 44, 150), (side * 16, 168), (side * 14, 110)]), SKIN_SH, opacity=0.35)
+    for sx in (-1, 1):
+        p.line(T(catmull([(sx * 30, 104), (sx * 20, 136), (sx * 7, 166)], n=6)), w=W(1.3), alpha=0.5, taper=0.7)
+    p.line(T(catmull([(-6, 142), (0, 134), (6, 142)], n=5)), w=W(1.3), alpha=0.6)
+    p.line(T([(-35, 92), (-37, 128), (-44, 150)]), w=W(2.4))
+    p.line(T([(35, 92), (37, 128), (44, 150)]), w=W(2.0))
+    # ears: big, a little out from the head
+    ear = catmull([(62, -26), (77, -40), (89, -26), (89, 4), (81, 32), (66, 40)], n=8)
+    inner = catmull([(70, -20), (80, -24), (81, 2), (73, 24)], n=6)
     for M in (lambda q: q, mir):
         p.fill(T(M(ear)), SKIN)
-        p.shade(T(M(catmull([(66, -16), (76, -20), (77, 6), (70, 26), (64, 22)], closed=True, n=6))), SKIN_SH, opacity=0.45)
-        p.line(T(M(ear)), w=W(2.2), taper=0.3)
-        p.line(T(M(inner)), w=W(1.2), alpha=0.75)
-    # face
-    face_r = [(0, -100), (42, -96), (64, -74), (70, -38), (71, -6), (67, 30), (58, 66), (40, 98), (18, 118), (0, 122)]
-    face = catmull(sym(face_r), closed=True, n=8)
+        p.shade(T(M(catmull([(68, -22), (80, -26), (82, 4), (74, 30), (66, 26)], closed=True, n=6))), SKIN_SH, opacity=0.5)
+        p.line(T(M(ear)), w=W(2.1), taper=0.3)
+        p.line(T(M(inner)), w=W(1.1), alpha=0.75)
+    # face: long and lean, hollow cheeks
+    fr = [(0, -104), (38, -100), (58, -84), (66, -50), (67, -14), (65, 20), (60, 50), (50, 78), (34, 102), (16, 117), (0, 121)]
+    face = catmull(sym(fr), closed=True, n=8)
     p.fill(T(face), SKIN)
-    # big shadow plane on one side (graphic-novel split lighting)
-    sh_half = catmull([(side * 6, -100), (side * 40, -96), (side * 64, -74), (side * 70, -36), (side * 70, 0),
-                       (side * 64, 36), (side * 52, 76), (side * 30, 108), (side * 10, 120),
-                       (side * 22, 96), (side * 38, 62), (side * 44, 28), (side * 47, -4), (side * 40, -40),
-                       (side * 24, -74)], closed=True, n=6)
-    p.shade(T(sh_half), SKIN_SH, opacity=0.6)
+    sh_half = catmull([(side * 6, -104), (side * 38, -100), (side * 58, -84), (side * 66, -50), (side * 67, -14),
+                       (side * 65, 20), (side * 60, 50), (side * 50, 78), (side * 34, 102), (side * 12, 119),
+                       (side * 20, 96), (side * 36, 66), (side * 42, 30), (side * 46, -4), (side * 40, -40),
+                       (side * 22, -76)], closed=True, n=6)
+    p.shade(T(sh_half), SKIN_SH, opacity=0.36)
+    p.hatch(T(sh_half), angle=62, sp=max(3.0, W(7)), w=max(1, W(0.8)), alpha=0.18, seg=(W(20), W(60)))
     for sx in (-1, 1):
-        sock = catmull([(sx * 12, -36), (sx * 34, -44), (sx * 60, -34), (sx * 58, -6), (sx * 36, -8), (sx * 13, -10)], closed=True, n=6)
-        p.shade(T(sock), SKIN_SH, opacity=0.42)
-        cheek = catmull([(sx * 44, 6), (sx * 64, 14), (sx * 60, 50), (sx * 46, 40)], closed=True, n=6)
-        p.shade(T(cheek), SKIN_SH, opacity=0.25)
-    p.shade(T(catmull([(-6, -44), (6, -44), (12, 16), (9, 44), (-3, 46), (-9, 16)], closed=True, n=6)), SKIN_SH, opacity=0.3)
-    p.shade(T(catmull([(-56, 66), (-36, 100), (0, 124), (36, 100), (56, 66), (40, 90), (0, 110), (-40, 90)], closed=True, n=6)),
+        op = 0.34 if sx == side else 0.2
+        p.shade(T(catmull([(sx * 10, -34), (sx * 34, -40), (sx * 58, -30), (sx * 56, 2), (sx * 34, 6), (sx * 12, -4)],
+                          closed=True, n=6)), SKIN_SH, opacity=op)                       # eye socket
+        p.shade(T(catmull([(sx * 16, 2), (sx * 32, 10), (sx * 48, 4), (sx * 34, 16)], closed=True, n=5)), SKIN_SH, opacity=0.28)
+        p.shade(T(catmull([(sx * 46, 18), (sx * 63, 24), (sx * 58, 62), (sx * 44, 46)], closed=True, n=6)), SKIN_SH,
+                opacity=op * 0.8)                                                         # hollow under the cheekbone
+    p.shade(T(catmull([(side * 4, -40), (side * 14, -36), (side * 16, 30), (side * 10, 42), (side * 2, 40)], closed=True, n=6)),
+            SKIN_SH, opacity=0.32)                                                        # nose side
+    p.shade(T(catmull([(-50, 78), (-30, 104), (0, 124), (30, 104), (50, 78), (34, 96), (0, 112), (-34, 96)], closed=True, n=6)),
             SKIN_SH, opacity=0.3)
-    # stubble
-    stub = catmull([(-64, 30), (-56, 66), (-38, 98), (-16, 118), (0, 122), (16, 118), (38, 98), (56, 66), (64, 30),
-                    (50, 50), (34, 80), (20, 92), (0, 96), (-20, 92), (-34, 80), (-50, 50)], closed=True, n=6)
-    p.shade(T(stub), '#3a3440', opacity=0.38)
-    lip_area = catmull([(-28, 58), (0, 53), (28, 58), (24, 68), (0, 66), (-24, 68)], closed=True, n=6)
-    p.shade(T(lip_area), '#3a3440', opacity=0.32)
-    p.dots(T(stub), n=240, r=(W(0.35), W(0.7)), alpha=0.45)
-    p.dots(T(lip_area), n=50, r=(W(0.35), W(0.65)), alpha=0.4)
-
-    # eyes
-    wide = expr == 'scared'
-    closed_eyes = expr == 'sleep'
+    # stubble and a thin moustache shadow
+    stub = catmull([(-64, 24), (-58, 54), (-48, 80), (-32, 104), (-14, 118), (0, 121), (14, 118), (32, 104), (48, 80),
+                    (58, 54), (64, 24), (50, 44), (36, 74), (20, 88), (0, 92), (-20, 88), (-36, 74), (-50, 44)], closed=True, n=6)
+    p.shade(T(stub), '#2f2a33', opacity=0.22)
+    lip_area = catmull([(-26, 60), (0, 55), (26, 60), (22, 70), (0, 68), (-22, 70)], closed=True, n=6)
+    p.shade(T(lip_area), '#2f2a33', opacity=0.34)
+    p.dots(T(stub), n=240, r=(W(0.3), W(0.6)), alpha=0.32)
+    p.dots(T(lip_area), n=60, r=(W(0.3), W(0.6)), alpha=0.4)
+    # eyes: almond, the upper lid covers the top of the iris (tired look); wider when scared
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
-        ex, ey = 32, -10
-        o = 15 if wide else 10
-        up = [(ex - 19, ey + 2), (ex - 7, ey - o), (ex + 8, ey - o - 1), (ex + 20, ey - 1)]
-        lo = [(ex + 20, ey - 1), (ex + 8, ey + (8 if wide else 5)), (ex - 8, ey + (8 if wide else 5)), (ex - 19, ey + 2)]
-        if closed_eyes:
-            p.line(T(catmull(M([(ex - 19, ey + 1), (ex, ey + 5), (ex + 20, ey)]), n=6)), w=W(2.6), taper=0.5)
-            p.line(T(catmull(M([(ex - 14, ey + 9), (ex, ey + 13), (ex + 14, ey + 8)]), n=6)), w=W(1.1), taper=0.7, alpha=0.6)
+        ex, ey = 30, -10
+        if sleep:
+            p.line(T(catmull(M([(ex - 18, ey + 1), (ex, ey + 5), (ex + 19, ey)]), n=6)), w=W(2.6), taper=0.5)
+            p.line(T(catmull(M([(ex - 13, ey + 11), (ex, ey + 14), (ex + 14, ey + 9)]), n=6)), w=W(1.0), taper=0.7, alpha=0.6)
             continue
+        o = 10.5 if wide else 8.0
+        up = [(ex - 19, ey + 1), (ex - 8, ey - o), (ex + 7, ey - o - 0.5), (ex + 19, ey - 2)]
+        lo = [(ex + 19, ey - 2), (ex + 8, ey + 6), (ex - 8, ey + 6.5), (ex - 19, ey + 1)]
         eye = catmull(M(up) + M(lo), closed=True, n=6)
-        p.fill(T(eye), '#d6cfc2', wobble=0.5)
-        p.shade(T(catmull(M(up) + M([(ex + 14, ey - 5), (ex - 14, ey - 5)]), closed=True, n=6)), '#7d7a80', opacity=0.35, wobble=0.4)
-        ir = 7.5 if wide else 9.5
-        ix = sx * (ex - 1) + gaze[0]
-        iy = ey - 1 + gaze[1]
-        p.fill(T(ellipse(ix, iy, ir, ir)), '#3a2618', wobble=0.3)
-        p.fill(T(ellipse(ix, iy, ir * 0.45, ir * 0.45)), '#0d0907', wobble=0.2, edge=0.1)
-        p.fill(T(ellipse(ix - 2, iy + 3, 2.0, 2.0)), '#fbf7ec', wobble=0.1, edge=0)
-        p.line(T(catmull(M(up), n=6)), w=W(3.2), taper=0.5)
-        p.line(T(catmull(M(lo), n=6)), w=W(1.5), taper=0.6, alpha=0.85)
-        crease = [(ex - 17, ey - 13), (ex, ey - (25 if wide else 19)), (ex + 19, ey - 11)]
-        p.line(T(catmull(M(crease), n=6)), w=W(1.4), taper=0.6, alpha=0.8)
-        bag = [(ex - 13, ey + 14), (ex, ey + 18), (ex + 15, ey + 12)]
-        p.line(T(catmull(M(bag), n=6)), w=W(1.1), taper=0.7, alpha=0.6)
-    # brows
+        p.fill(T(eye), '#c8bdab', wobble=0.4)
+        p.shade(T(catmull(M(up) + M([(ex + 14, ey - 4), (ex - 14, ey - 4)]), closed=True, n=6)), '#6f6a70', opacity=0.4, wobble=0.3)
+        ix, iy = sx * (ex - 1) + gaze[0], ey - (0.5 if wide else 1.5) + gaze[1]
+        ir = 8.0 if wide else 8.6
+        p.fill(T(ellipse(ix, iy, ir, ir)), '#3a2416', wobble=0.3)
+        p.fill(T(ellipse(ix, iy, ir * 0.48, ir * 0.48)), '#0b0806', wobble=0.2, edge=0.1)
+        p.fill(T(ellipse(ix - 2, iy - 2.5, 1.8, 1.8)), '#f6f0e2', wobble=0.1, edge=0)
+        # upper lid skin over the iris top, then the lid line and the crease
+        lid = catmull(M(up) + M([(ex + 16, ey - o - 7), (ex, ey - o - 9), (ex - 16, ey - o - 5)]), closed=True, n=6)
+        p.fill(T(lid), SKIN, wobble=0.3)
+        p.shade(T(lid), SKIN_SH, opacity=0.45, wobble=0.3)
+        p.line(T(catmull(M(up), n=6)), w=W(3.0), taper=0.45)
+        p.line(T(catmull(M([(ex + 17, ey - 2), (ex + 23, ey - 4)]), n=3)), w=W(1.6), taper=0.8)
+        p.line(T(catmull(M(lo), n=6)), w=W(1.3), taper=0.6, alpha=0.8)
+        p.line(T(catmull(M([(ex - 16, ey - o - 5), (ex, ey - o - 9), (ex + 17, ey - o - 6)]), n=6)), w=W(1.3), taper=0.6, alpha=0.8)
+        for k, dy in enumerate((12, 18)):
+            p.line(T(catmull(M([(ex - 14 + 3 * k, ey + dy), (ex + 1, ey + dy + 4), (ex + 15 - 2 * k, ey + dy - 1)]), n=6)),
+                   w=W(1.0), taper=0.7, alpha=0.6 - 0.2 * k)
+    # brows: thick, inner ends raised (worried)
+    r = 9 if wide else 4
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
-        if wide:
-            b = [(9, -44), (26, -52), (46, -47), (62, -34), (60, -30), (44, -39), (26, -43), (10, -38)]
-        else:
-            b = [(10, -36), (28, -43), (48, -41), (63, -31), (61, -27), (47, -34), (28, -35), (11, -31)]
+        b = [(7, -40 - r), (24, -48 - r * 0.5), (44, -46), (62, -34), (60, -29), (44, -38), (25, -39 - r * 0.4), (8, -34 - r)]
         p.fill(T(catmull(M(b), closed=True, n=5)), HAIR, wobble=0.7)
-        for k in range(5):
-            t = 0.15 + 0.17 * k
+        for k in range(7):
+            t = 0.08 + 0.13 * k
             x0, y0 = lerp(b[0], b[3], t)
-            p.line(T(M([(x0, y0 + 3), (x0 + 6, y0 - 3)])), w=W(1.0), alpha=0.5)
+            p.line(T(M([(x0, y0 + 4), (x0 + 7, y0 - 3)])), w=W(1.0), alpha=0.55)
+    p.line(T(catmull([(-6, -50), (-4, -40)], n=3)), w=W(1.1), alpha=0.55)
+    p.line(T(catmull([(6, -50), (4, -40)], n=3)), w=W(1.1), alpha=0.55)
     if wide:
-        p.line(T(catmull([(-7, -52), (0, -48), (7, -52)], n=5)), w=W(1.2), alpha=0.6)
-        for y in (-66, -76):
-            p.line(T(catmull([(-28, y + 4), (0, y), (28, y + 4)], n=6)), w=W(1.1), alpha=0.45, taper=0.8)
-    # nose
-    p.line(T(catmull([(-8, -12), (-10, 12), (-12, 30)], n=6)), w=W(1.2), alpha=0.55, taper=0.8)
-    p.line(T(catmull([(-15, 32), (-21, 42), (-13, 50), (-4, 48)], n=6)), w=W(2.3), taper=0.4)
-    p.line(T(catmull([(15, 32), (21, 42), (13, 50), (4, 48)], n=6)), w=W(1.9), taper=0.4)
+        for y in (-64, -76):
+            p.line(T(catmull([(-22, y + 3), (0, y), (22, y + 3)], n=6)), w=W(1.0), alpha=0.42, taper=0.8)
+    # nose: long and straight
+    p.line(T(catmull([(side * 9, -30), (side * 11, 0), (side * 13, 30)], n=6)), w=W(1.2), alpha=0.55, taper=0.8)
+    p.line(T(catmull([(-15, 34), (-21, 44), (-13, 52), (-4, 50)], n=6)), w=W(2.1), taper=0.4)
+    p.line(T(catmull([(15, 34), (21, 44), (13, 52), (4, 50)], n=6)), w=W(1.8), taper=0.4)
     for sx in (-1, 1):
-        p.fill(T(ellipse(sx * 8, 47, 4.6, 2.4, rot=sx * 0.3)), '#1a100c', wobble=0.2)
-    p.line(T(catmull([(-21, 46), (-28, 64), (-31, 78)], n=6)), w=W(1.4), alpha=0.6, taper=0.7)
-    p.line(T(catmull([(21, 46), (28, 64), (31, 78)], n=6)), w=W(1.4), alpha=0.6, taper=0.7)
-    # mouth
+        p.fill(T(ellipse(sx * 8, 49, 4.2, 2.2, rot=sx * 0.3)), '#1a100c', wobble=0.2)
+        p.line(T(catmull([(sx * 22, 50), (sx * 30, 66), (sx * 32, 82)], n=6)), w=W(1.2), alpha=0.45, taper=0.7)
+    p.fill(T(ellipse(2, 40, 5, 3.5)), '#bf8f6c', wobble=0.2, edge=0.1)
+    # mouth: thin lips, slightly open when scared
     if wide:
-        mouth = catmull([(-20, 74), (-9, 70), (0, 72), (9, 70), (20, 74), (13, 88), (0, 93), (-13, 88)], closed=True, n=6)
+        mouth = catmull([(-18, 77), (-7, 73), (0, 74), (7, 73), (18, 77), (10, 84), (0, 86), (-10, 84)], closed=True, n=6)
         p.fill(T(mouth), '#2a1210')
-        p.fill(T(catmull([(-14, 75), (0, 74), (14, 75), (11, 79), (0, 80), (-11, 79)], closed=True, n=5)), '#d6cebd', wobble=0.3)
-        p.line(T(catmull([(-22, 74), (-9, 68), (0, 71), (9, 68), (22, 74)], n=6)), w=W(2.4))
-        p.line(T(catmull([(-14, 92), (0, 97), (14, 92)], n=6)), w=W(1.6), taper=0.6)
-        p.shade(T(catmull([(-16, 96), (0, 101), (16, 96), (0, 106)], closed=True, n=5)), SKIN_SH, opacity=0.4)
+        p.fill(T(catmull([(-11, 77), (0, 76), (11, 77), (8, 79), (0, 79.5), (-8, 79)], closed=True, n=5)), '#cfc4b0', wobble=0.2)
+        p.line(T(catmull([(-20, 77), (-8, 72), (0, 74), (8, 72), (20, 77)], n=6)), w=W(2.1))
+        p.line(T(catmull([(-11, 89), (0, 92), (11, 89)], n=6)), w=W(1.4), taper=0.6, alpha=0.8)
     else:
-        p.line(T(catmull([(-20, 78), (-7, 76), (0, 78), (7, 76), (20, 78)], n=6)), w=W(2.2))
-        p.line(T(catmull([(-11, 89), (0, 92), (11, 89)], n=6)), w=W(1.5), taper=0.6, alpha=0.8)
+        p.line(T(catmull([(-19, 77), (-7, 74), (0, 76), (7, 74), (19, 77)], n=6)), w=W(2.0))
+        p.line(T(catmull([(-10, 87), (0, 89), (10, 87)], n=6)), w=W(1.3), taper=0.6, alpha=0.75)
+    p.shade(T(catmull([(-14, 90), (0, 95), (14, 90), (0, 101)], closed=True, n=5)), SKIN_SH, opacity=0.4)
     # face outline, heavier on the shadow side
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
-        p.line(T(M(catmull([(42, -96), (64, -74), (70, -38), (71, -6), (67, 30), (58, 66), (40, 98), (18, 118), (0, 122)], n=8))),
-               w=W(3.0 if sx == side else 2.0), taper=0.3, sketch=1)
+        p.line(T(M(catmull(fr[1:], n=8))), w=W(2.8 if sx == side else 1.9), taper=0.3, sketch=1)
     hair_poly = rohan_hair_front(p, T, rng)
     if wet:
-        for x, y, s in ((54, -62, 1.0), (-50, -56, 0.8), (22, -66, 0.7)):
-            drop = catmull([(x, y - 9 * s), (x + 5 * s, y + 3 * s), (x, y + 8 * s), (x - 5 * s, y + 3 * s)], closed=True, n=5)
+        for x, y, sc in ((54, -62, 1.0), (-50, -56, 0.8)):
+            drop = catmull([(x, y - 9 * sc), (x + 5 * sc, y + 3 * sc), (x, y + 8 * sc), (x - 5 * sc, y + 3 * sc)], closed=True, n=5)
             p.fill(T(drop), '#c9d6dc', wobble=0.2)
             p.line(T(drop), w=W(1.2), closed=True)
-            p.fill(T(ellipse(x - 1.5 * s, y + 1 * s, 1.4 * s, 2.0 * s)), '#ffffff', wobble=0, edge=0)
     return dict(face=T(face), hair=hair_poly, neck=T(neck))
 
 
 def rohan_hair_front(p, T, rng):
-    """Short wavy black hair, swept to the viewer's left, with soft highlight strands."""
+    """Messy, thick, wavy black hair (Gemini look): volume on top, locks falling over the forehead, curls over the
+    ears, blue-grey highlight strands."""
     W = T.w
-    base = [(-70, -44), (-78, -94), (-68, -140), (-40, -172), (0, -182), (40, -176), (68, -148), (78, -100), (71, -44),
-            (62, -74), (44, -94), (6, -104), (-36, -98), (-60, -76)]
-    hair = scallop(catmull(base, closed=True, n=6), amp=4, every=30, rng=rng)
-    p.fill(T(hair), HAIR, wobble=1.0, edge=0.15)
-    # fringe: broad wavy locks falling to the left over the forehead
-    for spine, w0 in (([(52, -128), (30, -104), (6, -92), (-6, -74)], 30),
-                      ([(20, -134), (-8, -110), (-34, -96), (-42, -76)], 30),
-                      ([(-14, -138), (-44, -114), (-62, -92), (-64, -66)], 28),
-                      ([(70, -110), (62, -90), (66, -66)], 18)):
-        p.fill(T(ribbon(spine, w0, 4)), HAIR, wobble=0.6)
+    base = [(-80, -26), (-94, -84), (-88, -142), (-60, -188), (-10, -208), (44, -202), (80, -172), (96, -118), (88, -26),
+            (72, -58), (54, -90), (14, -102), (-30, -98), (-66, -74)]
+    hair = scallop(catmull(base, closed=True, n=6), amp=6, every=36, rng=rng)
+    p.fill(T(hair), HAIR, wobble=1.2, edge=0.15)
+    # locks over the forehead, each ending in a small curl
+    locks = (([(50, -140), (30, -112), (10, -94), (0, -76), (8, -62)], 34),
+             ([(14, -152), (-12, -126), (-30, -104), (-38, -82), (-30, -70)], 34),
+             ([(-24, -156), (-54, -128), (-70, -98), (-72, -70), (-64, -58)], 28),
+             ([(74, -132), (66, -104), (62, -80), (68, -64)], 24),
+             ([(34, -166), (60, -140), (66, -112)], 22))
+    for spine, w0 in locks:
+        p.fill(T(ribbon(catmull(spine, n=4), w0, 3)), HAIR, wobble=0.6)
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
-        p.fill(T(M(catmull([(62, -62), (73, -58), (71, -22), (65, -14), (63, -36)], closed=True, n=5))), HAIR, wobble=0.6)
-    # highlight strands following the flow
-    for k in range(22):
-        t = rng.uniform(0, 1)
-        x0 = rng.uniform(-50, 60)
-        y0 = -170 + abs(x0) * 0.3 + rng.uniform(-6, 30)
-        spine = [(x0, y0), (x0 - 16 - 10 * t, y0 + 14), (x0 - 30 - 12 * t, y0 + 34 + 10 * t)]
-        p.wash(T(ribbon(spine, 4.5, 1.0)), '#67646c', opacity=0.55, wobble=0.3)
-    for k in range(10):
-        x0 = rng.uniform(-50, 60)
-        y0 = -168 + abs(x0) * 0.3 + rng.uniform(0, 40)
-        p.line(T(catmull([(x0, y0), (x0 - 14, y0 + 16), (x0 - 24, y0 + 36)], n=5)), w=W(1.0), alpha=0.6, taper=0.8)
-    p.line(T(catmull(base[:9], n=8)), w=W(2.4), sketch=1)
+        p.fill(T(M(catmull([(62, -74), (84, -70), (92, -40), (84, -12), (70, -18), (66, -44)], closed=True, n=5))), HAIR, wobble=0.6)
+        p.fill(T(M(ribbon([(84, -104), (98, -80), (94, -52)], 18, 3))), HAIR, wobble=0.6)
+    # a few loose waves breaking the outline on top
+    for k in range(5):
+        a = math.radians(-150 + 120 * (k + rng.uniform(-0.3, 0.3)) / 4)
+        cx, cy = 4 + 78 * math.cos(a), -112 + 82 * math.sin(a)
+        d = 1 if math.cos(a) > 0 else -1
+        p.fill(T(ribbon(catmull([(cx - d * 6, cy + 6), (cx + d * 12, cy - 8), (cx + d * 26, cy - 4), (cx + d * 30, cy + 8)], n=3),
+                        14, 2)), HAIR, wobble=0.4)
+    # highlights along the flow and dark inner strands
+    for k in range(26):
+        x0 = rng.uniform(-62, 66)
+        y0 = -176 + abs(x0) * 0.35 + rng.uniform(-4, 34)
+        d = -1 if x0 > 10 else 1
+        spine = [(x0, y0), (x0 + d * (12 + rng.uniform(0, 8)), y0 + 16), (x0 + d * (16 + rng.uniform(0, 10)), y0 + 34)]
+        p.wash(T(ribbon(spine, 4.0, 1.0)), HAIR_HI, opacity=0.55, wobble=0.3)
+    for k in range(14):
+        x0 = rng.uniform(-60, 64)
+        y0 = -170 + abs(x0) * 0.3 + rng.uniform(0, 40)
+        d = -1 if x0 > 10 else 1
+        p.line(T(catmull([(x0, y0), (x0 + d * 12, y0 + 16), (x0 + d * 18, y0 + 36)], n=5)), w=W(1.0), alpha=0.6, taper=0.8)
+    p.line(T(catmull(base[:9], n=8)), w=W(2.3), sketch=1)
     return T(hair)
 
 
 # ======================================================================= ROHAN: torso, front
 def rohan_torso_front(p, T, rng=None, hold_phone=True):
-    """Shoulders hunched in fear, mustard t-shirt, both hands holding a phone at the chest.
-    Same local frame as rohan_head_front (attach both with the same Tx). Returns phone geometry."""
+    """Lean young man, sloped shoulders, a mustard t-shirt with grime stains, both hands holding a phone at the
+    chest. Same local frame as rohan_head_front (attach both with the same Tx). Returns phone geometry."""
     rng = rng or np.random.default_rng(2)
     W = T.w
-    R = [(40, 128), (92, 150), (146, 178), (172, 216), (180, 290), (168, 360), (160, 520), (166, 900)]
+    R = [(36, 146), (78, 158), (122, 176), (152, 202), (164, 244), (162, 300), (150, 352), (136, 450), (130, 560), (134, 900)]
     torso = catmull(R + [(-x, y) for x, y in reversed(R)], closed=True, n=8)
     p.fill(T(torso), SHIRT)
-    for sx, op in ((-1, 0.55), (1, 0.4)):
+    p.stains(T(torso), GRIME, cover=0.32, scale='M', opacity=0.32)
+    p.stains(T(torso), GRIME, cover=0.18, scale='S', opacity=0.28)
+    for sx, op in ((-1, 0.5), (1, 0.32)):
         M = (lambda q: q) if sx > 0 else mir
-        p.shade(T(M(catmull([(176, 280), (126, 320), (104, 520), (120, 900), (166, 900), (162, 520)], closed=True, n=6))), SHIRT_SH, opacity=op)
-    collar = catmull([(-44, 130), (-26, 158), (0, 166), (26, 158), (44, 130), (52, 140), (30, 176), (0, 186), (-30, 176), (-52, 140)], closed=True, n=6)
-    p.fill(T(collar), '#a77c25')
-    p.outline(T(collar), w=W(1.8))
-    p.line(T(catmull([(-40, 144), (-22, 168), (0, 174), (22, 168), (40, 144)], n=6)), w=W(1.0), alpha=0.6)
-    for spine in ([(-120, 250), (-86, 300), (-70, 360)], [(122, 250), (90, 300), (76, 360)],
-                  [(-100, 560), (-74, 640), (-80, 760)], [(100, 560), (80, 650), (86, 780)], [(-20, 520), (0, 600)]):
-        p.line(T(catmull(spine, n=6)), w=W(1.7), taper=0.6, alpha=0.8)
-        p.shade(T(ribbon([(x + 6, y + 4) for x, y in spine], 14, 2)), SHIRT_SH, opacity=0.35)
-    p.line(T(catmull([(-x, y) for x, y in R], n=8)), w=W(2.8), sketch=1)
-    p.line(T(catmull(R, n=8)), w=W(2.4), sketch=1)
+        p.shade(T(M(catmull([(160, 270), (116, 320), (98, 520), (110, 900), (134, 900), (130, 560), (150, 352)], closed=True, n=6))),
+                SHIRT_SH, opacity=op)
+    p.shade(T(catmull([(-40, 160), (40, 160), (60, 210), (0, 226), (-60, 210)], closed=True, n=6)), SHIRT_SH, opacity=0.3)
+    collar = catmull([(-46, 148), (-24, 166), (0, 172), (24, 166), (46, 148), (54, 156), (26, 181), (0, 189), (-26, 181), (-54, 156)],
+                     closed=True, n=6)
+    p.fill(T(collar), '#9c7630')
+    p.outline(T(collar), w=W(1.7))
+    p.line(T(catmull([(-48, 154), (-24, 174), (0, 180), (24, 174), (48, 154)], n=6)), w=W(0.9), alpha=0.5)
+    for fold in ([(-118, 236), (-90, 286), (-74, 340)], [(120, 236), (92, 288), (78, 344)], [(-96, 560), (-74, 640), (-80, 760)],
+                 [(96, 560), (80, 650), (86, 780)], [(-20, 500), (-4, 580)], [(40, 430), (16, 470)]):
+        p.line(T(catmull(fold, n=6)), w=W(1.5), taper=0.6, alpha=0.7)
+        p.shade(T(ribbon([(x + 6, y + 4) for x, y in fold], 12, 2)), SHIRT_SH, opacity=0.3)
+    p.line(T(catmull([(-x, y) for x, y in R], n=8)), w=W(2.6), sketch=1)
+    p.line(T(catmull(R, n=8)), w=W(2.2), sketch=1)
     if not hold_phone:
         return None
     PT = T.sub(0, 360, 1.0, -3)
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
         # the arm: one tube from the shoulder (hidden in the sleeve) to the wrist at the phone
-        limb_chain(p, T, M([(174, 246), (198, 468), (86, 412)]), [70, 58, 46], SKIN, sh_side=sx, sh_op=0.55)
+        limb_chain(p, T, M([(160, 244), (178, 462), (84, 410)]), [60, 50, 42], SKIN, sh_side=sx, sh_op=0.38)
         # the short sleeve is part of the shirt: it sits on the shoulder and covers the top of the arm
-        out_edge = [(118, 172), (172, 196), (204, 244), (218, 326), (214, 352)]
-        hem = [(214, 352), (180, 360), (148, 346)]
-        slv = catmull(out_edge + hem[1:] + [(144, 280), (128, 210)], closed=True, n=6)
+        out_edge = [(110, 168), (154, 192), (180, 236), (192, 316), (190, 344)]
+        hem = [(190, 344), (160, 352), (134, 340)]
+        slv = catmull(out_edge + hem[1:] + [(132, 280), (116, 206)], closed=True, n=6)
         p.fill(T(M(slv)), SHIRT)
-        p.shade(T(M(catmull([(204, 244), (218, 326), (214, 352), (184, 356), (190, 300)], closed=True, n=5))), SHIRT_SH,
-                opacity=0.45)
-        p.line(T(M(catmull(out_edge, n=6))), w=W(2.4), sketch=1)
-        p.line(T(M(catmull(hem, n=5))), w=W(2.0))
-        p.line(T(M(catmull([(148, 346), (144, 290)], n=4))), w=W(1.4), alpha=0.6)
+        p.stains(T(M(slv)), GRIME, cover=0.3, scale='S', opacity=0.3)
+        p.shade(T(M(catmull([(180, 236), (192, 316), (190, 344), (164, 350), (170, 296)], closed=True, n=5))), SHIRT_SH,
+                opacity=0.42)
+        p.line(T(M(catmull(out_edge, n=6))), w=W(2.2), sketch=1)
+        p.line(T(M(catmull(hem, n=5))), w=W(1.9))
+        p.line(T(M(catmull([(134, 340), (132, 290)], n=4))), w=W(1.3), alpha=0.6)
     # phone, back towards the viewer
     phone = rrect(-48, -100, 48, 100, 12)
     p.fill(PT(phone), '#1c1f26')
@@ -331,78 +359,91 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
 
 # ======================================================================= ROHAN: profile head
 def rohan_head_profile(p, T, eyes='closed', rng=None, stubble=True, mouth='closed', brow=0.0):
-    """Profile facing +x (nose), neck towards +y. Eye at about (48, -12). Rotate T to lie down."""
+    """Profile facing +x (Gemini look): long straight nose, lean jaw, tired almond eye, thick brow, big ear, long
+    neck with an Adam's apple, thick wavy hair falling over the forehead. Eye at about (50, -12); neck towards +y.
+    Rotate T to lie down."""
     rng = rng or np.random.default_rng(4)
     W = T.w
-    neck = catmull([(20, 116), (24, 190), (-44, 196), (-50, 100)], n=6)
+    neck = catmull([(22, 112), (31, 150), (27, 198), (-42, 202), (-48, 104)], n=6)
     p.fill(T(neck + [(0, 60)]), SKIN)
-    p.shade(T(catmull([(16, 120), (22, 190), (-6, 192), (-4, 130)], closed=True, n=5)), SKIN_SH, opacity=0.55)
-    face = catmull([(40, -120), (58, -82), (66, -42), (60, -20), (70, -2), (90, 30), (94, 38), (80, 47), (68, 50),
-                    (72, 60), (67, 68), (71, 77), (64, 87), (70, 103), (62, 119), (34, 126), (-4, 112), (-26, 94),
-                    (-62, 90), (-92, 30), (-98, -40), (-70, -120), (-10, -150)], closed=True, n=7)
+    p.shade(T(catmull([(18, 116), (29, 198), (-4, 200), (-6, 128)], closed=True, n=5)), SKIN_SH, opacity=0.45)
+    face_pts = [(40, -122), (58, -86), (66, -46), (60, -24), (68, -6), (86, 24), (96, 38), (84, 48), (70, 50),
+                (73, 60), (68, 68), (72, 77), (65, 88), (69, 102), (60, 118), (34, 124), (-6, 110), (-28, 92),
+                (-62, 88), (-92, 30), (-98, -40), (-70, -122), (-10, -152)]
+    face = catmull(face_pts, closed=True, n=7)
     p.fill(T(face), SKIN)
-    # shading: back of jaw, under the cheekbone, eye socket
-    p.shade(T(catmull([(-30, 96), (-4, 112), (34, 126), (60, 118), (40, 110), (10, 100), (-14, 82)], closed=True, n=5)), SKIN_SH, opacity=0.5)
-    p.shade(T(catmull([(30, -34), (58, -30), (60, -6), (36, -2)], closed=True, n=5)), SKIN_SH, opacity=0.45)
+    p.shade(T(catmull([(-30, 94), (-6, 110), (34, 124), (58, 118), (38, 108), (8, 98), (-14, 80)], closed=True, n=5)), SKIN_SH,
+            opacity=0.42)
+    p.shade(T(catmull([(16, 22), (52, 30), (48, 72), (10, 64)], closed=True, n=5)), SKIN_SH, opacity=0.22)
+    p.shade(T(catmull([(30, -34), (60, -30), (62, -4), (36, 2)], closed=True, n=5)), SKIN_SH, opacity=0.34)
+    p.shade(T(catmull([(60, -22), (86, 26), (80, 44), (64, 30)], closed=True, n=5)), SKIN_SH, opacity=0.18)
+    p.hatch(T(catmull([(-84, -20), (-40, -30), (-20, 40), (-30, 90), (-72, 80)], closed=True, n=5)), angle=60,
+            sp=max(3.0, W(7)), w=max(1, W(0.8)), alpha=0.16, seg=(W(20), W(60)))
     if stubble:
-        stub = catmull([(70, 82), (70, 103), (62, 119), (34, 126), (-4, 112), (-20, 90), (10, 84), (40, 80)], closed=True, n=5)
-        p.shade(T(stub), '#3a3440', opacity=0.22)
-        p.dots(T(stub), n=120, r=(W(0.35), W(0.7)), alpha=0.4)
-        p.shade(T(catmull([(68, 52), (73, 59), (60, 62)], closed=True, n=4)), '#3a3440', opacity=0.35)
-    # ear
-    ear = ellipse(-26, 12, 19, 33, rot=0.25)
+        stub = catmull([(70, 82), (69, 102), (60, 118), (34, 124), (-6, 110), (-22, 88), (10, 82), (40, 78)], closed=True, n=5)
+        p.shade(T(stub), '#2f2a33', opacity=0.18)
+        p.dots(T(stub), n=110, r=(W(0.3), W(0.6)), alpha=0.32)
+        p.shade(T(catmull([(69, 52), (74, 59), (60, 62)], closed=True, n=4)), '#2f2a33', opacity=0.3)
+    # ear: big
+    ear = ellipse(-26, 10, 21, 36, rot=0.25)
     p.fill(T(ear), SKIN)
-    p.shade(T(ellipse(-24, 14, 11, 22, rot=0.25)), SKIN_SH, opacity=0.5)
-    p.outline(T(ear), w=W(2.0))
-    p.line(T(catmull([(-30, -8), (-18, -10), (-16, 14), (-24, 30)], n=5)), w=W(1.2), alpha=0.7)
+    p.shade(T(ellipse(-24, 12, 12, 24, rot=0.25)), SKIN_SH, opacity=0.45)
+    p.outline(T(ear), w=W(1.9))
+    p.line(T(catmull([(-30, -12), (-17, -14), (-15, 12), (-24, 32)], n=5)), w=W(1.1), alpha=0.7)
     # eye
     if eyes == 'closed':
-        p.line(T(catmull([(36, -12), (46, -7), (58, -9)], n=6)), w=W(2.6), taper=0.5)
-        p.line(T(catmull([(40, -4), (50, -1), (57, -4)], n=5)), w=W(1.0), alpha=0.5, taper=0.7)
+        p.line(T(catmull([(36, -12), (47, -7), (59, -9)], n=6)), w=W(2.5), taper=0.5)
+        p.line(T(catmull([(40, -3), (50, 0), (57, -3)], n=5)), w=W(1.0), alpha=0.5, taper=0.7)
         for k in range(4):
             x = 42 + k * 4.5
             p.line(T([(x, -8), (x + 1.5, -3)]), w=W(1.0), alpha=0.8)
-    elif eyes == 'wide':
-        eye = catmull([(38, -12), (50, -26), (62, -14), (52, -2)], closed=True, n=5)
-        p.fill(T(eye), '#d8d1c4', wobble=0.3)
-        p.fill(T(ellipse(55, -13, 3.6, 4.6)), '#1a100a', wobble=0.1)
-        p.line(T(catmull([(36, -12), (50, -27), (63, -14)], n=5)), w=W(2.6), taper=0.5)
-        p.line(T(catmull([(40, -2), (52, -1), (60, -6)], n=4)), w=W(1.2), alpha=0.7)
     else:
-        eye = catmull([(40, -12), (50, -20), (60, -12), (50, -4)], closed=True, n=5)
-        p.fill(T(eye), '#e6dfd1', wobble=0.3)
-        p.fill(T(ellipse(54, -12, 5, 7)), '#2a1a10', wobble=0.2)
-        p.line(T(catmull([(38, -12), (50, -21), (61, -12)], n=5)), w=W(2.6), taper=0.5)
+        wide = eyes == 'wide'
+        o = 11 if wide else 7
+        eye = catmull([(39, -11), (50, -11 - o), (63, -12), (52, -2)], closed=True, n=5)
+        p.fill(T(eye), '#c8bdab', wobble=0.3)
+        p.fill(T(ellipse(56, -12, 4.2, 5.6)), '#3a2416', wobble=0.15)
+        p.fill(T(ellipse(57, -12, 2.0, 2.8)), '#0b0806', wobble=0.1)
+        if not wide:
+            lid = catmull([(38, -11), (50, -18), (64, -12), (62, -22), (48, -26), (36, -18)], closed=True, n=5)
+            p.fill(T(lid), SKIN, wobble=0.2)
+            p.shade(T(lid), SKIN_SH, opacity=0.4)
+        p.line(T(catmull([(37, -11), (50, -11 - o - 1), (64, -12)], n=5)), w=W(2.6), taper=0.5)
+        p.line(T(catmull([(40, -1), (52, 0), (61, -5)], n=4)), w=W(1.1), alpha=0.7)
+        p.line(T(catmull([(38, -20 - o * 0.6), (50, -26 - o * 0.6), (60, -21 - o * 0.5)], n=4)), w=W(1.1), alpha=0.6)
+        p.line(T(catmull([(40, 6), (50, 9), (58, 5)], n=4)), w=W(0.9), alpha=0.5)
     by = -brow * 10
-    p.fill(T(catmull([(30, -40 + by), (50, -46 + by * 1.3), (66, -40 + by * 0.6), (64, -35 + by * 0.6), (48, -38 + by * 1.3), (32, -34 + by)],
-                     closed=True, n=5)), HAIR, wobble=0.5)
+    p.fill(T(catmull([(28, -40 + by), (48, -49 + by * 1.3), (68, -41 + by * 0.6), (66, -34 + by * 0.6), (48, -40 + by * 1.3),
+                      (30, -33 + by)], closed=True, n=5)), HAIR, wobble=0.5)
     # nose / mouth details
-    p.line(T(catmull([(76, 42), (68, 40), (66, 46)], n=4)), w=W(1.8))
+    p.line(T(catmull([(78, 43), (69, 41), (67, 47)], n=4)), w=W(1.7))
     if mouth == 'open':
         p.fill(T(catmull([(72, 64), (66, 62), (58, 66), (60, 80), (68, 84), (72, 78)], closed=True, n=5)), '#2a1210', wobble=0.2)
-        p.line(T(catmull([(72, 64), (64, 62), (58, 66)], n=4)), w=W(1.8))
+        p.line(T(catmull([(72, 64), (64, 62), (58, 66)], n=4)), w=W(1.7))
     else:
-        p.line(T(catmull([(71, 68), (62, 69), (56, 67)], n=4)), w=W(2.0), taper=0.5)
-    p.line(T(catmull([(54, 40), (52, 58), (56, 74)], n=5)), w=W(1.2), alpha=0.55, taper=0.7)
-    # face contour ink (front)
-    p.line(T(catmull([(40, -120), (58, -82), (66, -42), (60, -20), (70, -2), (90, 30), (94, 38), (80, 47), (68, 50),
-                      (72, 60), (67, 68), (71, 77), (64, 87), (70, 103), (62, 119), (34, 126), (-4, 112), (-26, 94)], n=7)),
-           w=W(2.6), taper=0.3, sketch=1)
-    p.line(T(catmull([(20, 124), (24, 190)], n=3)), w=W(2.0))
-    p.line(T(catmull([(-50, 100), (-44, 196)], n=3)), w=W(2.0))
-    # hair
-    base = [(50, -104), (30, -146), (-24, -166), (-76, -142), (-100, -84), (-100, -16), (-86, 40), (-62, 76), (-52, 56),
-            (-40, 30), (-36, -10), (-12, -16), (0, 6), (12, -2), (10, -44), (26, -84), (52, -94)]
-    hair = scallop(catmull(base, closed=True, n=6), amp=5, every=24, rng=rng)
+        p.line(T(catmull([(71, 68), (62, 69), (56, 67)], n=4)), w=W(1.9), taper=0.5)
+    p.line(T(catmull([(54, 40), (52, 58), (56, 74)], n=5)), w=W(1.1), alpha=0.5, taper=0.7)
+    # face contour ink (front), throat with the Adam's apple, back of the neck
+    p.line(T(catmull(face_pts[:18], n=7)), w=W(2.4), taper=0.3, sketch=1)
+    p.line(T(catmull([(22, 118), (31, 150), (27, 198)], n=5)), w=W(1.8))
+    p.line(T(catmull([(-48, 104), (-42, 202)], n=3)), w=W(1.9))
+    p.line(T(catmull([(-8, 130), (6, 162), (12, 198)], n=4)), w=W(1.0), alpha=0.45)
+    # hair: thick and wavy, locks falling forward over the forehead, covering the top of the ear
+    base = [(56, -100), (42, -152), (-20, -184), (-84, -162), (-112, -92), (-110, -16), (-94, 42), (-66, 80), (-54, 58),
+            (-46, 28), (-42, -14), (-14, -20), (0, 2), (14, -6), (14, -46), (30, -80), (60, -88)]
+    hair = scallop(catmull(base, closed=True, n=6), amp=9, every=26, rng=rng)
     p.fill(T(hair), HAIR, wobble=0.8)
-    for spine in ([(30, -128), (52, -104), (62, -84)], [(0, -140), (30, -116), (40, -96)]):
-        p.fill(T(ribbon(spine, 20, 3)), HAIR, wobble=0.5)
-    for k in range(16):
-        x0 = rng.uniform(-90, 30)
-        y0 = rng.uniform(-150, -20) if x0 < -40 else rng.uniform(-150, -100)
-        spine = [(x0, y0), (x0 - 14, y0 + 16), (x0 - 20, y0 + 36)]
-        p.wash(T(ribbon(spine, 4.5, 1.0)), '#67646c', opacity=0.5, wobble=0.3)
-    p.line(T(catmull(base[:8], n=7)), w=W(2.4), sketch=1)
+    for spine, w0 in (([(30, -150), (58, -120), (70, -92), (66, -66)], 26), ([(0, -170), (36, -142), (52, -112), (50, -88)], 24),
+                      ([(-34, -40), (-24, -12), (-30, 14)], 16), ([(-60, -170), (-20, -176), (14, -164)], 20),
+                      ([(-96, -120), (-120, -96), (-122, -70)], 18), ([(-70, -176), (-104, -168), (-118, -140)], 18),
+                      ([(-104, -20), (-118, 6), (-110, 30)], 16), ([(-20, -186), (8, -200), (30, -190)], 14)):
+        p.fill(T(ribbon(catmull(spine, n=4), w0, 3)), HAIR, wobble=0.5)
+    for k in range(20):
+        x0 = rng.uniform(-100, 40)
+        y0 = rng.uniform(-170, -20) if x0 < -40 else rng.uniform(-170, -100)
+        spine = [(x0, y0), (x0 + 16, y0 + 14), (x0 + 22, y0 + 34)] if x0 > -30 else [(x0, y0), (x0 - 12, y0 + 18), (x0 - 16, y0 + 38)]
+        p.wash(T(ribbon(spine, 4.2, 1.0)), HAIR_HI, opacity=0.5, wobble=0.3)
+    p.line(T(catmull(base[:8], n=7)), w=W(2.3), sketch=1)
     return dict(face=T(face), hair=T(hair))
 
 
@@ -592,6 +633,18 @@ def woman_head_front(p, T, rng=None, hollow=0.95, tilt_shadow=0.6, body=True):
                    w=W(0.9), alpha=0.55, taper=0.5)
         p.line(T(side), w=W(1.8), closed=True)
     p.line(T([(0, -112), (0, -98)]), w=W(1.6))
+    for k in range(10):                                  # loose wispy strands falling by the temples
+        sx = -1 if k % 2 else 1
+        x0 = sx * rng.uniform(44, 62)
+        y0 = rng.uniform(-104, -60)
+        p.line(T(catmull([(x0, y0), (x0 + sx * rng.uniform(6, 12), y0 + rng.uniform(24, 34)),
+                          (x0 + sx * rng.uniform(2, 10), y0 + rng.uniform(50, 70))], n=4)), w=W(0.8), alpha=0.7, taper=0.6)
+    for k in range(4):                                   # a few from the bun
+        x0 = rng.uniform(-20, 36)
+        p.line(T(catmull([(x0, -124), (x0 + rng.uniform(-10, 10), -136), (x0 + rng.uniform(-18, 18), -140)], n=3)), w=W(0.7),
+               alpha=0.6, taper=0.6)
+    for y in (-82, -74):
+        p.line(T(catmull([(-24, y + 2), (0, y), (24, y + 2)], n=5)), w=W(0.9), alpha=0.45, taper=0.7)
     return dict(face=T(face), drape=T(pallu) if pallu is not None else None, body=T(body) if body is not None else None)
 
 
@@ -605,13 +658,14 @@ def rohan_head_back(p, T, rng=None):
     back = catmull([(-40, 110), (-150, 150), (-300, 200), (-360, 320), (-380, 700), (420, 700), (400, 320), (330, 200),
                     (170, 150), (50, 110)], closed=True, n=7)
     p.fill(T(back), SHIRT)
+    p.stains(T(back), GRIME, cover=0.3, scale='M', opacity=0.3)
     p.shade(T(catmull([(-380, 700), (-360, 320), (-300, 220), (-160, 240), (-60, 420), (-40, 700)], closed=True, n=6)), SHIRT_SH, opacity=0.6)
     for spine in ([(-200, 240), (-150, 360), (-160, 500)], [(240, 240), (200, 360), (210, 520)], [(60, 260), (80, 420)]):
         p.line(T(catmull(spine, n=5)), w=W(2.0), taper=0.6, alpha=0.8)
     p.line(T(catmull([(-40, 110), (-150, 150), (-300, 200), (-360, 320), (-380, 700)], n=7)), w=W(3.2), sketch=1)
     p.line(T(catmull([(50, 110), (170, 150), (330, 200), (400, 320), (420, 700)], n=7)), w=W(3.0), sketch=1)
     collar = catmull([(-46, 110), (0, 124), (50, 112), (54, 134), (0, 146), (-50, 132)], closed=True, n=5)
-    p.fill(T(collar), '#a77c25')
+    p.fill(T(collar), '#9c7630')
     p.outline(T(collar), w=W(1.8))
     # neck
     neck = catmull([(-40, 40), (-44, 120), (46, 120), (44, 40)], n=6)
@@ -624,25 +678,25 @@ def rohan_head_back(p, T, rng=None):
     p.fill(T(cheek), SKIN)
     p.line(T(catmull([(78, -10), (80, 40), (64, 92), (40, 104)], n=6)), w=W(2.2))
     p.dots(T(catmull([(66, 50), (74, 60), (60, 92), (46, 98)], closed=True, n=4)), n=30, r=(W(0.35), W(0.6)), alpha=0.4)
-    # skull / hair
-    skull = catmull([(-78, -60), (-70, -130), (-30, -172), (24, -174), (66, -136), (78, -60), (70, 20), (52, 66), (0, 78), (-52, 66), (-74, 20)],
-                    closed=True, n=7)
-    hair = scallop(skull, amp=5, every=26, rng=rng)
+    # skull / hair: thick, wavy, a little long at the nape
+    skull = catmull([(-90, -56), (-84, -136), (-36, -186), (26, -188), (78, -146), (92, -56), (82, 22), (60, 72), (0, 86),
+                     (-58, 72), (-86, 22)], closed=True, n=7)
+    hair = scallop(skull, amp=7, every=30, rng=rng)
     p.fill(T(hair), HAIR, wobble=0.9)
-    # nape hairline (skin showing under short hair)
-    p.fill(T(catmull([(-40, 52), (-20, 62), (0, 58), (20, 64), (40, 52), (44, 80), (-44, 80)], closed=True, n=5)), SKIN)
-    p.shade(T(catmull([(-40, 56), (40, 56), (44, 80), (-44, 80)], closed=True, n=4)), SKIN_SH, opacity=0.5)
-    for k in range(26):
-        x0 = rng.uniform(-60, 60)
+    p.fill(T(catmull([(-36, 62), (-18, 74), (0, 70), (18, 76), (36, 62), (42, 84), (-42, 84)], closed=True, n=5)), SKIN)
+    p.shade(T(catmull([(-38, 64), (38, 64), (42, 84), (-42, 84)], closed=True, n=4)), SKIN_SH, opacity=0.5)
+    for k in range(30):
+        x0 = rng.uniform(-70, 70)
+        y0 = rng.uniform(-170, 40)
+        d = np.sign(x0 + 1e-3)
+        spine = [(x0, y0), (x0 + 8 * d, y0 + 18), (x0 + 4 * d, y0 + 36)]
+        p.wash(T(ribbon(spine, 4.2, 1.0)), HAIR_HI, opacity=0.5, wobble=0.3)
+    for k in range(14):
+        x0 = rng.uniform(-66, 66)
         y0 = rng.uniform(-160, 30)
-        spine = [(x0, y0), (x0 + 6 * np.sign(x0 + 1e-3), y0 + 18), (x0 + 14 * np.sign(x0 + 1e-3), y0 + 34)]
-        p.wash(T(ribbon(spine, 4.5, 1.0)), '#67646c', opacity=0.5, wobble=0.3)
-    for k in range(12):
-        x0 = rng.uniform(-60, 60)
-        y0 = rng.uniform(-150, 20)
-        p.line(T(catmull([(x0, y0), (x0 + 5 * np.sign(x0 + 1e-3), y0 + 20), (x0 + 12 * np.sign(x0 + 1e-3), y0 + 38)], n=4)),
-               w=W(1.0), alpha=0.55, taper=0.8)
-    p.line(T(catmull([(-78, -60), (-70, -130), (-30, -172), (24, -174), (66, -136), (78, -60)], n=7)), w=W(2.6), sketch=1)
+        d = np.sign(x0 + 1e-3)
+        p.line(T(catmull([(x0, y0), (x0 + 7 * d, y0 + 20), (x0 + 3 * d, y0 + 40)], n=4)), w=W(1.0), alpha=0.55, taper=0.8)
+    p.line(T(catmull([(-90, -56), (-84, -136), (-36, -186), (26, -188), (78, -146), (92, -56)], n=7)), w=W(2.5), sketch=1)
     # right ear (back of the ear)
     ear = catmull([(66, -30), (80, -36), (88, -18), (85, 10), (76, 30), (66, 26)], closed=True, n=6)
     p.fill(T(ear), SKIN)
@@ -659,58 +713,80 @@ def woman_standing(p, T, rng=None, head_rot=0.0, reach=0.0, face='profile'):
     rng = rng or np.random.default_rng(31)
     W = T.w
     shapes = []
-    # pallu hanging down her back (behind everything)
-    back_pallu = catmull([(70, 170), (150, 230), (190, 520), (200, 1100), (120, 1150), (90, 700), (60, 300)], closed=True, n=7)
+    # pallu end hanging down her back from her left shoulder (behind everything)
+    back_pallu = catmull([(80, 180), (146, 230), (176, 480), (182, 900), (126, 940), (100, 620), (70, 300)], closed=True, n=7)
     p.fill(T(back_pallu), SAREE)
-    p.shade(T(back_pallu), SAREE_SH, opacity=0.45)
-    p.wash(T(ribbon([(150, 230), (192, 520), (204, 1100)], 18, 18)), '#6e3f32', opacity=0.7)
-    p.outline(T(back_pallu), w=W(2.2))
+    p.shade(T(back_pallu), SAREE_SH, opacity=0.5)
+    for fold in ([(110, 260), (140, 560), (150, 900)], [(90, 320), (112, 620), (120, 920)]):
+        p.line(T(catmull(fold, n=5)), w=W(1.2), taper=0.6, alpha=0.6)
+    p.outline(T(back_pallu), w=W(2.0))
     shapes.append(T(back_pallu))
     # far arm (her left), mostly hidden
-    limb_chain(p, T, [(40, 230), (30, 560), (-10, 830)], [46, 36, 28], OLD_SKIN, sh=SKIN_SH, sh_side=1)
-    # body in the saree: thin chest, slightly hunched, the saree falling in an A-line to the floor
-    R_out = [(50, 140), (112, 230), (124, 420), (112, 700), (130, 1000), (150, 1400), (172, 1900)]
-    L_out = [(-160, 1900), (-150, 1400), (-128, 1000), (-112, 700), (-110, 420), (-90, 220), (-60, 150)]
+    limb_chain(p, T, [(46, 236), (36, 560), (0, 820)], [38, 30, 24], OLD_SKIN, sh=SKIN_SH, sh_side=1)
+    # frail body: sloping shoulders, thin chest, the saree wrapped round the hips and falling to the floor
+    R_out = [(46, 150), (96, 186), (114, 236), (110, 420), (98, 620), (122, 820), (138, 1200), (154, 1600), (166, 1900)]
+    L_out = [(-158, 1900), (-146, 1600), (-130, 1200), (-116, 820), (-94, 620), (-102, 420), (-98, 236), (-80, 186), (-40, 150)]
     body = catmull(R_out + L_out, closed=True, n=7)
     p.fill(T(body), SAREE)
-    p.shade(T(catmull([(10, 200), (112, 230), (124, 420), (112, 700), (130, 1000), (150, 1400), (172, 1900), (50, 1900),
-                       (40, 1300), (30, 800), (20, 500)], closed=True, n=6)), SAREE_SH, opacity=0.55)
+    p.stains(T(body), '#8f8574', cover=0.26, scale='M', opacity=0.26)
+    p.stains(T(body), '#8f8574', cover=0.14, scale='S', opacity=0.22)
+    # blouse on her right side of the chest (under the pallu)
+    blouse = catmull([(-40, 150), (-80, 186), (-98, 236), (-102, 420), (-96, 470), (-20, 470), (0, 300), (-10, 180)], closed=True, n=6)
+    p.fill(T(blouse), '#c9c2b2')
+    p.shade(T(blouse), SAREE_SH, opacity=0.35)
+    p.line(T(catmull([(-100, 466), (-60, 476), (-20, 470)], n=4)), w=W(1.4), alpha=0.8)
+    # shadow side of the body and the waist
+    p.shade(T(catmull([(30, 240), (114, 236), (110, 420), (98, 620), (122, 820), (138, 1200), (154, 1600), (166, 1900), (60, 1900),
+                       (50, 1300), (40, 800), (30, 500)], closed=True, n=6)), SAREE_SH, opacity=0.45)
+    p.shade(T(catmull([(-96, 600), (98, 600), (110, 700), (-104, 700)], closed=True, n=4)), SAREE_SH, opacity=0.25)
     # pleats fanning out from the waist, soft shadows between them
-    for x0, x1 in ((-70, -140), (-40, -90), (-10, -40), (20, 10), (50, 60), (80, 120)):
-        spine = [(x0 * 0.7, 720), ((x0 + x1) / 2, 1300), (x1, 1890)]
-        p.shade(T(ribbon([(x + 10, y) for x, y in spine], 10, 34)), SAREE_SH, opacity=0.35)
-        p.line(T(catmull(spine, n=6)), w=W(1.5), taper=0.5, alpha=0.8)
-    # border stripe along the hem
-    hem = catmull([(-160, 1868), (0, 1880), (172, 1866), (172, 1900), (0, 1912), (-160, 1900)], closed=True, n=5)
-    p.wash(T(hem), '#6e3f32', opacity=0.8)
-    for spine in ([(-60, 300), (-40, 480)], [(60, 260), (90, 420)]):
-        p.line(T(catmull(spine, n=4)), w=W(1.4), taper=0.6, alpha=0.7)
-    p.line(T(catmull(L_out[::-1], n=7)), w=W(2.6), sketch=1)
-    # pleats at the front + the pallu crossing the chest
-    cross = catmull([(-70, 200), (40, 160), (100, 230), (70, 360), (-80, 520), (-110, 470)], closed=True, n=6)
-    p.fill(T(cross), '#ece8dc')
-    p.shade(T(cross), SAREE_SH, opacity=0.35)
-    p.wash(T(ribbon([(-108, 480), (-80, 516), (70, 356)], 14, 12)), '#6e3f32', opacity=0.7)
+    for x0, x1 in ((-60, -132), (-34, -86), (-8, -40), (18, 6), (44, 54), (70, 104)):
+        spine = [(x0 * 0.8, 700), ((x0 + x1) / 2, 1300), (x1, 1888)]
+        p.shade(T(ribbon([(x + 9, y) for x, y in spine], 8, 30)), SAREE_SH, opacity=0.3)
+        p.line(T(catmull(spine, n=6)), w=W(1.3), taper=0.5, alpha=0.75)
+    for fold in ([(-110, 760), (-30, 820), (80, 790)], [(-120, 900), (0, 960), (120, 930)]):       # wrap round the hips
+        p.line(T(catmull(fold, n=5)), w=W(1.1), taper=0.6, alpha=0.55)
+    hem = catmull([(-158, 1872), (0, 1882), (166, 1868), (166, 1900), (0, 1912), (-158, 1900)], closed=True, n=5)
+    p.wash(T(hem), '#7d7466', opacity=0.5)
+    p.line(T(catmull(L_out[::-1], n=7)), w=W(2.4), sketch=1)
+    # the pallu crossing the chest from her right hip up over her left shoulder
+    cross = catmull([(-104, 612), (-56, 650), (34, 440), (108, 240), (96, 186), (48, 168), (-14, 320), (-92, 540)], closed=True, n=6)
+    p.fill(T(cross), '#e6e1d4')
+    p.stains(T(cross), '#8f8574', cover=0.2, scale='S', opacity=0.22)
+    p.shade(T(catmull([(-104, 612), (-56, 650), (34, 440), (60, 380), (0, 420), (-70, 580)], closed=True, n=5)), SAREE_SH,
+            opacity=0.4)
+    for fold in ([(-80, 590), (0, 420), (70, 250)], [(-60, 630), (20, 470), (90, 280)], [(-40, 560), (30, 390)]):
+        p.line(T(catmull(fold, n=5)), w=W(1.2), taper=0.6, alpha=0.65)
     p.outline(T(cross), w=W(1.8))
-    p.line(T(catmull([(-60, 150), (-90, 220), (-110, 420), (-120, 700), (-150, 1100), (-170, 1500), (-160, 1900)], n=7)), w=W(2.6), sketch=1)
-    p.line(T(catmull(R_out, n=7)), w=W(2.4), sketch=1)
-    for tx_ in (-118, -74):
-        toe = ellipse(tx_, 1914, 20, 11)
-        p.fill(T(toe), OLD_SKIN)
-        p.outline(T(toe), w=W(1.4))
+    p.line(T(catmull([(-40, 150), (-80, 186), (-98, 236), (-102, 420), (-94, 620), (-116, 820), (-130, 1200), (-146, 1600), (-158, 1900)], n=7)),
+           w=W(2.4), sketch=1)
+    p.line(T(catmull(R_out, n=7)), w=W(2.2), sketch=1)
+    # bare feet with toes under the hem
+    for fx in (-112, -50):
+        foot = catmull([(fx - 30, 1898), (fx - 20, 1888), (fx + 24, 1890), (fx + 34, 1902), (fx + 26, 1916), (fx - 28, 1916)],
+                       closed=True, n=5)
+        p.fill(T(foot), OLD_SKIN)
+        p.shade(T(foot), SKIN_SH, opacity=0.35)
+        p.outline(T(foot), w=W(1.3))
+        for k in range(4):
+            tx_ = fx - 20 + k * 12
+            p.line(T([(tx_, 1906), (tx_ + 1, 1915)]), w=W(0.9), alpha=0.6)
     shapes += [T(body), T(cross)]
     # near arm (her right), hanging, bony, the hand slightly curled; reach (0..1) lifts it towards him
     import math as _m
-    shp = np.array([-80.0, 240.0])
+    shp = np.array([-86.0, 246.0])
     a_up = _m.radians(4 + 44 * reach)
     a_lo = _m.radians(4 + 44 * reach + 18 + 14 * reach)
     elb = shp + np.array([-_m.sin(a_up), _m.cos(a_up)]) * 362
     wri = elb + np.array([-_m.sin(a_lo), _m.cos(a_lo)]) * 282
-    slv = catmull([(-96, 200), (-60, 210), tuple(shp + (elb - shp) * 0.36 + [24, 0]), tuple(shp + (elb - shp) * 0.36 - [26, 0])], closed=True, n=5)
-    limb_chain(p, T, [tuple(shp), tuple(elb), tuple(wri)], [50, 38, 28], OLD_SKIN, sh=SKIN_SH, sh_side=-1)
-    p.fill(T(slv), '#d8d3c6')
+    slv = catmull([(-100, 200), (-62, 214), tuple(shp + (elb - shp) * 0.3 + [22, 0]), tuple(shp + (elb - shp) * 0.3 - [24, 0])], closed=True, n=5)
+    limb_chain(p, T, [tuple(shp), tuple(elb), tuple(wri)], [40, 30, 23], OLD_SKIN, sh=SKIN_SH, sh_side=-1)
+    p.line(T(catmull([tuple(elb + [-12, -18]), tuple(elb + [-16, 0]), tuple(elb + [-10, 16])], n=3)), w=W(1.0), alpha=0.6)
+    p.line(T(catmull([tuple(wri + (elb - wri) * 0.08 + [-8, 0]), tuple(wri + (elb - wri) * 0.05 + [8, 0])], n=3)), w=W(0.9), alpha=0.6)
+    p.fill(T(slv), '#c9c2b2')
     p.shade(T(slv), SAREE_SH, opacity=0.4)
-    p.outline(T(slv), w=W(1.8))
+    sp_ = catmull([(-100, 200), (-62, 214), tuple(shp + (elb - shp) * 0.3 + [22, 0]), tuple(shp + (elb - shp) * 0.3 - [24, 0])], n=4)
+    p.line(T(sp_[len(sp_) // 3:]), w=W(1.8))
     p.line(T(catmull([tuple(elb + [-6, -10]), tuple(elb + [4, 0]), tuple(elb + [8, 14])], n=3)), w=W(1.2), alpha=0.7)
     H = T.sub(wri[0], wri[1], 1.35, 8 + _m.degrees(a_lo) - 4)
     palm = catmull([(-14, 0), (14, 0), (16, 40), (6, 60), (-12, 58), (-16, 30)], closed=True, n=5)

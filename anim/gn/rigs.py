@@ -9,7 +9,7 @@ import numpy as np
 
 from .geom import catmull, ellipse
 from . import people as pp
-from .people import Tx, ribbon, limb, limb_chain, SKIN, SKIN_SH, SHIRT, SHIRT_SH, PANTS, HAIR
+from .people import Tx, ribbon, limb, limb_chain, SKIN, SKIN_SH, SHIRT, SHIRT_SH, PANTS, PANTS_SH, HAIR
 
 D = math.radians
 
@@ -180,13 +180,48 @@ def _arm(sh, a, e):
     return elbow, wrist, b
 
 
+def _joggers(p, T, knee, ankle, dark=False):
+    """Track-pant details on a leg tube: a gathered elastic cuff above the ankle and soft folds at the knee."""
+    knee, ankle = np.asarray(knee, float), np.asarray(ankle, float)
+    d = ankle - knee
+    L = float(np.linalg.norm(d)) + 1e-6
+    u = d / L
+    n = np.array([-u[1], u[0]])
+    c0, c1 = ankle - u * 58, ankle - u * 14
+    band = [tuple(c0 + n * 47), tuple(c0 - n * 47), tuple(c1 - n * 42), tuple(c1 + n * 42)]
+    p.fill(T(band), PANTS)
+    p.shade(T(band), PANTS_SH, opacity=0.55 if dark else 0.4)
+    p.outline(T(band), w=T.w(1.6))
+    for k in (-0.5, 0.0, 0.5):
+        q0, q1 = c0 + n * 40 * k + u * 6, c1 + n * 36 * k - u * 6
+        p.line(T([tuple(q0), tuple(q1)]), w=T.w(0.9), alpha=0.5)
+    for k, off in enumerate((-30, 10)):
+        a0 = knee + u * (off - 40) + n * 30
+        p.line(T(catmull([tuple(a0), tuple(a0 + u * 30 - n * 22), tuple(a0 + u * 56 - n * 30)], n=4)), w=T.w(1.1), alpha=0.5, taper=0.6)
+
+
 def _foot(p, T, ankle, toe, heel, dark=False):
+    """Bare foot in profile: round heel, high instep, the ball of the foot and toes with small creases."""
     c = SKIN
-    f = catmull([tuple(heel + [0, -40]), tuple(ankle + [30, -30]), tuple(toe + [-10, -26]), tuple(toe + [12, -6]),
-                 tuple(toe + [4, 10]), tuple(heel + [10, 14]), tuple(heel + [-16, 0])], closed=True, n=5)
+    t = np.asarray(toe, float)
+    h = np.asarray(heel, float)
+    d = t - h
+    L = float(np.linalg.norm(d)) + 1e-6
+    d = d / L
+    up = np.array([d[1], -d[0]])
+    if up[1] > 0:
+        up = -up
+    q = lambda a, b: tuple(h + d * a + up * b)
+    f = catmull([q(-10, 32), tuple(np.asarray(ankle, float) + up * 34 - d * 8), tuple(np.asarray(ankle, float) + up * 30 + d * 50),
+                 q(L * 0.62, 38), q(L * 0.8, 32), q(L * 0.94, 24), q(L, 12), q(L - 6, -4), q(L * 0.72, -8),
+                 q(L * 0.4, -4), q(L * 0.12, -12), q(-8, -4)], closed=True, n=5)
     p.fill(T(f), c)
-    p.shade(T(f), SKIN_SH, opacity=0.65 if dark else 0.35)
-    p.outline(T(f), w=T.w(2.0))
+    p.shade(T(f), SKIN_SH, opacity=0.55 if dark else 0.28)
+    p.shade(T(catmull([q(L * 0.3, -4), q(L * 0.62, -8), q(L * 0.6, 4), q(L * 0.32, 6)], closed=True, n=4)), SKIN_SH, opacity=0.3)
+    p.outline(T(f), w=T.w(1.8))
+    for k, a in enumerate((L * 0.9, L * 0.8, L * 0.72)):       # toes
+        p.line(T(catmull([q(a, 22 - 4 * k), q(a + 3, 10), q(a - 2, -4)], n=3)), w=T.w(1.0), alpha=0.65)
+    p.line(T(catmull([q(L * 0.86, 28), q(L * 0.95, 26)], n=2)), w=T.w(0.9), alpha=0.6)     # toenail
     return f
 
 
@@ -228,11 +263,12 @@ def rohan_side(p, T, P, rng_seed=5):
     # far leg + far arm (darker, behind), each one continuous tube
     knee, ankle = _ik(hipj, tgt(P['ffx'], P['ffy']))
     toe, heel = _feet(ankle, P['foot_f'])
-    limb_chain(p, B, [tuple(hipj), tuple(knee), tuple(ankle)], [150, 112, 74], PANTS, sh='#1c1e24', sh_side=-1, sh_op=0.75)
+    limb_chain(p, B, [tuple(hipj), tuple(knee), tuple(ankle)], [156, 122, 88], PANTS, sh=PANTS_SH, sh_side=-1, sh_op=0.7)
+    _joggers(p, B, knee, ankle, dark=True)
     _foot(p, B, ankle, toe, heel, dark=True)
     sh_local = sp.pt(0, -540)
     el, wr, fa = _arm(sh_local, P['sh_f'], P['el_f'])
-    limb_chain(p, B, [tuple(sh_local), tuple(el), tuple(wr)], [80, 62, 48], SKIN, sh_side=1, sh_op=0.7)
+    limb_chain(p, B, [tuple(sh_local), tuple(el), tuple(wr)], [76, 60, 46], SKIN, sh_side=1, sh_op=0.5)
     _hand_side(p, B, wr, -fa, P['hand_f'], dark=True)
     # torso (t-shirt) and hips (track pants)
     hips = catmull([(-104, -40), (118, -40), (126, 60), (70, 110), (-60, 110), (-110, 60)], closed=True, n=5)
@@ -241,8 +277,11 @@ def rohan_side(p, T, P, rng_seed=5):
     shirt = catmull([(-96, 20), (-112, -200), (-104, -420), (-80, -560), (-26, -608), (56, -598), (124, -470), (126, -300),
                      (110, -120), (116, 24)], closed=True, n=6)
     p.fill(TB(shirt), SHIRT)
+    p.stains(TB(shirt), pp.GRIME, cover=0.32, scale='M', opacity=0.32)
+    p.stains(TB(shirt), pp.GRIME, cover=0.16, scale='S', opacity=0.26)
     p.shade(TB(catmull([(-96, 20), (-112, -200), (-104, -420), (-80, -560), (-30, -560), (-40, -300), (-30, 20)], closed=True, n=5)),
-            SHIRT_SH, opacity=0.55)
+            SHIRT_SH, opacity=0.45)
+    p.fill(TB(catmull([(-30, -606), (24, -612), (60, -596), (52, -578), (20, -590), (-24, -588)], closed=True, n=4)), '#9c7630')
     for spine in ([(70, -480), (40, -380), (60, -260)], [(90, -200), (60, -100), (80, 10)], [(-40, -200), (-20, -60)]):
         p.line(TB(catmull(spine, n=4)), w=T.w(1.6), taper=0.6, alpha=0.75)
     p.line(TB(catmull([(-96, 20), (-112, -200), (-104, -420), (-80, -560), (-26, -608)], n=6)), w=T.w(2.6), sketch=1)
@@ -251,7 +290,8 @@ def rohan_side(p, T, P, rng_seed=5):
     # near leg, one tube from inside the hips
     knee, ankle = _ik(hipj, tgt(P['fnx'], P['fny']))
     toe, heel = _feet(ankle, P['foot_n'])
-    limb_chain(p, B, [tuple(hipj + [0, -30]), tuple(knee), tuple(ankle)], [156, 116, 76], PANTS, sh='#1c1e24', sh_side=-1, sh_op=0.6)
+    limb_chain(p, B, [tuple(hipj + [0, -30]), tuple(knee), tuple(ankle)], [162, 126, 90], PANTS, sh=PANTS_SH, sh_side=-1, sh_op=0.5)
+    _joggers(p, B, knee, ankle)
     p.line(B([tuple(knee + [-30, -20]), tuple(knee + [10, 10])]), w=T.w(1.4), alpha=0.5)
     _foot(p, B, ankle, toe, heel)
     # head on the neck
@@ -260,10 +300,20 @@ def rohan_side(p, T, P, rng_seed=5):
     pp.rohan_head_profile(p, HT, eyes=P['eyes'], rng=np.random.default_rng(rng_seed), mouth=P['mouth'], brow=P['brow'])
     # near arm: one tube, the sleeve grows out of the shirt over its root
     el, wr, fa = _arm(sh_local, P['sh_n'], P['el_n'])
-    limb_chain(p, B, [tuple(sh_local), tuple(el), tuple(wr)], [84, 64, 50], SKIN, sh_side=-1, sh_op=0.55)
-    sl_end = sh_local + (el - sh_local) * 0.42
-    limb_chain(p, B, [tuple(sh_local + (sh_local - el) * 0.12), tuple(sl_end)], [112, 98], SHIRT, sh=SHIRT_SH, sh_side=-1,
-               sh_op=0.35)
+    limb_chain(p, B, [tuple(sh_local), tuple(el), tuple(wr)], [78, 62, 48], SKIN, sh_side=-1, sh_op=0.38)
+    # short sleeve: part of the shirt, flaring a little at the hem; no ink where it joins the shirt
+    u = (el - sh_local) / (np.linalg.norm(el - sh_local) + 1e-6)
+    nv = np.array([-u[1], u[0]])
+    sl_end = sh_local + (el - sh_local) * 0.4
+    A, Bk = sh_local - u * 44 + nv * 54, sh_local - u * 44 - nv * 54
+    C, Dh = sl_end - nv * 60, sl_end + nv * 60
+    slv = catmull([tuple(A), tuple(sh_local + nv * 58), tuple(Dh), tuple(C), tuple(sh_local - nv * 58), tuple(Bk)], closed=True, n=4)
+    p.fill(B(slv), SHIRT)
+    p.stains(B(slv), pp.GRIME, cover=0.28, scale='S', opacity=0.28)
+    p.shade(B(catmull([tuple(sh_local - nv * 56), tuple(C), tuple(sl_end), tuple(sh_local)], closed=True, n=3)), SHIRT_SH, opacity=0.35)
+    p.line(B(catmull([tuple(A), tuple(sh_local + nv * 58), tuple(Dh)], n=4)), w=T.w(2.0))
+    p.line(B(catmull([tuple(Bk), tuple(sh_local - nv * 58), tuple(C)], n=4)), w=T.w(2.0))
+    p.line(B([tuple(Dh), tuple(C)]), w=T.w(1.9))
     _hand_side(p, B, wr, -fa, P['hand_n'])
     return dict(head=HT.pt(50, -10), hand=B.pt(*wr), top=B.pt(0, -1000))
 
@@ -291,7 +341,7 @@ def rohan_lying_anim(p, T, sit=0.0, breath=0.0, eyes='closed', mouth='closed', l
     # far leg (behind): knee up, the foot slides in as the knees come up
     hip_f = np.array([900.0, -40.0])
     kf, af = _ik(hip_f, (lerp(1720, 1380, knees), lerp(-70, -10, knees)))
-    limb_chain(p, T, [tuple(hip_f), tuple(kf), tuple(af)], [150, 108, 66], PANTS, sh='#20222a', sh_side=-1, sh_op=0.6)
+    limb_chain(p, T, [tuple(hip_f), tuple(kf), tuple(af)], [150, 108, 66], PANTS, sh=PANTS_SH, sh_side=-1, sh_op=0.5)
     foot_f = move(catmull([(1700, -110), (1760, -95), (1850, -40), (1860, -10), (1720, -10), (1690, -60)], closed=True, n=5),
                   af - (1720, -70))
     p.fill(T(foot_f), SKIN)
@@ -311,11 +361,12 @@ def rohan_lying_anim(p, T, sit=0.0, breath=0.0, eyes='closed', mouth='closed', l
     p.line(T(tor(catmull(bot, n=7))), w=W(2.6))
     hips = catmull([(800, -66), (940, -70), (980, 10), (950, 96), (820, 96)], closed=True, n=6)
     p.fill(T(hips), PANTS)
+    p.shade(T(hips), PANTS_SH, opacity=0.3)
     p.outline(T(hips), w=W(2.4))
     # near leg: one tube, knee comes up
     hip_n = np.array([900.0, 20.0])
     kn, an = _ik(hip_n, (lerp(1880, 1440, knees), lerp(10, 40, knees)))
-    limb_chain(p, T, [tuple(hip_n), tuple(kn), tuple(an)], [156, 104, 64], PANTS, sh='#20222a', sh_side=-1, sh_op=0.55)
+    limb_chain(p, T, [tuple(hip_n), tuple(kn), tuple(an)], [156, 104, 64], PANTS, sh=PANTS_SH, sh_side=-1, sh_op=0.45)
     foot = move(catmull([(1870, -30), (1910, -40), (1960, -120), (1990, -130), (2000, -100), (1950, 30), (1880, 40)],
                         closed=True, n=5), an - (1880, 10))
     p.fill(T(foot), SKIN)

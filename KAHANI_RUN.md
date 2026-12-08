@@ -14,8 +14,10 @@ runs; everything it needs is in this repo.
 - Everything free. Never ask for, print or handle API keys. Original stories, characters and artwork only:
   never copy another channel's.
 
-**Test runs:** if the task prompt says TEST RUN, do everything except posting and logging, and send the owner
-the video and the post text.
+**Test runs (a demo for the owner):** if the task prompt says TEST RUN, make today's part completely and send
+the owner the video, but do not publish it to `gh-pages`, do not post it anywhere and do not add a log row.
+Commit and push the storyboard, the story plan and the part folder as usual. The next real run then finds that
+part made but not posted, and posts it (see "which part today").
 
 ## 0. Check first
 1. **Pre-approved video:** if `ready/<today>-kahani-*.json` exists and its `slug` is not in
@@ -31,6 +33,10 @@ the video and the post text.
 4. `queue/` is not this run's: leave it alone.
 
 ## 1. Which part today
+- **A part a test run already made:** if `topics/kahani_series/` holds a plan whose next part is not in the log
+  and `anim/stories/<slug>-p<N>/film.py` for that part exists, that is today's part. Do not write it again: copy
+  that part's storyboard to `storyboards/<today>-kahani-<slug>-p<N>.json`, push it (new voice clips), run
+  `voice_prep.py` into the same folder, then render, check and post as usual. Otherwise:
 - Read the last row of `topics/kahani_used.csv` (column `series_part`, e.g. `do-dukaan 2/3`). If it is part 1
   or 2, **today is the next part of that story**: read `topics/kahani_series/<slug>.md` and the previous part's
   folder `anim/stories/<slug>-p<N-1>/`, and keep the same people, voices and places. If a day failed, the next

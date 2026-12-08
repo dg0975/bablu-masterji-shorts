@@ -22,6 +22,11 @@ look any more; its notes are in the appendix at the end, for when the owner asks
 danger), the voice table, captions and posting details; where it talks about storyboards, sets, poses or
 `make_short.py`, this file replaces it.
 
+**Test runs (a demo for the owner):** if the task prompt says TEST RUN, make today's part completely and send
+the owner the video, but do not publish it to `gh-pages`, do not post it anywhere and do not add a log row.
+Commit and push the storyboard, the story plan and the part folder as usual. The next real run then finds that
+part made but not posted, and posts it (see "which part today").
+
 ## Owner decisions
 - **Look (9 Dec 2026):** the flat cartoon look for every daily video: solid colours, clean dark outlines,
   big-headed characters who act with the whole body, cuts between a wide view and close-ups of whoever speaks.
@@ -52,6 +57,9 @@ danger), the voice table, captions and posting details; where it talks about sto
    the next idea as HORROR_RUN.md section 1 says, write the story plan in `topics/horror_series/<slug>.md`
    (title, the people with names, looks and voices, the place or places, one paragraph per part with its
    cliffhanger, the twist in the last part), commit it, and make Part 1.
+   If `anim/stories/<slug>-p<N>/film.py` for today's part already exists (a test run made it), do not write it
+   again: copy that part's storyboard to `storyboards/<today>-horror-<slug>-p<N>.json`, push it (new voice
+   clips), run `voice_prep.py` into the same folder, then render, check and post as usual.
 3. The folders in `anim/stories/` without `-p<N>` (`sunsaan-sadak`, `raat-ka-mehmaan`, `dadi-ka-call`,
    `tapakti-chhat`, `raat-3-baje-ki-ghanti`) are finished samples, not running series: copy their code, never
    continue or retell their stories, and do not reuse their places or people.

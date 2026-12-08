@@ -1,0 +1,197 @@
+{
+ "title": "Barf paani par tairti kyun hai?",
+ "post_title": "Barf paani par kyun tairti hai? | Asli wajah PT class mein hai #shorts",
+ "format": "aisa-kyun",
+ "handle": "@bablu.masterji",
+ "mascot": "masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "-2%",
+ "pitch": "-3Hz",
+ "scenes": [
+  {
+   "color": "cyan",
+   "kicker": "Aisa kyun?",
+   "headline": "Barf paani par *kyun tairti* hai?",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='wall' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d9f1ff'/><stop offset='1' stop-color='#9fd3f0'/></linearGradient>\n<linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffb347'/><stop offset='1' stop-color='#ffe29a'/></linearGradient>\n<linearGradient id='wood' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d99a5b'/><stop offset='1' stop-color='#a86a35'/></linearGradient>\n<linearGradient id='water' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#bff0ff' stop-opacity='.9'/><stop offset='1' stop-color='#4fb6e6' stop-opacity='.95'/></linearGradient>\n<linearGradient id='ice' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#b9e6ff'/></linearGradient>\n</defs>\n<rect width='960' height='530' fill='url(#wall)'/>\n<rect x='40' y='36' width='230' height='170' rx='14' fill='url(#sky)' stroke='#ffffff' stroke-width='8'/>\n<g transform='translate(115 125)'><g data-loop='breathe' data-dist='.08'><circle r='40' fill='#fff4b0'/></g></g>\n<g transform='translate(110 120)'><g data-loop='spin' data-speed='.3'><g stroke='#fff4b0' stroke-width='6' stroke-linecap='round'><line x1='0' y1='-58' x2='0' y2='-72'/><line x1='0' y1='58' x2='0' y2='72'/><line x1='-58' y1='0' x2='-72' y2='0'/><line x1='58' y1='0' x2='72' y2='0'/><line x1='41' y1='41' x2='51' y2='51'/><line x1='-41' y1='-41' x2='-51' y2='-51'/><line x1='41' y1='-41' x2='51' y2='-51'/><line x1='-41' y1='41' x2='-51' y2='51'/></g></g></g>\n<line x1='155' y1='36' x2='155' y2='206' stroke='#ffffff' stroke-width='6'/>\n<rect x='0' y='440' width='960' height='90' fill='url(#wood)'/>\n<rect x='0' y='436' width='960' height='10' fill='#8a5428'/>\n<path d='M380 120 L620 120 L600 440 L400 440 Z' fill='url(#water)'/>\n<path d='M380 120 L620 120 L600 440 L400 440 Z' fill='none' stroke='#ffffff' stroke-width='8' stroke-linejoin='round'/>\n<line x1='384' y1='175' x2='616' y2='175' stroke='#e9fbff' stroke-width='5'/>\n<g transform='translate(420 140)'><g data-loop='bob' data-dist='8' data-speed='1.2'><rect x='0' y='0' width='70' height='62' rx='10' fill='url(#ice)' stroke='#7cc9ee' stroke-width='5'/><path d='M14 14 L32 14' stroke='#ffffff' stroke-width='6' stroke-linecap='round'/></g></g>\n<g transform='translate(500 132)'><g data-loop='bob' data-dist='8' data-speed='1.4' data-phase='.4'><rect x='0' y='0' width='74' height='66' rx='10' fill='url(#ice)' stroke='#7cc9ee' stroke-width='5'/><path d='M14 14 L34 14' stroke='#ffffff' stroke-width='6' stroke-linecap='round'/></g></g>\n<g transform='translate(545 145) rotate(18)'><g data-loop='bob' data-dist='7' data-speed='1.1' data-phase='.7'><rect x='0' y='0' width='56' height='50' rx='9' fill='url(#ice)' stroke='#7cc9ee' stroke-width='5'/></g></g>\n<g transform='translate(450 300)'><g data-loop='rise' data-dist='130' data-phase='0'><circle r='7' fill='#ffffff' opacity='.7'/></g></g>\n<g transform='translate(520 330)'><g data-loop='rise' data-dist='160' data-phase='.35'><circle r='9' fill='#ffffff' opacity='.7'/></g></g>\n<g transform='translate(560 290)'><g data-loop='rise' data-dist='120' data-phase='.7'><circle r='6' fill='#ffffff' opacity='.7'/></g></g>\n<g transform='translate(470 60)'><g data-step='0' data-anim='fade' data-delay='1.2' data-move='0,330' data-move-delay='1.4' data-move-dur='1.2'><ellipse rx='34' ry='26' fill='#7d7f86' stroke='#4a4c52' stroke-width='5'/><ellipse cx='-10' cy='-8' rx='10' ry='6' fill='#a4a6ad'/></g></g>\n<g transform='translate(760 300)'><g data-loop='sway' data-dist='6' data-origin='50% 100%'><circle cx='0' cy='0' r='62' fill='#ffd447' stroke='#c99a10' stroke-width='6'/><circle cx='0' cy='0' r='46' fill='#fff0a0'/><g stroke='#ffd447' stroke-width='5'><line x1='0' y1='-44' x2='0' y2='44'/><line x1='-44' y1='0' x2='44' y2='0'/><line x1='-31' y1='-31' x2='31' y2='31'/><line x1='31' y1='-31' x2='-31' y2='31'/></g></g></g>\n<g data-step='1' data-anim='pop'><g data-loop='pulse'><rect x='640' y='40' width='280' height='70' rx='20' fill='rgba(6,8,15,.75)' stroke='#35d6ed' stroke-width='5'/><text x='780' y='87' text-anchor='middle' class='t-mid' style='fill:#35d6ed'>Barf upar!</text></g></g>\n<g data-step='1' data-anim='pop' data-delay='.3'><rect x='640' y='380' width='280' height='56' rx='18' fill='rgba(6,8,15,.7)' stroke='#ff5c8a' stroke-width='4'/><text x='780' y='418' text-anchor='middle' class='t-sm' style='fill:#ff5c8a'>Patthar neeche</text></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "बर्फ़ पानी पर तैरती क्यों है? पत्थर तो सीधा डूब जाता है!",
+     "pose": "shock",
+     "bubble": "Aisa kyun?!",
+     "pause": 0.3
+    },
+    {
+     "say": "शिकंजी में बर्फ़ तो, फ़्रंट बेंच के टॉपर जैसी ऊपर बैठी रहती है!",
+     "pose": "happy",
+     "bubble": "front bench topper!"
+    }
+   ]
+  },
+  {
+   "color": "amber",
+   "kicker": "Pehle yeh socho",
+   "headline": "Paani *ulta* chalta hai",
+   "visual": {
+    "type": "compare",
+    "vs": true,
+    "left": {
+     "icon": "🧈",
+     "title": "Zyaadatar cheezein",
+     "lines": [
+      "Jamkar sikudti",
+      "thos = doobta"
+     ],
+     "color": "amber",
+     "step": 0
+    },
+    "right": {
+     "icon": "🧊",
+     "title": "Paani",
+     "lines": [
+      "Jamkar phailta",
+      "barf = tairti"
+     ],
+     "color": "cyan",
+     "step": 1
+    }
+   },
+   "beats": [
+    {
+     "say": "ज़्यादातर चीज़ें जमकर सिकुड़ती हैं, और डूब जाती हैं।",
+     "pose": "point"
+    },
+    {
+     "say": "पर पानी उल्टा चलता है। जमते ही फैल जाता है!",
+     "pose": "shock",
+     "bubble": "Ulta chor!",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "color": "green",
+   "kicker": "Asli wajah",
+   "headline": "Barf mein *khaali jagah*",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='wl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1d6fa8'/><stop offset='1' stop-color='#0d3e66'/></linearGradient>\n<linearGradient id='il' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c9efff'/><stop offset='1' stop-color='#7cc7ea'/></linearGradient></defs>\n<rect x='40' y='100' width='290' height='330' rx='24' fill='url(#wl)' stroke='#35d6ed' stroke-width='5'/>\n<text x='185' y='82' text-anchor='middle' class='t-mid' style='fill:#35d6ed'>Paani</text>\n<g transform='translate(90 160)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(0)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(140 150)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(47)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(195 170)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(94)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(250 155)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(141)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(100 215)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(188)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(155 210)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(235)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(210 225)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(282)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(265 212)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.7'><g transform='rotate(329)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(85 270)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(16)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(140 268)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.8'><g transform='rotate(63)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(200 280)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(110)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(255 270)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(157)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(110 325)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.5'><g transform='rotate(204)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(170 330)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(251)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(230 328)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.8'><g transform='rotate(298)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(280 320)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(345)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(130 380)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(32)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(195 385)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(79)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(255 378)'><g data-loop='orbit' data-dist='7' data-speed='1.8' data-phase='0.3'><g transform='rotate(126)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g>\n<text x='185' y='470' text-anchor='middle' class='t-sm' style='fill:#dfe4ee'>paas-paas, ghoomte</text>\n<path d='M350 265 L440 265' stroke='#ffb020' stroke-width='9' stroke-dasharray='16 12' data-loop='flow' data-speed='1.4' fill='none'/>\n<path d='M430 245 L462 265 L430 285 Z' fill='#ffb020'/>\n<text x='400' y='230' text-anchor='middle' class='t-sm' style='fill:#ffb020'>0°C</text>\n<g data-step='1' data-anim='pop'>\n<rect x='490' y='70' width='420' height='390' rx='24' fill='url(#il)' stroke='#ffffff' stroke-width='5' opacity='.25'/>\n<text x='700' y='60' text-anchor='middle' class='t-mid' style='fill:#ffffff'>Barf</text>\n<line x1='802' y1='324' x2='700' y2='383' stroke='#35d6ed' stroke-width='6' stroke-dasharray='12 10' data-loop='flow' data-speed='.8'/><line x1='802' y1='324' x2='858' y2='356' stroke='#35d6ed' stroke-width='5' stroke-dasharray='10 10' data-loop='flow' data-speed='.8' opacity='.7'/><line x1='700' y1='383' x2='598' y2='324' stroke='#35d6ed' stroke-width='6' stroke-dasharray='12 10' data-loop='flow' data-speed='.8'/><line x1='700' y1='383' x2='700' y2='448' stroke='#35d6ed' stroke-width='5' stroke-dasharray='10 10' data-loop='flow' data-speed='.8' opacity='.7'/><line x1='598' y1='324' x2='598' y2='206' stroke='#35d6ed' stroke-width='6' stroke-dasharray='12 10' data-loop='flow' data-speed='.8'/><line x1='598' y1='324' x2='542' y2='356' stroke='#35d6ed' stroke-width='5' stroke-dasharray='10 10' data-loop='flow' data-speed='.8' opacity='.7'/><line x1='598' y1='206' x2='700' y2='147' stroke='#35d6ed' stroke-width='6' stroke-dasharray='12 10' data-loop='flow' data-speed='.8'/><line x1='598' y1='206' x2='542' y2='174' stroke='#35d6ed' stroke-width='5' stroke-dasharray='10 10' data-loop='flow' data-speed='.8' opacity='.7'/><line x1='700' y1='147' x2='802' y2='206' stroke='#35d6ed' stroke-width='6' stroke-dasharray='12 10' data-loop='flow' data-speed='.8'/><line x1='700' y1='147' x2='700' y2='82' stroke='#35d6ed' stroke-width='5' stroke-dasharray='10 10' data-loop='flow' data-speed='.8' opacity='.7'/><line x1='802' y1='206' x2='802' y2='324' stroke='#35d6ed' stroke-width='6' stroke-dasharray='12 10' data-loop='flow' data-speed='.8'/><line x1='802' y1='206' x2='858' y2='174' stroke='#35d6ed' stroke-width='5' stroke-dasharray='10 10' data-loop='flow' data-speed='.8' opacity='.7'/>\n<g transform='translate(802 324)'><g data-loop='bob' data-dist='7' data-speed='1.8' data-phase='0.8'><g transform='rotate(90)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(700 383)'><g data-loop='bob' data-dist='7' data-speed='1.8' data-phase='0.3'><g transform='rotate(150)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(598 324)'><g data-loop='bob' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(210)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(598 206)'><g data-loop='bob' data-dist='7' data-speed='1.8' data-phase='0.2'><g transform='rotate(270)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(700 147)'><g data-loop='bob' data-dist='7' data-speed='1.8' data-phase='0.7'><g transform='rotate(330)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g><g transform='translate(802 206)'><g data-loop='bob' data-dist='7' data-speed='1.8' data-phase='0.0'><g transform='rotate(30)'><circle r='17' fill='#ff5c5c' stroke='#9c2a2a' stroke-width='3'/><circle cx='-17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/><circle cx='17' cy='13' r='10' fill='#ffffff' stroke='#7a8899' stroke-width='3'/></g></g></g>\n<g data-step='1' data-anim='fade' data-delay='.8'><g data-loop='glow'><circle cx='700' cy='265' r='62' fill='#ffd447' opacity='.35'/></g><text x='700' y='275' text-anchor='middle' class='t-sm' style='fill:#fff4b0'>khaali jagah</text></g>\n</g>\n<g data-step='2' data-anim='pop'><rect x='560' y='452' width='280' height='56' rx='18' fill='rgba(6,8,15,.75)' stroke='#43e08c' stroke-width='4'/><text x='700' y='490' text-anchor='middle' class='t-sm' style='fill:#43e08c'>PT wali line!</text></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "देखो, पानी के अणु हाइड्रोजन बॉन्ड से हाथ पकड़ते हैं।",
+     "pose": "point"
+    },
+    {
+     "say": "जमते ही वो छह कोने का जाल बनाते हैं, बीच में खाली जगह!",
+     "pose": "think",
+     "bubble": "6 kone ka jaal"
+    },
+    {
+     "say": "जैसे पीटी में हाथ फैलाकर खड़े बच्चे, लाइन लंबी!",
+     "pose": "happy",
+     "bubble": "Haath phailao!"
+    }
+   ]
+  },
+  {
+   "color": "pink",
+   "kicker": "Ye exam mein aayega",
+   "headline": "Jamkar *~9%* phailta hai",
+   "visual": {
+    "type": "number",
+    "from": 0,
+    "to": 9,
+    "suffix": "%",
+    "prefix": "~",
+    "decimals": 0,
+    "label": "Jamne par paani itna phailta hai",
+    "color": "pink",
+    "step": 0,
+    "tag": "~9%: barf ~0.92 g/cm3, paani ~1"
+   },
+   "beats": [
+    {
+     "say": "जमने पर पानी लगभग नौ प्रतिशत फैल जाता है।",
+     "pose": "point",
+     "pause": 0.3
+    },
+    {
+     "say": "जगह ज़्यादा, वज़न उतना ही, तो बर्फ़ हल्की हुई, और तैरने लगी। ये एक्ज़ाम में आएगा!",
+     "pose": "happy",
+     "bubble": "Exam mein aayega!"
+    }
+   ]
+  },
+  {
+   "color": "violet",
+   "kicker": "Myth ya sach?",
+   "headline": "Jheel *upar se* jamti hai",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='cs' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#9cc8ec'/><stop offset='1' stop-color='#e6f3ff'/></linearGradient>\n<linearGradient id='dw' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2f86c4'/><stop offset='1' stop-color='#0b3558'/></linearGradient>\n<linearGradient id='ic' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#bfe8fb'/></linearGradient></defs>\n<rect width='960' height='200' fill='url(#cs)'/>\n<path d='M0 200 L120 110 L230 170 L360 80 L500 175 L640 100 L780 170 L900 120 L960 150 L960 200 Z' fill='#e9f4fb' stroke='#9bbdd6' stroke-width='4'/>\n<path d='M330 102 L360 80 L392 104 Z' fill='#ffffff'/><path d='M612 120 L640 100 L670 122 Z' fill='#ffffff'/>\n<g transform='translate(160 60)'><g data-loop='drift' data-dist='40'><ellipse rx='70' ry='20' fill='#ffffff' opacity='.9'/></g></g>\n<g transform='translate(720 50)'><g data-loop='drift' data-dist='30' data-phase='.5'><ellipse rx='60' ry='18' fill='#ffffff' opacity='.9'/></g></g>\n<rect x='0' y='200' width='960' height='330' fill='url(#dw)'/>\n<rect x='0' y='196' width='960' height='54' fill='url(#ic)' stroke='#7cc9ee' stroke-width='4'/>\n<path d='M120 222 L170 214 M400 230 L470 220 M700 218 L760 228' stroke='#8fd3f4' stroke-width='4'/>\n<g transform='translate(150 330)'><g data-loop='drift' data-dist='70' data-speed='.6' data-phase='0'><path d='M0 0 Q30 -22 60 0 Q30 22 0 0 Z' fill='#ffb020' stroke='#0b2a44' stroke-width='3'/><path d='M60 0 L84 -16 L84 16 Z' fill='#ffb020' stroke='#0b2a44' stroke-width='3'/><circle cx='14' cy='-3' r='4' fill='#0b2a44'/></g></g><g transform='translate(520 400)'><g data-loop='drift' data-dist='70' data-speed='.6' data-phase='0.4'><path d='M0 0 Q30 -22 60 0 Q30 22 0 0 Z' fill='#ff5c8a' stroke='#0b2a44' stroke-width='3'/><path d='M60 0 L84 -16 L84 16 Z' fill='#ff5c8a' stroke='#0b2a44' stroke-width='3'/><circle cx='14' cy='-3' r='4' fill='#0b2a44'/></g></g><g transform='translate(330 450)'><g data-loop='drift' data-dist='70' data-speed='.6' data-phase='0.7'><path d='M0 0 Q30 -22 60 0 Q30 22 0 0 Z' fill='#43e08c' stroke='#0b2a44' stroke-width='3'/><path d='M60 0 L84 -16 L84 16 Z' fill='#43e08c' stroke='#0b2a44' stroke-width='3'/><circle cx='14' cy='-3' r='4' fill='#0b2a44'/></g></g>\n<g transform='translate(760 480)'><g data-loop='rise' data-dist='200' data-phase='0'><circle r='8' fill='#ffffff' opacity='.5'/></g></g>\n<g transform='translate(800 470)'><g data-loop='rise' data-dist='200' data-phase='.5'><circle r='6' fill='#ffffff' opacity='.5'/></g></g>\n<g data-step='0' data-anim='pop' data-delay='.6'><rect x='760' y='260' width='160' height='50' rx='14' fill='rgba(6,8,15,.6)'/><text x='840' y='295' text-anchor='middle' class='t-sm' style='fill:#dfe4ee'>upar 0°C</text></g>\n<g data-step='0' data-anim='pop' data-delay='1.2'><rect x='760' y='420' width='160' height='50' rx='14' fill='rgba(6,8,15,.6)'/><text x='840' y='455' text-anchor='middle' class='t-sm' style='fill:#ffd447'>neeche ~4°C</text></g>\n<g data-step='1' data-anim='pop'><g data-loop='pulse'><rect x='300' y='130' width='360' height='62' rx='20' fill='rgba(6,8,15,.75)' stroke='#35d6ed' stroke-width='5'/><text x='480' y='173' text-anchor='middle' class='t-mid' style='fill:#35d6ed'>Barf = kambal</text></g></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "बंटी बोला, सर, सर्दी में तो पूरी झील जमकर मछलियाँ भी जम जाएँगी!",
+     "pose": "think",
+     "friend": "poori jheel jam jayegi?",
+     "friendPose": "shock"
+    },
+    {
+     "say": "बिल्कुल ग़लत! बर्फ़ ऊपर कंबल बन जाती है, और नीचे मछलियाँ आराम से तैरती हैं।",
+     "pose": "shock",
+     "bubble": "Bilkul galat, beta!",
+     "friend": "kambal?!",
+     "friendPose": "think"
+    }
+   ]
+  },
+  {
+   "color": "red",
+   "kicker": "Yaad rakho",
+   "headline": "Jamkar phaila = *tair gaya*",
+   "visual": {
+    "type": "list",
+    "items": [
+     {
+      "title": "Jamte hi jaal bana",
+      "note": "beech mein khaali jagah",
+      "color": "green",
+      "step": 0
+     },
+     {
+      "title": "~9% zyaada jagah",
+      "note": "barf halki",
+      "color": "pink",
+      "step": 0
+     },
+     {
+      "title": "Jheel upar se jami",
+      "note": "neeche machhli safe",
+      "color": "cyan",
+      "step": 0
+     }
+    ],
+    "tag": "Facts: NCERT-level physics, USGS"
+   },
+   "beats": [
+    {
+     "say": "जमकर फैलना, यही बर्फ़ के तैरने का राज़ है। सेव करो!",
+     "pose": "point",
+     "bubble": "Save karo!"
+    },
+    {
+     "say": "कमेंट करो, आपकी शिकंजी में बर्फ़ कितनी, एक या तीन? प्रेज़ेंट लगाओ!",
+     "pose": "wave",
+     "bubble": "Present lagao!"
+    }
+   ]
+  }
+ ]
+}

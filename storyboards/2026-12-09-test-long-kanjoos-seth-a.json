@@ -1,0 +1,156 @@
+{
+ "kind": "skit",
+ "theme": "village",
+ "look": "toon",
+ "format": "kahani",
+ "long": true,
+ "handle": "@bablu.masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Kanjoos Seth ki Chhaon",
+ "hook": "Chhaon ka *kiraya*",
+ "series": "RAVIVAAR KI KAHANI",
+ "post_title": "Kanjoos Seth ki Chhaon | Gaon ki Mazedaar Kahani | Hindi Cartoon Story",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively",
+   "offscreen": true
+  },
+  "seth": {
+   "name": "Seth Dhaniram",
+   "engine": "gemini",
+   "gvoice": "Fenrir",
+   "rate": 1,
+   "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic"
+  },
+  "kamla": {
+   "name": "Kamla",
+   "engine": "gemini",
+   "gvoice": "Kore",
+   "rate": 1,
+   "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty"
+  },
+  "bhola": {
+   "name": "Bhola Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1,
+   "style": "a thin, tired old Indian village farmer, gentle and a little grumbly"
+  },
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "rate": 1,
+   "style": "a cheeky 10-year-old Indian village boy, quick and mischievous"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "seth",
+    "kamla",
+    "bhola",
+    "golu"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "सोनपुर गाँव के चौक पर, एक बड़ा सा नीम का पेड़ था।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. setting the scene, cheerful"
+    },
+    {
+     "who": "narrator",
+     "say": "और उसी पेड़ के नीचे थी, सेठ धनीराम की किराने की दुकान।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. introducing, amused"
+    },
+    {
+     "who": "narrator",
+     "say": "सेठ जी इतने कंजूस थे, कि सपने में भी पैसे गिनते थे।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. teasing, funny"
+    },
+    {
+     "who": "seth",
+     "say": "एक, दो, तीन, अरे! एक सिक्का कम कैसे?",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. counting coins, then shocked and panicky"
+    },
+    {
+     "who": "golu",
+     "say": "सेठ जी, एक टॉफ़ी देना।",
+     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. sweet, innocent"
+    },
+    {
+     "who": "seth",
+     "say": "एक रुपया।",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. flat, businesslike"
+    },
+    {
+     "who": "golu",
+     "say": "पचास पैसे ही हैं।",
+     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. shy, holding out a coin"
+    },
+    {
+     "who": "seth",
+     "say": "तो ले, आधी टॉफ़ी!",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. snapping the toffee in half, pleased with himself"
+    },
+    {
+     "who": "narrator",
+     "say": "गाँव वाले कहते थे, सेठ जी की मुट्ठी से तो हवा भी नहीं निकलती।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. gossipy and funny"
+    },
+    {
+     "who": "narrator",
+     "say": "एक दोपहर, धूप से बेहाल भोला काका, नीम की छाँव में आकर खड़े हो गए।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. sympathetic, hot sunny afternoon"
+    },
+    {
+     "who": "bhola",
+     "say": "आह! इस छाँव में तो जान आ गई।",
+     "style": "a thin, tired old Indian village farmer, gentle and a little grumbly. relieved, tired, sighing"
+    },
+    {
+     "who": "seth",
+     "say": "रुको रुको काका! ये छाँव मुफ़्त नहीं है।",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. rushing out, bossy"
+    },
+    {
+     "who": "bhola",
+     "say": "छाँव का भी पैसा? पेड़ तो पूरे गाँव का है!",
+     "style": "a thin, tired old Indian village farmer, gentle and a little grumbly. astonished, offended"
+    },
+    {
+     "who": "seth",
+     "say": "पेड़ गाँव का, पर ज़मीन मेरी दुकान की। एक रुपया, एक घंटा!",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. smug, like a businessman"
+    },
+    {
+     "who": "golu",
+     "say": "काका, सेठ जी तो कल हवा का भी किराया लेंगे!",
+     "style": "a cheeky 10-year-old Indian village boy, quick and mischievous. giggling, cheeky"
+    },
+    {
+     "who": "seth",
+     "say": "चुप कर गोलू! आइडिया मत दे।",
+     "style": "a stout, loud, very stingy Indian village shopkeeper, comic and dramatic. annoyed, then thinking it is a good idea"
+    },
+    {
+     "who": "narrator",
+     "say": "बेचारे काका उठकर, सामने कमला की चाय की टपरी पर चले गए।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. a little sad"
+    },
+    {
+     "who": "kamla",
+     "say": "आओ काका, बैठो। पहले चाय पियो, पैसे बाद में।",
+     "style": "a kind, cheerful Indian village woman who runs a tea stall, warm and witty. welcoming, warm"
+    }
+   ]
+  }
+ ]
+}

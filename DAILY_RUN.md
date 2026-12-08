@@ -30,7 +30,17 @@ never hold a finished video for the next day.
    style: animated sky, sun, clouds, light flow). Follow SKILL.md for the video; this file adds the
    topic choice, quality gates, posting and logging. Work from a copy of `engine/` in the
    working directory, not inside the repo checkout.
-3. Voice: the channel voice is **Sarvam AI, speaker `harpreet_pa_narration` (Harpreet), pace
+3. **Voice since 9 Dec 2026: Gemini, like the stories** (the owner: "isme v gemini wali hi audio lga"; previously
+   Sarvam Harpreet). Every beat gets `"who"` and a `"style"`, and the storyboard a `"cast"`, exactly as in
+   `storyboards/2026-12-09-test-barf-tairti.json` (the approved demo; copy its `cast` block word for word):
+   `masterji` = Gemini `Charon` (warm, funny teacher in his 50s, steady explainer pace), and for a student's
+   line `bunty` = Gemini `Zephyr` (cheeky 10-year-old), voiced by the student himself (`"who":"bunty"`, his
+   words, not "Bunty bola..."). Style per beat = the cast style + the mood of the pose (amazed, explaining,
+   curious, playful, sign-off). Keep the Sarvam top-level fields as they are: the render reads the clips
+   through them (`--tts sarvam --voice-dir ...` still works; Gemini clips are picked per beat). The voice job uses
+   Gemini key 1, then the backup key 2; if both fail, remove `cast`/`who`/`style` to fall back to Sarvam Harpreet
+   and say so in the report.
+   Old Sarvam setting, now only the fallback: **Sarvam AI, speaker `harpreet_pa_narration` (Harpreet), pace
    `0.97`** (model `bulbul:v4-flash`); the user chose it on 2026-11-17 (previously Girish
    `girish_hi_devotional` at 1.05). Pace 0.97 keeps Harpreet at the same speaking speed as the
    earlier videos; do not change it. The API key lives only in the repo's GitHub secret, so the clips are made
@@ -206,7 +216,7 @@ another style unless the user asks.
 - You viewed the preview sheet and it looks right (no clipped text, visual not empty).
 - Every stated number was confirmed by a source; rounded ones say लगभग and carry a tag.
 - The final MP4 exists, is 1080x1920, has an audio stream (check with ffprobe).
-- The voice engine was `sarvam` (or `edge` as backup). If it fell back to `gtts` (Google basic
+- The voice clips are Gemini (status `gemini_model` set) or, as fallback, `sarvam` / `edge`. If it fell back to `gtts` (Google basic
   voice, very robotic), do not post: hold it and tell the user.
 
 If any gate fails: do not post. Log the topic with status `held` and send the user the

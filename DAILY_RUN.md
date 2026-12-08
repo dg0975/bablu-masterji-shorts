@@ -19,7 +19,7 @@ Language: Hindi narration, Hinglish on-screen text. Mascot: Bablu Masterji.
 gh-pages push, no Instagram or YouTube post), log nothing, and send the user the video and
 post text.
 
-**Posting time (since 9 Dec 2026):** the run starts about 1:10 PM IST; Instagram and YouTube go live about
+**Posting time (since 9 Dec 2026):** the run starts about 1:40 PM IST, just after the free Gemini quota resets (1:30 PM IST); Instagram and YouTube go live about
 4:00 PM IST (Instagram at 15:58-16:02, YouTube scheduled with Metricool for 16:00). Never publish to gh-pages after
 5:30 PM (the horror run uses it then): a video not posted by then waits, and you tell the owner. If a run finishes late, still post;
 never hold a finished video for the next day.

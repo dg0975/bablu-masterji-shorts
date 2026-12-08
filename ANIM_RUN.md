@@ -17,7 +17,7 @@ with no memory of earlier runs; everything it needs is in this repo.
 > kr YouTube or fb wala time 6pm kr de". So YouTube gets two Shorts a day (explainer 4 PM, horror 6 PM). Never post
 > the horror part on Instagram, and never the explainer on Facebook.
 > 
-> The explainer run starts about 1:10 PM IST and is done by about 4:15 PM; the horror run starts about 4:10 PM.
+> The explainer run starts about 1:40 PM IST (after the Gemini quota resets at 1:30 PM) and is done by about 4:15 PM; the horror run starts about 4:10 PM.
 > Both use the `voice` branch (replaced by every voice job) and the `gh-pages` branch (replaced by every
 > `scripts/publish_pages.sh` call). So: the explainer run pushes no storyboard after 4:00 PM and publishes nothing after
 > 5:30 PM; the horror run pushes its storyboard (voice) any time after it starts, but calls `publish_pages.sh` only

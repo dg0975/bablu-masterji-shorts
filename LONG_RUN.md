@@ -22,7 +22,7 @@ because long videos earn the watch hours YouTube counts for monetisation and Sho
   only, new place and new people for every story, no 3D, nothing paid.
 
 ## Timing with the other runs
-The weekend run starts about 1:40 PM IST. The explainer run (1:10 PM) uses the `voice` branch first: push your first
+The weekend run starts about 2:10 PM IST. The explainer run (1:40 PM) uses the `voice` branch first: push your first
 voice batch only after `topics/used.csv` has today's row or after 3:00 PM IST, whichever is first, and call
 `scripts/publish_pages.sh` only after 5:35 PM IST (the explainer is posted by then). Schedule the YouTube post for
 18:00 IST. Not ready by 7:30 PM: do not post; send the owner the video (if any) and the reason.

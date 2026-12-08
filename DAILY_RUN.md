@@ -1,12 +1,12 @@
 # Daily run: one Bablu Masterji short, made and posted
 
-> **Since 9 Dec 2026 the channel posts two code-drawn cartoon videos a day:** the horror story series
-> (`ANIM_RUN.md`, with `HORROR_RUN.md`) and the normal story series (`KAHANI_RUN.md`). Sections 1b,
-> 4, 4b, 4c and 5 of this file still apply to both.
-
-> **Paused since 21 Nov 2026:** the owner now posts only the evening skit (`SKIT_RUN.md`). The
-> explainer scheduled task is turned off. Keep this file: SKIT_RUN.md uses its posting (4, 4b),
-> monetisation (1b) and report (5) rules. Make an explainer only when the owner asks in chat.
+> **Back since 9 Dec 2026 (night), Instagram only.** The owner: "instagram pr jo sabse phle science explain
+> wale video dalta tha wo hi dalna". The daily scheduled task makes one explainer by this file (sections 0-3,
+> 4, 5) and posts it **on Instagram only, live about 4:00 PM IST**: skip 4b (YouTube) and 4c (Facebook) for
+> the explainer; those platforms get the horror part made by `ANIM_RUN.md` in the same run. Read the top of
+> `ANIM_RUN.md` for the order of the run and the single `publish_pages.sh` call for both videos.
+> (21 Nov - 9 Dec the explainer was paused.) Sections 1b, 4, 4b, 4c and 5 also hold the posting rules the other
+> runs point to.
 
 This file is the instruction set for the daily scheduled task. Each run is a fresh Claude
 session with no memory of earlier runs; everything it needs is in this repo.
@@ -18,9 +18,9 @@ Language: Hindi narration, Hinglish on-screen text. Mascot: Bablu Masterji.
 gh-pages push, no Instagram or YouTube post), log nothing, and send the user the video and
 post text.
 
-**Posting time:** the run starts at 14:41 IST so both posts go live between 3:00 and 4:00 PM IST
-(the user's chosen slot). If a run finishes late, still post; never hold a finished video for
-the next day.
+**Posting time (since 9 Dec 2026):** the daily run starts about 11:40 IST; the Instagram post goes live
+about 4:00 PM IST, together with the horror part on YouTube and Facebook. If a run finishes late, still post;
+never hold a finished video for the next day.
 
 ## 0. Setup
 
@@ -215,7 +215,8 @@ video (if any) plus one line saying which gate failed.
 ## 4. Post to Instagram (Windsor.ai for Social Media)
 
 1. `bash scripts/publish_pages.sh work/short.mp4 work/cover.jpg <YYYY-MM-DD>-<slug>`
-   prints `PUBLIC_URL` once the video is live on GitHub Pages.
+   prints `PUBLIC_URL` once the video is live on GitHub Pages. When the run also posts the horror part,
+   give both videos in this one call (see the top of `ANIM_RUN.md`).
 2. Windsor tools: `get_connectors` (connector `instagram`, account `bablu.masterji`), then
    `execute_action` with action `create_video_post`, params:
    `video_url` = PUBLIC_URL, `caption` = keyword title as the first line, then the caption
@@ -230,6 +231,8 @@ video (if any) plus one line saying which gate failed.
    disconnected account, rejected video), do not retry more than once. Log status `post_failed` and send the user the video and the error.
 
 ## 4b. Post to YouTube Shorts (Metricool)
+
+**Not for the explainer since 9 Dec 2026** (YouTube gets the horror part). Kept for the runs that point here.
 
 Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
 
@@ -251,6 +254,8 @@ Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
    tell the user.
 
 ## 4c. Post to Facebook Reels (Windsor.ai), when a Page is connected
+
+**Not for the explainer since 9 Dec 2026** (Facebook gets the horror part). Kept for the runs that point here.
 
 Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
 1. Windsor `get_connectors` (include_options false): if `facebook_organic` has no `accounts`,

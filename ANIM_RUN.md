@@ -3,9 +3,27 @@
 Source of truth for how the daily videos are drawn, voiced, rendered and posted. Each run is a fresh session
 with no memory of earlier runs; everything it needs is in this repo.
 
+> **Newest owner decision, read first. Daily plan since 9 Dec 2026 (owner, night): one run a day, two videos, each on its own platforms, both
+> live about 4:00 PM IST.**
+> 
+> | Video | Made by | Posted on | Log |
+> |---|---|---|---|
+> | Science explainer with Bablu Masterji (the channel's first format), ~1 min | `DAILY_RUN.md` (engine `engine/make_short.py`) | **Instagram only** | `topics/used.csv` |
+> | "Raat ki Kahani" horror, 55-62 s, 3-part series, flat cartoon look (`anim/gn/toon.py`) | `ANIM_RUN.md` + `HORROR_RUN.md` | **YouTube Shorts + Facebook Reels only** | `topics/horror_used.csv` |
+> 
+> The owner's words: "instagram pr jo sabse phle science explain wale video dalta tha wo hi dalna, youtube or fb pr ye
+> upr wali jesi horror story dalna" (the "upar wali" was the toon demo `anim/stories/khet-ka-bijuka`); he chose the
+> 60 s 3-part series and 4 PM for both. Never post the horror part on Instagram or the explainer on YouTube or
+> Facebook. Order in the run: make the horror part first (ANIM_RUN.md 0-3), then the explainer (DAILY_RUN.md 1-3),
+> then publish **both in one call** (`scripts/publish_pages.sh <horror mp4> <cover> <slug> <explainer mp4> <cover> <slug>`;
+> the `gh-pages` branch is replaced on every call, so a second call would take the first video offline), then post
+> at 15:55-16:05. If one video fails its checks, still post the other one and report the failure. The `voice` branch
+> is replaced by every voice job, so make one storyboard's voice at a time.
+
+
 **Owner decision, 9 Dec 2026:** every daily video is made in the **flat cartoon look** (`anim/gn/toon.py`; the
-owner approved the samples `anim/stories/tapakti-chhat` and `anim/stories/sunsaan-sadak`), and the channel posts
-**two videos a day**:
+owner approved the samples `anim/stories/tapakti-chhat` and `anim/stories/sunsaan-sadak`). Earlier the same day
+the plan was the two story videos below; **the box above replaces it** (no "Gaon ki Kahani" run is scheduled):
 
 | Daily video | Run file | Live at (IST) |
 |---|---|---|
@@ -33,12 +51,13 @@ part made but not posted, and posts it (see "which part today").
   The owner's reference was a bright Hindi village cartoon ("Hindi kahani" style); he asked for "same animation,
   graphics, movement" and said of the sample "han ye shi hai". Classic 2D cartoon, never 3D. Original
   characters, artwork and stories only: never copy another channel's.
-- **Two posts a day (9 Dec 2026):** one horror part (this file) and one normal story part (`KAHANI_RUN.md`),
-  made by two separate runs. Both use the `voice` and `gh-pages` branches, which are replaced on every use, so
-  the runs must not overlap (KAHANI_RUN.md section 0 has the check).
+- **Two posts a day (9 Dec 2026, night):** the horror part (this file) on YouTube and Facebook and the science
+  explainer (`DAILY_RUN.md`) on Instagram, made in one run (box at the top). Previously (9 Dec) a horror part plus
+  a normal story part (`KAHANI_RUN.md`) by two runs.
 - **Length and series (9 Dec 2026):** 55-62 s a part; every story is a 3-part series, one part a day, each part
   ending on a cliffhanger. (8 Dec: the radio-farmaish story is dropped after Part 1.)
-- **Post time:** horror live around 4:00 PM IST on Instagram, YouTube and Facebook (8 Dec). The normal story
+- **Post time:** horror live around 4:00 PM IST on **YouTube and Facebook only** (9 Dec night; Instagram gets the
+  science explainer, see the top of this file; previously Instagram too). The normal story
   goes live around 7:00 PM IST: the owner asked for "alag-alag time" on 9 Dec without naming one, so 7 PM was
   set by the session that wrote this; change it here and in KAHANI_RUN.md when he names a time.
 - **A new place and new people for every story (9 Dec 2026).** The owner rejected a film that reused the last
@@ -199,16 +218,16 @@ python3 film.py stills 1.5 && cp stills/t01.50.jpg work/cover.jpg      # the cov
 itself: the title, a walk, a close-up, the scare (or the turn of the story), the end card. Never post a silent
 or broken video. Nobody can listen to the audio in a run: say so in the report.
 
-## 4. Post (about 4 PM IST)
-Exactly as HORROR_RUN.md section 4: `scripts/publish_pages.sh`, Instagram (Windsor `create_video_post`
-+ first comment), YouTube Short (Metricool brand 8158859, `ENTERTAINMENT`, `madeForKids` false,
-`isAiGeneratedContent` false), Facebook Reel (Windsor `create_reel`). Title, caption and tags as
-HORROR_RUN.md says, with "Raat ki Kahani, Part N" and the part in the title ("... 😱 Part 1 | Hindi
-Horror Story #shorts").
-- Ready before 15:55 IST: schedule the YouTube post for 16:00 with Metricool and post Instagram and
-  Facebook at 15:58-16:02.
+## 4. Post (about 4 PM IST): YouTube and Facebook only
+As HORROR_RUN.md section 4, but **no Instagram post** (Instagram gets the explainer): `scripts/publish_pages.sh`
+with both of today's videos in one call (top of this file), YouTube Short (Metricool brand 8158859,
+`ENTERTAINMENT`, `madeForKids` false, `isAiGeneratedContent` false, first comment = the question HORROR_RUN.md
+gives for Instagram), Facebook Reel (Windsor `create_reel`, description = the HORROR_RUN.md caption). Title,
+caption and tags as HORROR_RUN.md says, with "Raat ki Kahani, Part N" and the part in the title ("... 😱 Part 1 |
+Hindi Horror Story #shorts"). Leave `instagram_media_id` empty in the log.
+- Ready before 15:55 IST: schedule the YouTube post for 16:00 with Metricool and post Facebook at 15:58-16:02.
 - Not ready by 17:30 IST, or a check fails: do not post; send the owner the video (if any) and the
-  reason. (The normal-story run starts after 17:30 and uses the same `voice` and `gh-pages` branches.)
+  reason. The explainer still posts on Instagram if it passed its own checks.
 
 ## 5. Log, commit, report
 - `topics/horror_used.csv`: `date,slug,idea,status,instagram_media_id,youtube_url,series_part`

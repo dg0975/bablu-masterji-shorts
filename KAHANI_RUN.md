@@ -1,5 +1,9 @@
 # KAHANI_RUN.md: one "Gaon ki Kahani" story part, every evening
 
+> **No scheduled task runs this file (9 Dec 2026, night).** The owner's daily plan is the science explainer on
+> Instagram and the horror part on YouTube and Facebook (top of `ANIM_RUN.md`). Use this file only when the
+> owner asks for a normal story.
+
 Owner decision, 9 Dec 2026: besides the horror series, the channel posts a **normal (non-horror) Hindi story
 every day**, in the same flat cartoon look, 55-62 s, each story a 3-part series, one part a day ("sirf horror
 nahi, normal story bhi new format mein banni chahiye"). The owner's reference was a bright Hindi village

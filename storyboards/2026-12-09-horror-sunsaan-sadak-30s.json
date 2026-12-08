@@ -1,0 +1,72 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Sunsaan sadak",
+ "hook": "Sunsaan *sadak*",
+ "series": "RAAT KI KAHANI · TOON",
+ "post_title": "Sunsaan sadak 😱 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "arjun": {
+   "name": "Arjun",
+   "engine": "gemini",
+   "gvoice": "Algenib",
+   "rate": 1
+  },
+  "ghost": {
+   "name": "Woh",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "arjun"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "आधी रात थी, अर्जुन सुनसान सड़क से घर लौट रहा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, lonely and uneasy"
+    },
+    {
+     "who": "narrator",
+     "say": "तभी पीछे से, पायल की आवाज़ आई।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispered, slow, tense, a chill on payal ki awaaz aayi"
+    },
+    {
+     "who": "arjun",
+     "say": "क, कौन है वहाँ?",
+     "style": "a young Indian man alone on a dark road at night, terrified, voice shaking, barely above a whisper"
+    },
+    {
+     "who": "ghost",
+     "say": "मुझे भी, घर ले चलो।",
+     "style": "a ghostly young woman whispering right behind someone's ear, slow, cold, breathy, pleading and menacing at once"
+    },
+    {
+     "who": "narrator",
+     "say": "उस सड़क पर, आज भी पायल बजती है।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. final chilling line, slow, almost silent"
+    }
+   ]
+  }
+ ]
+}

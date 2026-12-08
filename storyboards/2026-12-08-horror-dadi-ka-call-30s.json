@@ -1,0 +1,101 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "illustrated",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "music_style": "horror",
+ "music": 0.24,
+ "duck": 0.55,
+ "lead": 0.15,
+ "gap": 0.12,
+ "outro": 1.4,
+ "max_pause": 0.3,
+ "autocam": false,
+ "parallax": false,
+ "hook_top": 190,
+ "hook_until": 2.6,
+ "title": "Dadi ka call",
+ "hook": "Raat 3 baje *Dadi* ka call?!",
+ "series": "RAAT KI KAHANI",
+ "post_title": "Raat 3 baje Dadi ka call 😱 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "dadi": {
+   "name": "Dadi",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "offscreen": true,
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "image": "art/stories/raat-3-baje/04_turn.jpg",
+   "cast": [],
+   "beats": [
+    {
+     "hold": 1.3
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/01_sofa.jpg",
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात के तीन बजे, दादी का फ़ोन आया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, a small chill on dadi ka phone aaya"
+    },
+    {
+     "who": "dadi",
+     "say": "बेटा, दरवाज़ा खोल, मैं बाहर खड़ी हूँ।",
+     "style": "a frail old Indian grandmother speaking softly on a phone late at night, loving and gentle but a little too calm and slow, as if nothing is strange"
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/02_peephole.jpg",
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रोहन ने कुंडी पकड़ी, तभी याद आया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, holding breath, a sudden stop on tabhi yaad aaya"
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/02_peephole.jpg",
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "दादी को गुज़रे, तीन साल हो चुके थे।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow cold dread, almost a whisper, each word heavy"
+    }
+   ]
+  },
+  {
+   "image": "art/stories/raat-3-baje/04_turn.jpg",
+   "cast": [],
+   "beats": [
+    {
+     "who": "dadi",
+     "say": "अच्छा किया नहीं खोला, मैं अंदर ही हूँ।",
+     "style": "the same frail old grandmother, now a slow cold whisper right behind the listener's ear, faintly amused, chilling, the last words almost breathed"
+    }
+   ]
+  }
+ ]
+}

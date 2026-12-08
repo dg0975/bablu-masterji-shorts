@@ -24,6 +24,10 @@ where it talks about storyboards, sets, poses or `make_short.py`, this file repl
   (`p.stains(..., people.GRIME)`), bare feet with toes, muted colours (the palette at the top of
   `anim/gn/people.py`), fine ink with light hatching in the shadows. Rohan and the old woman in
   `people.py` / `rigs.py` are the models; every new character follows the same rules.
+- **Real body volume (8 Dec):** the owner rejected "bahut skinny" characters. Arms and legs are drawn
+  with `people.mid5(...)` so they bulge like real arms and legs (biceps, forearm, thigh, calf), with widths
+  like Rohan's (upper arm about 110, thigh about 210 rig units for a man about 1900 units tall), a chest
+  about 280 deep in profile, broad sloping shoulders and big enough hands. Never stick-thin limbs.
 - Everything free. Never ask for, print or handle API keys.
 
 ## 0. Today's job

@@ -289,14 +289,14 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
     chest. Same local frame as rohan_head_front (attach both with the same Tx). Returns phone geometry."""
     rng = rng or np.random.default_rng(2)
     W = T.w
-    R = [(36, 146), (78, 158), (122, 176), (152, 202), (164, 244), (162, 300), (150, 352), (136, 450), (130, 560), (134, 900)]
+    R = [(40, 146), (88, 160), (136, 178), (170, 206), (184, 250), (182, 304), (170, 356), (158, 450), (152, 560), (156, 900)]
     torso = catmull(R + [(-x, y) for x, y in reversed(R)], closed=True, n=8)
     p.fill(T(torso), SHIRT)
     p.stains(T(torso), GRIME, cover=0.32, scale='M', opacity=0.32)
     p.stains(T(torso), GRIME, cover=0.18, scale='S', opacity=0.28)
     for sx, op in ((-1, 0.5), (1, 0.32)):
         M = (lambda q: q) if sx > 0 else mir
-        p.shade(T(M(catmull([(160, 270), (116, 320), (98, 520), (110, 900), (134, 900), (130, 560), (150, 352)], closed=True, n=6))),
+        p.shade(T(M(catmull([(178, 270), (132, 320), (114, 520), (128, 900), (156, 900), (152, 560), (170, 356)], closed=True, n=6))),
                 SHIRT_SH, opacity=op)
     p.shade(T(catmull([(-40, 160), (40, 160), (60, 210), (0, 226), (-60, 210)], closed=True, n=6)), SHIRT_SH, opacity=0.3)
     collar = catmull([(-46, 148), (-24, 166), (0, 172), (24, 166), (46, 148), (54, 156), (26, 181), (0, 189), (-26, 181), (-54, 156)],
@@ -316,18 +316,18 @@ def rohan_torso_front(p, T, rng=None, hold_phone=True):
     for sx in (-1, 1):
         M = (lambda q: q) if sx > 0 else mir
         # the arm: one tube from the shoulder (hidden in the sleeve) to the wrist at the phone
-        limb_chain(p, T, M([(160, 244), (178, 462), (84, 410)]), [60, 50, 42], SKIN, sh_side=sx, sh_op=0.38)
+        limb_chain(p, T, M(mid5((176, 248), (200, 466), (88, 410))), [98, 104, 82, 86, 64], SKIN, sh_side=sx, sh_op=0.38)
         # the short sleeve is part of the shirt: it sits on the shoulder and covers the top of the arm
-        out_edge = [(110, 168), (154, 192), (180, 236), (192, 316), (190, 344)]
-        hem = [(190, 344), (160, 352), (134, 340)]
-        slv = catmull(out_edge + hem[1:] + [(132, 280), (116, 206)], closed=True, n=6)
+        out_edge = [(118, 170), (168, 194), (200, 238), (218, 320), (216, 352)]
+        hem = [(216, 352), (180, 362), (146, 348)]
+        slv = catmull(out_edge + hem[1:] + [(144, 282), (126, 208)], closed=True, n=6)
         p.fill(T(M(slv)), SHIRT)
         p.stains(T(M(slv)), GRIME, cover=0.3, scale='S', opacity=0.3)
-        p.shade(T(M(catmull([(180, 236), (192, 316), (190, 344), (164, 350), (170, 296)], closed=True, n=5))), SHIRT_SH,
+        p.shade(T(M(catmull([(200, 238), (218, 320), (216, 352), (186, 358), (190, 298)], closed=True, n=5))), SHIRT_SH,
                 opacity=0.42)
         p.line(T(M(catmull(out_edge, n=6))), w=W(2.2), sketch=1)
         p.line(T(M(catmull(hem, n=5))), w=W(1.9))
-        p.line(T(M(catmull([(134, 340), (132, 290)], n=4))), w=W(1.3), alpha=0.6)
+        p.line(T(M(catmull([(146, 348), (144, 292)], n=4))), w=W(1.3), alpha=0.6)
     # phone, back towards the viewer
     phone = rrect(-48, -100, 48, 100, 12)
     p.fill(PT(phone), '#1c1f26')
@@ -364,9 +364,9 @@ def rohan_head_profile(p, T, eyes='closed', rng=None, stubble=True, mouth='close
     Rotate T to lie down."""
     rng = rng or np.random.default_rng(4)
     W = T.w
-    neck = catmull([(22, 112), (31, 150), (27, 198), (-42, 202), (-48, 104)], n=6)
+    neck = catmull([(26, 112), (38, 150), (34, 200), (-50, 204), (-58, 104)], n=6)
     p.fill(T(neck + [(0, 60)]), SKIN)
-    p.shade(T(catmull([(18, 116), (29, 198), (-4, 200), (-6, 128)], closed=True, n=5)), SKIN_SH, opacity=0.45)
+    p.shade(T(catmull([(22, 116), (36, 200), (-4, 202), (-6, 128)], closed=True, n=5)), SKIN_SH, opacity=0.45)
     face_pts = [(40, -122), (58, -86), (66, -46), (60, -24), (68, -6), (86, 24), (96, 38), (84, 48), (70, 50),
                 (73, 60), (68, 68), (72, 77), (65, 88), (69, 102), (60, 118), (34, 124), (-6, 110), (-28, 92),
                 (-62, 88), (-92, 30), (-98, -40), (-70, -122), (-10, -152)]
@@ -425,8 +425,8 @@ def rohan_head_profile(p, T, eyes='closed', rng=None, stubble=True, mouth='close
     p.line(T(catmull([(54, 40), (52, 58), (56, 74)], n=5)), w=W(1.1), alpha=0.5, taper=0.7)
     # face contour ink (front), throat with the Adam's apple, back of the neck
     p.line(T(catmull(face_pts[:18], n=7)), w=W(2.4), taper=0.3, sketch=1)
-    p.line(T(catmull([(22, 118), (31, 150), (27, 198)], n=5)), w=W(1.8))
-    p.line(T(catmull([(-48, 104), (-42, 202)], n=3)), w=W(1.9))
+    p.line(T(catmull([(26, 118), (38, 150), (34, 200)], n=5)), w=W(1.8))
+    p.line(T(catmull([(-58, 104), (-50, 204)], n=3)), w=W(1.9))
     p.line(T(catmull([(-8, 130), (6, 162), (12, 198)], n=4)), w=W(1.0), alpha=0.45)
     # hair: thick and wavy, locks falling forward over the forehead, covering the top of the ear
     base = [(56, -100), (42, -152), (-20, -184), (-84, -162), (-112, -92), (-110, -16), (-94, 42), (-66, 80), (-54, 58),
@@ -713,6 +713,8 @@ def woman_standing(p, T, rng=None, head_rot=0.0, reach=0.0, face='profile'):
     rng = rng or np.random.default_rng(31)
     W = T.w
     shapes = []
+    T0 = T                                      # head and neck keep their size; the body is fuller than a stick
+    T = T.about(0, 900, 0, 1.2, 1.0)
     # pallu end hanging down her back from her left shoulder (behind everything)
     back_pallu = catmull([(80, 180), (146, 230), (176, 480), (182, 900), (126, 940), (100, 620), (70, 300)], closed=True, n=7)
     p.fill(T(back_pallu), SAREE)
@@ -722,7 +724,7 @@ def woman_standing(p, T, rng=None, head_rot=0.0, reach=0.0, face='profile'):
     p.outline(T(back_pallu), w=W(2.0))
     shapes.append(T(back_pallu))
     # far arm (her left), mostly hidden
-    limb_chain(p, T, [(46, 236), (36, 560), (0, 820)], [38, 30, 24], OLD_SKIN, sh=SKIN_SH, sh_side=1)
+    limb_chain(p, T, mid5((46, 236), (36, 560), (0, 820)), [50, 52, 40, 40, 30], OLD_SKIN, sh=SKIN_SH, sh_side=1)
     # frail body: sloping shoulders, thin chest, the saree wrapped round the hips and falling to the floor
     R_out = [(46, 150), (96, 186), (114, 236), (110, 420), (98, 620), (122, 820), (138, 1200), (154, 1600), (166, 1900)]
     L_out = [(-158, 1900), (-146, 1600), (-130, 1200), (-116, 820), (-94, 620), (-102, 420), (-98, 236), (-80, 186), (-40, 150)]
@@ -780,7 +782,7 @@ def woman_standing(p, T, rng=None, head_rot=0.0, reach=0.0, face='profile'):
     elb = shp + np.array([-_m.sin(a_up), _m.cos(a_up)]) * 362
     wri = elb + np.array([-_m.sin(a_lo), _m.cos(a_lo)]) * 282
     slv = catmull([(-100, 200), (-62, 214), tuple(shp + (elb - shp) * 0.3 + [22, 0]), tuple(shp + (elb - shp) * 0.3 - [24, 0])], closed=True, n=5)
-    limb_chain(p, T, [tuple(shp), tuple(elb), tuple(wri)], [40, 30, 23], OLD_SKIN, sh=SKIN_SH, sh_side=-1)
+    limb_chain(p, T, mid5(shp, elb, wri), [52, 54, 42, 42, 32], OLD_SKIN, sh=SKIN_SH, sh_side=-1)
     p.line(T(catmull([tuple(elb + [-12, -18]), tuple(elb + [-16, 0]), tuple(elb + [-10, 16])], n=3)), w=W(1.0), alpha=0.6)
     p.line(T(catmull([tuple(wri + (elb - wri) * 0.08 + [-8, 0]), tuple(wri + (elb - wri) * 0.05 + [8, 0])], n=3)), w=W(0.9), alpha=0.6)
     p.fill(T(slv), '#c9c2b2')
@@ -809,15 +811,15 @@ def woman_standing(p, T, rng=None, head_rot=0.0, reach=0.0, face='profile'):
     shapes += [H(palm), H(thumb)] + fingers + [T(slv)]
     # neck leaning forward + head bowed (profile, face to the left, in shadow)
     neck = catmull([(-30, 60), (-40, 170), (30, 170), (30, 70)], n=5)
-    p.fill(T(neck), OLD_SKIN)
-    p.shade(T(neck), SKIN_SH, opacity=0.5)
-    p.line(T([(-34, 80), (-40, 168)]), w=W(1.8))
+    p.fill(T0(neck), OLD_SKIN)
+    p.shade(T0(neck), SKIN_SH, opacity=0.5)
+    p.line(T0([(-34, 80), (-40, 168)]), w=W(1.8))
     if face == 'front':
-        FT = T.sub(-10, -10, 0.92, head_rot)
+        FT = T0.sub(-10, -10, 0.92, head_rot)
         r = woman_head_front(p, FT, rng=np.random.default_rng(31), hollow=1.0, tilt_shadow=0.35, body=False)
-        shapes += [r['face'], T(neck)]
+        shapes += [r['face'], T0(neck)]
         return dict(shapes=shapes, face=r['face'], head=r['face'], hand=H.pt(0, 90))
-    HT = T.sub(-14, 4, 1.0, -34 + head_rot)
+    HT = T0.sub(-14, 4, 1.0, -34 + head_rot)
     head = catmull([(-62, -84), (-70, -30), (-76, 0), (-92, 20), (-84, 34), (-74, 40), (-76, 56), (-68, 66), (-70, 84), (-52, 108),
                     (-20, 112), (30, 90), (60, 40), (70, -30), (48, -96), (0, -124), (-40, -112)], closed=True, n=6)
     p.fill(HT(head), OLD_SKIN)
@@ -868,6 +870,13 @@ def rohan_in_bed(p, T, rng=None, blanket='#5a4a5e'):
 
 
 # ======================================================================= rubber-hose limbs (one piece, no joints)
+def mid5(a, b, c):
+    """Shoulder-elbow-wrist (or hip-knee-ankle) plus a point inside each segment, so a limb can bulge (biceps,
+    forearm, thigh, calf) instead of tapering evenly like a stick."""
+    a, b, c = (np.asarray(v, float) for v in (a, b, c))
+    return [tuple(a), tuple(a * 0.55 + b * 0.45), tuple(b), tuple(b * 0.5 + c * 0.5), tuple(c)]
+
+
 def limb_chain(p, T, joints, widths, color, sh=SKIN_SH, sh_side=1, sh_op=0.5, ink=2.0, hide_root=True,
                outline=True, min_ink=1.3):
     """A whole arm / leg as ONE smooth tapered tube through its joints (shoulder-elbow-wrist), so it bends

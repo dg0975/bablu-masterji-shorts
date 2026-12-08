@@ -62,7 +62,8 @@ def main():
                 t1 = time.time()
                 if c.get("engine") == "gemini":
                     keys = [x for x in (os.environ.get("GEMINI_API_KEY", "").strip(),
-                                        os.environ.get("GEMINI_API_KEY_2", "").strip()) if x]
+                                        os.environ.get("GEMINI_API_KEY_2", "").strip(),
+                                        os.environ.get("GEMINI_API_KEY_3", "").strip()) if x]   # key 3: optional extra free key
                     if not keys:
                         raise RuntimeError("GEMINI_API_KEY secret is missing in the repo settings")
                     import gemini_tts

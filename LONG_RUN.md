@@ -39,6 +39,13 @@ voice batch only after `topics/used.csv` has today's row or after 3:00 PM IST, w
   the rest is made). Never put a storyboard deletion in the same commit as a new storyboard. Then
   `anim/tools/voice_prep.py <full storyboard> <clips dir> anim/stories/<slug>/voice`.
 
+**Free Gemini quota (found 9 Dec 2026):** each free key makes only about 40-50 lines a day, and the daily quota resets
+at 13:30 IST (midnight Pacific). The explainer (about 13 lines) and the horror Short (about 12) use some of it every
+day, so a 50-line long video can run out. The voice job uses `GEMINI_API_KEY`, then `_2`, then `_3` (an optional
+extra free key the owner can add as a repo secret). If every key reports "exceeded your current quota", stop the
+voice work, finish nothing with a different voice, and tell the owner which lines are missing; the next day after
+13:30 IST, push the storyboard again (the finished clips are kept).
+
 ## Saturday: the full horror story
 - Read `topics/horror_used.csv`: the newest story whose 3 parts are all posted and that has no row in
   `topics/long_used.csv`. Its folders are `anim/stories/<slug>-p1`, `-p2`, `-p3`.

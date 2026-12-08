@@ -45,7 +45,10 @@ def main():
             raise RuntimeError("SARVAM_API_KEY secret is missing in the repo settings")  # needed for Masterji and other lines
         made = reused = 0
         gem_key = 0                                   # index of the Gemini key that works
-        for i, j, text in st.lines(sb):
+        t0 = time.time()
+        BUDGET = 18 * 60                              # stop making clips before the job's 25-minute limit and publish what exists
+        todo = list(st.lines(sb))
+        for n_line, (i, j, text) in enumerate(todo):
             c = st.beat_cfg(sb, i, j)                     # skits: each character has its own voice
             k = st.clip_key(c, text)
             dst = OUT / "clips" / f"{k}.wav"
@@ -53,6 +56,10 @@ def main():
             if old.exists():
                 shutil.copy(old, dst); reused += 1
             elif not dst.exists():
+                if time.time() - t0 > BUDGET:
+                    raise RuntimeError(f"PARTIAL: time budget used after {made} new clips; {len(todo) - n_line} lines left. "
+                                       "Push the storyboard again (any small change) to make the rest; finished clips are kept.")
+                t1 = time.time()
                 if c.get("engine") == "gemini":
                     keys = [x for x in (os.environ.get("GEMINI_API_KEY", "").strip(),
                                         os.environ.get("GEMINI_API_KEY_2", "").strip()) if x]
@@ -80,6 +87,7 @@ def main():
                 else:
                     st.synth(text, c, key, dst)
                 made += 1
+                print(f"  line {n_line + 1}/{len(todo)}: {time.time() - t1:.0f} s", flush=True)
             status["clips"][k] = f"clips/{k}.wav"
         print(f"{sb_path.name}: {made} new clips, {reused} reused, speaker {cfg['speaker']}")
     except Exception as e:  # noqa

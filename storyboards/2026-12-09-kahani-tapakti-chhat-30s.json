@@ -1,0 +1,94 @@
+{
+ "kind": "skit",
+ "theme": "village",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "kahani",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Tapakti chhat",
+ "hook": "Tapakti *chhat*",
+ "series": "GAON KI KAHANI · SAMPLE",
+ "post_title": "Tapakti chhat ⛈ | Gaon ki kahani #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "offscreen": true,
+   "rate": 1,
+   "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively"
+  },
+  "kishan": {
+   "name": "Kishan",
+   "engine": "gemini",
+   "gvoice": "Puck",
+   "rate": 1,
+   "style": "a simple, good-hearted young Indian village farmer, polite and cheerful"
+  },
+  "kaka": {
+   "name": "Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1,
+   "style": "a grumpy, stingy old Indian village man with a gruff voice"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "गाँव में तीन दिन से बारिश रुकी नहीं थी।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. setting the scene, a little worried"
+    }
+   ]
+  },
+  {
+   "image": "",
+   "cast": [
+    "kishan",
+    "kaka"
+   ],
+   "beats": [
+    {
+     "who": "kishan",
+     "say": "काका, मेरी छत टपक रही है, आज रात यहीं रुक जाऊँ?",
+     "style": "a simple, good-hearted young Indian village farmer, soaked in the rain, shivering a little, asking politely and hopefully"
+    },
+    {
+     "who": "kaka",
+     "say": "ना बेटा ना, मेरे घर में जगह नहीं है।",
+     "style": "a grumpy, stingy old Indian village man with a gruff voice, refusing flatly, waving him away"
+    },
+    {
+     "who": "kaka",
+     "say": "अरे! मेरी छत भी टपकने लगी!",
+     "style": "a grumpy old Indian village man, suddenly shocked and panicking as water drips on his head"
+    },
+    {
+     "who": "kishan",
+     "say": "चलिए काका, मेरे छाते में दोनों आ जाएँगे।",
+     "style": "a simple, good-hearted young Indian village farmer, laughing kindly, warm and generous"
+    }
+   ]
+  },
+  {
+   "image": "",
+   "cast": [
+    "kishan",
+    "kaka"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "मुसीबत में जो साथ दे, वही अपना होता है।",
+     "style": "a warm, friendly Hindi storyteller telling a village story to children, clear and lively. the gentle moral at the end, smiling"
+    }
+   ]
+  }
+ ]
+}

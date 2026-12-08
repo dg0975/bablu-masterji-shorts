@@ -1,0 +1,72 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Khet ka bijuka",
+ "hook": "Khet ka *bijuka*",
+ "series": "RAAT KI KAHANI · TOON",
+ "post_title": "Khet ka bijuka 😱 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "mohan": {
+   "name": "Mohan",
+   "engine": "gemini",
+   "gvoice": "Fenrir",
+   "rate": 1
+  },
+  "bijuka": {
+   "name": "Bijuka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "offscreen": true,
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "mohan"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "गाँव के खेत में, एक पुराना बिजूका खड़ा रहता था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, eerie and still"
+    },
+    {
+     "who": "narrator",
+     "say": "एक रात मोहन, लालटेन लेकर खेत में गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, tense, something is about to go wrong"
+    },
+    {
+     "who": "mohan",
+     "say": "अरे, तू तो, उस कोने में खड़ा था ना?",
+     "style": "a young Indian village farmer alone in a dark field at night, confused and suddenly scared, voice unsteady, half whisper"
+    },
+    {
+     "who": "bijuka",
+     "say": "अब मैं, तेरे पीछे हूँ।",
+     "style": "a creepy, dry, hollow male whisper right behind someone's ear in the dark, very slow, cold and menacing"
+    },
+    {
+     "who": "narrator",
+     "say": "सुबह बिजूका अपनी जगह पर था, हाथ में मोहन की लालटेन लिए।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. final chilling line, slow, almost silent"
+    }
+   ]
+  }
+ ]
+}

@@ -92,6 +92,8 @@ voice work, finish nothing with a different voice, and tell the owner which line
   brand 8158859, providers youtube, `youtubeData.type` = `video`, `category` `FILM_ANIMATION`, title, description
   (2-3 lines of story teaser without the ending, the comment question, "🎙️ AI voice · Kahani kaalpanik hai"),
   6-10 tags, `firstCommentText` = the comment question, `publicationDate` 18:00 IST.
+- Metricool copies the video to its own storage when the post is created (the response's `media` becomes a
+  `static.metricool.com` link), so the Pages link only has to work at that moment.
 - Log `topics/long_used.csv`: `date,day,slug,title,status,youtube_url`. Commit the story folder (`script.py`,
   `film.py`, `voice/lines.json`), the storyboards and the log; push to `main`.
 - Report to the owner in short Hinglish: the MP4, its length, the YouTube link, the story in two lines.

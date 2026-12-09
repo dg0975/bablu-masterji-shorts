@@ -77,6 +77,12 @@ part made but not posted, and posts it (see "which part today").
   keep the same places and people. Never the place, or the lead's look, of the previous story of either series.
 - **Horror must frighten (9 Dec 2026).** Of a cute cartoon in blue light the owner said "horror video darawna
   bilkul bhi nahi hai". Section 2 has the staging he then approved (`sunsaan-sadak`: "bahut badhiya").
+- **One body, and it faces where it goes (9 Dec 2026, late night).** Of the first cartoon films the owner said:
+  "body ki movements aur smooth kar sakte hain? abhi parts alag-alag dikhte hain; aage-peeche jaane mein face bhi
+  sirf ek hi taraf ko rehta hai." The people were dolls seen from the front, sliding sideways with arms and legs
+  stuck on. Since then `toon.Villager` is drawn as one joined body that can turn, and `toon.Walker` walks it
+  (section 2, "Movement"). Every film from now on, **including the remaining parts of a running story**, moves
+  people that way: nobody slides across the picture facing us, and people who talk are turned to each other.
 - Everything free. Never ask for, print or handle API keys.
 
 ## 0. Today's job (horror)
@@ -142,10 +148,26 @@ The engine, `anim/gn/toon.py` (plain OpenCV drawing at 2x, scaled down; about 0.
 - `Canvas(W, H)`: `cam(z, cx, cy)`, `poly`, `blob` (rounded), `oval`, `stroke`, `tube` (a limb, a trunk),
   `vgrad` (sky), `flash`, `out()`. Colours are hex strings; outlines are dark (`toon.INK`) and about 3 wide.
 - `Villager(skin, kurta, lower, hair, turban, moustache, scarf, old, sleeves, lower_kind='dhoti'|'pants'|'saree',
-  hair_style='short'|'bun', glasses, straps, face='round'|'long', eye, stubble, collar)` is a person seen from the
-  front; `.draw(c, x, y, s, flip, lean, bob, head, look, blink, mouth, brow, smile, la1, la2, ra1, ra2, hold,
-  wet, step, hollow, t)` poses and draws them (the class docstring explains every value) and returns where the
-  head, hands and mouth ended up, for props, drips and light.
+  hair_style='short'|'bun', glasses, straps, face='round'|'long', eye, stubble, collar, belly, cap)` is a person.
+  `.draw(c, x, y, s, ...)` poses and draws them; the class docstring explains every value. The body is one
+  piece: arms grow out of the shoulders, knees and elbows bend, and one even outline is drawn around the whole
+  figure (parts are painted into an id map and inked where they meet, so never draw a body part with its own
+  outline on top). The pose values:
+  - facing: `turn` (-1 .. 1: 0 = towards us, 0.3 = turned a little to the right, 0.6 = three-quarter view, 1 =
+    side view; negative = to the left), `headturn` (the head alone, added to `turn`), `back=True` (seen from
+    behind), `flip` (mirror);
+  - walking: `walk` (the walk phase) and `pace` (0 .. 1), normally from `toon.Walker`; `step` still lifts the
+    feet in turn on the spot (a stamp, a shiver);
+  - acting: `lean`, `bob`, `head`, `look`, `blink`, `mouth`, `brow`, `smile`, the arms `la1`/`la2` and
+    `ra1`/`ra2`, `lf`/`rf` (an arm lifted forward, to where he faces: pointing ahead in a turned view), `hold`,
+    `wet`, `hollow`.
+  It returns where the head, hands, mouth and feet ended up, for props, drips and light.
+- `Walker(keys, rest=0.0)`: smooth travel over the ground with a real walk. `keys` are the stops,
+  `(time, x, y, scale)` or `(time, x, y, scale, facing)`; `walker.at(t)` gives `x, y, s, turn, walk, pace, back`
+  to pass straight to `draw`: `BHOLA.draw(c, t=t, **GATE_WALK.at(t), **alive(pose(t), t))`. Between two stops he
+  eases off, turns to the way he goes (three-quarter view), steps with the ground he covers (the foot on the
+  ground does not slide), swings his arms and stops with his feet together; going away up the picture he shows
+  his back, coming down he faces us; standing, he faces `rest` or the facing given in that key.
 - Places drawn so far: `village_outside` (lane and hut under a rain sky), `room_inside` (hut room with a
   lantern), `Road` (a night road in perspective; `Road.pt(x, y, z)` gives the screen point of a spot on it; the
   banyan and the street lamp are optional). Weather and light: `rain`, `bolt`, `flash_at`, `umbrella`, and
@@ -172,10 +194,20 @@ with a long braid), add the option to `Villager` or write a new figure function,
 so the older films still draw the same. A ghost or any other frightening figure is never a `Villager` in pale
 colours: draw it as a figure of its own, as `toon.ghost` is.
 
-**Movement.**
-- Nobody stands frozen: `alive()` on everyone; a real walk or run in most shots (`step=` lifts the feet in
-  turn; move `x`, `y` and the scale together for depth); hands that act out the line; a jump or a duck on a
-  shock; the listener reacts (brows, head, a step back) while the other speaks.
+**Movement** (owner, 9 Dec late night: the body must move as one, and face where it goes).
+- Every change of place is a `toon.Walker`. Never move `x` by hand with `step=` and `flip=`: that is the doll
+  sliding sideways with its face to us that the owner rejected. Examples: `anim/stories/tapakti-chhat/film.py`
+  (`RUN_UP` goes away up a path with his back to us, `WALK_IN` comes in through a door and stops turned to the
+  other man) and `anim/stories/flat-404-p1/film.py` (`GATE_WALK`). Do not pass `step` together with a Walker.
+- People who talk are turned to each other: `turn=0.3` for the one on the left, `turn=-0.3` for the one on the
+  right (with `flip=True` the sign mirrors), also in their close-ups. Someone who listens to a third person or
+  hears a noise turns the head first (`headturn`), then the body.
+- A turn is a move like any other: ease `turn` over about 0.3 s with `rigs.track`; never jump from one facing
+  to another inside a shot (a Walker does this by itself).
+- Nobody stands frozen: `alive()` on everyone; hands that act out the line; a jump or a duck on a shock; the
+  listener reacts (brows, head, a step back) while the other speaks. A walk or a run in most shots.
+- In a turned view, point and reach with `lf` / `rf` (the arm goes forward, where he faces); `la1` / `ra1` lift
+  the arms sideways, which shows best from the front.
 - Cut between a wide view and close-ups of whoever speaks. Every shot has a slow camera drift or push.
 - Quiet shots must still move (a creeping camera, breathing, a shaking torch): section 3 checks for frozen
   stretches.
@@ -205,7 +237,9 @@ and no final fade to black while the card shows.
 
 **Look at single frames before the video:** `python3 film.py stills <8-10 times>` at the busiest moments (they
 land in `stills/`). Faces not cut off, nobody overlapping, no subtitle across a face, the frightening or funny
-detail on screen, a dark frame still readable, the end card. Also look at 4-6 frames in a row of one walk.
+detail on screen, a dark frame still readable, the end card. Also look at 6-8 frames in a row of every walk
+(two frames apart): he must face the way he goes, the knees must bend, and the foot on the ground must stay
+where it is.
 
 ## 2b. One-off short story (when the owner asks for one, e.g. "30 second ki kahani")
 The samples are the examples (`sunsaan-sadak`, `tapakti-chhat`). Same engine and rules, but:

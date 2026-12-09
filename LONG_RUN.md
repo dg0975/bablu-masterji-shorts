@@ -33,6 +33,10 @@ them the other way round.)
   path, the storm rolling over the fields), and cut to a new place at least every 40-50 seconds.
 - Everything else as ANIM_RUN.md: flat cartoon look (`anim/gn/toon.py`), code-drawn, Gemini voices, original stories
   only, new place and new people for every story, no 3D, nothing paid.
+- **Movement** (owner, 9 Dec late night): people move as one body and face where they go. Every walk is a
+  `toon.Walker`, and people who talk are turned to each other (`turn=`): ANIM_RUN.md section 2, "Movement". The demo
+  `kanjoos-seth-ki-chhaon` was made before this and still slides people sideways by hand (`step=`, `flip=`): take
+  its structure, not its walks.
 
 ## Timing with the other runs
 The weekend run starts about 1:50 PM IST (after the Gemini quota resets at 1:30 PM). The explainer run (1:40 PM) uses

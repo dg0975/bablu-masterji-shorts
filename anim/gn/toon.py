@@ -271,23 +271,172 @@ def umbrella(c, hx, hy, s, tilt=0.0, color='#26262e'):
 HIP, SHO, NECK, HEADC = 430.0, 745.0, 792.0, 884.0
 HS = 0.9                         # head size (1.0 = a big cartoon head)
 UA, FA = 150.0, 140.0
+STRIDE = 280.0                   # ground covered by one full walk cycle (two steps) of a figure at s = 1
+LEG = 205.0                      # thigh = shin
+TURN_MAX = 1.45                  # radians at turn = 1: a side view that still shows a little of the far cheek
+
+# part ids for the outline pass: parts with the same id melt into one shape
+(_LEGF, _LEGN, _SHINF, _SHINN, _SHOEF, _SHOEN, _TOEF, _TOEN, _SKIRT, _TORSO, _COLLAR, _STRAP, _NECK, _SCARF, _ARML, _ARMR, _SLVL,
+ _SLVR, _CUFL, _CUFR, _HANDL, _HANDR, _EARF, _EARN, _HEAD, _HAIR, _TURBAN, _TAIL, _BUN, _CAP, _BAND, _VISOR) = range(10, 42)
+
+
+def _phi(v):
+    return 0.5 * (1.0 + math.erf(v / math.sqrt(2.0)))
+
+
+class _Fig:
+    """Paints one figure so that it reads as one body. Every part goes to the picture as a flat colour and to an
+    id map; ink() then draws one even outline wherever two different ids (or the figure and the background)
+    meet. Parts that share an id melt into each other (arm and hand, face and nose), and joint() removes the
+    line where a limb leaves the body, so nothing looks stuck on."""
+
+    def __init__(self, c):
+        self.c = c
+        ids = getattr(c, '_ids', None)
+        if ids is None or ids.shape != c.im.shape[:2]:
+            ids = c._ids = np.zeros(c.im.shape[:2], np.uint8)
+        self.ids = ids
+        self.reset()
+
+    def reset(self):
+        self.lo = np.array([1 << 30, 1 << 30], np.int64)
+        self.hi = -self.lo
+        self.joints = []
+
+    def _q(self, pts, pad=0.0):
+        q = self.c.P(pts)
+        p = int(pad * self.c.z * SS) + 2
+        self.lo = np.minimum(self.lo, (q.min(0) >> 4) - p)
+        self.hi = np.maximum(self.hi, (q.max(0) >> 4) + p)
+        return q
+
+    def poly(self, pts, fill, gid):
+        q = self._q(pts)
+        cv2.fillPoly(self.c.im, [q], rgb(fill), cv2.LINE_AA, 4)
+        cv2.fillPoly(self.ids, [q], int(gid), cv2.LINE_8, 4)
+
+    def blob(self, pts, fill, gid, n=8):
+        self.poly(catmull(pts, closed=True, n=n), fill, gid)
+
+    def oval(self, cx, cy, rx, ry, fill, gid, rot=0.0):
+        self.poly(ellipse(cx, cy, max(0.5, rx), max(0.5, ry), rot, n=36), fill, gid)
+
+    def tube(self, pts, width, fill, gid, n=8):
+        q = self._q(catmull(pts, n=n) if len(pts) > 2 else pts, width / 2)
+        lw = self.c.lw(width)
+        cv2.polylines(self.c.im, [q], False, rgb(fill), lw, cv2.LINE_AA, 4)
+        cv2.polylines(self.ids, [q], False, int(gid), lw, cv2.LINE_8, 4)
+
+    # ---- details that must stay inside their part (a shadow side, stubble, finger lines)
+    def _box(self, q, pad):
+        H, W = self.ids.shape
+        x0, y0 = (q.min(0) >> 4) - pad
+        x1, y1 = (q.max(0) >> 4) + pad + 1
+        x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(W, int(x1)), min(H, int(y1))
+        return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
+
+    def dpoly(self, pts, fill, gid):
+        q = self.c.P(pts)
+        b = self._box(q, 2)
+        if b is None:
+            return
+        x0, y0, x1, y1 = b
+        m = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        cv2.fillPoly(m, [q - np.array([x0 << 4, y0 << 4], np.int32)], 255, cv2.LINE_8, 4)
+        self.c.im[y0:y1, x0:x1][(m > 0) & (self.ids[y0:y1, x0:x1] == gid)] = rgb(fill)
+
+    def dblob(self, pts, fill, gid, n=6):
+        self.dpoly(catmull(pts, closed=True, n=n), fill, gid)
+
+    def dstroke(self, pts, width, color, gid, n=6):
+        q = self.c.P(catmull(pts, n=n) if len(pts) > 2 else pts)
+        lw = self.c.lw(width)
+        b = self._box(q, lw + 1)
+        if b is None:
+            return
+        x0, y0, x1, y1 = b
+        m = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        cv2.polylines(m, [q - np.array([x0 << 4, y0 << 4], np.int32)], False, 255, lw, cv2.LINE_8, 4)
+        self.c.im[y0:y1, x0:x1][(m > 0) & (self.ids[y0:y1, x0:x1] == gid)] = rgb(color)
+
+    def joint(self, p, r, a, b):
+        """No outline between the parts a and b within r of the point p (where a limb leaves the body)."""
+        q = self.c.P([p])[0] >> 4
+        self.joints.append((int(q[0]), int(q[1]), max(2, int(r * self.c.z * SS)), int(a), int(b)))
+
+    def ink(self, line=3.0, color=INK, only=None, keep=False):
+        """Draw the outline of everything painted so far (only=[ids]: just around those parts)."""
+        c = self.c
+        H, W = self.ids.shape
+        lw = max(2.0, line * c.z * SS)
+        pad = int(lw) + 4
+        x0, y0 = int(max(self.lo[0] - pad, 0)), int(max(self.lo[1] - pad, 0))
+        x1, y1 = int(min(self.hi[0] + pad, W)), int(min(self.hi[1] + pad, H))
+        if x1 > x0 and y1 > y0:
+            ids = self.ids[y0:y1, x0:x1]
+            k3 = np.ones((3, 3), np.uint8)
+            b = cv2.dilate(ids, k3) != cv2.erode(ids, k3)
+            if only is not None:
+                b &= cv2.dilate(np.isin(ids, only).astype(np.uint8), k3) > 0
+            for jx, jy, r, ga, gb in self.joints:
+                u0, v0 = max(jx - r - x0, 0), max(jy - r - y0, 0)
+                u1, v1 = min(jx + r + 1 - x0, x1 - x0), min(jy + r + 1 - y0, y1 - y0)
+                if u1 <= u0 or v1 <= v0:
+                    continue
+                sub = ids[v0:v1, u0:u1]
+                na = cv2.dilate((sub == ga).astype(np.uint8), k3) > 0
+                nb = cv2.dilate((sub == gb).astype(np.uint8), k3) > 0
+                yy, xx = np.ogrid[v0:v1, u0:u1]
+                disc = (xx - (jx - x0)) ** 2 + (yy - (jy - y0)) ** 2 <= r * r
+                b[v0:v1, u0:u1] &= ~(na & nb & disc)
+            # widen the 2 px seam to the line width: blur, then a steep threshold (even width, round ends, soft edge)
+            sg = 0.4 * lw
+            v = cv2.GaussianBlur(b.astype(np.uint8) * 255, (0, 0), sg)
+            val = lambda d: 255.0 * (_phi((d + 1) / sg) - _phi((d - 1) / sg))
+            thr, slope = val(lw / 2), max(1.0, val(lw / 2 - 0.5) - val(lw / 2 + 0.5))
+            m = v > max(1.0, thr - slope / 2)
+            if m.any():
+                al = np.clip((v[m].astype(np.float32) - thr) / slope + 0.5, 0.0, 1.0)[:, None]
+                roi = c.im[y0:y1, x0:x1]
+                roi[m] = (roi[m] * (1 - al) + np.array(rgb(color), np.float32) * al).astype(np.uint8)
+        if not keep:
+            self.done()
+
+    def done(self):
+        """Clear the id map for the next figure."""
+        H, W = self.ids.shape
+        x0, y0 = int(max(self.lo[0] - 8, 0)), int(max(self.lo[1] - 8, 0))
+        x1, y1 = int(min(self.hi[0] + 8, W)), int(min(self.hi[1] + 8, H))
+        if x1 > x0 and y1 > y0:
+            self.ids[y0:y1, x0:x1] = 0
+        self.reset()
 
 
 class Villager:
-    """A villager in the flat style, seen from the front. Looks are set once; draw() takes the pose:
-    lean (deg), bob (units), head (tilt deg), look (-1..1), blink (0..1), mouth (0..1 open), brow (-1 angry ..
-    +1 worried), smile (-1..1), la1/la2 and ra1/ra2 (left / right arm on screen: upper-arm angle from hanging down,
-    then the elbow bend, degrees; positive swings away from the body and up, a negative bend brings the hand in
-    front of the chest), hold = 'umbrella' in the right hand, step (-1..1, walking: the feet lift in turn),
-    wet (drops running off the head), hollow (0..1: the eyes turn into black hollows, for a ghost). flip=True mirrors
-    the whole figure (he faces the other way). Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun',
-    glasses, straps (colour of a backpack's straps), face 'round' | 'long', eye (eye size, 1 = big cartoon eyes),
-    stubble, collar (colour of a jacket collar), belly (0..1: a round, stout tummy, e.g. a fat shopkeeper). Mix these so two
-    people never look like the same doll."""
+    """A person in the flat style. Looks are set once; draw() takes the pose.
+
+    Where he stands and faces: x, y (the feet), s (size), turn (-1 .. 1: 0 = towards us, +0.6 = three-quarter
+    view to the right, +1 = side view to the right, negative = to the left), headturn (the head alone, added to
+    turn: a listener looks at the speaker), back=True (seen from behind, walking away), flip (mirrors him).
+    Walking: walk = the walk phase (one full cycle = two steps = toon.STRIDE * s of ground; toon.Walker works it out
+    from the path, so the feet never slide), pace (0 .. 1: how big the steps are; 0 = standing). The knees bend,
+    the feet roll, the arms swing against the legs, the body rises and falls. step (-1 .. 1) still lifts the feet
+    in turn on the spot.
+    Acting: lean (deg), bob (units), head (tilt deg), look (-1 .. 1), blink (0 .. 1), mouth (0 .. 1 open), brow (-1
+    angry .. +1 worried), smile (-1 .. 1), la1/la2 and ra1/ra2 (left / right arm on screen: upper-arm angle from
+    hanging down, then the elbow bend, degrees; positive swings away from the body and up, a negative bend brings
+    the hand in front of the chest), lf / rf (deg: the arm lifted forward, to where he faces: pointing ahead in a
+    turned view), hold = 'umbrella' in the right hand, wet (drops running off the head), hollow (0 .. 1: the eyes
+    turn into black hollows, for a ghost).
+    Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun', glasses, straps (colour of a
+    backpack's straps), face 'round' | 'long', eye (eye size, 1 = big cartoon eyes), stubble, collar (colour of a
+    jacket collar), belly (0 .. 1: a round, stout tummy), cap (colour of a peaked guard cap). Mix these so two
+    people never look like the same doll.
+    draw() returns where the head, top of the head, hands, mouth and feet ended up (for props, drips and light)."""
 
     def __init__(self, skin='#c98d5f', kurta='#2f7fc1', lower='#f4f0e6', hair='#1c1512', turban=None, moustache=None,
-                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None, face='round', eye=1.0, stubble=False, collar=None, belly=0.0,
-                 cap=None):
+                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None,
+                 face='round', eye=1.0, stubble=False, collar=None, belly=0.0, cap=None):
         self.belly = belly
         self.cap = cap                               # colour of a peaked guard / watchman cap (None = no cap)
         self.hair_style, self.glasses, self.straps = hair_style, glasses, straps
@@ -299,196 +448,523 @@ class Villager:
         self.kurta_sh = mixc(kurta, '#1a1420', 0.25)
 
     def draw(self, c, x, y, s=1.0, flip=False, lean=0.0, bob=0.0, head=0.0, look=0.0, blink=0.0, mouth=0.0, brow=0.0,
-             smile=0.2, la1=8.0, la2=6.0, ra1=8.0, ra2=6.0, hold=None, wet=0.0, step=0.0, hollow=0.0, t=0.0):
+             smile=0.2, la1=8.0, la2=6.0, ra1=8.0, ra2=6.0, hold=None, wet=0.0, step=0.0, hollow=0.0, t=0.0,
+             turn=0.0, walk=None, pace=1.0, back=False, headturn=0.0, lf=0.0, rf=0.0, swing=1.0):
         f = -1.0 if flip else 1.0
+        pace = min(1.0, max(0.0, pace))
+        th = 0.0 if back else max(-1.0, min(1.0, turn)) * TURN_MAX
+        thh = max(-1.0, min(1.0, (0.0 if back else turn) + headturn)) * TURN_MAX
+        cs, sn, csh, snh = math.cos(th), math.sin(th), math.cos(thh), math.sin(thh)
+        wx = math.sqrt(cs * cs + 0.36 * sn * sn)      # the body is less deep than it is wide
+        zs = -1.0 if back else 1.0                    # seen from behind, "forward" is away from us
+        bw = self.belly
+        A = wbob = sway = 0.0
+        if walk is not None:
+            A = STRIDE / 4 * pace
+            wbob = pace * (-12.0 + 10.0 * (0.5 - 0.5 * math.cos(4 * math.pi * walk)))    # lowest with the feet apart
+            sway = -5.0 * pace * math.sin(2 * math.pi * walk) * cs                         # over the standing leg
+            lean = lean + 3.0 * sn * pace
+        bobt = bob + wbob
         la, ha = math.radians(lean), math.radians(head)
         cl, sl, ch, sh = math.cos(la), math.sin(la), math.cos(ha), math.sin(ha)
+        hoff = 14.0 * sn
 
-        def G(px, py):                               # legs and feet: planted on the ground
+        def G(px, py):                               # legs and feet: on the ground
             return (x + f * px * s, y + py * s)
 
-        def U(px, py):                               # upper body: leans about the hips, rides the breathing bob
-            dx, dy = px, py + HIP
-            return (x + f * (dx * cl - dy * sl) * s, y + (dx * sl + dy * cl - HIP - bob) * s)
+        def U(px, py):                               # upper body: leans about the hips, rides the bob
+            dx, dy = px + sway, py + HIP
+            return (x + f * (dx * cl - dy * sl) * s, y + (dx * sl + dy * cl - HIP - bobt) * s)
 
         def Hd(px, py):                              # head: tilts about the neck
             dx, dy = px * HS, py * HS - (HEADC - NECK)
-            return U(dx * ch - dy * sh, dx * sh + dy * ch - NECK)
+            return U(dx * ch - dy * sh + hoff, dx * sh + dy * ch - NECK)
 
         def M(F, pts):
             return [F(px, py) for px, py in pts]
 
+        def P3(X, Y, Z):                             # body space (X sideways, Y height, Z forward) -> the figure's plane
+            return (X * cs + Z * sn, Y + 0.10 * Z * cs * zs)
+
+        def depth(X, Z):                             # how near to us a point of the body is
+            return (Z * cs - X * sn) * zs
+
         w = lambda v: v * s
-        # ---- legs
-        if self.lower_kind == 'dhoti':
-            for sg in (-1, 1):
-                ly = -max(0.0, sg * step) * 46          # walking: the feet lift in turn
-                c.tube(M(G, [(sg * 52, -190), (sg * 50, -40 + ly)]), w(40), self.skin, 3)
-                c.blob(M(G, [(sg * 20, -18 + ly), (sg * 92, -18 + ly), (sg * 104, ly), (sg * 16, 2 + ly)]), '#5a3a22', 3, n=4)
-                c.blob(M(G, [(sg * 34, -34 + ly), (sg * 70, -36 + ly), (sg * 84, -12 + ly), (sg * 30, -10 + ly)]), self.skin, 3, n=4)
-            dh = [(-108, -452), (108, -452), (122, -300), (104, -170), (54, -150), (8, -190), (0, -260), (-8, -190), (-54, -150),
-                  (-104, -170), (-122, -300)]
-            c.blob(M(U, dh[:2]) + M(G, dh[2:]), self.lower, 3, n=5)
-            for px in (-66, -30, 30, 66):
-                c.stroke(M(G, [(px * 0.8, -420), (px, -300), (px * 0.92, -176)]), 2.2, mixc(self.lower, '#6b6257', 0.45))
-        elif self.lower_kind == 'saree':
-            for sg in (-1, 1):
-                c.blob(M(G, [(sg * 26, -20), (sg * 86, -22), (sg * 98, 0), (sg * 22, 2)]), self.skin, 3, n=4)
+        fig = _Fig(c)
+        # ------------------------------------------------------------------ legs (hip, knee, ankle: the knee bends)
+        legs = {}
+        for g in (-1, 1):
+            lift = max(0.0, g * step) * 46.0
+            Z = pitch = 0.0
+            if walk is not None:
+                p = (walk + (0.0 if g < 0 else 0.5)) % 1.0
+                if p < 0.5:                           # on the ground, the body passes over it
+                    u = p / 0.5
+                    Z = A * (1 - 2 * u)
+                    pitch = 14 * max(0.0, 1 - u / 0.22) - 22 * max(0.0, (u - 0.72) / 0.28)
+                else:                                 # in the air, swinging forward
+                    u = (p - 0.5) / 0.5
+                    Z = A * (2 * u * u * (3 - 2 * u) - 1)
+                    lift += 46 * pace * math.sin(math.pi * u) ** 0.9
+                    pitch = -22 * (1 - u) + 14 * u
+                pitch *= pace
+            Hj = np.array([g * 50.0 + sway, -(428.0 + bobt), 0.0])
+            An = np.array([g * 52.0, -24.0 - lift, Z])
+            d = An - Hj
+            dn = float(np.linalg.norm(d))
+            dv = d / dn
+            dist = min(dn, 2 * LEG - 1.0)
+            An = Hj + dv * dist
+            kd = np.array([g * 0.32, 0.0, 1.0])       # the knee bends forward and a little outward
+            kd = kd - dv * float(kd @ dv)
+            kd /= np.linalg.norm(kd)
+            K = Hj + dv * dist / 2 + kd * math.sqrt(max(0.0, LEG * LEG - dist * dist / 4))
+            legs[g] = dict(h=np.array(P3(*Hj)), k=np.array(P3(*K)), a=np.array(P3(*An)), pitch=pitch,
+                           z=depth(An[0], An[2]) + 0.5 * depth(K[0], K[2]))
+        order = sorted((-1, 1), key=lambda g: legs[g]['z'])
+        side = abs(sn)
+        dr = 1.0 if sn >= 0 else -1.0
+        feet = {}
+
+        def foot(g, near, sandal):
+            L_ = legs[g]
+            ax, ay = L_['a']
+            def lr(sgn, a_, b_, c_, d_):              # heel-top, toe-top, toe-bottom, heel-bottom -> left to right on screen
+                q = [(sgn * a_[0], a_[1]), (sgn * b_[0], b_[1]), (sgn * c_[0], c_[1]), (sgn * d_[0], d_[1])]
+                return q if sgn > 0 else [q[1], q[0], q[3], q[2]]
+            fr = lr(g, (-30, -18), (54, -18), (66, 0), (-34, 2))
+            if back:
+                fr = lr(g, (-36, -22), (38, -22), (44, 0), (-40, 2))
+            sd = lr(dr, (-36, -27), (44, -21), (88, 0), (-42, 2))
+            tf = lr(g, (-16, -34), (20, -36), (34, -12), (-20, -10))
+            ts = lr(dr, (-22, -36), (22, -34), (50, -13), (-26, -11))
+            r = -math.radians(L_['pitch']) * side * dr
+            cr, sr = math.cos(r), math.sin(r)
+
+            def shape(a_, b_):
+                pts = [((1 - side) * p[0] + side * q[0], (1 - side) * p[1] + side * q[1]) for p, q in zip(a_, b_)]
+                return [(px * cr - (py + 12) * sr, px * sr + (py + 12) * cr - 12) for px, py in pts]
+            sole = shape(fr, sd)
+            dy = -max(0.0, max(py for _, py in sole) - 2.0)
+            base = (ax, ay + 24.0 + dy)
+            fig.blob([G(base[0] + px, base[1] + py) for px, py in sole], '#5a3a22', _SHOEN if near else _SHOEF, n=4)
+            if sandal:
+                fig.blob([G(base[0] + px, base[1] + py) for px, py in shape(tf, ts)], self.skin, _TOEN if near else _TOEF, n=4)
+            feet[g] = G(ax, ay + 24.0)
+
+        if self.lower_kind == 'saree':
+            hs = 9.0 * pace * math.sin(2 * math.pi * walk) if walk is not None else 0.0
+            for i, g in enumerate(order):
+                ax = legs[g]['a'][0] * 0.55
+                lf_ = max(0.0, -24.0 - legs[g]['a'][1]) * 0.4
+                fig.blob(M(G, [(ax - 30, -20 - lf_), (ax + 30 + 26 * sn, -22 - lf_), (ax + 40 + 34 * sn, -lf_), (ax - 34, 2 - lf_)]),
+                         self.skin, _TOEN if i else _TOEF, n=4)
+                feet[g] = G(ax, 0)
             sk = [(-112, -452), (112, -452), (124, -240), (142, -24), (60, -12), (0, -20), (-60, -12), (-142, -24), (-124, -240)]
-            c.blob(M(U, sk[:2]) + M(G, sk[2:]), self.lower, 3, n=5)
+            low = lambda Y: max(0.0, (Y + 300) / 280.0)
+            SKp = lambda X, Y: (X * wx + sn * 8 + hs * low(Y) * (1.0 if side > 0.2 else 0.5), Y)
+            fig.blob([U(*SKp(*p)) for p in sk[:2]] + [G(*SKp(*p)) for p in sk[2:]], self.lower, _SKIRT, n=5)
             for px in (-84, -50, -16, 18, 52, 86):
-                c.stroke(M(G, [(px * 0.7, -430), (px * 0.9, -220), (px * 1.15, -22)]), 2.2, mixc(self.lower, '#4a4654', 0.4))
-            c.stroke(M(G, [(-138, -48), (0, -42), (138, -48)]), 3, mixc(self.lower, '#4a4654', 0.55))
+                fig.dstroke([G(*SKp(px * 0.7, -430)), G(*SKp(px * 0.9, -220)), G(*SKp(px * 1.15, -22))], 2.2, mixc(self.lower, '#4a4654', 0.4), _SKIRT)
+            fig.dstroke([G(*SKp(-138, -48)), G(*SKp(0, -42)), G(*SKp(138, -48))], 3, mixc(self.lower, '#4a4654', 0.55), _SKIRT)
         else:
-            for sg in (-1, 1):
-                c.tube([U(sg * 50, -440)] + M(G, [(sg * 54, -220), (sg * 52, -30)]), w(74), self.lower, 3)
-                c.blob(M(G, [(sg * 16, -22), (sg * 92, -22), (sg * 104, 0), (sg * 12, 2)]), '#5a3a22', 3, n=4)
-        # ---- kurta
-        body = [(-112, -770), (-60, -800), (60, -800), (112, -770), (124, -640), (118, -500), (136, -352), (0, -338), (-136, -352),
-                (-118, -500), (-124, -640)]
-        if self.belly:                                # stout: the tummy pushes the kurta out at the waist
-            bw = self.belly
-            body = [(-112 - 14 * bw, -770), (-60, -800), (60, -800), (112 + 14 * bw, -770), (124 + 40 * bw, -640), (118 + 78 * bw, -500),
-                    (136 + 50 * bw, -352), (0, -338 + 10 * bw), (-136 - 50 * bw, -352), (-118 - 78 * bw, -500), (-124 - 40 * bw, -640)]
-        c.blob(M(U, body), self.kurta, 3, n=5)
-        bw = self.belly
-        c.blob(M(U, [(-112 - 14 * bw, -760), (-70, -770), (-64, -520), (-76, -352), (-136 - 50 * bw, -352), (-118 - 78 * bw, -500),
-                     (-124 - 40 * bw, -640)]), self.kurta_sh, 0, n=5)
-        c.blob(M(U, body), None, 3, n=5)
-        c.stroke(M(U, [(0, -786), (0, -600)]), 2.5, self.kurta_sh)
-        for py in (-740, -690, -640):
-            c.oval(*U(8, py), w(5), w(5), mixc(self.kurta, '#ffffff', 0.6), 1.5)
-        c.stroke(M(U, [(96, -420), (100, -352)]), 2.2, self.kurta_sh)
+            for i, g in enumerate(order):
+                L_ = legs[g]
+                hp, kn, an = L_['h'], L_['k'], L_['a']
+                near = i == 1
+                if self.lower_kind == 'pants':
+                    sh_ = (an - kn) / (np.linalg.norm(an - kn) + 1e-6)
+                    fig.tube(M(G, [tuple(hp), tuple(kn), tuple(an - sh_ * 30)]), w(74), self.lower, _LEGN if near else _LEGF)
+                    foot(g, near, False)
+                else:
+                    fig.tube(M(G, [tuple(kn + (hp - kn) * 0.2), tuple(kn + (an - kn) * 0.5), tuple(an + (an - kn) * 0.04)]), w(40),
+                             self.skin, _SHINN if near else _SHINF)
+                    foot(g, near, True)
+                    end = kn + (an - kn) * 0.16
+                    gid = _LEGN if near else _LEGF
+                    fig.tube(M(G, [tuple(hp), tuple(kn + (hp - kn) * 0.45), tuple(end)]), w(106), self.lower, gid)
+                    ax_ = end - hp
+                    nrm = np.array([-ax_[1], ax_[0]]) / (np.linalg.norm(ax_) + 1e-6)
+                    for o in (-24, 22):
+                        fig.dstroke(M(G, [tuple(hp + ax_ * 0.25 + nrm * o), tuple(hp + ax_ * 0.62 + nrm * o * 1.1), tuple(end + nrm * o * 0.9)]),
+                                    2.2, mixc(self.lower, '#6b6257', 0.45), gid)
+        # ------------------------------------------------------------------ arms (worked out first, drawn by depth)
+        SX = 110.0 + 18 * bw
+        arms = {}
+        for g, a1, a2, fw_ in ((-1, la1, la2, lf), (1, ra1, ra2, rf)):
+            sw, fl = math.radians(fw_), 0.0
+            if walk is not None and not (hold and g == 1):
+                rest = max(0.0, 1 - (abs(a1 - 8) + abs(a2 - 6)) / 50.0)       # an arm that is acting does not swing
+                k = 19.0 * pace * swing * rest
+                sw += math.radians(k) * math.cos(2 * math.pi * walk) * (-1.0 if g < 0 else 1.0)
+                fl = math.radians(12.0 * pace * rest + 0.55 * k * max(0.0, math.cos(2 * math.pi * walk) * (-1.0 if g < 0 else 1.0)))
+            r1, r2 = math.radians(a1), math.radians(a1 + a2)
+            d1 = np.array([g * math.sin(r1), math.cos(r1) * math.cos(sw), math.cos(r1) * math.sin(sw)])
+            d2 = np.array([g * math.sin(r2), math.cos(r2) * math.cos(sw + fl), math.cos(r2) * math.sin(sw + fl)])
+            S3 = np.array([g * SX, -SHO, 0.0])
+            E3 = S3 + UA * d1
+            W3 = E3 + FA * d2
+            pj = lambda v: np.array([v[0] * cs + v[2] * sn * zs + 10.0 * sn, v[1]])
+            S, E, Wr = pj(S3), pj(E3), pj(W3)
+            d = pj(d2) - np.array([10.0 * sn, 0.0])
+            dl = float(np.linalg.norm(d))
+            d = d / dl if dl > 0.15 else np.array([0.0, 1.0])
+            arms[g] = dict(S=S, E=E, W=Wr, d=d, z=depth(S3[0] + 0.5 * (W3[0] - S3[0]), 0.5 * W3[2]), zs=depth(S3[0], 0.0))
+        full = self.sleeves == 'full'
+        hand, fingers = {}, []
+
+        def arm(g, joint=True):
+            a = arms[g]
+            S, E, Wr, d = a['S'], a['E'], a['W'], a['d']
+            gA, gS, gC, gH = (_ARML, _SLVL, _CUFL, _HANDL) if g < 0 else (_ARMR, _SLVR, _CUFR, _HANDR)
+            pts = M(U, [tuple(S), tuple(E), tuple(Wr)])
+            if full:
+                fig.tube(pts, w(52), self.kurta, gA)
+                fig.tube(M(U, [tuple(Wr - (Wr - E) * 0.1), tuple(Wr)]), w(56), self.kurta_sh, gC)
+            else:
+                fig.tube(pts, w(46), self.skin, gA)
+                gH = gA                                # bare arm and hand are one piece of skin
+            Hc = Wr + d * 26
+            rot = math.atan2(d[1], d[0] * f) + math.pi / 2
+            n2 = np.array([-d[1], d[0]]) * (-g)
+            fig.oval(*U(*(Wr + d * 14 + n2 * 24)), w(10), w(15), self.skin, gH, rot=rot - 0.5 * g * f)
+            fig.oval(*U(*Hc), w(27), w(31), self.skin, gH, rot=rot)
+            if not full:
+                fig.tube(M(U, [tuple(S), tuple(S + (E - S) * 0.6)]), w(58), self.kurta, gS)
+            if joint:
+                fig.joint(U(*S), 46.0 * s, gA if full else gS, _TORSO)
+                if not full:
+                    fig.joint(U(*S), 46.0 * s, gA, _TORSO)
+            for k in (-1, 0, 1):
+                fingers.append((M(U, [tuple(Hc + d * 8 + n2 * 9 * k), tuple(Hc + d * 28 + n2 * 9 * k)]), gH))
+            hand[g] = U(*Hc)
+            return [gA, gS, gC, gH]
+
+        behind = [g for g in (-1, 1) if side > 0.22 and arms[g]['zs'] < 0]
+        for g in behind:
+            arm(g, joint=False)
+        # ------------------------------------------------------------------ kurta
+        bell = lambda Y: math.exp(-((Y + 500.0) / 150.0) ** 2)
+
+        def Tb(X, Y, bx=0.0):                         # the outline of the body as it turns (bx: how far the belly adds here)
+            k_ = (1 + 0.45 * side) if X * sn > 0 else (1 - side)
+            return U((X + (bx * k_ if X else 0.0)) * wx + sn * 10.0, Y)
+
+        def tx(X, Y=-600.0):                          # where a point of the chest lands as the body turns
+            return X * cs + (70.0 + 44.0 * bw * bell(Y)) * math.sqrt(max(0.0, 1 - (X / 132.0) ** 2)) * sn
+
+        def Tf(X, Y):
+            return U(tx(X, Y), Y)
+
+        body = [(-112, -770, -14), (-60, -800, 0), (60, -800, 0), (112, -770, 14), (124, -640, 40), (118, -500, 78), (136, -352, 50),
+                (0, -338 + 10 * bw, 0), (-136, -352, -50), (-118, -500, -78), (-124, -640, -40)]
+        fig.blob([Tb(X, Y, e * bw) for X, Y, e in body], self.kurta, _TORSO, n=5)
+        fig.dblob([U(-260, -790), U(-70 * wx + sn * 10, -770), U(-64 * wx + sn * 10, -520), U(-76 * wx + sn * 10, -352), U(-260, -340)],
+                  self.kurta_sh, _TORSO, n=5)
+        if not back:
+            fig.dstroke([Tf(0, -786), Tf(0, -600)], 2.5, self.kurta_sh, _TORSO)
+            for py in (-740, -690, -640):
+                bx, by = Tf(8, py)
+                if side < 0.93:
+                    c.oval(bx, by, w(5 * max(0.4, cs)), w(5), mixc(self.kurta, '#ffffff', 0.6), 1.5)
+        fig.dstroke([Tb(96, -420), Tb(100, -352)], 2.2, self.kurta_sh, _TORSO)
         if self.collar:
-            for sg in (-1, 1):
-                c.blob(M(U, [(sg * 6, -770), (sg * 64, -806), (sg * 84, -760), (sg * 40, -700)]), self.collar, 3, n=4)
-            c.stroke(M(U, [(0, -760), (0, -360)]), 4, self.collar)
+            if back:
+                fig.blob(M(U, [(-84, -800), (0, -812), (84, -800), (88, -752), (0, -740), (-88, -752)]), self.collar, _COLLAR, n=4)
+            else:
+                for g in (-1, 1):
+                    fig.blob([Tf(g * 6, -770), Tf(g * 64, -806), Tf(g * 84, -760), Tf(g * 40, -700)], self.collar, _COLLAR, n=4)
+                fig.dstroke([Tf(0, -760), Tf(0, -360)], 4, self.collar, _TORSO)
         if self.straps:
-            for sg in (-1, 1):
-                c.tube(M(U, [(sg * 70, -792), (sg * 84, -640), (sg * 110, -520)]), w(20), self.straps, 2.5)
-        # ---- neck, scarf
-        c.tube(M(U, [(0, -820), (0, -772)]), w(58), self.skin, 3)
-        c.blob(M(U, [(-30, -790), (0, -770), (30, -790), (16, -752), (-16, -752)]), self.skin, 0, n=4)
+            for g in (-1, 1):
+                if back or depth(g * 84, 60) > -40:
+                    fig.tube([Tf(g * 70, -792), Tf(g * 84, -640), Tf(g * 110, -520)], w(20), self.straps, _STRAP)
+        # ------------------------------------------------------------------ neck, scarf
+        fig.tube([Hd(0, 62), U(hoff * 0.6, -772)], w(58), self.skin, _NECK)
+        if not back:
+            fig.blob([Tf(-30, -790), Tf(0, -770), Tf(30, -790), Tf(16, -752), Tf(-16, -752)], self.skin, _NECK, n=4)
         if self.scarf:
-            c.blob(M(U, [(-70, -800), (0, -772), (70, -800), (92, -770), (60, -730), (0, -742), (-52, -700), (-70, -520), (-112, -520),
-                         (-104, -720), (-96, -776)]), self.scarf, 3, n=5)
-            for py in (-560, -620, -680):
-                c.stroke(M(U, [(-108, py), (-70, py + 4)]), 3, mixc(self.scarf, '#ffffff', 0.7))
-        # ---- head
-        for sg in (-1, 1):
-            c.oval(*Hd(sg * 90, 6), w(17), w(27), self.skin, 3)
-            c.oval(*Hd(sg * 90, 8), w(8), w(15), self.skin_sh, 0)
+            if back:
+                fig.blob(M(U, [(-78, -806), (0, -796), (78, -806), (86, -762), (0, -748), (-86, -762)]), self.scarf, _SCARF, n=4)
+            else:
+                fig.blob([Tf(*p) for p in [(-70, -800), (0, -772), (70, -800), (92, -770), (60, -730), (0, -742), (-52, -700), (-70, -520),
+                                           (-112, -520), (-104, -720), (-96, -776)]], self.scarf, _SCARF, n=5)
+                for py in (-560, -620, -680):
+                    fig.dstroke([Tf(-108, py), Tf(-70, py + 4)], 3, mixc(self.scarf, '#ffffff', 0.7), _SCARF)
+        # ------------------------------------------------------------------ head
+        nk = abs(snh)
+        RH, BF = 96.0, 66.0 + 22.0 * nk ** 3
+        a_lim = math.atan2(RH * csh, BF * nk + 1e-9)  # past this angle a point of the face is behind the edge of the head
+
+        def fx(X):                                    # where a point of the face lands as the head turns
+            a_ = math.asin(max(-1.0, min(1.0, X / RH)))
+            a_ = min(a_, a_lim) if snh > 0 else max(a_, -a_lim)
+            return RH * math.sin(a_) * csh + BF * math.cos(a_) * snh
+
+        def fw(X):                                    # and how much narrower it looks there
+            return csh - snh * BF * X / (RH * RH * math.sqrt(max(0.05, 1 - (X / RH) ** 2)))
+
+        def Fc(X, Y):
+            return Hd(fx(X), Y)
+
+        def Fo(X, Y):                                 # the outline of the head: the jaw swings to the facing side, the skull back
+            j = min(1.0, max(0.0, (Y + 20.0) / 134.0))
+            return Hd(X + snh * (26.0 * j * j - 9.0 * (1 - j)), Y)
+
+        def sidek(sd):                                # (how far this side of the head has gone to the back, come to the front)
+            v = sd * snh
+            return max(0.0, -v), max(0.0, v)
+
+        hc = '#e9e6df' if self.old else self.hair
+        ear_x = {g: g * 90.0 * csh - 6.0 * snh for g in (-1, 1)}
+        ear_near = {g: (-g * snh) > 0.12 for g in (-1, 1)}
+
+        def ear(g, gid):
+            ex = ear_x[g]
+            fig.oval(*Hd(ex, 6), w(17 + 5 * abs(snh)), w(27), self.skin, gid)
+            c_ = Hd(ex, 8)
+            fig.dpoly(ellipse(c_[0], c_[1], w(8), w(15), 0.0, n=20), self.skin_sh, gid)
+
+        for g in (-1, 1):
+            if not ear_near[g]:
+                ear(g, _EARF)
         face = [(0, -108), (62, -100), (90, -50), (92, 10), (80, 62), (48, 100), (0, 114), (-48, 100), (-80, 62), (-92, 10), (-90, -50),
                 (-62, -100)]
         if self.face == 'long':
             face = [(0, -112), (56, -104), (82, -54), (82, 14), (70, 72), (42, 118), (0, 134), (-42, 118), (-70, 72), (-82, 14), (-82, -54),
                     (-56, -104)]
-        c.blob(M(Hd, face), self.skin, 3, n=6)
-        if self.stubble:
-            c.blob(M(Hd, [(-74, 40), (-58, 98), (0, 128), (58, 98), (74, 40), (48, 72), (0, 62), (-48, 72)]), mixc(self.skin, '#2a2226', 0.3), 0, n=5)
-        c.blob(M(Hd, [(-90, -40), (-70, -10), (-66, 50), (-40, 96), (-48, 100), (-80, 62), (-92, 10)]), self.skin_sh, 0, n=5)
-        if self.old:
-            for py in (-74, -60):
-                c.stroke(M(Hd, [(-34, py + 3), (0, py), (34, py + 3)]), 2, self.skin_sh)
-            for sg in (-1, 1):
-                c.stroke(M(Hd, [(sg * 56, 22), (sg * 64, 44), (sg * 56, 66)]), 2, self.skin_sh)
-        hc = '#e9e6df' if self.old else self.hair
+        fig.blob([Fo(*p) for p in face], self.skin, _HEAD, n=6)
+        if nk > 0.15 and not back:                    # the nose: part of the face, it shows once the head has turned
+            n0, d_ = fx(0), (1.0 if snh > 0 else -1.0)
+            fig.blob(M(Hd, [(n0 - d_ * 16, -2), (n0 + d_ * (6 + 26 * nk), 28), (n0 + d_ * (2 + 14 * nk), 44), (n0 - d_ * 16, 48)]), self.skin, _HEAD, n=4)
+        if not back:
+            if self.stubble:
+                fig.dblob([Fc(*p) for p in [(-74, 40), (-58, 98), (0, 128), (58, 98), (74, 40), (48, 72), (0, 62), (-48, 72)]],
+                          mixc(self.skin, '#2a2226', 0.3), _HEAD, n=5)
+            fig.dblob([Hd(-200, -60), Fo(-70, -10), Fo(-66, 50), Fo(-40, 96), Hd(-40, 150), Hd(-200, 150)], self.skin_sh, _HEAD, n=5)
+            if self.old:
+                for py in (-74, -60):
+                    fig.dstroke([Fc(-34, py + 3), Fc(0, py), Fc(34, py + 3)], 2, self.skin_sh, _HEAD)
+                for g in (-1, 1):
+                    fig.dstroke([Fc(g * 56, 22), Fc(g * 64, 44), Fc(g * 56, 66)], 2, self.skin_sh, _HEAD)
+
+        def hair_shape(outer, fringe):
+            """Hair as the head turns: `outer` runs over the skull from the left ear to the right ear, `fringe` back
+            along the forehead. The side that turns away grows down to the nape, the facing side clears the cheek."""
+            (bl, fl_), (br, fr_) = sidek(-1), sidek(1)
+            ql, qr = min(1.0, max(0.0, (bl - 0.3) / 0.5)), min(1.0, max(0.0, (br - 0.3) / 0.5))
+            pts = []
+            if ql > 0:
+                pts += [(-(86 - 40 * ql), -18 + 108 * ql), (-(96 + 2 * ql), -18 + 62 * ql)]
+            m = len(outer)
+            for i, (X, Y) in enumerate(outer):
+                u = i / (m - 1)
+                e0, e1 = max(0.0, 1 - u * 3), max(0.0, u * 3 - 2)          # weight of the left / right end
+                X2 = X - 10 * snh * (1 - e0) * (1 - e1) + 12 * fl_ * e0 - 12 * fr_ * e1
+                Y2 = Y - 60 * (fl_ * e0 + fr_ * e1)
+                pts.append((X2, Y2))
+            if qr > 0:
+                pts += [(96 + 2 * qr, -18 + 62 * qr), (86 - 40 * qr, -18 + 108 * qr)]
+            if br > 0.05:
+                xe = min(ear_x[1], 78.0)
+                pts += [(xe - 20, -8), (xe - 22, -44)]
+            lim_r, lim_l = outer[-1][0] - 12 * fr_ - 8, outer[0][0] + 12 * fl_ + 8
+            for X, Y in fringe:
+                if (X > 60 and br > 0.05) or (X < -60 and bl > 0.05):
+                    continue
+                pts.append((min(lim_r, max(lim_l, fx(X))), Y - 26 * (fr_ if X > 60 else fl_ if X < -60 else 0.0)))
+            if bl > 0.05:
+                xe = max(ear_x[-1], -78.0)
+                pts += [(xe + 22, -44), (xe + 20, -8)]
+            return M(Hd, pts)
+
+        if back:
+            fig.blob(M(Hd, [(-98, 30), (-102, -76), (-60, -130), (0, -144), (60, -130), (102, -76), (98, 30), (62, 76), (0, 92), (-62, 76)]),
+                     hc, _HAIR, n=6)
+            if self.hair_style == 'bun' and not self.turban:
+                fig.oval(*Hd(0, -96), w(46), w(40), hc, _BUN)
+        elif self.turban or self.cap:
+            fig.blob(hair_shape([(-96, -20), (-98, -84), (-56, -122), (0, -128), (56, -122), (98, -84), (96, -20)],
+                                [(84, -30), (60, -62), (0, -72), (-60, -62), (-84, -30)]), hc, _HAIR, n=6)
+        elif self.hair_style == 'bun':
+            fig.oval(*Hd(10 * csh - 74 * snh, -150 + 46 * nk), w(44), w(36), hc, _BUN)
+            fig.blob(hair_shape([(-98, 0), (-100, -76), (-60, -128), (0, -140), (60, -128), (100, -76), (98, 0)],
+                                [(84, -44), (50, -84), (0, -108), (-50, -84), (-84, -44)]), hc, _HAIR, n=6)
+            fig.dstroke([Fc(0, -138), Fc(0, -106)], 2.5, mixc(hc, '#3a3a44', 0.5), _HAIR)
+            for g in (-1, 1):
+                fig.dstroke([Fc(g * 10, -128), Fc(g * 52, -104), Fc(g * 80, -58)], 2, mixc(hc, '#3a3a44', 0.4), _HAIR)
+        else:
+            fig.blob(hair_shape([(-96, -20), (-98, -84), (-56, -132), (10, -142), (72, -120), (100, -64), (96, -16)],
+                                [(82, -56), (48, -84), (-6, -76), (-52, -86), (-82, -58)]), hc, _HAIR, n=6)
+            fig.dstroke([Hd(-40 - 9 * snh, -128), Hd(-10 - 6 * snh, -100), Fc(28, -86)], 2.5, mixc(hc, '#ffffff', 0.25), _HAIR)
         if self.turban:
-            for sg in (-1, 1):
-                c.blob(M(Hd, [(sg * 70, -70), (sg * 96, -64), (sg * 100, -10), (sg * 84, -22)]), hc, 3, n=4)
-            tb = [(-106, -44), (-120, -104), (-80, -164), (0, -186), (80, -164), (120, -104), (106, -44), (56, -70), (0, -78), (-56, -70)]
-            c.blob(M(Hd, tb), self.turban, 3, n=6)
+            tsh = -9.0 * snh
+            low = [(56, -70), (0, -78), (-56, -70)] if not back else [(60, -52), (0, -44), (-60, -52)]
+            tb = [(-106, -44), (-120 + tsh, -104), (-80 + tsh, -164), (tsh, -186), (80 + tsh, -164), (120 + tsh, -104), (106, -44)]
+            fig.blob(M(Hd, tb) + [Fc(*p) if not back else Hd(*p) for p in low], self.turban, _TURBAN, n=6)
             dk = mixc(self.turban, '#200808', 0.35)
             for pts in ([(-104, -70), (-40, -130), (40, -150), (96, -124)], [(-80, -150), (-10, -110), (70, -84)],
                         [(-112, -100), (-50, -86), (10, -60)], [(30, -176), (80, -130), (104, -76)]):
-                c.stroke(M(Hd, pts), 3, dk)
-            c.blob(M(Hd, [(84, -150), (122, -176), (134, -132), (104, -112)]), self.turban, 3, n=4)
-        elif self.hair_style == 'bun':
-            c.oval(*Hd(10, -150), w(44), w(36), hc, 3)
-            hair = [(-98, 0), (-100, -76), (-60, -128), (0, -140), (60, -128), (100, -76), (98, 0), (84, -44), (50, -84), (0, -108),
-                    (-50, -84), (-84, -44)]
-            c.blob(M(Hd, hair), hc, 3, n=6)
-            c.stroke(M(Hd, [(0, -138), (0, -106)]), 2.5, mixc(hc, '#3a3a44', 0.5))
-            for sg in (-1, 1):
-                c.stroke(M(Hd, [(sg * 10, -128), (sg * 52, -104), (sg * 86, -52)]), 2, mixc(hc, '#3a3a44', 0.4))
-        else:
-            hair = [(-96, -20), (-98, -84), (-56, -132), (10, -142), (72, -120), (100, -64), (96, -16), (82, -56), (48, -84), (-6, -76),
-                    (-52, -86), (-82, -58)]
-            c.blob(M(Hd, hair), hc, 3, n=6)
-            c.stroke(M(Hd, [(-40, -128), (-10, -100), (28, -86)]), 2.5, mixc(hc, '#ffffff', 0.25))
+                fig.dstroke([Hd(px * (1 - 0.12 * nk) + tsh + 14 * snh, py) for px, py in pts], 3, dk, _TURBAN)
+            tx_ = 104.0 * csh * (-1.0 if back else 1.0)
+            fig.blob(M(Hd, [(tx_ - 20, -150), (tx_ + 18, -176), (tx_ + 30, -132), (tx_, -112)]), self.turban, _TAIL, n=4)
         if self.cap:                                  # peaked guard cap: crown, dark band, a badge, the visor
             cd = mixc(self.cap, '#0a0a14', 0.35)
-            c.blob(M(Hd, [(-98, -76), (-118, -136), (-80, -184), (0, -198), (80, -184), (118, -136), (98, -76)]), self.cap, 3, n=6)
-            c.poly(M(Hd, [(-100, -100), (100, -100), (98, -70), (-98, -70)]), cd, 3)
-            c.oval(*Hd(0, -134), w(17), w(19), '#e0b844', 2.5)
-            c.blob(M(Hd, [(-104, -72), (0, -84), (104, -72), (92, -52), (0, -58), (-92, -52)]), '#15151c', 3, n=4)
-        # eyes, brows
-        bc = '#d9d6cf' if self.old else self.hair
-        for sg in (-1, 1):
-            ex, ey = sg * 38, -10
-            op = max(0.0, 1 - blink)
-            if hollow > 0.5:
-                c.oval(*Hd(ex, ey), w(23), w(27), '#0d0a0e', 3)
-                c.oval(*Hd(ex, ey + 2), w(4.5 * (hollow - 0.5) * 2), w(4.5 * (hollow - 0.5) * 2), '#e9eef7', 0)
-                continue
-            es = self.eye
-            if op < 0.2:
-                c.stroke(M(Hd, [(ex - 20 * es, ey), (ex, ey + 6 * es), (ex + 20 * es, ey)]), 3.5)
-            else:
-                c.oval(*Hd(ex, ey), w(21 * es), w(24 * op * es), '#fffdf6', 3)
-                c.oval(*Hd(ex + look * 8 * es, ey + 2), w(10.5 * es), w(min(12, 24 * op - 2) * es), '#2a1a12', 0)
-                c.oval(*Hd(ex + look * 8 * es - 3, ey - 3), w(3.4 * es), w(3.4 * es), '#ffffff', 0)
-            c.tube(M(Hd, [(sg * 16, -46 - 13 * brow), (sg * 40, -52 - 3 * abs(brow)), (sg * 62, -44 + 7 * brow)]), w(8), bc, 0)
-        c.stroke(M(Hd, [(-3, 6), (-13, 34), (5, 40)]), 3, self.skin_sh)
-        if self.glasses:
-            for sg in (-1, 1):
-                c.oval(*Hd(sg * 38, -8), w(31), w(31), None, 4, '#2a2024')
-            c.stroke(M(Hd, [(-8, -10), (8, -10)]), 4)
-        # mouth (and moustache over it)
+            csh_ = -8.0 * snh
+            fig.blob(M(Hd, [(-98, -76), (-118 + csh_, -136), (-80 + csh_, -184), (csh_, -198), (80 + csh_, -184), (118 + csh_, -136), (98, -76)]),
+                     self.cap, _CAP, n=6)
+            fig.poly(M(Hd, [(-100, -100), (100, -100), (98, -70), (-98, -70)]), cd, _BAND)
+            if not back:
+                vs, vw = 62.0 * snh, 1 - 0.3 * nk
+                fig.blob(M(Hd, [(-104 * vw + vs, -72), (vs, -84), (104 * vw + vs, -72), (92 * vw + vs, -52), (vs, -58), (-92 * vw + vs, -52)]),
+                         '#15151c', _VISOR, n=4)
+        for g in (-1, 1):
+            if ear_near[g] and not back:
+                ear(g, _EARN)
+        # ---- the outline of everything so far, then the face on top of it
+        fig.ink(keep=True)
         my = 76
-        if mouth < 0.1:
-            c.stroke(M(Hd, [(-26, my - 9 * smile), (0, my + 7 * smile), (26, my - 9 * smile)]), 4)
-        else:
-            rx, ry = 19 + 8 * mouth, 5 + 24 * mouth
-            c.oval(*Hd(0, my + 5 * mouth), w(rx), w(ry), '#5a1c1c', 3)
-            c.oval(*Hd(0, my + 5 * mouth + ry * 0.45), w(rx * 0.6), w(ry * 0.42), '#d9655f', 0)
-            if mouth > 0.3:
-                c.poly(M(Hd, [(-rx * 0.6, my + 5 * mouth - ry * 0.78), (rx * 0.6, my + 5 * mouth - ry * 0.78),
-                              (rx * 0.5, my + 5 * mouth - ry * 0.4), (-rx * 0.5, my + 5 * mouth - ry * 0.4)]), '#fffdf6', 0)
-        if self.moustache:
-            lift = 3 * mouth
-            c.blob(M(Hd, [(0, 46 - lift), (30, 42 - lift), (60, 52 - lift), (84, 40 - lift), (74, 66 - lift), (36, 66 - lift), (0, 58 - lift),
-                          (-36, 66 - lift), (-74, 66 - lift), (-84, 40 - lift), (-60, 52 - lift), (-30, 42 - lift)]), self.moustache, 3, n=5)
+        if self.cap and not back and nk < 0.9:
+            b_ = Fc(0, -134)
+            c.oval(b_[0], b_[1], w(17 * max(0.35, csh)), w(19), '#e0b844', 2.5)
+        if not back:
+            bc = '#d9d6cf' if self.old else self.hair
+            for g in (-1, 1):
+                ex, ey = g * 38, -10
+                k = fw(ex)
+                if k < 0.3:
+                    continue
+                k = max(k, 0.5)
+                op = max(0.0, 1 - blink)
+                if hollow > 0.5:
+                    c.oval(*Fc(ex, ey), w(23 * k), w(27), '#0d0a0e', 3)
+                    c.oval(*Fc(ex, ey + 2), w(4.5 * (hollow - 0.5) * 2), w(4.5 * (hollow - 0.5) * 2), '#e9eef7', 0)
+                    continue
+                es = self.eye
+                if op < 0.2:
+                    c.stroke([Fc(ex - 20 * es, ey), Fc(ex, ey + 6 * es), Fc(ex + 20 * es, ey)], 3.5)
+                else:
+                    cx_, cy_ = Fc(ex, ey)
+                    lk = look + 0.9 * snh * (1 - 0.5 * abs(look))          # a turned head looks where it faces
+                    c.oval(cx_, cy_, w(21 * es * k), w(24 * op * es), '#fffdf6', 3)
+                    px_ = f * lk * 8 * es * k * s
+                    c.oval(cx_ + px_, cy_ + 2 * s, w(10.5 * es * min(1.0, k + 0.12)), w(min(12, 24 * op - 2) * es), '#2a1a12', 0)
+                    c.oval(cx_ + px_ - 3 * s, cy_ - 3 * s, w(3.4 * es), w(3.4 * es), '#ffffff', 0)
+                c.tube([Fc(g * 16, -46 - 13 * brow), Fc(g * 40, -52 - 3 * abs(brow)), Fc(g * 62, -44 + 7 * brow)], w(8), bc, 0)
+            nd = 1.0 if snh > 0.1 else -1.0
+            n0 = fx(0)
+            c.stroke(M(Hd, [(n0 + nd * 3, 6), (n0 + nd * (13 + 12 * nk), 34), (n0 - nd * 5, 40)]), 3, self.skin_sh)
+            if self.glasses:
+                for g in (-1, 1):
+                    if fw(g * 38) >= 0.3:
+                        c.oval(*Fc(g * 38, -8), w(31 * fw(g * 38)), w(31), None, 4, '#2a2024')
+                c.stroke([Fc(-8, -10), Fc(8, -10)], 4)
+            # mouth (and moustache over it)
+            mk = max(0.3, csh)
+            if mouth < 0.1:
+                fig.dstroke([Fc(-26, my - 9 * smile), Fc(0, my + 7 * smile), Fc(26, my - 9 * smile)], 4, INK, _HEAD)
+            else:
+                rx, ry = (19 + 8 * mouth) * mk, 5 + 24 * mouth
+                mx = fx(0) - (0.35 * rx * snh)
+                mc = Hd(mx, my + 5 * mouth)
+                fig.dpoly(ellipse(mc[0], mc[1], w(rx + 3), w(ry + 3), 0.0, n=28), INK, _HEAD)
+                fig.dpoly(ellipse(mc[0], mc[1], w(rx), w(ry), 0.0, n=28), '#5a1c1c', _HEAD)
+                tc = Hd(mx, my + 5 * mouth + ry * 0.45)
+                fig.dpoly(ellipse(tc[0], tc[1], w(rx * 0.6), w(ry * 0.42), 0.0, n=20), '#d9655f', _HEAD)
+                if mouth > 0.3:
+                    fig.dpoly(M(Hd, [(mx - rx * 0.6, my + 5 * mouth - ry * 0.78), (mx + rx * 0.6, my + 5 * mouth - ry * 0.78),
+                                     (mx + rx * 0.5, my + 5 * mouth - ry * 0.4), (mx - rx * 0.5, my + 5 * mouth - ry * 0.4)]), '#fffdf6', _HEAD)
+            if self.moustache:
+                lift = 3 * mouth
+                mp = catmull([Fc(*p) for p in [(0, 46 - lift), (30, 42 - lift), (60, 52 - lift), (84, 40 - lift), (74, 66 - lift),
+                                               (36, 66 - lift), (0, 58 - lift), (-36, 66 - lift), (-74, 66 - lift), (-84, 40 - lift),
+                                               (-60, 52 - lift), (-30, 42 - lift)]], closed=True, n=5)
+                if nk < 0.25:                         # seen from the front the tips may stand out past the cheeks
+                    c.poly(mp, self.moustache, 3)
+                else:
+                    fig.dstroke(mp + mp[:1], 6, INK, _HEAD, n=1)
+                    fig.dpoly(mp, self.moustache, _HEAD)
         if wet > 0:
             for k, (px, py) in enumerate(((-70, -150), (40, -170), (96, -110), (-104, -80))):
                 u = (t * 1.3 + 0.27 * k) % 1.0
                 c.blob(M(Hd, [(px, py + 150 * u - 12), (px + 7, py + 150 * u + 4), (px, py + 150 * u + 12), (px - 7, py + 150 * u + 4)]),
                        '#9fd0ee', 2, '#5f9cc4', n=4)
-        # ---- arms (one tube each), sleeves, hands
-        hand = {}
-        for sg, a1, a2 in ((-1, la1, la2), (1, ra1, ra2)):
-            S = np.array([sg * (110.0 + 18 * self.belly), -SHO])
-            r1, r2 = math.radians(a1), math.radians(a1 + a2)
-            E = S + UA * np.array([sg * math.sin(r1), math.cos(r1)])
-            Wr = E + FA * np.array([sg * math.sin(r2), math.cos(r2)])
-            pts = M(U, [tuple(S), tuple(E), tuple(Wr)])
-            full = self.sleeves == 'full'
-            c.tube(pts, w(46 if not full else 52), self.kurta if full else self.skin, 3)
-            if not full:
-                c.tube(M(U, [tuple(S), tuple(S + (E - S) * 0.6)]), w(58), self.kurta, 3)
-            else:
-                c.tube(M(U, [tuple(Wr - (Wr - E) * 0.1), tuple(Wr)]), w(56), self.kurta_sh, 3)
-            d = (Wr - E) / FA
-            Hc = Wr + d * 26
-            c.oval(*U(*Hc), w(27), w(31), self.skin, 3, rot=math.atan2(d[1], d[0] * f) + math.pi / 2)
-            n2 = np.array([-d[1], d[0]]) * (-sg)
-            c.oval(*U(*(Wr + d * 14 + n2 * 24)), w(10), w(15), self.skin, 3, rot=math.atan2(d[1], d[0] * f) + math.pi / 2 - 0.5 * sg * f)
-            for k in (-1, 0, 1):
-                c.stroke(M(U, [tuple(Hc + d * 8 + n2 * 9 * k), tuple(Hc + d * 28 + n2 * 9 * k)]), 2, self.skin_sh)
-            hand[sg] = U(*Hc)
+        # ------------------------------------------------------------------ the arms in front, with their own outline
+        gids = []
+        for g in sorted([g for g in (-1, 1) if g not in behind], key=lambda g: arms[g]['z']):
+            gids += arm(g)
+        fig.ink(only=gids, keep=True)
+        for pts, gid in fingers:
+            fig.dstroke(pts, 2, self.skin_sh, gid)
+        fig.done()
         if hold == 'umbrella':
             umbrella(c, hand[1][0], hand[1][1], s, tilt=-4 * f)
-        return dict(head=Hd(0, 0), top=Hd(0, -180), hand_l=hand[-1], hand_r=hand[1], mouth=Hd(0, my))
+        return dict(head=Hd(0, 0), top=Hd(0, -180), hand_l=hand[-1], hand_r=hand[1], mouth=Hd(fx(0) if not back else 0, my),
+                    foot_l=feet.get(-1), foot_r=feet.get(1))
+
+
+
+class Walker:
+    """Smooth travel over the ground with a real walk: give the stops, get where he is and how he steps.
+
+        bhola = toon.Walker([(2.0, 180, 1560, 0.90), (5.5, 700, 1560, 0.90), (9.0, 700, 1560, 0.90), (12.0, 300, 1600, 0.96)])
+        BHOLA.draw(c, **bhola.at(t), **alive(bhola_pose(t), t))
+
+    keys: (time, x, y, scale) or (time, x, y, scale, facing). Between two different places he walks, easing out of
+    the stop and into the next one; he turns to face the way he goes (a three-quarter view), and the walk phase
+    follows the ground he covers, so the feet never slide. Standing, he turns back to `rest` (0 = towards us, 0.35
+    = a little to the right, towards the person he talks to) or to the facing given in that key. Going away up
+    the picture (y falling, scale shrinking) he shows his back; coming down towards us he faces us.
+    at(t) -> dict(x, y, s, turn, walk, pace, back): pass it straight to Villager.draw. Do not also pass `step`."""
+
+    def __init__(self, keys, rest=0.0, turn=0.62, fps=60):
+        keys = sorted(keys, key=lambda k: k[0])
+        if len(keys) == 1:
+            keys = [keys[0], (keys[0][0] + 1.0,) + tuple(keys[0][1:])]
+        tk = np.array([k[0] for k in keys], float)
+        P = np.array([k[1:4] for k in keys], float)
+        nk = len(keys)
+        mt = np.zeros_like(P)                         # speed through each key: zero at the ends and wherever he stops
+        for i in range(1, nk - 1):
+            if np.abs(P[i, :2] - P[i - 1, :2]).max() > 0.5 and np.abs(P[i, :2] - P[i + 1, :2]).max() > 0.5:
+                mt[i] = (P[i + 1] - P[i - 1]) / (tk[i + 1] - tk[i - 1])
+        self.t0, self.fps = float(tk[0]) - 0.3, fps   # a little standing before and after, so starts and stops ease
+        ts = self.t0 + np.arange(int(round((tk[-1] - tk[0] + 0.8) * fps)) + 1) / fps
+        sg = np.clip(np.searchsorted(tk, ts, side='right') - 1, 0, nk - 2)
+        h = (tk[sg + 1] - tk[sg])[:, None]
+        u = np.clip((ts - tk[sg]) / h[:, 0], 0, 1)[:, None]
+        Q = ((2 * u ** 3 - 3 * u ** 2 + 1) * P[sg] + (u ** 3 - 2 * u ** 2 + u) * h * mt[sg]
+             + (-2 * u ** 3 + 3 * u ** 2) * P[sg + 1] + (u ** 3 - u ** 2) * h * mt[sg + 1])
+        X, Y, S = Q[:, 0], Q[:, 1], Q[:, 2]
+        vx = np.gradient(X) * fps / S
+        vy = np.gradient(Y) * fps / S * 2.2            # ground covered up / down the picture is seen foreshortened
+        sp = np.hypot(vx, vy)
+        self.x, self.y, self.s = X, Y, S
+        g = lambda a, sec: cv2.GaussianBlur(a.reshape(1, -1).astype(np.float32), (0, 0), max(0.5, sec * fps), borderType=cv2.BORDER_REPLICATE)[0]
+        self.pace = np.clip(g(np.clip(sp / 150.0, 0, 1) ** 0.7, 0.07), 0, 1)
+        self.pace[sp < 1.0] *= np.clip(g((sp >= 1.0).astype(np.float32), 0.12)[sp < 1.0] * 2.0, 0, 1)
+        face = np.array([(k[4] if len(k) > 4 else rest) for k in keys], float)
+        stand = face[np.abs(ts[:, None] - tk[None, :]).argmin(1)]      # standing: the facing of the nearest stop
+        moving = sp > 30.0
+        hz = np.divide(vx, sp, out=np.zeros_like(vx), where=sp > 1e-6)
+        dp = np.divide(vy, sp, out=np.zeros_like(vy), where=sp > 1e-6)
+        away = moving & (dp < -0.75)
+        target = np.where(moving, turn * np.sign(hz) * np.clip(np.abs(hz) * 1.6, 0, 1), stand)
+        target = np.where(away, 0.0, target)
+        self.turn = g(target, 0.085)
+        self.back = g(away.astype(np.float32), 0.05) > 0.5
+        # a step covers less of the picture when he is turned only part of the way: step that much more often,
+        # so the foot on the ground stays where it was put down
+        fore = np.maximum(0.45, np.abs(np.sin(self.turn * TURN_MAX)))
+        self.walk = np.cumsum(np.hypot(vx / fore, vy)) / fps / STRIDE
+
+    def at(self, t):
+        i = (t - self.t0) * self.fps
+        j = int(min(max(i, 0), len(self.x) - 1))
+        k = min(j + 1, len(self.x) - 1)
+        u = min(max(i - j, 0.0), 1.0)
+        L = lambda a: float(a[j] + (a[k] - a[j]) * u)
+        return dict(x=L(self.x), y=L(self.y), s=L(self.s), turn=L(self.turn), walk=L(self.walk), pace=L(self.pace), back=bool(self.back[j]))
 
 
 def blink_at(t, phase=0.0, every=3.4):

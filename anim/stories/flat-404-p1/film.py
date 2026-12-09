@@ -427,19 +427,14 @@ def alive(P, t, ph=0.3, who='bhola'):
     return P
 
 
-def walk_x(t):
-    """Gate shot: he walks from the booth door to his desk, then stops."""
-    a, b = T['gate'] + 0.1, T['gate'] + 2.4
-    u = min(1.0, max(0.0, (t - a) / (b - a)))
-    return 140 + 300 * (u * u * (3 - 2 * u)), (a < t < b)
+# Gate shot: he walks from the booth door to his desk, then stops and faces us. toon.Walker turns him the way he
+# goes (three-quarter view), bends the knees, swings the arms and steps with the ground he covers (no sliding feet).
+GATE_WALK = toon.Walker([(T['gate'] + 0.1, 140, 1560, 0.78), (T['gate'] + 2.4, 440, 1560, 0.78)])
 
 
 def bhola_gate_pose(t):
-    x, moving = walk_x(t)
-    st = math.sin(2 * math.pi * 0.95 * (t - T['gate'])) if moving else 0.0
-    P = dict(B0, la1=12 + 18 * st, la2=14, ra1=12 - 18 * st, ra2=14, bob=9 * abs(st), lean=2 if moving else 0,
-             look=track(t, [(T['gate'] + 2.4, 0.0), (T['gate'] + 2.9, -0.6), (T['bhola'], -0.6)]))
-    return alive(P, t), st, x
+    P = dict(B0, look=track(t, [(T['gate'] + 2.4, 0.0), (T['gate'] + 2.9, -0.6), (T['bhola'], -0.6)]))
+    return alive(P, t)
 
 
 def bhola_close_pose(t):
@@ -526,11 +521,10 @@ def scene(t):
 
         def bhola_and_her(c_):
             if sid == 'gate':
-                P, st, x = bhola_gate_pose(t)
-                BHOLA.draw(c_, x, 1560, 0.78, step=st, t=t, **P)
+                BHOLA.draw(c_, t=t, **GATE_WALK.at(t), **bhola_gate_pose(t))
             elif sid == 'two':
                 P = bhola_two_pose(t)
-                BHOLA.draw(c_, 330, 1610, 0.84, t=t, **P)
+                BHOLA.draw(c_, 330, 1610, 0.84, turn=0.3, t=t, **P)        # turned to her, on his right
                 hand = 0.0
                 if T['l6'] < t:
                     hand = 0.0

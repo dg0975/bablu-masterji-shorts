@@ -132,6 +132,12 @@ def kaka_pose(t):
     return P
 
 
+# Where Kishan walks: toon.Walker turns him the way he goes and steps with the ground he covers (no sliding feet).
+RUN_UP = toon.Walker([(T['run'], 930, 1960, 0.95), (T['in'] - 0.25, 500, 1236, 0.34)])             # up the path to the door: his back to us
+WALK_IN = toon.Walker([(T['in'] + 0.1, 40, 1600, 0.95), (T['in'] + 1.0, 330, 1600, 0.95, 0.3)], rest=0.3)   # in through the door, then
+                                                                                                    # he stands turned to Kaka
+
+
 def alive(P, who, t, ph):
     """Breathing, a little sway, blinks and the mouth: nobody ever stands frozen."""
     m = mouth(who, t)
@@ -191,15 +197,9 @@ def scene(t):
         fl = toon.flash_at(t, [0.7])
         toon.village_outside(c, t, fl, bolt_on=0.7 <= t < 0.82)
         toon.rain(c, t, n=170, seed=3)
-        u = (t - T['run']) / (T['in'] - 0.25 - T['run'])
-        if 0 <= u:                                    # Kishan hurries up the path to Kaka's door
-            v = ease(min(1.0, u)) * 0.6 + min(1.0, u) * 0.4
-            x, y, sc = 930 + (500 - 930) * v, 1960 + (1236 - 1960) * v, 0.95 + (0.34 - 0.95) * v
-            going = u < 1
-            st = math.sin(2 * math.pi * 3.0 * t) if going else 0.0
-            P = dict(K0, lean=7 if going else 2, la1=18 + 16 * st, la2=40, ra1=150, ra2=96, brow=0.8, smile=-0.2, look=0.4,
-                     bob=10 * abs(st), blink=toon.blink_at(t, 0.3))
-            KISHAN.draw(c, x, y, sc, flip=True, step=st, wet=1, t=t, **P)
+        if t >= T['run']:                             # Kishan hurries up the path to Kaka's door, one arm over his head
+            P = dict(K0, lean=2, la1=150, la2=96, brow=0.8, smile=-0.2, look=0.4, blink=toon.blink_at(t, 0.3))
+            KISHAN.draw(c, wet=1, t=t, **RUN_UP.at(t), **P)
         toon.rain(c, t, n=70, seed=5, width=2.8, length=84)
     elif sid == 'outside2':
         fl = toon.flash_at(t, [T['l6'] + 1.9], peak=0.4)
@@ -209,8 +209,8 @@ def scene(t):
         nod = 4 * math.sin(2 * math.pi * 1.4 * lt) * math.exp(-lt / 1.2)
         PA = alive(dict(A0, smile=0.8, brow=0.3, look=0.5, head=3 + nod), 'kaka', t, 1.3)
         PK = alive(dict(K0, ra1=48, ra2=118, smile=0.9, brow=0.1, look=0.5, head=-2), 'kishan', t, 0.2)
-        KAKA.draw(c, 410, 1640, 0.8, t=t, **PA)
-        KISHAN.draw(c, 650, 1650, 0.83, flip=True, hold='umbrella', t=t, **PK)
+        KAKA.draw(c, 410, 1640, 0.8, turn=0.18, t=t, **PA)
+        KISHAN.draw(c, 650, 1650, 0.83, flip=True, turn=0.18, hold='umbrella', t=t, **PK)
         toon.rain(c, t, n=60, seed=5, width=2.8, length=84)
     else:
         fl = toon.flash_at(t, [T['bolt']])
@@ -218,21 +218,16 @@ def scene(t):
         jump = 0.0
         if T['bolt'] <= t < T['bolt'] + 0.45:         # both start at the thunder
             jump = 34 * math.sin(math.pi * (t - T['bolt']) / 0.45)
-        kx, st, wet = 330.0, 0.0, 1.0
-        u = (t - T['in'] - 0.1) / 0.85
-        if u < 1:                                     # he walks in through the door
-            kx = 40 + (330 - 40) * ease_out(max(0.0, u))
-            st = math.sin(2 * math.pi * 3.0 * t) * (1 - ease(max(0.0, u) ** 2))
         PK = alive(kishan_pose(t), 'kishan', t, 0.2)
-        PK['bob'] += jump + 9 * abs(st)
+        PK['bob'] += jump
         PA = alive(kaka_pose(t), 'kaka', t, 1.3)
         PA['bob'] += jump * 0.8
         hit = drip_hit(t)                             # each drop makes him duck and blink
         PA['blink'] = max(PA['blink'], hit)
-        info = KAKA.draw(c, 760, 1600 + 7 * hit, 0.92, flip=True, t=t, **PA)
+        info = KAKA.draw(c, 760, 1600 + 7 * hit, 0.92, flip=True, turn=0.3, t=t, **PA)      # turned to Kishan
         if t >= T['drip'] - 0.35:
             drips(c, t, info['top'][0] + 6, info['top'][1] + 26)
-        KISHAN.draw(c, kx, 1600, 0.95, step=st, wet=wet, t=t, **PK)
+        KISHAN.draw(c, wet=1.0, t=t, **WALK_IN.at(t), **PK)                                 # walks in, then stands turned to Kaka
     return c.out(), s
 
 

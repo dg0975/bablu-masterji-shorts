@@ -286,8 +286,10 @@ class Villager:
     people never look like the same doll."""
 
     def __init__(self, skin='#c98d5f', kurta='#2f7fc1', lower='#f4f0e6', hair='#1c1512', turban=None, moustache=None,
-                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None, face='round', eye=1.0, stubble=False, collar=None, belly=0.0):
+                 scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None, face='round', eye=1.0, stubble=False, collar=None, belly=0.0,
+                 cap=None):
         self.belly = belly
+        self.cap = cap                               # colour of a peaked guard / watchman cap (None = no cap)
         self.hair_style, self.glasses, self.straps = hair_style, glasses, straps
         self.face, self.eye, self.stubble, self.collar = face, eye, stubble, collar
         self.skin, self.kurta, self.lower, self.hair = skin, kurta, lower, hair
@@ -414,6 +416,12 @@ class Villager:
                     (-52, -86), (-82, -58)]
             c.blob(M(Hd, hair), hc, 3, n=6)
             c.stroke(M(Hd, [(-40, -128), (-10, -100), (28, -86)]), 2.5, mixc(hc, '#ffffff', 0.25))
+        if self.cap:                                  # peaked guard cap: crown, dark band, a badge, the visor
+            cd = mixc(self.cap, '#0a0a14', 0.35)
+            c.blob(M(Hd, [(-98, -76), (-118, -136), (-80, -184), (0, -198), (80, -184), (118, -136), (98, -76)]), self.cap, 3, n=6)
+            c.poly(M(Hd, [(-100, -100), (100, -100), (98, -70), (-98, -70)]), cd, 3)
+            c.oval(*Hd(0, -134), w(17), w(19), '#e0b844', 2.5)
+            c.blob(M(Hd, [(-104, -72), (0, -84), (104, -72), (92, -52), (0, -58), (-92, -52)]), '#15151c', 3, n=4)
         # eyes, brows
         bc = '#d9d6cf' if self.old else self.hair
         for sg in (-1, 1):

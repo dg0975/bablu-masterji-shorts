@@ -65,6 +65,8 @@ part made but not posted, and posts it (see "which part today").
   a normal story part (`KAHANI_RUN.md`) by two runs.
 - **Length and series (9 Dec 2026):** 55-62 s a part; every story is a 3-part series, one part a day, each part
   ending on a cliffhanger. (8 Dec: the radio-farmaish story is dropped after Part 1.)
+- **More than one place (9 Dec 2026):** the owner finds a whole video in one location dull. In a 60 s part use at
+  least 2 places (for example the road and the house, or outside and inside), cutting where the story moves.
 - **Post time:** horror live around **6:00 PM IST on YouTube and Facebook only** (9 Dec 2026, 2 AM; previously
   4 PM, and before that Instagram too). Instagram gets the science explainer (top of this file). The normal story
   goes live around 7:00 PM IST: the owner asked for "alag-alag time" on 9 Dec without naming one, so 7 PM was

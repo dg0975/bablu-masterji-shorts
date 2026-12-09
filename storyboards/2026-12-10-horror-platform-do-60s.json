@@ -1,0 +1,108 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Platform number do",
+ "hook": "Platform *2* par patri nahi",
+ "series": "RAAT KI KAHANI · TOON",
+ "post_title": "Platform number 2 😱 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "vikram": {
+   "name": "Vikram",
+   "engine": "gemini",
+   "gvoice": "Algenib",
+   "rate": 1
+  },
+  "coolie": {
+   "name": "Kuli",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1
+  },
+  "sm": {
+   "name": "Station Master",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "offscreen": true,
+   "rate": 1
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "vikram",
+    "coolie"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "रात के दो बजे, सुनपुर स्टेशन पर, विक्रम अकेला गाड़ी का इंतज़ार कर रहा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, a lonely empty station"
+    },
+    {
+     "who": "narrator",
+     "say": "तभी लाल कुर्ते वाला, एक बूढ़ा कुली आया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a little tense, someone appears out of nowhere"
+    },
+    {
+     "who": "coolie",
+     "say": "बाबूजी, आपकी गाड़ी आज दो नंबर पर आएगी। चलिए।",
+     "style": "an old Indian railway porter, friendly and polite on the surface but strangely flat and too calm, slightly raspy old voice, speaking softly at night"
+    },
+    {
+     "who": "vikram",
+     "say": "अच्छा चाचा, चलो।",
+     "style": "a tired young Indian man at a railway station late at night, relieved, casual, a little sleepy"
+    },
+    {
+     "who": "narrator",
+     "say": "पुल के उस पार, प्लेटफ़ॉर्म पर घास उगी थी, और पटरी थी ही नहीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, uneasy, something is very wrong"
+    },
+    {
+     "who": "vikram",
+     "say": "चाचा, यहाँ तो पटरी ही नहीं है!",
+     "style": "a young Indian man suddenly confused and scared, voice rising, nervous half laugh"
+    },
+    {
+     "who": "coolie",
+     "say": "गाड़ी रोज़ आती है बाबूजी। बस, लौटती नहीं।",
+     "style": "an old Indian railway porter speaking quietly and menacingly, a slow creepy smile in the voice, cold and calm"
+    },
+    {
+     "who": "sm",
+     "say": "अरे! वो प्लेटफ़ॉर्म तीस साल से बंद है!",
+     "style": "a middle-aged Indian station master shouting from far away across the tracks, alarmed and urgent"
+    },
+    {
+     "who": "narrator",
+     "say": "विक्रम मुड़ा, कुली वहाँ नहीं था। अँधेरे में, एक सीटी बजी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispered, tense, a chill on seeti baji"
+    },
+    {
+     "who": "coolie",
+     "say": "आ गई आपकी गाड़ी, बाबूजी।",
+     "style": "an old man's ghost whispering right behind someone's ear, slow, cold, breathy, menacing"
+    },
+    {
+     "who": "narrator",
+     "say": "उस रात के बाद, सुनपुर स्टेशन पर, दो कुली दिखने लगे।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. final chilling line, slow, almost silent"
+    }
+   ]
+  }
+ ]
+}

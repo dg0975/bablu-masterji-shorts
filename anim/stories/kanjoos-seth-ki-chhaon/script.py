@@ -2,8 +2,11 @@
 feeling, the shot it is seen in and the pause before / after it, plus the silent acting beats. film.py builds the
 timeline from this; make_storyboard() writes the voice storyboard from the same list, so they never drift apart.
 
-Shots: 'wide' (the whole chowk), 'seth', 'kamla', 'bhola', 'golu' (close on that person), 'shop' (Seth and the
-tree), 'tapri' (Kamla's stall with whoever is there), 'board' (the sign on the tree).
+Shots in the chowk: 'wide' (the whole chowk), 'seth', 'kamla', 'bhola', 'golu' (close on that person), 'shop' (Seth
+and the tree), 'tapri' (Kamla's stall with whoever is there), 'board' (the sign on the tree).
+Other places (owner, 9 Dec 2026: "ek hi location pr rhti hai to achha nhi lgta"): 'gaon' (the village lane, noon or
+sunrise), 'dream' (Seth's room at night, counting coins in his sleep), 'kuan' (two women gossiping at the well),
+'field' (Bhola on the burning field path), 'stormfield' (the storm rolling over the fields).
 Acts: 'day' (sunny noon), 'evening' (the storm), 'morning' (the next day).
 """
 CAST = {
@@ -19,17 +22,17 @@ CAST = {
 # (kind, who/event, text, mood, shot, pause_before, pause_after, act)
 S = [
     ('beat', 'open', None, None, 'wide', 0, 1.4, 'day'),
-    ('line', 'narrator', 'सोनपुर गाँव के चौक पर, एक बड़ा सा नीम का पेड़ था।', 'setting the scene, cheerful', 'wide', 0, .5, 'day'),
+    ('line', 'narrator', 'सोनपुर गाँव के चौक पर, एक बड़ा सा नीम का पेड़ था।', 'setting the scene, cheerful', 'gaon', 0, .5, 'day'),
     ('line', 'narrator', 'और उसी पेड़ के नीचे थी, सेठ धनीराम की किराने की दुकान।', 'introducing, amused', 'shop', 0, .4, 'day'),
-    ('line', 'narrator', 'सेठ जी इतने कंजूस थे, कि सपने में भी पैसे गिनते थे।', 'teasing, funny', 'seth', 0, .3, 'day'),
-    ('line', 'seth', 'एक, दो, तीन, अरे! एक सिक्का कम कैसे?', 'counting coins, then shocked and panicky', 'seth', 0, .5, 'day'),
+    ('line', 'narrator', 'सेठ जी इतने कंजूस थे, कि सपने में भी पैसे गिनते थे।', 'teasing, funny', 'dream', 0, .3, 'day'),
+    ('line', 'seth', 'एक, दो, तीन, अरे! एक सिक्का कम कैसे?', 'counting coins, then shocked and panicky', 'dream', 0, .5, 'day'),
     ('line', 'golu', 'सेठ जी, एक टॉफ़ी देना।', 'sweet, innocent', 'golu', 0, .3, 'day'),
     ('line', 'seth', 'एक रुपया।', 'flat, businesslike', 'seth', 0, .3, 'day'),
     ('line', 'golu', 'पचास पैसे ही हैं।', 'shy, holding out a coin', 'golu', 0, .5, 'day'),
     ('line', 'seth', 'तो ले, आधी टॉफ़ी!', 'snapping the toffee in half, pleased with himself', 'seth', 0, .6, 'day'),
-    ('line', 'narrator', 'गाँव वाले कहते थे, सेठ जी की मुट्ठी से तो हवा भी नहीं निकलती।', 'gossipy and funny', 'wide', 0, .6, 'day'),
-    ('beat', 'bhola_in', None, None, 'wide', 0, 2.6, 'day'),
-    ('line', 'narrator', 'एक दोपहर, धूप से बेहाल भोला काका, नीम की छाँव में आकर खड़े हो गए।', 'sympathetic, hot sunny afternoon', 'wide', 0, .3, 'day'),
+    ('line', 'narrator', 'गाँव वाले कहते थे, सेठ जी की मुट्ठी से तो हवा भी नहीं निकलती।', 'gossipy and funny', 'kuan', 0, .6, 'day'),
+    ('beat', 'bhola_in', None, None, 'field', 0, 2.6, 'day'),
+    ('line', 'narrator', 'एक दोपहर, धूप से बेहाल भोला काका, नीम की छाँव में आकर खड़े हो गए।', 'sympathetic, hot sunny afternoon', 'field', 0, .3, 'day'),
     ('line', 'bhola', 'आह! इस छाँव में तो जान आ गई।', 'relieved, tired, sighing', 'bhola', 0, .4, 'day'),
     ('line', 'seth', 'रुको रुको काका! ये छाँव मुफ़्त नहीं है।', 'rushing out, bossy', 'seth', 0, .3, 'day'),
     ('line', 'bhola', 'छाँव का भी पैसा? पेड़ तो पूरे गाँव का है!', 'astonished, offended', 'bhola', 0, .3, 'day'),
@@ -47,8 +50,8 @@ S = [
     ('line', 'golu', 'सेठ जी, हिसाब में हार गए!', 'laughing loudly', 'golu', 0, .6, 'day'),
     ('line', 'narrator', 'सेठ जी दूर से देखते, और बड़बड़ाते।', 'funny', 'shop', 0, .2, 'day'),
     ('line', 'seth', 'मुफ़्त की चाय! ऐसे तो ये टपरी एक दिन डूब जाएगी।', 'grumbling, jealous', 'seth', 0, .9, 'day'),
-    ('beat', 'storm_in', None, None, 'wide', 0, 2.2, 'evening'),
-    ('line', 'narrator', 'फिर एक शाम, अचानक काली आँधी आई।', 'tense, dramatic', 'wide', 0, .3, 'evening'),
+    ('beat', 'storm_in', None, None, 'stormfield', 0, 2.2, 'evening'),
+    ('line', 'narrator', 'फिर एक शाम, अचानक काली आँधी आई।', 'tense, dramatic', 'stormfield', 0, .3, 'evening'),
     ('line', 'narrator', 'हवा इतनी तेज़, कि सेठ जी की दुकान का छप्पर ही उड़ गया!', 'dramatic, fast', 'shop', 0, 1.6, 'evening'),
     ('line', 'seth', 'अरे मेरा छप्पर! मेरे गेहूँ के बोरे भीग जाएँगे!', 'shouting in panic over the wind', 'seth', 0, .3, 'evening'),
     ('line', 'seth', 'कोई है? बचाओ! कोई मदद करो!', 'desperate, shouting', 'seth', 0, .4, 'evening'),
@@ -68,7 +71,7 @@ S = [
     ('line', 'seth', 'कमला, एक कप चाय मिलेगी? पैसे, पैसे मैं दूँगा। सबके!', 'sniffing, then bravely generous', 'seth', 0, .4, 'evening'),
     ('line', 'golu', 'सबके?! सेठ जी, आपकी तबीयत तो ठीक है?', 'shocked, comic', 'golu', 0, 1.2, 'evening'),
     ('line', 'kamla', 'ये लो सेठ जी, कड़क चाय। और आज, उधार भी नहीं!', 'teasing, warm', 'tapri', 0, 1.0, 'evening'),
-    ('beat', 'night_to_day', None, None, 'wide', 0, 1.8, 'morning'),
+    ('beat', 'night_to_day', None, None, 'gaon', 0, 1.8, 'morning'),
     ('line', 'narrator', 'अगली सुबह, नीम के पेड़ पर एक नया बोर्ड लगा था।', 'curious, bright', 'wide', 0, .4, 'morning'),
     ('line', 'golu', 'छाँव मुफ़्त, चाय मुफ़्त, सेठ धनीराम की तरफ़ से!', 'reading aloud, amazed', 'board', 0, .3, 'morning'),
     ('line', 'bhola', 'अरे वाह! आज सूरज पश्चिम से निकला क्या?', 'happily surprised', 'bhola', 0, .3, 'morning'),

@@ -26,6 +26,7 @@ for _p in (ANIM / 'video', ANIM, HERE):
     sys.path.insert(0, str(_p))
 import sfx  # noqa: E402
 import script as SC  # noqa: E402
+import places  # noqa: E402
 from build import (font, layout_words, render_text_block, blit, pill, plain, write_wav, smooth, EndText,  # noqa: E402
                    KALAM, POP_B, POP_M, RED, W, H, FPS, SR)
 from gn import toon  # noqa: E402
@@ -639,8 +640,74 @@ def camera(s, t):
     return z, hx, hy + 150
 
 
+PLACES = ('gaon', 'dream', 'kuan', 'field', 'stormfield')
+PLACE_CAM = dict(gaon=(0.85, 0.9, 550, 1250), dream=(0.95, 1.12, 620, 1120), kuan=(0.9, 0.96, 520, 1300),
+                 field=(0.85, 0.88, 560, 1300), stormfield=(0.85, 0.92, 560, 1150))
+
+
+def place_scene(s, t):
+    lt, d = t - s['start'], s['end'] - s['start']
+    u = ease(min(1.0, lt / max(0.1, d)))
+    z0, z1, cx, cy = PLACE_CAM[s['id']]
+    c = new_canvas()
+    c.cam(z0 + (z1 - z0) * u, cx, cy)
+    sid = s['id']
+    if sid == 'gaon':
+        g = places.gaon(c, t, morning=s['act'] == 'morning')
+    elif sid == 'dream':
+        def seth_sleeping():
+            awake = t >= lend(4) - 1.4
+            k = math.sin(2 * math.pi * 1.8 * t)
+            P = dict(la1=26, la2=-90, ra1=30, ra2=-60 + 30 * k, brow=0.3, smile=0.4, blink=1.0, look=0.0, head=3 * k)
+            if awake:
+                w = min(1.0, (t - (lend(4) - 1.4)) / 0.25)
+                P.update(blink=0.0, brow=1.0, smile=-0.8, la1=26 + 90 * w, la2=40, ra1=30 + 90 * w, ra2=40, head=0)
+            P['mouth'] = mouth('seth', t)
+            P['bob'] = 4 * math.sin(2 * math.pi * t / 3.1)
+            return SETH.draw(c, 640, 1720, 0.95, t=t, **P)
+        g = places.dream(c, t, seth_sleeping, T, L)
+    elif sid == 'kuan':
+        def talk(tt, ph):
+            on = math.sin(tt * 0.9 + ph) > -0.1
+            return (0.45 + 0.45 * math.sin(tt * 13 + ph * 3)) if on else 0.0
+        g = places.kuan(c, t, talk, lambda tt, ph: toon.blink_at(tt, ph))
+    elif sid == 'field':
+        def bhola_walk():
+            u2 = min(1.0, max(0.0, (t - T['bhola_in']) / (T['l11'] - T['bhola_in'])))
+            y = 1040 + 760 * u2
+            sc = 0.12 + 0.8 * u2 ** 1.3
+            st = math.sin(2 * math.pi * 1.4 * t)
+            k = math.sin(2 * math.pi * 1.1 * t)
+            P = dict(la1=12 + 14 * st, la2=14, ra1=125 + 10 * k, ra2=70 + 30 * k, brow=1.0, smile=-0.5, mouth=0.35 + 0.15 * k,
+                     bob=8 * abs(st), lean=3, look=0.0, blink=toon.blink_at(t, 2.2))
+            info = BHOLA.draw(c, 560 + 40 * u2, y, sc, step=st, t=t, **P)
+            hx, hy = info.get('head', (560, y - 884 * sc)) if isinstance(info, dict) else (560, y - 884 * sc)
+            for j in range(2):                         # sweat drops
+                v = (t * 1.6 + j * 0.5) % 1.0
+                dx = (-1) ** j * 70 * sc
+                c.blob([(560 + 40 * u2 + dx - 8 * sc, y - 880 * sc + 120 * sc * v), (560 + 40 * u2 + dx, y - 910 * sc + 120 * sc * v),
+                        (560 + 40 * u2 + dx + 8 * sc, y - 880 * sc + 120 * sc * v)], '#8fd3ff', 1.5, n=4)
+        g = places.field(c, t, bhola_walk)
+    else:
+        g = places.stormfield(c, t, T['storm_in'])
+    img = c.out()
+    flash = 0.0
+    if sid == 'stormfield' and T['storm_in'] + 3.2 <= t < T['storm_in'] + 3.7:
+        flash = 0.6 * math.exp(-(t - T['storm_in'] - 3.2) / 0.12)
+    if g:
+        k, tint, vig, gl = g
+        glows = []
+        for _, x, y, r, col, a in gl:
+            glows.append(((x - c.cx) * c.z + FW / 2, (y - c.cy) * c.z + FH / 2, r * c.z, col, a))
+        if k > 0 or glows:
+            img = toon.night(img, k, tint=tint, vignette=vig, glows=glows)
+    return img, s, flash, c
+
+
 def scene(t):
     s = next((x for x in SHOTS if x['start'] <= t < x['end']), SHOTS[-1])
+    if s['id'] in PLACES and t < T['card']:
+        return place_scene(s, t)
     act = s['act'] if t < T['card'] else act_at(T['card'] - 0.01)
     c = new_canvas()
     c.cam(*camera(s, t))
@@ -739,10 +806,12 @@ class Composer:
         fly = 0.0
         if act == 'evening':
             fly = min(1.0, max(0.0, (t - (T['l29'] + 0.5 * L(29)['dur'])) / 0.3))
-        if fly < 0.5:
+        chowk = s['id'] not in PLACES
+        if fly < 0.5 and chowk:
             self.world_text(out, c, self.sign1, 225, 640, 1.0)
-        self.world_text(out, c, self.sign2, TAPRI_X0 + 180, 716, 1.0)
-        if act == 'morning':
+        if chowk:
+            self.world_text(out, c, self.sign2, TAPRI_X0 + 180, 716, 1.0)
+        if act == 'morning' and chowk:
             self.world_text(out, c, self.board1, 556, 822, 0.5)
             self.world_text(out, c, self.board2, 556, 884, 0.54)
             self.world_text(out, c, self.board3, 590, 924, 0.7)
@@ -807,6 +876,8 @@ def mix():
     lvl = smooth(lvl, int(SR * 0.6))
     fade = np.clip(np.arange(m) / (SR * 1.5), 0, 1) * np.clip((TOTAL - np.arange(m) / SR) / 2.0, 0, 1)
     out[:, :m] += tune[:, :m] * lvl * duck[:m] * fade
+    nd = lend(4) - T['l3'] + 0.6
+    put(sfx.crickets(nd), T['l3'] - 0.2, 0.7)
     storm_d = T['calm'] - T['storm_in'] + 1.0
     wd = sfx.wind(storm_d, 1.6)
     rn = sfx.rain(storm_d - 1.0)

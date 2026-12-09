@@ -65,8 +65,18 @@ part made but not posted, and posts it (see "which part today").
   a normal story part (`KAHANI_RUN.md`) by two runs.
 - **Length and series (9 Dec 2026):** 55-62 s a part; every story is a 3-part series, one part a day, each part
   ending on a cliffhanger. (8 Dec: the radio-farmaish story is dropped after Part 1.)
-- **More than one place (9 Dec 2026):** the owner finds a whole video in one location dull. In a 60 s part use at
-  least 2 places (for example the road and the house, or outside and inside), cutting where the story moves.
+- **Many backgrounds, many scenes (10 Dec 2026).** "Koi bhi video boring na bane: jitne alag-alag background,
+  alag-alag scene hon, utna zyada achha lagta hai." (On 9 Dec he had already called a video in one location
+  dull.) So a 55-62 s part shows **at least 4 different backgrounds**, leaves a background after 15 s at the
+  latest, and holds no shot longer than 10 s; a 30 s story shows at least 3. A background is a different place,
+  or the same place from a clearly different side (a house from outside and its room). Get there with
+  establishing shots, insert shots (the leaking roof, the register, a clock, a phone screen, hands), what he
+  sees, and the place the narrator speaks of. Section 2 has the how; `film.py plan` and `frame_check.py` count.
+- **A light tune under every video (10 Dec 2026).** "Background mein koi halki-halki tune bhi bajti rahe to
+  achha lagta hai." Every film has `sfx.tune(...)` under it from the first second: `'eerie'` (a slow, sad
+  music-box lullaby) for horror, `'desi'`, `'lofi'` or `'funky'` for other stories. Soft, under the voices; in
+  horror it falls silent together with the other sound before the scare. One seed per story, so the three
+  parts share their tune and the next story gets another.
 - **Post time:** horror live around **6:00 PM IST on YouTube and Facebook only** (9 Dec 2026, 2 AM; previously
   4 PM, and before that Instagram too). Instagram gets the science explainer (top of this file). The normal story
   goes live around 7:00 PM IST: the owner asked for "alag-alag time" on 9 Dec without naming one, so 7 PM was
@@ -132,7 +142,10 @@ A daily part is twice as long as the samples: 8-12 shots instead of 5-7.
 
 `film.py`, top to bottom:
 - `plan()`: the timeline `T` (when each voice line and each event starts, built from the line lengths in
-  `voice/lines.json` plus the pauses), the shot list (`id`, `start`, `end`) and the lines with who speaks.
+  `voice/lines.json` plus the pauses), the shot list (`id`, `start`, `end`, and `place`: the name of the
+  background the shot is drawn on) and the lines with who speaks. `python3 film.py plan` prints the shots and
+  then `build.variety(SHOTS, TOTAL)`: how many places, the longest stay in one, the longest shot, and a `FIX:`
+  line for each rule that is broken. Clear every `FIX:` before drawing.
 - The looks: one `toon.Villager(...)` per person, and the places.
 - The acting: one `<name>_pose(t)` per person, returning a pose from `rigs.track(t, keys)` (eased keyframes on
   the timeline; give each action 4-6 keys: a small anticipation, the move, a small overshoot, a settle), plus
@@ -141,7 +154,8 @@ A daily part is twice as long as the samples: 8-12 shots instead of 5-7.
   `toon.Canvas` (the place, then the people from back to front, then the weather).
 - `Composer.frame(t)`: `scene(t)`, then the grade (`toon.night` for night), flashes and fades, the badge, the
   title on the first seconds, word-by-word subtitles (the spoken word in red), the end card and the handle.
-- `mix()`: voices, an ambience bed, sound effects from `anim/video/sfx.py`, ducking under the voices.
+- `mix()`: voices, an ambience bed, the background tune, sound effects from `anim/video/sfx.py`, ducking
+  under the voices.
 - `main`: `python3 film.py plan | stills t1,t2,... | video`.
 
 The engine, `anim/gn/toon.py` (plain OpenCV drawing at 2x, scaled down; about 0.2 s a frame):
@@ -179,13 +193,41 @@ The engine, `anim/gn/toon.py` (plain OpenCV drawing at 2x, scaled down; about 0.
   card), `write_wav`, `smooth`.
 - `anim/video/sfx.py`: `voice`, `footstep`, `whoosh`, `click`, `rain`, `thunder`, `plop`, `crickets`, `wind`,
   `anklet`, `vibrate`, `phone_voice`, `doorbell`; the horror cues `drone`, `riser`, `hit`, `strings`, `sting`,
-  `heartbeat`, `choir`, `static`; and `tune(d, style, seed)`, a light background tune for the normal stories.
+  `heartbeat`, `choir`, `static`; and `tune(d, style, seed)`, the light background tune every film has:
+  `'eerie'` (music-box lullaby, horror) or `'desi'`, `'lofi'`, `'funky'`.
 
 **A new place for every story.** Write a function that draws it (in `film.py`; move it into `toon.py` when a
 later story could use it): the sky with `vgrad`, far shapes first, the ground, then the things people stand
 between. A full figure at scale 0.9-1.0 stands with `y` near 1600; keep the key detail between y 450 and
 y 1150, clear of the title and the subtitles. Something in every place moves with `t` (clouds, leaves, a flame,
 water, a swinging bulb). Do not reuse `village_outside`, `room_inside` or `Road` as they are for a new story.
+
+**Many backgrounds in every film** (owner, 10 Dec). The story's main places are not enough: plan the part as a
+string of pictures, and give every shot its `place`.
+- Open on an establishing shot (the building from the street, the village from the hill, the sky), not on the
+  people. Cut away while the narrator speaks: show what he talks about, not a face waiting.
+- Insert shots are cheap and count: one object filling the frame for 1-2 s, drawn by a small function of its
+  own (`roof_leak` in `anim/stories/tapakti-chhat/film.py`, the register in `anim/stories/flat-404-p1/film.py`).
+  A clock, a phone screen, a door handle, feet on stairs, a hand on a switch, the moon behind clouds.
+- Show what a person sees or hears (the dark lane from his window, the empty road behind him), and go where
+  the story goes (outside, inside, another room, the roof, the road, the next morning).
+- A place at another time of day or in other weather is a new background when the picture really changes
+  (the lane at noon, the same lane in a night storm).
+- In a 3-part story the parts share their main places, but every part still shows at least 4 backgrounds, and
+  Parts 2 and 3 each add at least one that the earlier parts did not show.
+- `flat-404-p1` was posted before this rule and its first shot lasts 11.4 s (its `plan` prints a `FIX:` line):
+  copy its code, not that shot length.
+
+**The tune** (owner, 10 Dec), in `mix()`:
+```python
+tn = sfx.tune(TOTAL + 1, 'eerie', seed=404)          # horror; 'desi' / 'lofi' / 'funky' for other stories; one seed per story
+m2 = min(m, tn.shape[1])
+out[:, :m2] += tn[:, :m2] * 0.15 * quiet[:m2] * (1 - 0.35 * np.clip(env[:m2], 0, 1)) * fade[:m2]
+```
+`env` is the voice envelope (the tune dips a little under every line), `quiet` is 0 in the silence before the
+scare and under the end card (in a story that is not horror leave `quiet` out), `fade` brings it in over the
+first second. Gain 0.12-0.16 for `'eerie'`, 0.10-0.16 for the others: it must stay behind the voices. Nobody
+can listen in a run, so do not go above these gains.
 
 **New people for every story.** Give each person a silhouette of their own, not only new colours: mix `face`,
 `eye`, `old`, `turban`, `moustache`, `stubble`, `glasses`, `hair_style`, `lower_kind`, `scarf`, `collar`, `straps`
@@ -259,7 +301,8 @@ ffmpeg -v error -y -i out/<name>.mp4 -c:v libx264 -preset veryfast -crf 22 -maxr
 python3 ../../tools/frame_check.py work/short.mp4          # size, length (55-63 s), loudness, frozen or black stretches
 python3 film.py stills 1.5 && cp stills/t01.50.jpg work/cover.jpg      # the cover: a frame with the title on it
 ```
-`frame_check.py` must end with `OK`; a reported frozen stretch means a shot where nothing moves: fix the shot
+`frame_check.py` must end with `OK`. It also lists the cuts and the longest stretch on one picture (over 12 s
+is reported: cut the shot or add an insert). A reported frozen stretch means a shot where nothing moves: fix the shot
 (a held end card or a deliberate black beat under 2 s is fine). Then view 5 frames taken from `work/short.mp4`
 itself: the title, a walk, a close-up, the scare (or the turn of the story), the end card. Never post a silent
 or broken video. Nobody can listen to the audio in a run: say so in the report.

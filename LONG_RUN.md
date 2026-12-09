@@ -25,7 +25,12 @@ them the other way round.)
 - The approved demo is `anim/stories/kanjoos-seth-ki-chhaon` (script in `script.py`, film in `film.py`). Copy its
   structure: `script.py` holds every line with who, feeling, shot and pauses, and writes the voice storyboard, so
   the timeline and the voices never drift apart.
-- **At least 5 different places in every long video** (owner, 9 Dec 2026: "video ek hi location pr rhti hai to
+- **Many backgrounds: at least 8 in a long video, a new one at least every 30 seconds** (owner, 10 Dec 2026: "jitne
+  alag-alag background, alag-alag scene hon, utna zyada achha lagta hai"; ANIM_RUN.md section 2, "Many backgrounds in
+  every film"). Give every shot its `place` and print `build.variety(SHOTS, TOTAL, max_stay=30, max_shot=12)` in
+  `film.py plan`; clear every `FIX:` line before drawing. A place at another time of day or in other weather counts
+  when the picture really changes. A light tune (`sfx.tune`) plays under the whole video, as in the demo.
+- **At least 5 different places in every long video** was the first form of this rule (owner, 9 Dec 2026: "video ek hi location pr rhti hai to
   achha nhi lgta, esa lgta hai sara video ek hi location pr bnaya hai"). The main set can hold the key scenes, but
   narration lines, arrivals, time jumps and the weather go to other places: a home at night, a lane, a field, a
   well, a market, a riverbank, a school, the sky turning. Put them in a `places.py` beside `film.py`, as in the demo

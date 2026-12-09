@@ -23,6 +23,7 @@ ANIM = HERE.parents[1]
 for _p in (ANIM / 'video', ANIM, HERE):
     sys.path.insert(0, str(_p))
 import sfx  # noqa: E402
+from build import variety  # noqa: E402
 from build import (font, layout_words, render_text_block, blit, pill, plain, write_wav, smooth,  # noqa: E402
                    KALAM, POP_B, POP_M, RED, W, H, FPS, SR)
 from gn import toon  # noqa: E402
@@ -76,6 +77,9 @@ def plan():
 
 SHOTS, VLINES, T = plan()
 TOTAL = T['end']
+PLACE = dict(walk='road ahead', face1='his face', back='road behind', face2='his face', jump='her face', black='dark', final='road ahead')
+for _s in SHOTS:                                      # the background each shot is drawn on (build.variety counts them)
+    _s['place'] = PLACE[_s['id']]
 FLASHES = [T['flash1'], T['flash2'], T['flash3']]
 TALK = {}
 
@@ -307,6 +311,9 @@ def mix():
     m = min(n, cr.shape[1], wd.shape[1], dr.shape[1])
     fade = np.clip(np.arange(m) / (SR * 1.0), 0, 1) * np.clip((TOTAL - np.arange(m) / SR) / 1.2, 0, 1)
     out[:, :m] += (cr[:, :m] * 1.0 * quiet[:m] + wd[:, :m] * 0.35 * quiet[:m] + dr[:, :m] * 0.3) * duck[:m] * fade
+    tn = sfx.tune(TOTAL + 1, 'eerie', seed=7)         # a soft, sad music-box tune under the story; it goes silent with the night
+    m2 = min(m, tn.shape[1])
+    out[:, :m2] += tn[:, :m2] * 0.15 * quiet[:m2] * (1 - 0.35 * np.clip(env[:m2], 0, 1)) * fade[:m2]
     k = 0
     while 0.25 + k * 0.526 < STOP - 0.2:
         put(sfx.footstep(0.8), 0.25 + k * 0.526, 0.5)
@@ -339,6 +346,10 @@ def main(argv):
             print(f"{s['id']:6s} {s['start']:6.2f} {s['end']:6.2f}")
         for Lr in VLINES:
             print(f"  L{Lr['n']} {Lr['who']:8s} {Lr['start']:6.2f}-{Lr['start'] + Lr['dur']:6.2f}  {Lr['text']}")
+        line, bad = variety(SHOTS, TOTAL)             # many different backgrounds and scenes: fix every FIX line before drawing
+        print(line)
+        for b in bad:
+            print('  FIX:', b)
         print({k: round(v, 2) for k, v in T.items()})
         return
     C = Composer()

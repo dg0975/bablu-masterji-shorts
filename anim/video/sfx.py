@@ -308,11 +308,62 @@ def anklet():
     return reverb(x, 0.3, IR_HALL)
 
 
+def _lullaby(d, seed=1):
+    """A slow, sad music-box lullaby in a minor key, for the horror stories (original, made in code): three beats to
+    the bar, one plucked note on most beats over an eight-bar round of chords, a soft low note under every bar, a long
+    hall echo. Stereo, peak 1.0."""
+    rng = np.random.default_rng(seed)
+    root = (57, 55, 52, 59)[seed % 4]                 # A, G, E or B minor
+    beat = 60.0 / (66 + (seed * 5) % 13)
+    fq = lambda m: 440.0 * 2 ** ((m - 69) / 12.0)
+    chords = [(0, 3, 7), (0, 3, 7), (5, 8, 12), (0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14), (0, 3, 7)]   # i i iv i VI iv V i
+    shapes = [(2, 1, 0), (0, 1, 2), (2, 0, 1), (1, 2, 1)]                                                      # the chord tone on each beat
+    n = int(d * SR) + 5 * SR
+    x = np.zeros(n)
+
+    def add(y, t, g):
+        i = int(max(0.0, t) * SR)
+        e = min(n, i + len(y))
+        x[i:e] += y[:e - i] * g
+
+    def box(m):                                       # one tooth of the music box, with a second comb a hair out of tune
+        t = np.arange(int(2.6 * SR)) / SR
+        f = fq(m)
+        y = (np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 6)
+             + 0.2 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t * 10) + 0.35 * np.sin(2 * np.pi * f * 1.004 * t))
+        return y * np.exp(-t / 0.75) * np.clip(t / 0.004, 0, 1)
+
+    def low(m):
+        t = np.arange(int(3.0 * SR)) / SR
+        return np.sin(2 * np.pi * fq(m) * t) * np.exp(-t / 1.4) * np.clip(t / 0.03, 0, 1)
+
+    t0, bar = 0.5, 0
+    while t0 < d + 1.0:
+        k = bar % 8
+        ch = chords[k]
+        shape = (2, 1, 0) if k == 0 else (0, -1, -1) if k == 7 else shapes[int(rng.integers(len(shapes)))]
+        for b, c in enumerate(shape):
+            if c < 0 or (b == 2 and rng.random() < 0.3):
+                continue                              # the round ends on one long note; now and then the third beat rests
+            add(box(root + 12 + ch[c]), t0 + b * beat + rng.normal(0, 0.006), 0.8 + 0.2 * rng.random())
+        if k in (0, 4):
+            add(box(root + 24 + ch[0]), t0 + 0.01, 0.22)
+        add(low(root - 12 + ch[0] - (12 if ch[0] >= 7 else 0)), t0, 0.5)
+        t0 += 3 * beat
+        bar += 1
+    st = reverb(lp(x, 5000), 0.4, IR_HALL)[:, :int(d * SR)]
+    return st / (np.abs(st).max() + 1e-9)
+
+
 def tune(d, style='desi', seed=1):
-    """A light, original background tune for the stories that are not horror, made in code by the older skit engine
-    (`engine/scripts/make_short.py`): 'desi' = tabla-style taps, bouncy bass and a plucked melody, 'lofi' = slow and
-    soft, 'funky' = playful. Stereo, peak 1.0: mix it at about 0.10-0.16 and duck it under the voices. A different
-    `seed` gives a different key and tempo, so every story can have its own tune."""
+    """A light, original background tune, made in code; every video has one under it (owner, 10 Dec 2026). Stereo,
+    peak 1.0; a different `seed` gives a different key and tempo, so every story has its own tune.
+    - 'eerie': a slow, sad music-box lullaby for the horror stories. Mix it at about 0.10-0.14, duck it under the
+      voices, and take it out with the other sound before the scare.
+    - 'desi' (tabla-style taps, bouncy bass and a plucked melody), 'lofi' (slow and soft), 'funky' (playful), from the
+      older skit engine (`engine/scripts/make_short.py`): for the stories that are not horror, at about 0.10-0.16."""
+    if style == 'eerie':
+        return _lullaby(d, seed)
     import importlib.util
     from pathlib import Path
     from scipy.signal import resample_poly

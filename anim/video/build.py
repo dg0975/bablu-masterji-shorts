@@ -432,6 +432,37 @@ class EndCard:
         return (out.astype(np.float32) * fade).astype(np.uint8)
 
 
+def variety(shots, total=None, min_places=None, max_stay=15.0, max_shot=10.0):
+    """How varied the picture is (owner, 10 Dec 2026: a video with many different backgrounds and scenes is not boring).
+    Every shot dict carries `place`: the name of the background it is drawn on (a different place, or the same place
+    from a clearly different side, such as a house from outside and its room). Returns (one report line, problems):
+    too few places for the length, one place held too long without leaving it, one shot held too long.
+        line, bad = variety(SHOTS, TOTAL);  print(line);  [print('  FIX:', b) for b in bad]            # in `film.py plan`"""
+    total = total if total is not None else max(s['end'] for s in shots)
+    if min_places is None:
+        min_places = 3 if total < 40 else 4 if total < 100 else 8
+    places, stay, cur, t0 = [], [0.0, None], None, 0.0
+    for s in shots:
+        p = s.get('place') or s['id']
+        if p not in places:
+            places.append(p)
+        if p != cur:
+            cur, t0 = p, s['start']
+        if s['end'] - t0 > stay[0]:
+            stay = [s['end'] - t0, p]
+    longest = max(shots, key=lambda s: s['end'] - s['start'])
+    bad = []
+    if len(places) < min_places:
+        bad.append(f'only {len(places)} places in {total:.0f} s: at least {min_places} are needed')
+    if stay[0] > max_stay:
+        bad.append(f"{stay[0]:.1f} s without leaving '{stay[1]}': cut away to another place or an insert within {max_stay:.0f} s")
+    if longest['end'] - longest['start'] > max_shot:
+        bad.append(f"shot '{longest['id']}' lasts {longest['end'] - longest['start']:.1f} s: cut it at {max_shot:.0f} s at the latest")
+    line = (f"places {len(places)} ({', '.join(places)}); longest stay in one place {stay[0]:.1f} s; shots {len(shots)}, "
+            f"longest {longest['end'] - longest['start']:.1f} s")
+    return line, bad
+
+
 class EndText:
     """End card for any film (flat cartoon look included): the picture under it goes dark and soft, a big line
     pops in, a red line follows.

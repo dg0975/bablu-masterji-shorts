@@ -24,6 +24,7 @@ ANIM = HERE.parents[1]
 for _p in (ANIM / 'video', ANIM, HERE):
     sys.path.insert(0, str(_p))
 import sfx  # noqa: E402
+from build import variety  # noqa: E402
 from build import (font, layout_words, render_text_block, blit, pill, plain, write_wav, smooth,  # noqa: E402
                    KALAM, POP_B, POP_M, W, H, FPS, SR)
 from gn import toon  # noqa: E402
@@ -61,6 +62,7 @@ def plan():
     T['wide2'] = T['l3'] + L(3)['dur'] + 0.3         # wide again
     T['bolt'] = T['wide2'] + 0.35                    # lightning
     T['drip'] = T['bolt'] + 0.8                      # the first drop lands on Kaka
+    T['roof'] = T['wide2'] + 0.85                    # insert: the thatch above him, drop after drop
     T['cu_a2'] = T['drip'] + 0.75
     T['l4'] = T['cu_a2'] + 0.15
     T['cu_k2'] = T['l4'] + L(4)['dur'] + 0.35
@@ -70,7 +72,7 @@ def plan():
     T['moral'] = T['l6'] + L(6)['dur'] + 0.3
     T['end'] = T['moral'] + 2.6
     cuts = [('outside', 0.0), ('room_wide', T['in']), ('room_kishan', T['cu_k']), ('room_kaka', T['cu_a']),
-            ('room_wide2', T['wide2']), ('room_kaka2', T['cu_a2']), ('room_kishan2', T['cu_k2']), ('outside2', T['out'])]
+            ('room_wide2', T['wide2']), ('roof', T['roof']), ('room_kaka2', T['cu_a2']), ('room_kishan2', T['cu_k2']), ('outside2', T['out'])]
     shots = [dict(id=a, start=s, end=(cuts[i + 1][1] if i + 1 < len(cuts) else T['end'])) for i, (a, s) in enumerate(cuts)]
     lines = [dict(n=n, who=WHO[n - 1], start=T[f'l{n}'], **L(n)) for n in range(1, 7)]
     return shots, lines, T
@@ -78,6 +80,8 @@ def plan():
 
 SHOTS, VLINES, T = plan()
 TOTAL = T['end']
+for _s in SHOTS:                                      # the background each shot is drawn on (build.variety counts them)
+    _s['place'] = 'lane' if _s['id'].startswith('outside') else 'roof' if _s['id'] == 'roof' else 'room'
 TALK = {}                                             # mouth curves per line
 
 
@@ -172,6 +176,40 @@ def drips(c, t, x, y_top):
                          '#9fd0ee')
 
 
+def roof_leak(c, t):
+    """Insert: the thatch over Kaka's head, seen from below. A wet patch on the beam, and drop after drop lets go."""
+    c.vgrad(0, 1920, '#4a3518', '#6b4d22')
+    for r in range(13):                               # rows of straw
+        y = 60 + r * 150
+        c.poly([(0, y), (1080, y + 30), (1080, y + 120), (0, y + 90)], '#7a5a28' if r % 2 else '#6c4f22', 0)
+        for k in range(16):
+            x = (k * 73 + r * 31) % 1080
+            c.stroke([(x, y + 8 + 0.028 * x), (x + 26, y + 84 + 0.028 * x)], 3, '#55401c')
+        c.stroke([(0, y), (1080, y + 30)], 4, '#3d2c12')
+    c.poly([(0, 700), (1080, 780), (1080, 930), (0, 850)], '#6b4426', 3)                  # the beam
+    for k in range(5):
+        c.stroke([(0, 730 + 26 * k), (540, 772 + 26 * k), (1080, 810 + 26 * k)], 2.5, '#4f3119')
+    for x in (190, 880):                              # rope lashings
+        c.poly([(x, 700 + 0.074 * x), (x + 46, 704 + 0.074 * x), (x + 46, 856 + 0.074 * x), (x, 852 + 0.074 * x)], '#c9b27a', 3)
+    lx, ly = 560.0, 892.0                             # the leak
+    c.blob([(lx - 150, ly - 150), (lx + 40, ly - 190), (lx + 190, ly - 110), (lx + 130, ly - 10), (lx - 60, ly + 4), (lx - 170, ly - 60)],
+           '#3a2916', 0, n=6)
+    c.blob([(lx - 70, ly - 90), (lx + 30, ly - 110), (lx + 80, ly - 50), (lx - 10, ly - 20)], '#2c1f10', 0, n=6)
+    c.stroke([(lx - 40, ly - 80), (lx + 10, ly - 92), (lx + 46, ly - 66)], 3, '#8fb9d6')                      # a wet shine
+    k0 = int(max(0.0, t - T['drip'] + 0.35) / 0.45)
+    for k in (k0, k0 + 1):                            # each drop swells on the beam, lets go, and falls out of the picture
+        let_go = T['drip'] - 0.35 + 0.45 * k
+        u = (t - let_go) / 0.4
+        if -1.0 <= u < 0:
+            r = 6 + 13 * (1 + u)
+            c.blob([(lx, ly - 6), (lx + r * 0.8, ly + r * 0.7), (lx, ly + r * 1.9), (lx - r * 0.8, ly + r * 0.7)], '#9fd0ee', 2.5, '#4f8fbb', n=4)
+        elif 0 <= u < 1.2:
+            yy = ly + 20 + 1300 * u * u
+            c.blob([(lx, yy - 26), (lx + 15, yy + 4), (lx, yy + 22), (lx - 15, yy + 4)], '#9fd0ee', 2.5, '#4f8fbb', n=4)
+    glow = 0.06 + 0.02 * math.sin(t * 9)                 # lantern light from below
+    c.im = np.clip(c.im.astype(np.float32) * (0.82 + glow), 0, 255).astype(np.uint8)
+
+
 # ================================================================== frames
 def camera(s, t):
     lt, d = t - s['start'], s['end'] - s['start']
@@ -183,6 +221,8 @@ def camera(s, t):
         return 1.12 + 0.1 * u, 530, 1160 - 40 * u
     if sid in ('room_wide', 'room_wide2'):
         return 1.0 + 0.05 * u, 540, 960
+    if sid == 'roof':
+        return 1.4 + 0.15 * u, 560, 930 + 50 * u
     if sid.startswith('room_kishan'):
         return 1.62 + 0.05 * u, 350, 860
     return 1.62 + 0.05 * u, 760, 880                 # room_kaka
@@ -212,6 +252,8 @@ def scene(t):
         KAKA.draw(c, 410, 1640, 0.8, turn=0.18, t=t, **PA)
         KISHAN.draw(c, 650, 1650, 0.83, flip=True, turn=0.18, hold='umbrella', t=t, **PK)
         toon.rain(c, t, n=60, seed=5, width=2.8, length=84)
+    elif sid == 'roof':
+        roof_leak(c, t)
     else:
         fl = toon.flash_at(t, [T['bolt']])
         toon.room_inside(c, t, fl)
@@ -298,7 +340,7 @@ def mix():
         vo[int(Lr['start'] * SR):int((Lr['start'] + Lr['dur']) * SR)] = 1
     bed = np.zeros((2, n))
     for s in SHOTS:                                   # rain: loud outside, muffled in the room
-        inside = s['id'].startswith('room')
+        inside = s['place'] != 'lane'
         x = sfx.rain(s['end'] - s['start'] + 0.2, inside)
         a = int(s['start'] * SR)
         e = min(n, a + x.shape[1])
@@ -315,6 +357,10 @@ def mix():
     while T['drip'] + 0.45 * k < T['out'] - 0.1:
         put(sfx.plop(), T['drip'] + 0.45 * k, 0.55)
         k += 1
+    tn = sfx.tune(TOTAL + 1, 'desi', seed=5)          # a light tune under the whole story (every video has one)
+    m = min(n, tn.shape[1])
+    fade = np.clip(np.arange(m) / (SR * 1.5), 0, 1) * np.clip((TOTAL - np.arange(m) / SR) / 1.5, 0, 1)
+    out[:, :m] += tn[:, :m] * 0.13 * (1 - 0.45 * np.clip(env[:m], 0, 1)) * fade
     out = np.tanh(out * 1.1) * 0.9
     return out[:, :int(TOTAL * SR)]
 
@@ -327,6 +373,10 @@ def main(argv):
             print(f"{s['id']:13s} {s['start']:6.2f} {s['end']:6.2f}")
         for Lr in VLINES:
             print(f"  L{Lr['n']} {Lr['who']:8s} {Lr['start']:6.2f}-{Lr['start'] + Lr['dur']:6.2f}  {Lr['text']}")
+        line, bad = variety(SHOTS, TOTAL)             # many different backgrounds and scenes: fix every FIX line before drawing
+        print(line)
+        for b in bad:
+            print('  FIX:', b)
         print('total', round(TOTAL, 2))
         return
     C = Composer()

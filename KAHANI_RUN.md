@@ -105,6 +105,9 @@ Exactly as ANIM_RUN.md sections 2 and 3, in `anim/stories/<slug>-p<N>/`, startin
   same seed for the three parts of a story; `'lofi'` for a gentle story, `'funky'` for a silly one). No horror
   cues.
 - Comedy needs timing: a beat of stillness before the punchline, then a big full-body reaction.
+- Many backgrounds and a tune (owner, 10 Dec 2026; ANIM_RUN.md section 2): at least 4 backgrounds in a part, none
+  held longer than 15 s, no shot longer than 10 s, inserts and establishing shots between the dialogue; the sample
+  has a leaking-roof insert (`roof_leak`). `film.py plan` must print no `FIX:` line.
 - End card: Part 1 `EndText('PART 2', 'KAL SHAAM 7 BAJE')`, Part 2 `EndText('PART 3', 'KAL SHAAM 7 BAJE')`,
   Part 3 `EndText('NAYI KAHANI', 'KAL SHAAM 7 BAJE')`. In Part 3 the lesson shows as a line of text just before
   the card (the sample's `self.moral`).

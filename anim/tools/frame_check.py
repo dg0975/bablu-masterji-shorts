@@ -6,6 +6,8 @@ does not change (a frozen shot) or is black.
 Prints one line per check and ends with OK or with the list of problems (exit code 1). A frozen stretch is a run
 of frames where less than 0.03% of the picture changes; anything over 1 s is reported with its times, so look at
 those frames: a deliberate black beat or a held end card is fine, a shot where nobody moves is not.
+It also counts the cuts (the picture changes all at once and stays changed) and reports the longest stretch without
+one: more than 12 s on one picture is reported, because the owner finds a video that stays on one view boring.
 Nobody can listen to the audio here: the loudness figure only proves that there is sound at a normal level.
 """
 import json
@@ -63,6 +65,19 @@ def main(argv):
         print(f'  {t0:6.2f} - {t1:6.2f} s  ({t1 - t0:.1f} s, {kind}, mean level {m:.0f})')
         if kind != 'black' or t1 - t0 > 2.0:
             bad.append(f'frozen {kind} {t0:.1f}-{t1:.1f} s')
+    # cuts: most of the picture changes at once, and half a second later it is still a different picture (not a flash)
+    # (measured against how bright the picture is, so cuts between two dark pictures count too)
+    mad = np.abs(np.diff(f, axis=0)).mean((1, 2)) / (0.5 * (mean[1:] + mean[:-1]) + 10.0)
+    cuts = [0.0]
+    for i in np.nonzero(mad > 0.22)[0]:
+        j, k = min(len(f) - 1, i + 15), max(0, i - 1)
+        if (i + 1) / fps - cuts[-1] > 0.5 and np.abs(f[j] - f[k]).mean() / (0.5 * (mean[j] + mean[k]) + 10.0) > 0.18:
+            cuts.append((i + 1) / fps)
+    gaps = np.diff(cuts + [dur])
+    g = int(gaps.argmax())
+    print(f'cuts   {len(cuts) - 1} at ' + ' '.join(f'{v:.1f}' for v in cuts[1:]) + f'; longest stretch on one picture {gaps[g]:.1f} s (from {cuts[g]:.1f} s)')
+    if gaps[g] > 12.0:
+        bad.append(f'{gaps[g]:.1f} s without a cut from {cuts[g]:.1f} s')
     if mean[: int(fps * 0.2)].max() > 235:
         bad.append('the first frames are white')
     print('OK' if not bad else 'CHECK: ' + '; '.join(bad))

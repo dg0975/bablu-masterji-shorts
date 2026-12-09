@@ -30,6 +30,7 @@ ANIM = HERE.parents[1]
 for _p in (ANIM / 'video', ANIM, HERE):
     sys.path.insert(0, str(_p))
 import sfx  # noqa: E402
+from build import variety  # noqa: E402
 from build import (font, layout_words, render_text_block, blit, pill, plain, write_wav, smooth,  # noqa: E402
                    KALAM, POP_B, POP_M, RED, W, H, FPS, SR, EndText)
 from gn import toon  # noqa: E402
@@ -99,6 +100,10 @@ def plan():
 
 SHOTS, VLINES, T = plan()
 TOTAL = T['end']
+PLACE = dict(building='building', drift='building', look='building', gate='gate', pov='gate', two='gate', bhola='booth', phone='booth',
+             dark='booth', reg='register', jump='her face')
+for _s in SHOTS:                                      # the background each shot is drawn on (build.variety counts them)
+    _s['place'] = PLACE[_s['id']]
 TALK = {}
 
 
@@ -802,6 +807,9 @@ def mix():
     fade = np.clip(np.arange(m) / (SR * 1.0), 0, 1)
     bed = (cr[:, :m] * 0.9 * quiet[:m] + wd[:, :m] * 0.35 * quiet[:m] + dr[:, :m] * 0.32) * duck[:m] * fade
     out[:, :m] += bed + np.stack([hm[:m], hm[:m]]) * tube_on * near * quiet[:m]
+    tn = sfx.tune(TOTAL + 1, 'eerie', seed=404)       # a soft, sad music-box tune under the whole part (the same seed in every part
+    m2 = min(m, tn.shape[1])                          # of this story); it goes silent with the night before the scare
+    out[:, :m2] += tn[:, :m2] * 0.15 * quiet[:m2] * (1 - 0.35 * np.clip(env[:m2], 0, 1)) * fade[:m2]
     # Bhola's steps to the desk, the creaking gate, the bangles that come back louder and nearer
     for k in range(4):
         put(sfx.footstep(0.7), T['gate'] + 0.35 + k * 0.52, 0.45)
@@ -839,6 +847,10 @@ def main(argv):
             print(f"{s['id']:8s} {s['start']:6.2f} {s['end']:6.2f}")
         for Lr in VLINES:
             print(f"  L{Lr['n']} {Lr['who']:8s} {Lr['start']:6.2f}-{Lr['start'] + Lr['dur']:6.2f}  {Lr['text']}")
+        line, bad = variety(SHOTS, TOTAL)             # many different backgrounds and scenes: fix every FIX line before drawing
+        print(line)
+        for b in bad:
+            print('  FIX:', b)
         print({k: round(v, 2) for k, v in T.items()})
         print('TOTAL', round(TOTAL, 2))
         return

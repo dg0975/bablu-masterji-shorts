@@ -40,7 +40,7 @@ never hold a finished video for the next day.
    words, not "Bunty bola..."). Style per beat = the cast style + the mood of the pose (amazed, explaining,
    curious, playful, sign-off). Keep the Sarvam top-level fields as they are: the render reads the clips
    through them (`--tts sarvam --voice-dir ...` still works; Gemini clips are picked per beat). The voice job uses
-   Gemini key 1, then the backup key 2; if both fail, remove `cast`/`who`/`style` to fall back to Sarvam Harpreet
+   Gemini key 1, then key 2, then key 3 (added 9 Dec 2026); if all fail, remove `cast`/`who`/`style` to fall back to Sarvam Harpreet
    and say so in the report.
    Old Sarvam setting, now only the fallback: **Sarvam AI, speaker `harpreet_pa_narration` (Harpreet), pace
    `0.97`** (model `bulbul:v4-flash`); the user chose it on 2026-11-17 (previously Girish

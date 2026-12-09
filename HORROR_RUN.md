@@ -1,9 +1,12 @@
-# Horror run: one "Raat ki Kahani" horror story, every evening
+# Horror run: one "Raat ki Kahani" horror story part, every weekday evening
 
-> **From 9 Dec 2026 the daily horror post is made in the code-drawn flat cartoon look: follow ANIM_RUN.md.**
-> This file still holds the story, voice, caption and posting rules that ANIM_RUN.md points to. The owner now
-> wants horror that really frightens (ANIM_RUN.md, "Horror staging"), still inside the content rules below.
-> A second daily video, the normal story "Gaon ki Kahani", has its own run: KAHANI_RUN.md.
+> **Current plan (9 Dec 2026, see the README's top box):** the horror part is made in the code-drawn flat
+> cartoon look (follow ANIM_RUN.md) and goes live **Monday-Friday at 6 PM IST on YouTube Shorts and Facebook
+> Reels only, not Instagram** (Instagram gets the daily science explainer at 4 PM). On Sunday the week's
+> finished story is retold as one 5-minute 16:9 YouTube video (LONG_RUN.md). This file still holds the story,
+> voice, caption and posting rules that ANIM_RUN.md points to. The owner wants horror that really frightens
+> (ANIM_RUN.md, "Horror staging"), still inside the content rules below. "Gaon ki Kahani" (KAHANI_RUN.md)
+> has no scheduled task.
 
 Owner decision, 3 Dec 2026: the channel's daily post is now a **60-second Hindi horror story**
 ("pure horror story", "halka spooky"), because the science skits stopped getting views.
@@ -26,7 +29,7 @@ Since 9 Dec 2026: the run starts about 4:10 PM IST and the part goes live about 
 1. **Pre-approved video:** if `ready/<today>-*.json` exists and its `slug` is not yet in
    `topics/horror_used.csv`, post that exact video (`video`, `cover`) with the captions, title,
    tags, first comment and `thumb_offset_ms` in that JSON, as section 4 says (publish_pages.sh,
-   Instagram, YouTube, Facebook), log it in `topics/horror_used.csv`, push, delete the ready files in
+   YouTube, Facebook; no Instagram since 9 Dec 2026), log it in `topics/horror_used.csv`, push, delete the ready files in
    a commit, report. Do not make a new story that day.
    **Exception, `"then_make_next_part": true` in that JSON** (6 Dec 2026: the owner-approved
    skit-style remake of Part 2 goes out together with Part 3): post it as above first (log its
@@ -217,10 +220,10 @@ Scares: `"flash"` and `"sfx"` as above (2-3 `sting`, 1-2 flashes per video).
 
 ## 4. Post and report
 - `bash scripts/publish_pages.sh work/short.mp4 work/cover.jpg <date>-horror-<slug>`.
-- Instagram (Windsor `create_video_post`, `thumb_offset` about 3000 ms or the frame where the hook
-  detail shows), YouTube Short (Metricool, `category` `ENTERTAINMENT`, `madeForKids` false,
-  `isAiGeneratedContent` false), Facebook Reel (Windsor `create_reel`), exactly as DAILY_RUN.md 4,
-  4b, 4c. First comment: a one-word question ("Aap hote to lift se nikalte? Haan/Na 👇" or "Part N+1
+- **YouTube Short and Facebook Reel only** (since 9 Dec 2026; Instagram gets the explainer): YouTube Short
+  (Metricool, scheduled for 18:00 IST, `category` `ENTERTAINMENT`, `madeForKids` false,
+  `isAiGeneratedContent` false, first comment via `firstCommentText`), Facebook Reel (Windsor `create_reel`
+  at 17:58-18:02, description = the caption), as DAILY_RUN.md 4b and 4c. First comment: a one-word question ("Aap hote to lift se nikalte? Haan/Na 👇" or "Part N+1
   kis jagah ki kahani ho? A) ... B) ... C) ...").
 - Caption: line 1 the title; line 2 "Raat ki Kahani, Part N"; 1-2 lines of teaser without the
   twist; "Headphones lagao, light band karo 🎧"; one comment question; one share line ("Us dost ko
@@ -232,7 +235,7 @@ Scares: `"flash"` and `"sfx"` as above (2-3 `sting`, 1-2 flashes per video).
 - Log `topics/horror_used.csv`: `date,slug,idea,status,instagram_media_id,youtube_url,series_part`;
   commit and push.
 - Report to the owner (SendUserMessage + SendUserFile), short for a phone: the MP4 and length, live
-  links per platform, the story in one line, its hook and twist, voices used (Gemini key 1/2 or
+  links per platform, the story in one line, its hook and twist, voices used (Gemini key 1/2/3 or
   Sarvam fallback), and DAILY_RUN.md step 5's channel performance and milestone lines. During the
   first two weeks of horror also give one line comparing the last horror videos' views with the old
   skits (1,000-2,200 YouTube views each in late Nov; hybrids 232-543).

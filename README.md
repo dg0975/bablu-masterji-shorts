@@ -29,7 +29,11 @@ YouTube video instead (Saturday: a new normal story, Sunday: the full horror sto
 the daily horror series runs Monday-Friday; a Friday part ends on "SOMVAAR SHAAM 6 BAJE" instead of "KAL SHAAM 6
 BAJE", and its caption says "Part N+1 Somvaar shaam 6 baje". The 4 PM explainer runs every day.
 
-Scheduled tasks: "Bablu Masterji daily explainer ..." (DAILY_RUN.md) and "Bablu Masterji daily horror ..." (ANIM_RUN.md). "Gaon ki Kahani" (`KAHANI_RUN.md`)
+Scheduled tasks (all in IST): "Bablu Masterji daily explainer: Instagram + YouTube (4 PM)" starts 1:41 PM daily
+(DAILY_RUN.md); "Bablu Masterji daily horror: YouTube + Facebook (6 PM, Mon-Fri)" starts 4:11 PM (ANIM_RUN.md);
+"Bablu Masterji Saturday story" and "Bablu Masterji Sunday horror" start 1:47 PM (LONG_RUN.md, 16:9, 6 PM);
+"Bablu Masterji comment replies" at 10:17 AM, 7:17 PM and 11:17 PM (ENGAGE_RUN.md). Voices: Gemini (keys 1, 2, 3;
+the free quota resets 1:30 PM IST), Sarvam only as a fallback. "Gaon ki Kahani" (`KAHANI_RUN.md`)
 has no scheduled task; the science skits (`SKIT_RUN.md`) are paused.
 
 | Path | What it holds |

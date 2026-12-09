@@ -160,13 +160,15 @@ follow-through, eased poses, blended expressions, hip bend and weight shift), an
 living background layer: parallax depth, light beams with dust, a soft light wash, people strolling
 outdoors, and an in-scene info display (TV, chalkboard, poster, note or LED ticker) that shows the
 skit's question and flips to the answer when Masterji explains. Format and options:
-`references/skit.md`. Scheduled every evening via the repo's `SKIT_RUN.md` (the only daily post since 21 Nov 2026).
+`references/skit.md`. (Skits are paused since 3 Dec 2026; `SKIT_RUN.md` is kept.)
 
 ## Horror stories
 
-Since 3 Dec 2026 the channel posts 3-part horror story series as horror skits (`"kind":"skit","theme":"horror"`):
-the drawn cast acts the story, ghosts appear and vanish, an off-screen narrator tells it. Format:
-`references/skit.md` ("Horror skits"); daily steps: the channel repo's `HORROR_RUN.md`.
+Since 9 Dec 2026 the horror series is drawn by the flat cartoon engine in `anim/` (not this engine): see the
+channel repo's `ANIM_RUN.md` and `HORROR_RUN.md`. This engine now makes the **daily science explainer**
+(Instagram + YouTube Shorts at 4 PM IST, steps in `DAILY_RUN.md`), voiced with **Gemini**: Masterji `Charon`,
+a student (`bunty`) `Zephyr`, per beat `"who"` + `"style"` and a top-level `"cast"`, as in
+`storyboards/2026-12-09-test-barf-tairti.json`; the Sarvam fields stay as the fallback.
 
 ## 3. Check before the long render
 
@@ -222,7 +224,9 @@ again the same way. Voice clips are cached in `work/tts`, so the render reuses t
 
 ## Options
 
-Voice engines: `"tts": "sarvam"` uses Sarvam AI (Bulbul) with `sarvam_speaker` (default
+Voice engines: beats with `"who"` and a cast member with `"engine":"gemini"` use that Gemini clip from
+`--voice-dir` (made by the repo's voice workflow; the explainer voice since 9 Dec 2026). `"tts": "sarvam"` uses
+Sarvam AI (Bulbul) with `sarvam_speaker` (default
 `harpreet_pa_narration`, Harpreet), `sarvam_model` (default `bulbul:v4-flash`) and `sarvam_pace` (default 0.97);
 its clips come from `--voice-dir` (see the channel repo's DAILY_RUN.md) or from the API directly if
 `SARVAM_API_KEY` is set in the environment. Otherwise the Microsoft voice is used.
@@ -236,8 +240,7 @@ default 0.2 lively / 0.05 pad, `0` for none), `captions` (`false` hides Hindi ca
 
 ## Limits to be honest about
 
-- This skill makes the video. It cannot post to Instagram or YouTube; the user uploads the file.
-- Auto-posting (YouTube Data API, Instagram Graph API, scheduler, approval step) is a separate,
-  not-yet-built project. Keep a human approval step for factual content.
+- This engine makes the video. Posting is done by the channel's scheduled tasks (Instagram via Windsor.ai,
+  YouTube via Metricool) following `DAILY_RUN.md`; in chat, post only when the owner asks.
 - Keep API keys and tokens in environment variables or a secrets manager, never in a storyboard
   or chat.

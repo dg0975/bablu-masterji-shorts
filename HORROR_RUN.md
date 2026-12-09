@@ -1,5 +1,9 @@
 # Horror run: one "Raat ki Kahani" horror story part, every weekday evening
 
+> **Standing rules for every cartoon film (10 Dec 2026): the box at the top of ANIM_RUN.md.** One body that
+> faces where it goes (`toon.Walker`, `turn=`), at least 4 backgrounds in a part, a light tune under the whole
+> video; `anim/tools/film_check.py` must end with `OK` before a film is rendered or posted.
+>
 > **Current plan (9 Dec 2026, see the README's top box):** the horror part is made in the code-drawn flat
 > cartoon look (follow ANIM_RUN.md) and goes live **Monday-Friday at 6 PM IST on YouTube Shorts and Facebook
 > Reels only, not Instagram** (Instagram gets the daily science explainer at 4 PM). On Sunday the week's

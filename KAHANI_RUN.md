@@ -9,6 +9,22 @@ every day**, in the same flat cartoon look, 55-62 s, each story a 3-part series,
 nahi, normal story bhi new format mein banni chahiye"). The owner's reference was a bright Hindi village
 cartoon story; `anim/stories/tapakti-chhat` is the sample he approved ("han ye shi hai").
 
+> **Standing rules for EVERY film made with the cartoon engine, from 10 Dec 2026**: daily horror parts, weekend
+> long videos, normal stories, one-off stories and demos. The owner: "make sure ki ab se koi bhi video aise hi
+> bane, na ki sirf upar wali video ke liye hi ye change ho."
+> 1. **One body that faces where it goes.** Every walk is a `toon.Walker`; people who talk are turned to each
+>    other (`turn=`). Never slide a person across the picture with `step=` and `flip=`.
+> 2. **Many backgrounds and scenes.** At least 4 in a 60 s part (3 in a 30 s story, 8 in a long video); no
+>    background held longer than 15 s (30 s in a long video); no shot longer than 10 s.
+> 3. **A light tune under the whole video.** `sfx.tune(...)` in `mix()`, soft, behind the voices.
+>
+> The how is in ANIM_RUN.md section 2 ("Movement", "Many backgrounds in every film", "The tune"). They are
+> built into the shared engine (`anim/gn/toon.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one
+> film. `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all three and **must end with
+> `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then checks the finished video.
+> Films finished before 10 Dec (`raat-ka-mehmaan`, `khet-ka-bijuka`, `kanjoos-seth-ki-chhaon`, `flat-404-p1`)
+> do not pass it: never copy their walks, shot lengths or silent mixes into a new film.
+
 This file is the instruction set for that daily run. Each run is a fresh session with no memory of earlier
 runs; everything it needs is in this repo.
 

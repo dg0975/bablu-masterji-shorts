@@ -3,6 +3,10 @@
 Daily 1-minute Hindi shorts for **@bablu.masterji**, made and posted automatically
 (Instagram Reel and Facebook Reel via Windsor.ai, YouTube Short via Metricool).
 
+**Every cartoon film (daily horror, weekend long video, any story or demo) follows the standing rules at the top of
+`ANIM_RUN.md`** (owner, 10 Dec 2026): one body that faces where it goes, many backgrounds and scenes, a light tune under
+the whole video. `anim/tools/film_check.py` must end with `OK` before a film is rendered or posted.
+
 **Daily plan since 9 Dec 2026 (owner, night; times changed again at 2 AM): two videos a day, made by two
 scheduled runs.**
 

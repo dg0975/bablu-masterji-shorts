@@ -3,6 +3,22 @@
 Source of truth for how the daily videos are drawn, voiced, rendered and posted. Each run is a fresh session
 with no memory of earlier runs; everything it needs is in this repo.
 
+> **Standing rules for EVERY film made with the cartoon engine, from 10 Dec 2026**: daily horror parts, weekend
+> long videos, normal stories, one-off stories and demos. The owner: "make sure ki ab se koi bhi video aise hi
+> bane, na ki sirf upar wali video ke liye hi ye change ho."
+> 1. **One body that faces where it goes.** Every walk is a `toon.Walker`; people who talk are turned to each
+>    other (`turn=`). Never slide a person across the picture with `step=` and `flip=`.
+> 2. **Many backgrounds and scenes.** At least 4 in a 60 s part (3 in a 30 s story, 8 in a long video); no
+>    background held longer than 15 s (30 s in a long video); no shot longer than 10 s.
+> 3. **A light tune under the whole video.** `sfx.tune(...)` in `mix()`, soft, behind the voices.
+>
+> The how is in ANIM_RUN.md section 2 ("Movement", "Many backgrounds in every film", "The tune"). They are
+> built into the shared engine (`anim/gn/toon.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one
+> film. `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all three and **must end with
+> `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then checks the finished video.
+> Films finished before 10 Dec (`raat-ka-mehmaan`, `khet-ka-bijuka`, `kanjoos-seth-ki-chhaon`, `flat-404-p1`)
+> do not pass it: never copy their walks, shot lengths or silent mixes into a new film.
+
 > **Newest owner decision, read first.** **Daily plan since 9 Dec 2026 (owner, night; times changed again at 2 AM): two videos a day, made by two
 > scheduled runs.**
 > 
@@ -294,6 +310,7 @@ The samples are the examples (`sunsaan-sadak`, `tapakti-chhat`). Same engine and
 ## 3. Render and check
 ```
 cd anim/stories/<slug>-p<N>
+python3 ../../tools/film_check.py .           # the owner's standing rules (top of this file): must end with OK first
 python3 film.py video                         # draws straight into the video: about 6 min for 60 s, nothing is cached
 mkdir -p work
 ffmpeg -v error -y -i out/<name>.mp4 -c:v libx264 -preset veryfast -crf 22 -maxrate 9M -bufsize 18M \
@@ -301,7 +318,8 @@ ffmpeg -v error -y -i out/<name>.mp4 -c:v libx264 -preset veryfast -crf 22 -maxr
 python3 ../../tools/frame_check.py work/short.mp4          # size, length (55-63 s), loudness, frozen or black stretches
 python3 film.py stills 1.5 && cp stills/t01.50.jpg work/cover.jpg      # the cover: a frame with the title on it
 ```
-`frame_check.py` must end with `OK`. It also lists the cuts and the longest stretch on one picture (over 12 s
+`film_check.py` must end with `OK` before the video is drawn: fix the film, never skip the check.
+`frame_check.py` must end with `OK` too. It also lists the cuts and the longest stretch on one picture (over 12 s
 is reported: cut the shot or add an insert). A reported frozen stretch means a shot where nothing moves: fix the shot
 (a held end card or a deliberate black beat under 2 s is fine). Then view 5 frames taken from `work/short.mp4`
 itself: the title, a walk, a close-up, the scare (or the turn of the story), the end card. Never post a silent

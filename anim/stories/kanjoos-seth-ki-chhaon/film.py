@@ -32,6 +32,20 @@ from gn import toon  # noqa: E402
 from gn.toon import mixc  # noqa: E402
 from gn.rigs import track, ease, ease_out  # noqa: E402
 
+WIDE = os.environ.get('WIDE') == '1'                  # 16:9 (1920x1080) for the YouTube long video; else 9:16
+FW, FH = (1920, 1080) if WIDE else (W, H)
+
+
+class WideCanvas(toon.Canvas):
+    """16:9 canvas over the same world: the camera is free (no clamping to a 1080x1920 world)."""
+    def cam(self, z, cx, cy):
+        self.z, self.cx, self.cy = z, cx, cy
+
+
+def new_canvas():
+    return WideCanvas(FW, FH) if WIDE else toon.Canvas(W, H)
+
+
 VOICE = HERE / 'voice' / 'lines.json'
 if VOICE.exists():
     LINES = json.loads(VOICE.read_text())
@@ -165,26 +179,29 @@ def chowk_back(c, t, act, fly=0.0, wind=0.0, board=False):
     if morn:
         c.oval(170, HOR - 40, 200, 150, '#fff0c8', 0)
         c.oval(170, HOR - 30, 90, 90, '#ffd27a', 0)
-    for k, (cx, cy, r) in enumerate(((180, 130, 110), (600, 90, 140), (960, 300, 120), (380, 300, 90))):
+    for k, (cx, cy, r) in enumerate(((180, 130, 110), (600, 90, 140), (960, 300, 120), (380, 300, 90), (-420, 420, 120), (1450, 380, 130),
+                                    (-200, 560, 90), (1650, 560, 100))):
         dx = ((14 + 60 * wind) * t + 47 * k) % 160 - 80
         col = '#5a6378' if eve else ('#fff6e6' if morn else '#ffffff')
         c.oval(cx + dx, cy, r * 1.3, r * 0.42, col, 0)
         c.oval(cx + dx + r * 0.4, cy - r * 0.2, r * 0.6, r * 0.4, col, 0)
     if day or morn:                                   # birds
         for k in range(4):
-            bx = (90 * t + 230 * k) % 1300 - 110
+            bx = (90 * t + 230 * k) % 2600 - 700
             by = 230 + 40 * math.sin(t * 0.7 + k) + 30 * k
             fl = 10 * math.sin(t * 9 + k)
             c.stroke([(bx - 18, by - fl), (bx, by), (bx + 18, by - fl)], 3.5, '#3a3a44')
     hills = '#7f9a8c' if day else ('#4d5868' if eve else '#a7b08f')
-    c.blob([(-60, HOR + 40), (-60, HOR - 40), (200, HOR - 90), (430, HOR - 40), (640, HOR - 100), (880, HOR - 50), (1140, HOR - 90),
-            (1140, HOR + 40)], hills, 0)
+    c.blob([(-900, HOR + 40), (-900, HOR - 60), (-560, HOR - 110), (-260, HOR - 50), (-60, HOR - 40), (200, HOR - 90), (430, HOR - 40),
+            (640, HOR - 100), (880, HOR - 50), (1140, HOR - 90), (1400, HOR - 40), (1700, HOR - 110), (2000, HOR - 60), (2000, HOR + 40)], hills, 0)
     field = '#9bc15a' if day else ('#5d6b4a' if eve else '#b9c86a')
-    c.poly([(0, HOR), (1080, HOR), (1080, 1480), (0, 1480)], field, 0)
-    for k in range(9):
+    c.poly([(-900, HOR), (2000, HOR), (2000, 1480), (-900, 1480)], field, 0)
+    for k in range(-6, 15):
         c.stroke([(-40 + k * 150, HOR + 10), (-200 + k * 190, 1480)], 2.5, mixc(field, '#3a4a20', 0.25))
     ground = '#d8b47a' if not eve else '#8f7a5a'
-    c.poly([(0, 1440), (1080, 1440), (1080, 1920), (0, 1920)], ground, 0)
+    c.poly([(-900, 1440), (2000, 1440), (2000, 1920), (-900, 1920)], ground, 0)
+    if WIDE:
+        side_houses(c, t, act, wind)
     for px, py, r in ((120, 1820, 40), (480, 1880, 30), (900, 1830, 36), (700, 1500, 20), (300, 1520, 22)):
         c.oval(px, py, r, r * 0.35, mixc(ground, '#6b5030', 0.25), 0)
     if eve:                                           # puddles, rippling
@@ -254,6 +271,46 @@ def chowk_back(c, t, act, fly=0.0, wind=0.0, board=False):
     c.poly([(TAPRI_X0 + 60, 690), (TAPRI_X0 + 300, 690), (TAPRI_X0 + 300, 740), (TAPRI_X0 + 60, 740)], '#2e7d6e', 3)   # stall sign
 
 
+def side_houses(c, t, act, wind):
+    """Only in 16:9: the rest of the chowk. Left: a mud house with a tiled roof, a charpai and clay pots.
+    Right: a hand pump, a haystack and another house."""
+    eve, morn = act == 'evening', act == 'morning'
+    wall, wall2 = ('#c98f5b', '#a8703f') if not eve else ('#8c6a4c', '#6f5238')
+    c.poly([(-680, 980), (-90, 980), (-90, 1480), (-680, 1480)], wall, 3)
+    c.poly([(-720, 990), (-385, 820), (-50, 990)], '#a8462e' if not eve else '#7a3a2a', 3)
+    for k in range(7):
+        c.stroke([(-690 + k * 95, 985), (-385 + (k - 3) * 30, 830)], 2.5, '#7a2f1e')
+    c.poly([(-450, 1220), (-330, 1220), (-330, 1480), (-450, 1480)], '#6b4a2e', 3)
+    c.oval(-345, 1350, 6, 6, '#e8c24a', 0)
+    c.poly([(-620, 1100), (-520, 1100), (-520, 1190), (-620, 1190)], '#3d2c22' if not morn else '#ffe7a8', 3)
+    c.stroke([(-570, 1100), (-570, 1190)], 3, '#6b4a2e')
+    c.poly([(-240, 1100), (-140, 1100), (-140, 1190), (-240, 1190)], '#3d2c22', 3)
+    # charpai and pots
+    c.poly([(-640, 1600), (-300, 1600), (-280, 1640), (-620, 1640)], '#b98a4e', 3)
+    for k in range(9):
+        c.stroke([(-620 + k * 38, 1604), (-600 + k * 38, 1636)], 2, '#7a5530')
+    for x in (-628, -292):
+        c.tube([(x, 1640), (x, 1700)], 14, '#6b4a2e', 2)
+    for k, x in enumerate((-200, -150)):
+        c.oval(x, 1600 - 10 * k, 34 - 6 * k, 30 - 6 * k, '#b5653a', 3)
+        c.oval(x, 1574 - 10 * k, 16, 6, '#7a3f1a', 2)
+    # hand pump
+    c.tube([(1160, 1640), (1160, 1500)], 18, '#3f6f8f', 3)
+    c.tube([(1160, 1500), (1240, 1470 + 20 * math.sin(t * 0.8))], 10, '#3f6f8f', 2.5)
+    c.tube([(1160, 1540), (1120, 1560)], 12, '#3f6f8f', 2.5)
+    c.oval(1160, 1650, 60, 14, '#7d8b96', 2.5)
+    # haystack
+    sw = 6 * wind * math.sin(t * 6)
+    c.blob([(1250, 1640), (1270 + sw, 1460), (1360 + sw, 1380), (1450 + sw, 1460), (1470, 1640)], '#d9b44a' if not eve else '#9c8440', 3, n=5)
+    for k in range(6):
+        c.stroke([(1290 + k * 30, 1630), (1300 + k * 26 + sw, 1470 + 12 * (k % 2))], 2, '#a8862e')
+    # the house on the right
+    c.poly([(1520, 1020), (1900, 1020), (1900, 1480), (1520, 1480)], wall2, 3)
+    c.poly([(1490, 1030), (1710, 900), (1930, 1030)], '#c99b3d' if not eve else '#8a7034', 3)
+    c.poly([(1640, 1260), (1760, 1260), (1760, 1480), (1640, 1480)], '#5a3d25', 3)
+    c.poly([(1560, 1110), (1620, 1110), (1620, 1170), (1560, 1170)], '#3d2c22', 3)
+
+
 def chowk_front(c, t, act, kettle=True):
     eve = act == 'evening'
     # shop counter with a brass scale and a coin box
@@ -297,13 +354,17 @@ def chowk_front(c, t, act, kettle=True):
 
 
 def rain_on(c, t, k=1.0):
-    toon.rain(c, t, n=int(150 * k), seed=3, wind=0.45, length=70, color='#c9d6e8')
+    box = None
+    if WIDE:                                          # rain over what the camera sees
+        hw, hh = c.w / 2 / c.z, c.h / 2 / c.z
+        box = (c.cx - hw - 300, c.cy - hh - 150, c.cx + hw + 100, c.cy + hh + 150)
+    toon.rain(c, t, n=int(150 * k), seed=3, wind=0.45, length=70, color='#c9d6e8', box=box)
 
 
 def flying_leaves(c, t, k=1.0):
     for i in range(int(14 * k)):
         u = (t * 0.55 + i * 0.071) % 1.0
-        x = 1150 - 1350 * u
+        x = (1800 - 2600 * u) if WIDE else (1150 - 1350 * u)
         y = 300 + (i * 97) % 900 + 80 * math.sin(t * 3 + i)
         c.oval(x, y, 14, 7, '#4f7d3a', 1.5, '#1f4a22', rot=t * 6 + i)
 
@@ -554,6 +615,17 @@ def camera(s, t):
     lt, d = t - s['start'], s['end'] - s['start']
     u = ease(min(1.0, lt / max(0.1, d)))
     sid = s['id']
+    if WIDE:
+        if sid == 'wide':
+            return 0.84 + 0.03 * u, 540, 1180
+        if sid == 'shop':
+            return 1.18 + 0.04 * u, 300, 1180
+        if sid == 'tapri':
+            return 1.15 + 0.04 * u, 790, 1200
+        if sid == 'board':
+            return 1.5 + 0.06 * u, 560, 900
+        hx, hy = head_of(sid, t)
+        return 1.42 + 0.05 * u, hx, hy + 200
     if sid == 'wide':
         return 1.0 + 0.04 * u, 540, 960 + 20 * u
     if sid == 'shop':
@@ -570,7 +642,7 @@ def camera(s, t):
 def scene(t):
     s = next((x for x in SHOTS if x['start'] <= t < x['end']), SHOTS[-1])
     act = s['act'] if t < T['card'] else act_at(T['card'] - 0.01)
-    c = toon.Canvas(W, H)
+    c = new_canvas()
     c.cam(*camera(s, t))
     storm = act == 'evening' and t < T['calm']
     wind = 0.0
@@ -601,7 +673,7 @@ def scene(t):
     if storm:
         flying_leaves(c, t, wind)
         if t > T['storm_in'] + 1.0:
-            rain_on(c, t, min(1.0, (t - T['storm_in'] - 1.0) / 1.0))
+            rain_on(c, t, min(1.0, (t - T['storm_in'] - 1.0) / 1.0) * (1.7 if WIDE else 1.0))
     img = c.out()
     flash = 0.0
     if act == 'evening':
@@ -619,7 +691,7 @@ def scene(t):
 class Composer:
     def __init__(self):
         self.badge = pill('रविवार की कहानी', font(POP_B, 34), fill=(46, 125, 110, 225))
-        self.title = plain('कंजूस सेठ की छाँव', font(POP_B, 100), fg=(255, 244, 214, 255), stroke=9)
+        self.title = plain('कंजूस सेठ की छाँव', font(POP_B, 100 if not WIDE else 92), fg=(255, 244, 214, 255), stroke=9)
         self.handle = plain('@bablu.masterji', font(POP_M, 30), fg=(255, 255, 255, 150), stroke=2)
         self.card = EndText('SETH YA KAMLA?', 'AAP KAUN HO? COMMENT KARO')
         bf = font(KALAM, 54)
@@ -628,12 +700,13 @@ class Composer:
         self.board3 = plain('(सिर्फ़ रविवार)', font(KALAM, 24), fg=(60, 40, 30, 255), stroke=0)
         self.sign1 = plain('धनीराम किराना', font(POP_B, 26), fg=(255, 236, 200, 255), stroke=0)
         self.sign2 = plain('कमला टी स्टॉल', font(POP_B, 26), fg=(255, 255, 255, 255), stroke=0)
-        f = font(KALAM, 66)
+        f = font(KALAM, 66 if not WIDE else 58)
+        maxw = 900 if not WIDE else 1500
         self.subs = []
         for Lr in VLINES:
             ws = [w['w'] for w in Lr['words']]
-            rows, space = layout_words(ws, f)
-            for mw in range(900, 300, -30):
+            rows, space = layout_words(ws, f, maxw)
+            for mw in range(maxw, 300, -30):
                 r2, sp2 = layout_words(ws, f, mw)
                 if len(r2) != len(rows):
                     break
@@ -646,8 +719,8 @@ class Composer:
     def world_text(self, out, c, img, wx, wy, base_scale):
         z = c.z
         im = cv2.resize(img, None, fx=z * base_scale, fy=z * base_scale, interpolation=cv2.INTER_AREA)
-        sx = (wx - c.cx) * z + W / 2
-        sy = (wy - c.cy) * z + H / 2
+        sx = (wx - c.cx) * z + FW / 2
+        sy = (wy - c.cy) * z + FH / 2
         blit(out, im, int(sx - im.shape[1] / 2), int(sy - im.shape[0] / 2), 1.0)
 
     def frame(self, t):
@@ -674,20 +747,36 @@ class Composer:
             self.world_text(out, c, self.board2, 556, 884, 0.54)
             self.world_text(out, c, self.board3, 590, 924, 0.7)
         if t >= T['card']:
-            out = self.card.draw(out, t - T['card'])
+            out = self.end_card(out, t - T['card'])
         else:
-            blit(out, self.badge, W // 2 - self.badge.shape[1] // 2, 60, 1.0)
+            blit(out, self.badge, FW // 2 - self.badge.shape[1] // 2, 60 if not WIDE else 34, 1.0)
             a = min(1.0, max(0.0, (t - 0.3) / 0.3), max(0.0, (T['l1'] + 3.2 - t) / 0.4))
             if a > 0:
-                blit(out, self.title, W // 2 - self.title.shape[1] // 2, 250 - self.title.shape[0] // 2, a)
+                blit(out, self.title, FW // 2 - self.title.shape[1] // 2, (250 if not WIDE else 170) - self.title.shape[0] // 2, a)
             for it in self.subs:
                 if it['start'] - 0.05 <= t < it['end']:
                     k = sum(1 for v in it['times'] if v <= t) - 1
                     im = it['states'][k + 1]
                     fade = min(1.0, (t - it['start'] + 0.05) / 0.12, (it['end'] - t) / 0.12)
-                    sy = 1640 if s['id'] in PEOPLE else 1560
-                    blit(out, im, W // 2 - im.shape[1] // 2, sy - im.shape[0] // 2, fade)
-        blit(out, self.handle, W // 2 - self.handle.shape[1] // 2, 1838, 1.0)
+                    sy = (1640 if s['id'] in PEOPLE else 1560) if not WIDE else 975
+                    blit(out, im, FW // 2 - im.shape[1] // 2, sy - im.shape[0] // 2, fade)
+        if WIDE:
+            blit(out, self.handle, FW - self.handle.shape[1] - 36, 26, 1.0)
+        else:
+            blit(out, self.handle, W // 2 - self.handle.shape[1] // 2, 1838, 1.0)
+        return out
+
+    def end_card(self, frame, u):
+        if not WIDE:
+            return self.card.draw(frame, u)
+        a = min(1.0, max(0.0, u / 0.35))
+        x = frame.astype(np.float32)
+        soft = cv2.GaussianBlur(x, (0, 0), 1 + 13 * a)
+        out = np.ascontiguousarray((soft * (1 - 0.62 * a)).astype(np.uint8))
+        sc = 1.0 + 0.04 * max(0.0, u)
+        big = cv2.resize(self.card.big, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
+        blit(out, big, FW // 2 - big.shape[1] // 2, 440 - big.shape[0] // 2, min(1.0, max(0.0, u / 0.3)))
+        blit(out, self.card.sub, FW // 2 - self.card.sub.shape[1] // 2, 590, min(1.0, max(0.0, (u - 0.35) / 0.3)))
         return out
 
 
@@ -751,7 +840,7 @@ def main(argv):
         return
     C = Composer()
     if cmd == 'stills':
-        outd = HERE / 'stills'
+        outd = HERE / ('stills16x9' if WIDE else 'stills')
         outd.mkdir(exist_ok=True)
         for tv in [float(v) for v in argv[1].split(',')]:
             cv2.imwrite(str(outd / f't{tv:06.2f}.jpg'), cv2.cvtColor(C.frame(tv), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
@@ -759,9 +848,9 @@ def main(argv):
     if cmd == 'video':
         out = HERE / 'out'
         out.mkdir(exist_ok=True)
-        vid = HERE / 'video_noaudio.mp4'
+        vid = HERE / ('video_noaudio_16x9.mp4' if WIDE else 'video_noaudio.mp4')
         nf = int(round(TOTAL * FPS))
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{FW}x{FH}', '-r', str(FPS),
                               '-i', '-', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(vid)],
                              stdin=subprocess.PIPE)
         for k in range(nf):
@@ -772,7 +861,7 @@ def main(argv):
         if p.wait() != 0:
             raise SystemExit('encode failed')
         write_wav(HERE / 'mix.wav', mix())
-        final = out / 'Kanjoos_Seth_ki_Chhaon.mp4'
+        final = out / ('Kanjoos_Seth_ki_Chhaon_16x9.mp4' if WIDE else 'Kanjoos_Seth_ki_Chhaon.mp4')
         tmp = out / 'final.part.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(vid), '-i', str(HERE / 'mix.wav'), '-map', '0:v', '-map', '1:a',
                         '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',

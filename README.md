@@ -25,7 +25,7 @@ once the explainer run has logged today's row in `topics/used.csv` or it is afte
 and check; wait in 5-minute steps).
 
 **Weekends (owner, 9 Dec 2026, 2:20 AM):** no horror Short on Saturday and Sunday; the 6 PM slot gets a ~5-minute
-YouTube video instead (Saturday: the full horror story of the week, Sunday: a new normal story; `LONG_RUN.md`). So
+YouTube video instead (Saturday: a new normal story, Sunday: the full horror story of the week; `LONG_RUN.md`). So
 the daily horror series runs Monday-Friday; a Friday part ends on "SOMVAAR SHAAM 6 BAJE" instead of "KAL SHAAM 6
 BAJE", and its caption says "Part N+1 Somvaar shaam 6 baje". The 4 PM explainer runs every day.
 
@@ -35,7 +35,7 @@ has no scheduled task; the science skits (`SKIT_RUN.md`) are paused.
 | Path | What it holds |
 |---|---|
 | `ANIM_RUN.md` | How the daily videos are drawn, voiced, rendered, checked and posted; the horror run |
-| `LONG_RUN.md` | The weekend ~5-minute YouTube videos (Saturday full horror story, Sunday new story), 6 PM |
+| `LONG_RUN.md` | The weekend ~5-minute 16:9 YouTube videos (Saturday new story, Sunday full horror story), 6 PM |
 | `KAHANI_RUN.md` | The daily normal-story run ("Gaon ki Kahani") |
 | `anim/` | The drawing code: `gn/toon.py` (flat cartoon engine), `video/` (text, sound), `tools/`, `stories/<story>/film.py` |
 | `topics/kahani_ideas.md`, `topics/kahani_series/`, `topics/kahani_used.csv` | Idea queue, 3-part plans and post log of the normal stories |

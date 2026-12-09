@@ -5,8 +5,11 @@ because long videos earn the watch hours YouTube counts for monetisation and Sho
 
 | Day | Video | Live (IST) |
 |---|---|---|
-| **Saturday** | "Raat ki Kahani: Poori Kahani": the full horror story whose 3 parts finished most recently, retold as one film | 6:00 PM |
-| **Sunday** | "Ravivaar ki Kahani": a new, complete normal story (village, funny, warm), never a series | 6:00 PM |
+| **Saturday** | "Shanivaar ki Kahani": a new, complete normal story (village, funny, warm), never a series | 6:00 PM |
+| **Sunday** | "Raat ki Kahani: Poori Kahani": the full horror story whose 3 parts finished most recently, retold as one film | 6:00 PM |
+
+(Owner, 9 Dec 2026, 9:41 AM: "normal story ko Saturday k liye rkh, horror story Sunday ko dalna"; the first plan had
+them the other way round.)
 
 - On Saturday and Sunday there is **no horror Short**: this video takes the 6 PM slot ("Sham 6 bje shorts saturday
   or sunday ko band kr de, us din 5 min wali hi video jayegi"). The 4 PM explainer still runs every day.
@@ -14,7 +17,11 @@ because long videos earn the watch hours YouTube counts for monetisation and Sho
   horror story chaiye").
 - YouTube only (Metricool, `"type":"video"`, category `FILM_ANIMATION`, `madeForKids` false,
   `isAiGeneratedContent` false). Not Instagram or Facebook unless the owner asks.
-- Vertical 1080x1920 like the Shorts (the engine draws vertical); over 3 minutes YouTube treats it as a normal video.
+- **16:9, 1920x1080** (owner, 9 Dec 2026: a YouTube long video must be 16:9). The cartoon engine draws a 1080x1920
+  world; the demo's `film.py` shows how to film it in 16:9 (`WIDE=1 python3 film.py video`): a `WideCanvas` whose
+  camera is not clamped, the set drawn wider (sky, fields and ground from x -900 to 2000, extra houses on both
+  sides so the wide shot is full), wide/close-up camera values for 16:9, subtitles at y 975 (font 58, max width
+  1500), badge at the top, handle at the top right, the end card centred. Every new long story is filmed 16:9 only.
 - The approved demo is `anim/stories/kanjoos-seth-ki-chhaon` (script in `script.py`, film in `film.py`). Copy its
   structure: `script.py` holds every line with who, feeling, shot and pauses, and writes the voice storyboard, so
   the timeline and the voices never drift apart.
@@ -22,8 +29,10 @@ because long videos earn the watch hours YouTube counts for monetisation and Sho
   only, new place and new people for every story, no 3D, nothing paid.
 
 ## Timing with the other runs
-The weekend run starts about 2:10 PM IST. The explainer run (1:40 PM) uses the `voice` branch first: push your first
-voice batch only after `topics/used.csv` has today's row or after 3:00 PM IST, whichever is first, and call
+The weekend run starts about 1:50 PM IST (after the Gemini quota resets at 1:30 PM). The explainer run (1:40 PM) uses
+the `voice` branch first: push your first voice batch only after the voice branch has today's explainer clips
+(`git fetch origin voice`, a `status/<today>-*.json` that is not a `long` one, with `"ok": true`) or after 2:45 PM
+IST, whichever is first; write the script and draw the set meanwhile. Call
 `scripts/publish_pages.sh` only after 5:35 PM IST (the explainer is posted by then). Schedule the YouTube post for
 18:00 IST. Not ready by 7:30 PM: do not post; send the owner the video (if any) and the reason.
 
@@ -47,7 +56,7 @@ extra free key the owner can add as a repo secret). If every key reports "exceed
 voice work, finish nothing with a different voice, and tell the owner which lines are missing; the next day after
 13:30 IST, push the storyboard again (the finished clips are kept).
 
-## Saturday: the full horror story
+## Sunday: the full horror story
 - Read `topics/horror_used.csv`: the newest story whose 3 parts are all posted and that has no row in
   `topics/long_used.csv`. Its folders are `anim/stories/<slug>-p1`, `-p2`, `-p3`.
 - Make `anim/stories/<slug>-full/`: one film from the three parts' places, people and shots, with **new material
@@ -57,10 +66,13 @@ voice work, finish nothing with a different voice, and tell the owner which line
 - Title: "<Story title> | Poori Kahani | Hindi Horror Story". Thumbnail: the scariest frame.
 - If no complete story is waiting, make a new complete 4-5 minute horror story in the same way as Sunday.
 
-## Sunday: a new story
+## Saturday: a new story
 - A complete original story in one video: a clear start, a problem, a turn, a funny or warm ending (one short
   lesson line at most). Village and small-town life, family, friends, shopkeepers, school. Never a series.
-- Ideas queue: `topics/long_ideas.md` (take the first unused, mark it used); log in `topics/long_used.csv`.
+- Ideas queue: `topics/long_ideas.md` (take the first idea whose slug is not in `topics/long_used.csv`); log in
+  `topics/long_used.csv`.
+- **Already done for a date:** if `topics/long_used.csv` has a row for today (`scheduled` or `posted`), stop quietly
+  (the demo "Kanjoos Seth ki Chhaon" is scheduled for Saturday 12 Dec 2026).
 
 ## Checks, post, log
 - Stills of 12-16 moments before the full render (faces clear, nobody covering a speaker's face, signs and boards

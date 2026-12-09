@@ -169,7 +169,7 @@ class Subs:
 def blit(frame, rgba, x, y, alpha=1.0):
     h, w = rgba.shape[:2]
     x0, y0 = max(0, x), max(0, y)
-    x1, y1 = min(W, x + w), min(H, y + h)
+    x1, y1 = min(frame.shape[1], x + w), min(frame.shape[0], y + h)   # any frame size (9:16 or 16:9)
     if x1 <= x0 or y1 <= y0:
         return
     sub = rgba[y0 - y:y1 - y, x0 - x:x1 - x]

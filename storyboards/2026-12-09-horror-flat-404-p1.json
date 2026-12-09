@@ -1,0 +1,108 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Flat 404 ki mehmaan",
+ "hook": "Teen manzil, flat *404*",
+ "series": "FLAT 404 KI MEHMAAN · PART 1/3",
+ "post_title": "Flat 404 ki mehmaan 😱 Part 1 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "bhola": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1
+  },
+  "kaka": {
+   "name": "Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "offscreen": true,
+   "rate": 1
+  },
+  "ghost": {
+   "name": "Woh",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "bhola"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "शांति विहार सोसाइटी में, सिर्फ़ तीन मंज़िलें हैं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, eerie and still"
+    },
+    {
+     "who": "narrator",
+     "say": "फिर भी हर रात, कोई फ़्लैट चार सौ चार में जाता है।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, an impossible fact, a chill on chaar sau chaar"
+    },
+    {
+     "who": "narrator",
+     "say": "नया चौकीदार भोला, उस रात गेट पर अकेला था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. lonely, uneasy, the night is very quiet"
+    },
+    {
+     "who": "bhola",
+     "say": "दो बज गए, अब कोई नहीं आएगा।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, yawning, relaxed, talking to himself in the empty night"
+    },
+    {
+     "who": "ghost",
+     "say": "चार सौ चार, मुझे ऊपर जाना है।",
+     "style": "a ghostly woman's voice, soft, cold and hollow, very slow, flat and distant, as if speaking from far away"
+    },
+    {
+     "who": "bhola",
+     "say": "जी, रजिस्टर में नाम लिख दीजिए।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, startled, polite but nervous, voice a little shaky"
+    },
+    {
+     "who": "narrator",
+     "say": "उसने नाम नहीं लिखा, बस लिखा, फ़्लैट चार सौ चार।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispered, slow, tense"
+    },
+    {
+     "who": "bhola",
+     "say": "काका, चार सौ चार वाली मैडम, अभी ऊपर गई हैं।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, on the phone, uneasy, trying to sound normal"
+    },
+    {
+     "who": "kaka",
+     "say": "भोला, इस बिल्डिंग में चौथी मंज़िल है ही नहीं।",
+     "style": "an old Indian security guard speaking on a phone, gruff, sleepy then alarmed, suddenly wide awake and scared, slow and serious"
+    },
+    {
+     "who": "narrator",
+     "say": "भोला ने ऊपर देखा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. almost silent, slow, dread"
+    },
+    {
+     "who": "ghost",
+     "say": "भोला, तुम भी ऊपर चलो।",
+     "style": "a ghostly woman's voice, soft, cold and hollow, very slow, whispering right at someone's ear in the dark, breathy, menacing"
+    }
+   ]
+  }
+ ]
+}

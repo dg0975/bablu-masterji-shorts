@@ -39,8 +39,7 @@
      "pose": "think",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. curious, asking the class",
-     "bubble": "Socho zara!",
-     "pause": 0.3
+     "bubble": "Socho zara!"
     },
     {
      "who": "bunty",
@@ -89,7 +88,7 @@
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. curious, asking the class"
     },
     {
-     "say": "बिल्कुल ग़लत! फ़्रिज तो झाड़ू है, अंदर की गर्मी बटोरकर बाहर फेंकता है।",
+     "say": "बिल्कुल ग़लत! फ़्रिज तो झाड़ू है, गर्मी बटोरकर बाहर फेंकता है।",
      "pose": "shock",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. amazed and dramatic",
@@ -147,7 +146,7 @@
    },
    "beats": [
     {
-     "say": "दरवाज़ा खुला, तो आगे ठंडी हवा, पर पीछे वही गर्मी कमरे में।",
+     "say": "दरवाज़ा खुला, तो आगे ठंडक, पर पीछे वही गर्मी फिर कमरे में।",
      "pose": "point",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with excitement"
@@ -254,7 +253,7 @@
      "bubble": "Save karo!"
     },
     {
-     "say": "कमेंट करो, घर में फ़्रिज खुला कौन छोड़ता है, आप या पापा? प्रेज़ेंट लगाओ!",
+     "say": "कमेंट करो, फ़्रिज खुला कौन छोड़ता है, आप या पापा? प्रेज़ेंट लगाओ!",
      "pose": "wave",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. cheerful sign-off",

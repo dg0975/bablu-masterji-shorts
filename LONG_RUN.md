@@ -28,8 +28,9 @@ voice batch only after `topics/used.csv` has today's row or after 3:00 PM IST, w
 18:00 IST. Not ready by 7:30 PM: do not post; send the owner the video (if any) and the reason.
 
 ## Length and voices
-- 4-5 minutes: 45-55 spoken lines, about 450-550 words (the Gemini sketch pace is about 3 words a second), plus
-  silent acting beats (an arrival, a storm, a chase, a reveal) and the pauses.
+- 4-5 minutes: 55-65 spoken lines, about 550-650 words, plus silent acting beats (an arrival, a storm, a chase, a
+  reveal) and the pauses. (The demo had 52 lines and 489 words and came out at 3 min 48 s: the Gemini voices are
+  faster than 3 words a second.)
 - Voices as KAHANI_RUN.md section 3 (narrator `Sulafat` for the normal story; for horror the narrator `Algieba`
   and the HORROR_RUN.md voices, the same people with the same voices as in the 3 parts).
 - **Gemini is slow on the free tier** (rate limits: about 40-60 s a line). The voice job stops after 25 minutes, so
@@ -65,7 +66,10 @@ voice work, finish nothing with a different voice, and tell the owner which line
 - Stills of 12-16 moments before the full render (faces clear, nobody covering a speaker's face, signs and boards
   readable, the storm or the scare on screen), then the full render (`python3 film.py video`, about 25-40 minutes
   for 5 minutes; run it detached with `setsid nohup ... &` and poll).
-- `ffmpeg ... -crf 22` to `work/long.mp4`; `frame_check.py` (ignore its 55-63 s length rule; check 200-330 s).
+- `ffmpeg ... -crf 22` to `work/long.mp4`. Do not run `frame_check.py` on it (it loads every frame and runs out of
+  memory on a 4-minute video); check instead: `ffmpeg -i work/long.mp4 -vf "scale=270:480,freezedetect=n=0.001:d=2"
+  -map 0:v -f null -` (must print no freeze), `-af silencedetect=n=-45dB:d=2.5` (no silence), `-af ebur128`
+  (about -14 LUFS), length 200-330 s, and look at 8 frames.
 - `scripts/publish_pages.sh work/long.mp4 work/cover.jpg <date>-long-<slug>`; Metricool `createScheduledPost`,
   brand 8158859, providers youtube, `youtubeData.type` = `video`, `category` `FILM_ANIMATION`, title, description
   (2-3 lines of story teaser without the ending, the comment question, "🎙️ AI voice · Kahani kaalpanik hai"),

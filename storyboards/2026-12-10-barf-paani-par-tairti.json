@@ -38,7 +38,6 @@
      "say": "बर्फ़ पानी पर क्यों तैरती है? आज जवाब, फ़्रीज़र देगा!",
      "pose": "think",
      "bubble": "Experiment time!",
-     "pause": 0.3,
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. curious and excited, setting up a challenge"
     },
@@ -84,7 +83,7 @@
    },
    "beats": [
     {
-     "say": "प्लास्टिक के गिलास में पानी भरो, और मार्कर से लाइन खींचो।",
+     "say": "प्लास्टिक गिलास में पानी भरो, मार्कर से लाइन खींचो।",
      "pose": "point",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. clear step-by-step explaining"
@@ -149,7 +148,7 @@
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining, lively"
     },
     {
-     "say": "ठंड में वो हाथ पकड़कर, मधुमक्खी के छत्ते जैसा जाल बनाते हैं।",
+     "say": "ठंड में वो, मधुमक्खी के छत्ते जैसा जाल बनाते हैं।",
      "pose": "think",
      "bubble": "Chhatta!",
      "who": "masterji",
@@ -208,7 +207,7 @@
    },
    "beats": [
     {
-     "say": "हिमखंड का भी, लगभग नब्बे प्रतिशत पानी के नीचे छुपा रहता है!",
+     "say": "हिमखंड का भी, लगभग नब्बे प्रतिशत पानी के नीचे!",
      "pose": "point",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with wonder"

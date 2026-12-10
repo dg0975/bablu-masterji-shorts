@@ -1,10 +1,12 @@
 # Daily run: one Bablu Masterji short, made and posted
 
-> **Back since 9 Dec 2026 (night): Instagram + YouTube Shorts, live 4:00 PM IST.** The owner: "instagram pr jo
+> **Since 10 Dec 2026 (owner): Instagram ONLY, live 4:00 PM IST.** "youtube pr ab se sirf story chlegi ... instagram
+> pr sirf science wale video dalenge": skip 4b (YouTube) and 4c (Facebook); leave `youtube_url` empty in the log.
+> (9-10 Dec it also went to YouTube Shorts.) The owner: "instagram pr jo
 > sabse phle science explain wale video dalta tha wo hi dalna", then "ise youtube shorts mai v daal dena instagram
 > k sath sath, instagram ka time 4pm". Its own scheduled task makes one explainer by this file (sections 0-3,
-> 4, 4b, 5) and posts it on **Instagram (4) and YouTube Shorts (4b)** at 4 PM; skip 4c (Facebook). The horror
-> series goes to YouTube and Facebook at 6 PM by its own run (top of `ANIM_RUN.md`, which also says how the
+> 4, 4b, 5) and posts it on **Instagram (4)** at 4 PM; skip 4b and 4c. The horror (Mon/Wed/Fri) and comedy (Tue/Thu)
+> Shorts go to YouTube and Facebook at 6 PM by its own run (top of `ANIM_RUN.md`, which also says how the
 > two runs share the `voice` and `gh-pages` branches).
 > (21 Nov - 9 Dec the explainer was paused.) Sections 1b, 4, 4b, 4c and 5 also hold the posting rules the other
 > runs point to.
@@ -19,8 +21,8 @@ Language: Hindi narration, Hinglish on-screen text. Mascot: Bablu Masterji.
 gh-pages push, no Instagram or YouTube post), log nothing, and send the user the video and
 post text.
 
-**Posting time (since 9 Dec 2026):** the run starts about 1:40 PM IST, just after the free Gemini quota resets (1:30 PM IST); Instagram and YouTube go live about
-4:00 PM IST (Instagram at 15:58-16:02, YouTube scheduled with Metricool for 16:00). Never publish to gh-pages after
+**Posting time (since 9 Dec 2026):** the run starts about 1:40 PM IST, just after the free Gemini quota resets (1:30 PM IST); Instagram goes live about
+4:00 PM IST (15:58-16:02; no YouTube upload since 10 Dec 2026). Never publish to gh-pages after
 5:30 PM (the horror run uses it then): a video not posted by then waits, and you tell the owner. If a run finishes late, still post;
 never hold a finished video for the next day.
 

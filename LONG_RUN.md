@@ -27,6 +27,10 @@ because long videos earn the watch hours YouTube counts for monetisation and Sho
 (Owner, 9 Dec 2026, 9:41 AM: "normal story ko Saturday k liye rkh, horror story Sunday ko dalna"; the first plan had
 them the other way round.)
 
+- **Playlists (10 Dec 2026):** once live, add the Saturday story to YouTube playlist `PLPXHj35rHj8c` ("Gaon ki
+  Kahaniyan") and the Sunday horror film to `PLDlN13IblbOs` ("Raat ki Kahani") with Windsor connector `youtube`,
+  account `97814`, action `add_video_to_playlist`. Since 10 Dec horror Shorts run Mon/Wed/Fri (one story a week, so
+  Sunday retells that week's story) and comedy Shorts Tue/Thu; the 4 PM explainer is Instagram only.
 - On Saturday and Sunday there is **no horror Short**: this video takes the 6 PM slot ("Sham 6 bje shorts saturday
   or sunday ko band kr de, us din 5 min wali hi video jayegi"). The 4 PM explainer still runs every day.
 - The owner did not want a 5-minute science explainer ("5 min ki explainer video nhi chaiye, koi v achhi story ya

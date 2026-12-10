@@ -1,12 +1,14 @@
-# Horror run: one "Raat ki Kahani" horror story part, every weekday evening
+# Horror run: one "Raat ki Kahani" horror story part, Monday, Wednesday and Friday evenings
 
 > **Standing rules for every cartoon film (10 Dec 2026): the box at the top of ANIM_RUN.md.** One body that
 > faces where it goes (`toon.Walker`, `turn=`), at least 4 backgrounds in a part, a light tune under the whole
 > video; `anim/tools/film_check.py` must end with `OK` before a film is rendered or posted.
 >
-> **Current plan (9 Dec 2026, see the README's top box):** the horror part is made in the code-drawn flat
-> cartoon look (follow ANIM_RUN.md) and goes live **Monday-Friday at 6 PM IST on YouTube Shorts and Facebook
-> Reels only, not Instagram** (Instagram gets the daily science explainer at 4 PM). On Sunday the week's
+> **Current plan (10 Dec 2026, see the README's top box):** the horror part is made in the code-drawn flat
+> cartoon look (follow ANIM_RUN.md) and goes live **Monday, Wednesday and Friday at 6 PM IST on YouTube Shorts and
+> Facebook Reels only, not Instagram** (Instagram gets only the daily science explainer at 4 PM; Tuesday and
+> Thursday get the comedy Short, COMEDY_RUN.md). One 3-part story a week: Part 1 Monday, Part 2 Wednesday, Part 3
+> Friday. Every horror video goes into the YouTube playlist `PLDlN13IblbOs` once it is live. On Sunday the week's
 > finished story is retold as one 5-minute 16:9 YouTube video (LONG_RUN.md). This file still holds the story,
 > voice, caption and posting rules that ANIM_RUN.md points to. The owner wants horror that really frightens
 > (ANIM_RUN.md, "Horror staging"), still inside the content rules below. "Gaon ki Kahani" (KAHANI_RUN.md)
@@ -26,8 +28,9 @@ SKIT_RUN.md (comedy skits) is paused but kept. DAILY_RUN.md still holds the post
 monetisation (1b, except where this file differs) and report (5) rules.
 
 Since 9 Dec 2026: the run starts about 4:10 PM IST and the part goes live about **6:00 PM IST on YouTube and Facebook only**
-(ANIM_RUN.md top box; was 4 PM on all three platforms). One post per weekday, Monday-Friday only (weekends get the
-5-minute video, `LONG_RUN.md`); on a Friday every "kal" in the end card and caption becomes "Somvaar".
+(ANIM_RUN.md top box; was 4 PM on all three platforms). Since 10 Dec 2026 one post on Monday, Wednesday and Friday
+only (Tuesday/Thursday comedy, weekends the 5-minute video, `LONG_RUN.md`). Never "kal" for the next part: Monday →
+"Budhvaar", Wednesday → "Shukravaar", Friday → "Somvaar" in the end card, caption and first comment.
 
 ## 0. Check first
 1. **Pre-approved video:** if `ready/<today>-*.json` exists and its `slug` is not yet in
@@ -77,13 +80,14 @@ see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the se
   CAPS> · PART N/3"`; `"post_title"` like "Hostel ka missed call 😱 Part 1/3 | Hindi Horror Story #shorts".
 - Part 2 and 3: after the teaser shot, the narrator opens with a 1-line recap (4-6 s,
   "पिछली बार, नेहा को रात दो बजकर चौदह मिनट पर अपने ही नंबर से कॉल आया था।"), then new events only.
-- Endnote card in the last 2.4 s (engine field, horror theme): Part 1 `"endnote":"PART 2\n*KAL 6 PM* 👻"`,
-  Part 2 `"endnote":"PART 3 (LAST)\n*KAL 6 PM* 👻"`, Part 3 `"endnote":"NAYI KAHANI\n*KAL 6 PM* 👻"`;
+- Endnote card in the last 2.4 s (engine field, horror theme): Part 1 `"endnote":"PART 2\n*BUDHVAAR 6 PM* 👻"`,
+  Part 2 `"endnote":"PART 3 (LAST)\n*SHUKRAVAAR 6 PM* 👻"`, Part 3 `"endnote":"NAYI KAHANI\n*SOMVAAR 6 PM* 👻"`
+  (the next horror day, never KAL; old engine only);
   set `"outro": 2.2` so it shows over a still, scary last frame.
-- Captions: line 2 "Part N/3 · Raat ki Kahani"; Part 1 and 2 add "Part N+1 kal shaam 6 baje 👻",
+- Captions: line 2 "Part N/3 · Raat ki Kahani"; Part 1 and 2 add "Part N+1 <next horror day> shaam 6 baje 👻",
   Part 2 and 3 add "Pichhla part profile par hai 👆". Comment question: Part 1/2 "Aapko kya lagta
   hai, Part N+1 mein kya hoga? 👇"; Part 3 an A/B or "aap hote to kya karte?" question. First comment:
-  Part 1/2 "Part N+1 kal 6 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
+  Part 1/2 "Part N+1 <next horror day> 6 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
   ho? A) ... B) ... C) ... 👇". YouTube tags add the story title words and "part 1/2/3".
 - Log `series_part` as `<story-slug> N/3`.
 - **Every YouTube description gets the last video's link** (owner, 10 Dec 2026: "youtube mai last video ka link dalna

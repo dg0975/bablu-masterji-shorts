@@ -84,8 +84,12 @@ see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the se
   Part 1/2 "Part N+1 kal 6 PM. Follow kar lo taaki miss na ho 👻"; Part 3 "Agli kahani kis par
   ho? A) ... B) ... C) ... 👇". YouTube tags add the story title words and "part 1/2/3".
 - Log `series_part` as `<story-slug> N/3`.
-- Part 2 and 3 YouTube description: second line "⏮️ Pichhla part: <previous part's youtube_url from
-  topics/horror_used.csv>" (the engagement run adds "Agla part" to the older video when it can).
+- **Every YouTube description gets the last video's link** (owner, 10 Dec 2026: "youtube mai last video ka link dalna
+  start kr do"): second line "⏮️ Pichhla part: <url>" on Part 2 and 3, "⏮️ Pichhli kahani: <url>" on Part 1, with
+  `<url>` from `python3 scripts/last_video.py horror` (the newest horror video before today; prints nothing = leave
+  the line out). Shorts do not make these links clickable (YouTube, since Aug 2023), so the report also says
+  "YouTube Studio > is Short > Related video: <url>" for the owner to set by hand (the API cannot set it). The
+  engagement run adds "Agla part" to the older video when it has YouTube write access.
 
 ## 2. Write it (the story first, then the JSON)
 **Content rules (halka spooky, monetisable):**
@@ -240,6 +244,7 @@ Scares: `"flash"` and `"sfx"` as above (2-3 `sting`, 1-2 flashes per video).
   commit and push.
 - Report to the owner (SendUserMessage + SendUserFile), short for a phone: the MP4 and length, live
   links per platform, the story in one line, its hook and twist, voices used (Gemini key 1/2/3 or
-  Sarvam fallback), and DAILY_RUN.md step 5's channel performance and milestone lines. During the
+  Sarvam fallback), the "Related video" line from section 1 (the last video's link to set in YouTube Studio), and
+  DAILY_RUN.md step 5's channel performance and milestone lines. During the
   first two weeks of horror also give one line comparing the last horror videos' views with the old
   skits (1,000-2,200 YouTube views each in late Nov; hybrids 232-543).

@@ -115,7 +115,9 @@ voice work, finish nothing with a different voice, and tell the owner which line
   (about -14 LUFS), length 200-330 s, and look at 8 frames.
 - `scripts/publish_pages.sh work/long.mp4 work/cover.jpg <date>-long-<slug>`; Metricool `createScheduledPost`,
   brand 8158859, providers youtube, `youtubeData.type` = `video`, `category` `FILM_ANIMATION`, title, description
-  (2-3 lines of story teaser without the ending, the comment question, "🎙️ AI voice · Kahani kaalpanik hai"),
+  (2-3 lines of story teaser without the ending, then "⏮️ Pichhla video: <url>" from
+  `python3 scripts/last_video.py long` (owner, 10 Dec 2026: the last video's link on every YouTube video; in a
+  normal 16:9 video it is clickable), the comment question, "🎙️ AI voice · Kahani kaalpanik hai"),
   6-10 tags, `firstCommentText` = the comment question, `publicationDate` 18:00 IST.
 - Metricool copies the video to its own storage when the post is created (the response's `media` becomes a
   `static.metricool.com` link), so the Pages link only has to work at that moment.

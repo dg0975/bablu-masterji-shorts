@@ -256,7 +256,11 @@ Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
    +05:30), and `info`:
    - `providers` `[{"network":"youtube"}]`, `media` `[PUBLIC_URL]`, `autoPublish` true
    - `text` = the YouTube description built by step 2d (keyword first line, 2-3 Hinglish lines,
-     hashtags starting `#shorts`)
+     hashtags starting `#shorts`), with **the last explainer's link** as its second line (owner, 10 Dec 2026:
+     "youtube mai last video ka link dalna start kr do"): "⏮️ Pichhla video: <url>", `<url>` from
+     `python3 scripts/last_video.py explainer` (prints nothing = leave the line out). A Short does not make the
+     link clickable (YouTube, since Aug 2023): the report adds "YouTube Studio > is Short > Related video: <url>"
+     for the owner to set by hand (no API can set it).
    - `youtubeData`: `title` = the keyword title from step 2d (under 70 characters, ends with `#shorts`), `type` `short`,
      `privacy` `public`, `category` `EDUCATION`, `madeForKids` **false** (user's choice),
      `isAiGeneratedContent` false (animated cartoon, not realistic), the 6-10 `tags` from step 2d
@@ -286,6 +290,8 @@ Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
    with message `short: <date> <slug>` and push.
 2. Send the user (SendUserMessage + SendUserFile) the MP4 and cover, with:
    - whether it went live on Instagram and YouTube (with the YouTube Shorts link),
+   - one line "YouTube Studio > is Short > Related video: <the last explainer's link>" (step 4b), so the owner can
+     make the last video clickable from this Short by hand,
    - any approximate number to double-check, and a note that you cannot hear the audio.
    - **Channel performance** (from the `stats` branch, refreshed daily at 14:15 IST by the
      `youtube-stats` workflow with the read-only `YOUTUBE_API_KEY` secret):

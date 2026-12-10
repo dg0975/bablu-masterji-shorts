@@ -331,7 +331,8 @@ As HORROR_RUN.md section 4, but **no Instagram post** (Instagram gets the explai
 `ENTERTAINMENT`, `madeForKids` false, `isAiGeneratedContent` false, first comment = the question HORROR_RUN.md
 gives for Instagram), Facebook Reel (Windsor `create_reel`, description = the HORROR_RUN.md caption). Title,
 caption and tags as HORROR_RUN.md says, with "Raat ki Kahani, Part N" and the part in the title ("... 😱 Part 1 |
-Hindi Horror Story #shorts"). Leave `instagram_media_id` empty in the log.
+Hindi Horror Story #shorts"). The YouTube description always carries the last horror video's link as its second line
+(`python3 scripts/last_video.py horror`, HORROR_RUN.md section 1). Leave `instagram_media_id` empty in the log.
 - Ready before 17:55 IST: schedule the YouTube post for 18:00 with Metricool and post Facebook at 17:58-18:02.
 - Not ready by 19:30 IST, or a check fails: do not post; send the owner the video (if any) and the
   reason.

@@ -142,7 +142,7 @@
    },
    "beats": [
     {
-     "say": "पानी में अणु, धक्का-मुक्की करते सटकर घूमते हैं।",
+     "say": "पानी में अणु, सटकर धक्का-मुक्की करते हैं।",
      "pose": "point",
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining, lively"
@@ -187,10 +187,9 @@
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. emphatic, the key fact"
     },
     {
-     "say": "तो बर्फ़ हल्की, और ऊपर तैरती है। समझे कि नहीं?",
+     "say": "तो बर्फ़ हल्की, ऊपर तैरती है। समझे कि नहीं?",
      "pose": "happy",
      "bubble": "Samjhe ki nahi?",
-     "pause": 0.3,
      "who": "masterji",
      "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. pleased, payoff"
     }

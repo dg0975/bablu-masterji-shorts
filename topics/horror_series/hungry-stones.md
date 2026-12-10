@@ -6,6 +6,9 @@ Source story from `topics/horror_sources.md` (slug `hungry-stones`): public doma
 Part 1 was made on 10 Dec 2026 as a demo for the owner (test run, not posted): the next run that starts a new story
 (Monday 14 Dec, after Flat 404 Part 3) finds `anim/stories/hungry-stones-p1/` and posts it (ANIM_RUN.md section 0).
 
+**Owner approved Part 1 on 10 Dec 2026 ("Han shi hai").** Parts 2 and 3 keep exactly this look, these people and
+voices (woman narrator Despina), the tune seed 95 and the "pull, not jump" kind of fear; copy the Part 1 folder.
+
 ## The look (different from the earlier stories on purpose)
 Warm colours, not the blue night: a gold and violet dusk over the river, the palace in white marble, the day scene
 in full sunlight, midnight in moonlight with lamps that light themselves. The fear is a pull, not a jump: the palace

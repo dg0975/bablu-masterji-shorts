@@ -1,0 +1,48 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Bhookha Mahal",
+ "hook": "Is mahal mein *raat* mat rukna",
+ "series": "BHOOKHA MAHAL · PART 1/3",
+ "post_title": "Bhookha Mahal 😱 Part 1/3 | Tagore ki Kahani | Hindi Horror Story #shorts",
+ "source": "Rabindranath Tagore, 'Kshudhita Pashan' (1895), public domain; retold in our own words",
+ "cast": {
+  "narrator": {"name": "Kahani", "engine": "gemini", "gvoice": "Despina", "offscreen": true, "rate": 1},
+  "shekhar": {"name": "Shekhar", "engine": "gemini", "gvoice": "Achird", "rate": 1},
+  "karim": {"name": "Karim Chacha", "engine": "gemini", "gvoice": "Enceladus", "rate": 1},
+  "meher": {"name": "Meher Ali", "engine": "gemini", "gvoice": "Rasalgethi", "rate": 1},
+  "woh": {"name": "Woh", "engine": "gemini", "gvoice": "Sulafat", "offscreen": true, "rate": 1, "fx": "ghost"}
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": ["shekhar", "karim", "meher"],
+   "beats": [
+    {"who": "narrator", "say": "नदी किनारे, ढाई सौ साल पुराना, एक सूना महल।",
+     "style": "a warm, low female Hindi storyteller telling an old ghost story by lamplight, mysterious and enchanting, unhurried but flowing, short pauses only at commas. opening line, hushed wonder"},
+    {"who": "narrator", "say": "नया आया शेखर, उसी महल में रहने लगा।",
+     "style": "a warm, low female Hindi storyteller telling an old ghost story by lamplight, mysterious and enchanting, unhurried but flowing, short pauses only at commas. light, matter of fact"},
+    {"who": "karim", "say": "बाबू, दिन में रहिए, पर रात वहाँ मत रुकना।",
+     "style": "an old Indian clerk in his seventies, worried and serious, lowering his voice as if someone might hear, a gentle warning"},
+    {"who": "shekhar", "say": "चाचा, पत्थर क्या खा जाएँगे?",
+     "style": "a confident young Indian man in his twenties, amused, teasing an old man, a short laugh in the voice"},
+    {"who": "narrator", "say": "शाम को घाट पर, पायल बजी, कोई हँसता हुआ पानी में उतरा।",
+     "style": "a warm, low female Hindi storyteller telling an old ghost story by lamplight, mysterious and enchanting, unhurried but flowing, short pauses only at commas. dreamy, a little eerie"},
+    {"who": "narrator", "say": "पर वहाँ, कोई नहीं था।",
+     "style": "a warm, low female Hindi storyteller telling an old ghost story by lamplight, mysterious and enchanting, unhurried but flowing, short pauses only at commas. a chill, almost a whisper"},
+    {"who": "meher", "say": "तफ़ात! तफ़ात! सब झूठ है, सब झूठ है!",
+     "style": "a wild-eyed old madman in rags shouting at the top of his voice in the night, hoarse, desperate, as if warning the whole world"},
+    {"who": "narrator", "say": "आधी रात को, सूने महल में, इत्र की ख़ुशबू फैल गई।",
+     "style": "a warm, low female Hindi storyteller telling an old ghost story by lamplight, mysterious and enchanting, unhurried but flowing, short pauses only at commas. slow, enchanted, something beautiful and wrong"},
+    {"who": "woh", "say": "आ गए आप? हम कब से राह देख रहे थे।",
+     "style": "a beautiful ghostly woman from centuries ago whispering softly from the dark, sweet, longing and inviting, but cold underneath"}
+   ]
+  }
+ ]
+}

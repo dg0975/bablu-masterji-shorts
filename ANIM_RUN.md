@@ -114,9 +114,11 @@ part made but not posted, and posts it (see "which part today").
 ## 0. Today's job (horror)
 1. `ready/<today>-*.json` (owner-approved video) and the "already posted today" check work exactly as
    HORROR_RUN.md section 0. Files named `ready/<today>-kahani-*.json` belong to the other run: leave them.
-2. Find the running story: the newest `topics/horror_series/<slug>.md` whose parts are not all in
-   `topics/horror_used.csv` (ignore radio-farmaish). Today's part = next part number. If none is running, take
-   the next idea as HORROR_RUN.md section 1 says, write the story plan in `topics/horror_series/<slug>.md`
+2. Find the running story: the story of the **last row of `topics/horror_used.csv`** (column `series_part`), if
+   that row is part 1 or 2 of it (ignore radio-farmaish). Today's part = next part number. A plan in
+   `topics/horror_series/` with no posted part (e.g. `hungry-stones.md`, made with a test Part 1 on 10 Dec) is the
+   **next** story in line: start it only after the running story's last part is posted. If none is running, start
+   the queued plan if there is one, otherwise take the next story as HORROR_RUN.md section 1 says, write the story plan in `topics/horror_series/<slug>.md`
    (title, the people with names, looks and voices, the place or places, one paragraph per part with its
    cliffhanger, the twist in the last part), commit it, and make Part 1.
    If `anim/stories/<slug>-p<N>/film.py` for today's part already exists (a test run made it), do not write it

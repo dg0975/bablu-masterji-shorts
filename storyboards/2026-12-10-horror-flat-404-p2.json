@@ -1,0 +1,113 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "horror",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Flat 404 ki mehmaan",
+ "hook": "Register mein roz *404*",
+ "series": "FLAT 404 KI MEHMAAN · PART 2/3",
+ "post_title": "Flat 404 ki mehmaan 😱 Part 2 | Hindi Horror Story #shorts",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "offscreen": true,
+   "rate": 1
+  },
+  "bhola": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1
+  },
+  "kaka": {
+   "name": "Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1
+  },
+  "ghost": {
+   "name": "Woh",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "bhola",
+    "kaka"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "पिछली रात, भोला ने चौथी मंज़िल पर उसे देखा था।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a quick recap, low and ominous"
+    },
+    {
+     "who": "narrator",
+     "say": "पर सुबह, बिल्डिंग में फिर सिर्फ़ तीन मंज़िलें थीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. calm daylight, but something is wrong, puzzled"
+    },
+    {
+     "who": "bhola",
+     "say": "काका, रजिस्टर देखो, हर रात फ़्लैट चार सौ चार!",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, shaken, pointing at a register, urgent and scared, talking to an old colleague"
+    },
+    {
+     "who": "kaka",
+     "say": "बीस साल से, हर चौकीदार यही लिखता आया है।",
+     "style": "an old Indian security guard, gruff and slow, a tired old man with a heavy secret, quiet, heavy, admitting something he has hidden for years"
+    },
+    {
+     "who": "bhola",
+     "say": "मुझसे पहले यहाँ कौन था?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, slow, nervous, almost afraid to ask"
+    },
+    {
+     "who": "kaka",
+     "say": "शंकर, एक रात वो उसके पीछे ऊपर गया, और कभी नहीं लौटा।",
+     "style": "an old Indian security guard, gruff and slow, a tired old man with a heavy secret, low and sad, a painful memory, slow, the last words almost a whisper"
+    },
+    {
+     "who": "narrator",
+     "say": "शंकर की आख़िरी एंट्री थी, फ़्लैट चार सौ चार।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. whispered, slow, a chill"
+    },
+    {
+     "who": "narrator",
+     "say": "अगली रात, भोला टॉर्च लेकर सीढ़ियाँ चढ़ा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. tense, quiet, footsteps in the dark"
+    },
+    {
+     "who": "bhola",
+     "say": "तीन, बस, इसके ऊपर तो छत है।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, whispering to himself while climbing dark stairs, breathing hard, trying to stay brave"
+    },
+    {
+     "who": "bhola",
+     "say": "पर ये सीढ़ियाँ, ख़त्म क्यों नहीं हो रहीं?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man, whispering, rising panic, frightened and confused"
+    },
+    {
+     "who": "narrator",
+     "say": "सामने चार सौ चार का दरवाज़ा, अपने आप खुल गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. very slow, dread, almost silent"
+    },
+    {
+     "who": "ghost",
+     "say": "अब तुम्हारी बारी, भोला।",
+     "style": "a ghostly woman's voice, soft, cold and hollow, very slow, whispering right at someone's ear in the dark, breathy, menacing"
+    }
+   ]
+  }
+ ]
+}

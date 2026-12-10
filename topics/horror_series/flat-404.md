@@ -43,3 +43,13 @@ a resident whose flat (404) was never built: the builder sold it twice and she w
 she still comes for her home and takes a watchman to keep her gate. Bhola laughs it off and keeps the job.
 **Loop:** a new watchman joins a month later; at 2 AM a man in a khaki uniform and a blue cap walks to the
 gate and says "404, mujhe upar jaana hai" - it is Bhola.
+
+## Made
+- Part 1 (9 Dec): `anim/stories/flat-404-p1`.
+- Part 2 (10 Dec): `anim/stories/flat-404-p2`, 61.8 s. New places: the building and the gate by day, the booth
+  close-ups by day, the stairwell (`stairwell()`; also as Kaka's sepia memory), the stairs going on above floor 3,
+  the dead corridor with door 404 (`door404()`), the room behind it (`room404()`: Shankar's rocking chair, his black
+  cap, a 2006 calendar). Kaka is now on screen: `KAKA` (stout, white hair and moustache, glasses, brown shawl, grey
+  sweater). Shankar in the memory: `SHANKAR` (black moustache, grey uniform, black cap). Voices: narrator Algieba,
+  Bhola Alnilam, Kaka Enceladus, her Sulafat (whisper); lines sped up 8% (her line 15%) to fit 62 s.
+  Ends on the register writing "Bhola" by itself, her whisper "Ab tumhari baari, Bhola", her face.

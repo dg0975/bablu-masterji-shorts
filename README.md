@@ -48,7 +48,8 @@ has no scheduled task; the science skits (`SKIT_RUN.md`) are paused.
 | `anim/` | The drawing code: `gn/toon.py` (flat cartoon engine), `video/` (text, sound), `tools/`, `stories/<story>/film.py` |
 | `topics/kahani_ideas.md`, `topics/kahani_series/`, `topics/kahani_used.csv` | Idea queue, 3-part plans and post log of the normal stories |
 | `HORROR_RUN.md` | Horror story rules, which part today, voices, captions, posting (its sets and render notes are the old engine) |
-| `topics/horror_ideas.md` | Story idea queue (one line each, used top to bottom) |
+| `topics/horror_sources.md` | Horror story queue from 14 Dec 2026: public-domain classics and famous place legends, with credit lines (HORROR_RUN.md section 2) |
+| `topics/horror_ideas.md` | Made-up story ideas (used only when the sources queue is empty) |
 | `topics/horror_series/<story>.md` | The 3-part plan of each story, written on its Part 1 day |
 | `topics/horror_used.csv` | Log of every horror post (`series_part` = `<story> N/3`) |
 | `storyboards/` | Every video's storyboard JSON (horror: `<date>-horror-<story>-p<N>.json`) |

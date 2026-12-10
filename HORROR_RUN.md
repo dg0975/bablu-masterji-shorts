@@ -54,16 +54,18 @@ see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the se
   `topics/horror_series/<story-slug>.md` and the previous parts' storyboards
   (`storyboards/*-horror-<story-slug>-p*.json`) and keep the same cast mapping, names, voices,
   sets and look. If a day failed, the next run makes the missing part (never skip a part).
-- Otherwise (part 3 done, or only trials so far) **start a new story**: take the first unused idea
-  in `topics/horror_ideas.md` (or a fresher original idea), never repeating a story, twist or
-  setting from the last 3 stories, and first write its plan `topics/horror_series/<story-slug>.md`:
+- Otherwise (part 3 done, or only trials so far) **start a new story**: **from 14 Dec 2026 take the first unused
+  story in `topics/horror_sources.md`** (a classic whose copyright has ended, or a famous legend of a real place;
+  section 2, "Stories from a source"); `topics/horror_ideas.md` (made-up ideas) only if that queue is empty. Never
+  repeat a story, twist or setting from the last 3 stories, and first write its plan `topics/horror_series/<story-slug>.md`:
   title (keyword-first Hinglish, e.g. "Hostel ka missed call"), the cast mapping, the sets, and
   for each part: its hook (3-6 words), 5 shots in one line each, its scariest image (for the
   teaser), and its ending. Part 1 = setup and the first impossible event, ends on a cliffhanger
   (the ghost is seen for the first time / a question nobody can answer). Part 2 = it gets worse, a
   normal person reveals a clue, ends on a bigger cliffhanger. Part 3 = the truth and the twist,
   ending on a chilling loop line (not a happy ending, no moral). Commit the plan with Part 1.
-  Mark the idea used in `topics/horror_ideas.md`.
+  Mark the story used in `topics/horror_sources.md` (or the idea in `topics/horror_ideas.md`). The plan also
+  names the source and its credit line.
 - Keep the idea queue full: if fewer than 6 unused ideas remain, add 6 new one-line ideas with
   enough plot for 3 parts (slug: setting, who, the creepy event, the clue, the twist).
 - Rotate settings: home at night, building/lift/parking, railway/bus/highway, village (haveli, kuan,
@@ -92,9 +94,29 @@ see what happens next. The 3 Dec trials (EP 1-3) were standalone stories; the se
   engagement run adds "Agla part" to the older video when it has YouTube write access.
 
 ## 2. Write it (the story first, then the JSON)
+**Stories from a source (owner, 10 Dec 2026: "Horror story kisi source se nikaloge to shi rhega... jo real
+incident based ya phir kisi novel ki ho"; the made-up stories had started to feel the same):**
+- **A classic whose copyright has ended:** the author died more than 60 years ago (India: life + 60) and the story
+  was first published before 1931 (USA): Tagore, Kipling, Saki, M. R. James, Dickens, Poe, folk tales such as
+  Baital Pachisi and Thakurmar Jhuli. Retell it in our own Hindi words with our own scenes; never use a copied
+  translation's text. **Never a modern novel or story** (Ruskin Bond, Stephen King, Narayan Dharap and every other
+  living or recent author), a film, a web series, a TV serial or a creepypasta: that is a copyright strike and can
+  cost the channel monetisation.
+- **A famous legend of a real place in India** (Kuldhara, Bhangarh, Delhi Cantonment road...): told as a legend
+  ("log kehte hain"), never as a "sachchi ghatna" or "real incident", because the channel cannot prove it and a
+  false claim misleads viewers. **No real crime, accident or news tragedy, no real victim, no living person
+  named**, no caste or religion, and leave out legends whose heart is black magic (Bhangarh's tantrik) or a
+  death.
+- Every caption and description carries the credit line from `topics/horror_sources.md` ("Kahani: Tagore ki
+  'Kshudhita Pashan' (1895) par aadharit" / "Ye Kuldhara ki ek mashhoor lok-katha par aadharit kahani hai"), and
+  the last line stays "🎙️ AI voice · Kahani kaalpanik hai".
+- The source decides the story, the twist and the mood (a palace that pulls you in, a sad rickshaw, a prank with no
+  ghost at all): follow it, so the stories stop being the same "it does not exist" reveal with a face at the end.
+
 **Content rules (halka spooky, monetisable):**
-- Original stories only: never retell a film, web series, famous creepypasta, real crime, real
-  haunted place by name, real person or brand, or a news tragedy. Invented names (Rohan, Neha...).
+- Every story comes from a source as above (or, if that queue is empty, is original). Never a film, web series,
+  creepypasta, modern book, real crime, real person or brand, or a news tragedy. Invented names (Rohan, Neha...)
+  for the people, also in a legend.
 - Suspense, silence, sounds, a wrong detail, a twist. **No gore, blood, violence, death scenes,
   suicide, abuse, possession rituals, black magic, religious figures or symbols**, and no children in
   danger (a ghost child's voice is fine; a real child being hurt is not). Nothing that tells viewers
@@ -236,7 +258,8 @@ Scares: `"flash"` and `"sfx"` as above (2-3 `sting`, 1-2 flashes per video).
 - Caption: line 1 the title; line 2 "Raat ki Kahani, Part N"; 1-2 lines of teaser without the
   twist; "Headphones lagao, light band karo 🎧"; one comment question; one share line ("Us dost ko
   bhejo jo raat ko akele ... 😨"); 5 hashtags max: `#horrorstory #hindihorror #horrorstories
-  #raatkikahani` + 1 setting tag; last line `🎙️ AI voice · Kahani kaalpanik hai (fictional story)`.
+  #raatkikahani` + 1 setting tag; then the story's credit line from `topics/horror_sources.md` (section 2,
+  "Stories from a source"); last line `🎙️ AI voice · Kahani kaalpanik hai (fictional story)`.
 - YouTube title: keyword first, under 70 chars, e.g. "Lift 7th floor par kyun ruki? 😱 Hindi Horror
   Story #shorts"; 6-10 tags (hindi horror story, horror story in hindi, bhoot ki kahani, darawni
   kahani, scary story hindi, raat ki kahani + setting words).

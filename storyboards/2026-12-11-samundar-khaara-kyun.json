@@ -1,0 +1,271 @@
+{
+ "title": "Samundar ka paani khaara kyun hota hai?",
+ "post_title": "Samundar ka paani khaara kyun hota hai? | Namak kahan se aaya #shorts",
+ "format": "aisa-kyun",
+ "handle": "@bablu.masterji",
+ "mascot": "masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "-2%",
+ "pitch": "-3Hz",
+ "cast": {
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "a cheeky 10-year-old Indian schoolboy, worried and dramatic, natural spoken Hindi"
+  }
+ },
+ "scenes": [
+  {
+   "color": "cyan",
+   "kicker": "Aisa kyun?",
+   "headline": "Samundar ka paani *khaara kyun* hai?",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='hsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#5fc3ff'/><stop offset='1' stop-color='#c9ecff'/></linearGradient>\n<linearGradient id='hsea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1fa6d6'/><stop offset='1' stop-color='#0b5f8f'/></linearGradient>\n<linearGradient id='hsand' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffe2a3'/><stop offset='1' stop-color='#e8b968'/></linearGradient>\n<radialGradient id='hsun'><stop offset='0' stop-color='#fff7c2'/><stop offset='1' stop-color='#ffc93c'/></radialGradient>\n<linearGradient id='hsack' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f3e6c8'/><stop offset='1' stop-color='#cdb58a'/></linearGradient>\n</defs>\n<rect width='960' height='530' fill='url(#hsky)'/>\n<g transform='translate(820 90)'><g data-loop='spin' data-speed='.3'><g stroke='#ffd84d' stroke-width='7' stroke-linecap='round'><line x1='0' y1='-62' x2='0' y2='-80'/><line x1='0' y1='62' x2='0' y2='80'/><line x1='-62' y1='0' x2='-80' y2='0'/><line x1='62' y1='0' x2='80' y2='0'/><line x1='44' y1='44' x2='57' y2='57'/><line x1='-44' y1='-44' x2='-57' y2='-57'/><line x1='44' y1='-44' x2='57' y2='-57'/><line x1='-44' y1='44' x2='-57' y2='57'/></g></g></g>\n<g transform='translate(820 90)'><g data-loop='breathe' data-dist='.06'><circle r='46' fill='url(#hsun)'/></g></g>\n<g transform='translate(170 70)'><g data-loop='drift' data-dist='50'><ellipse cx='0' cy='0' rx='70' ry='24' fill='#ffffff' opacity='.95'/><ellipse cx='-30' cy='-14' rx='38' ry='22' fill='#ffffff'/><ellipse cx='28' cy='-12' rx='34' ry='20' fill='#ffffff'/></g></g>\n<g transform='translate(520 120)'><g data-loop='drift' data-dist='40' data-phase='.5' data-speed='.8'><ellipse cx='0' cy='0' rx='54' ry='18' fill='#ffffff' opacity='.9'/><ellipse cx='-18' cy='-10' rx='28' ry='16' fill='#ffffff'/></g></g>\n<rect x='0' y='230' width='960' height='200' fill='url(#hsea)'/>\n<path d='M0 262 Q60 248 120 262 T240 262 T360 262 T480 262 T600 262 T720 262 T840 262 T960 262' fill='none' stroke='#bff3ff' stroke-width='6' stroke-dasharray='40 22' data-loop='flow'/>\n<path d='M0 322 Q60 308 120 322 T240 322 T360 322 T480 322 T600 322 T720 322 T840 322 T960 322' fill='none' stroke='#9be6ff' stroke-width='5' stroke-dasharray='30 26' data-loop='flow' data-speed='.7'/>\n<path d='M0 382 Q60 368 120 382 T240 382 T360 382 T480 382 T600 382 T720 382 T840 382 T960 382' fill='none' stroke='#7fd7f7' stroke-width='5' stroke-dasharray='36 30' data-loop='flow' data-speed='.5'/>\n<g transform='translate(640 250)'><g data-loop='bob' data-dist='8' data-speed='1.1'><path d='M-70 0 L70 0 L50 30 L-50 30 Z' fill='#c2683a' stroke='#7a3b1c' stroke-width='5'/><line x1='0' y1='0' x2='0' y2='-80' stroke='#7a3b1c' stroke-width='6'/><path d='M4 -76 L52 -10 L4 -10 Z' fill='#fff4e0' stroke='#e0c9a0' stroke-width='3'/></g></g>\n<path d='M0 430 Q240 400 480 425 T960 420 L960 530 L0 530 Z' fill='url(#hsand)'/>\n<path d='M0 432 Q240 402 480 427 T960 422' fill='none' stroke='#ffffff' stroke-width='7' stroke-dasharray='26 18' data-loop='flow' data-speed='.6'/>\n<g data-step='0' data-anim='pop' data-delay='.4'><g transform='translate(150 470)'><g data-loop='float'><rect x='-120' y='-30' width='240' height='56' rx='18' fill='rgba(6,8,15,.75)' stroke='#35d6ed' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#35d6ed'>Nadi = meetha</text></g></g></g>\n<g data-step='0' data-anim='pop' data-delay='1'><g transform='translate(480 470)'><g data-loop='pulse'><rect x='-140' y='-30' width='280' height='56' rx='18' fill='rgba(6,8,15,.75)' stroke='#ff5c8a' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#ff5c8a'>Samundar = khaara!</text></g></g></g>\n<g data-step='1' data-anim='pop'><g transform='translate(290 175)'><g data-loop='shake' data-speed='.6'><path d='M-60 -50 Q-70 -80 -40 -84 L40 -84 Q70 -80 60 -50 L66 40 Q0 58 -66 40 Z' fill='url(#hsack)' stroke='#8d7246' stroke-width='6'/><path d='M-40 -84 Q0 -100 40 -84' fill='none' stroke='#8d7246' stroke-width='6'/><text x='0' y='8' text-anchor='middle' class='t-mid' style='fill:#7a3b1c'>NAMAK</text></g></g></g>\n<g data-step='1' data-anim='fade' data-delay='.3'><g transform='translate(290 240)'><g data-loop='rise' data-dist='60'><circle r='8' fill='#ffffff'/></g></g><g transform='translate(320 240)'><g data-loop='rise' data-dist='70' data-phase='.4'><circle r='6' fill='#ffffff'/></g></g><g transform='translate(260 240)'><g data-loop='rise' data-dist='55' data-phase='.7'><circle r='7' fill='#ffffff'/></g></g></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "समुद्र का पानी खारा क्यों होता है? नदी तो मीठी है!",
+     "pose": "think",
+     "bubble": "Socho zara!",
+     "pause": 0.2,
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. curious and dramatic, asking the class"
+    },
+    {
+     "say": "सर, गोवा में एक घूँट गया, जैसे नमक की बोरी!",
+     "pose": "think",
+     "friend": "Thoo! Namak!",
+     "friendPose": "shock",
+     "who": "bunty",
+     "style": "a cheeky 10-year-old Indian schoolboy, worried and dramatic, natural spoken Hindi, disgusted and dramatic, funny complaint"
+    }
+   ]
+  },
+  {
+   "color": "amber",
+   "kicker": "Pehle yeh socho",
+   "headline": "Namak *aaya kahan* se?",
+   "visual": {
+    "type": "compare",
+    "vs": true,
+    "left": {
+     "icon": "🐟",
+     "title": "Bunty ka jawab",
+     "lines": [
+      "Machhli ke aansu"
+     ],
+     "color": "pink",
+     "step": 0
+    },
+    "right": {
+     "icon": "⛰️",
+     "title": "Sach",
+     "lines": [
+      "Pahaad ki chattaan"
+     ],
+     "color": "amber",
+     "step": 1
+    }
+   },
+   "beats": [
+    {
+     "say": "सर, मछलियों के आँसू खारे होंगे ना?",
+     "pose": "think",
+     "friend": "Machhli roti hai!",
+     "friendPose": "shock",
+     "who": "bunty",
+     "style": "a cheeky 10-year-old Indian schoolboy, worried and dramatic, natural spoken Hindi, very sure of a silly answer, innocent"
+    },
+    {
+     "say": "साइलेंस! ये साइंस है, सीरियल नहीं! नमक चट्टानों से आता है।",
+     "pose": "shock",
+     "bubble": "Silence!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. theatrical teacher drama, then clear and firm"
+    }
+   ]
+  },
+  {
+   "color": "green",
+   "kicker": "Asli wajah",
+   "headline": "Baarish *chattaan ghol* deti hai",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='msky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7a8da6'/><stop offset='1' stop-color='#cfe3f2'/></linearGradient>\n<linearGradient id='mrock' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#9a8a7a'/><stop offset='1' stop-color='#5e5045'/></linearGradient>\n<linearGradient id='mgrass' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7ccf6a'/><stop offset='1' stop-color='#3f8f3a'/></linearGradient>\n<linearGradient id='msea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#25a8d8'/><stop offset='1' stop-color='#0b5f8f'/></linearGradient>\n</defs>\n<rect width='960' height='530' fill='url(#msky)'/>\n<path d='M40 400 L210 140 L300 250 L360 190 L520 400 Z' fill='url(#mrock)' stroke='#4a3f36' stroke-width='5' stroke-linejoin='round'/>\n<path d='M210 140 L245 195 L225 190 L205 210 L185 180 Z' fill='#ffffff' opacity='.85'/>\n<rect x='0' y='395' width='960' height='135' fill='url(#mgrass)'/>\n<path d='M720 395 Q820 380 960 388 L960 530 L700 530 Q690 450 720 395 Z' fill='url(#msea)'/>\n<path d='M730 420 Q800 408 960 414' fill='none' stroke='#bff3ff' stroke-width='5' stroke-dasharray='26 18' data-loop='flow' data-speed='.6'/>\n<g transform='translate(200 70)'><g data-loop='drift' data-dist='35'><ellipse cx='0' cy='0' rx='95' ry='32' fill='#5d6675'/><ellipse cx='-40' cy='-18' rx='50' ry='30' fill='#6b7485'/><ellipse cx='38' cy='-16' rx='46' ry='28' fill='#6b7485'/>\n<g stroke='#bfe8ff' stroke-width='5' stroke-linecap='round' stroke-dasharray='16 22'><path d='M-60 30 L-80 150' data-loop='flow' data-speed='1.6'/><path d='M-20 32 L-40 160' data-loop='flow' data-speed='1.9' data-phase='.3'/><path d='M20 32 L0 150' data-loop='flow' data-speed='1.7' data-phase='.6'/><path d='M60 30 L40 140' data-loop='flow' data-speed='1.5' data-phase='.2'/></g></g></g>\n<g data-step='0' data-anim='pop' data-delay='.6'><g transform='translate(470 70)'><rect x='-130' y='-28' width='260' height='54' rx='16' fill='rgba(6,8,15,.75)' stroke='#43e08c' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#43e08c'>Halka acidic</text></g></g>\n<g data-step='0' data-anim='fade' data-delay='1.5'><g transform='translate(250 300)'><g data-loop='twinkle'><circle cx='0' cy='0' r='7' fill='#ffffff'/><circle cx='34' cy='22' r='6' fill='#ffffff'/><circle cx='-30' cy='30' r='6' fill='#ffffff'/><circle cx='10' cy='50' r='5' fill='#ffffff'/></g></g></g>\n<g data-step='0' data-anim='pop' data-delay='2.2'><g transform='translate(250 230)'><rect x='-120' y='-26' width='240' height='50' rx='16' fill='rgba(6,8,15,.75)' stroke='#ffb020' stroke-width='4'/><text x='0' y='9' text-anchor='middle' class='t-sm' style='fill:#ffb020'>Chattaan ghuli</text></g></g>\n<path d='M330 395 Q420 430 520 420 T720 425' fill='none' stroke='#2b9fd6' stroke-width='26' stroke-linecap='round'/>\n<path d='M330 395 Q420 430 520 420 T720 425' fill='none' stroke='#9be6ff' stroke-width='8' stroke-dasharray='22 20' stroke-linecap='round' data-loop='flow'/>\n<g data-step='1' data-anim='fade'><path d='M330 395 Q420 430 520 420 T720 425' fill='none' stroke='#ffffff' stroke-width='10' stroke-dasharray='4 34' stroke-linecap='round' data-loop='flow' data-speed='1.3'/></g>\n<g data-step='1' data-anim='pop' data-delay='.4'><g transform='translate(530 480)'><g data-loop='float'><rect x='-150' y='-28' width='300' height='54' rx='16' fill='rgba(6,8,15,.75)' stroke='#35d6ed' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#35d6ed'>Nadi namak laayi</text></g></g></g>\n<g data-step='1' data-anim='pop' data-delay='1'><g transform='translate(840 470)'><g data-loop='pulse'><text x='0' y='10' text-anchor='middle' class='t-mid' style='fill:#ffffff'>Samundar</text></g></g></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "बारिश का पानी हल्का एसिडिक होता है, चट्टानें घोलता है।",
+     "pose": "point",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining with wonder"
+    },
+    {
+     "say": "फिर नदियाँ, ये घुला नमक समुद्र तक लाती हैं।",
+     "pose": "point",
+     "bubble": "Nadi = truck!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining, lively"
+    }
+   ]
+  },
+  {
+   "color": "violet",
+   "kicker": "Twist yahan hai",
+   "headline": "Paani udta, *namak rukta*",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='esky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ff9e5a'/><stop offset='1' stop-color='#ffe0a6'/></linearGradient>\n<linearGradient id='esea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#22a0d0'/><stop offset='1' stop-color='#0a4f7a'/></linearGradient>\n<radialGradient id='esun'><stop offset='0' stop-color='#fffbd0'/><stop offset='1' stop-color='#ffb020'/></radialGradient>\n<linearGradient id='ejar' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffffff' stop-opacity='.95'/><stop offset='1' stop-color='#dfe4ee' stop-opacity='.95'/></linearGradient>\n</defs>\n<rect width='960' height='530' fill='url(#esky)'/>\n<g transform='translate(120 100)'><g data-loop='breathe' data-dist='.07'><circle r='60' fill='url(#esun)'/></g></g>\n<g transform='translate(120 100)'><g data-loop='spin' data-speed='.25'><g stroke='#fff1a8' stroke-width='6' stroke-linecap='round'><line x1='0' y1='-74' x2='0' y2='-92'/><line x1='0' y1='74' x2='0' y2='92'/><line x1='-74' y1='0' x2='-92' y2='0'/><line x1='74' y1='0' x2='92' y2='0'/><line x1='52' y1='52' x2='65' y2='65'/><line x1='-52' y1='-52' x2='-65' y2='-65'/><line x1='52' y1='-52' x2='65' y2='-65'/><line x1='-52' y1='52' x2='-65' y2='65'/></g></g></g>\n<g stroke='#fff1a8' stroke-width='5' stroke-dasharray='14 18' fill='none' stroke-linecap='round'><path d='M180 150 L320 280' data-loop='flow'/><path d='M150 180 L240 290' data-loop='flow' data-phase='.4'/></g>\n<rect x='0' y='290' width='960' height='240' fill='url(#esea)'/>\n<path d='M0 300 Q60 288 120 300 T240 300 T360 300 T480 300 T600 300 T720 300 T840 300 T960 300' fill='none' stroke='#bff3ff' stroke-width='6' stroke-dasharray='40 22' data-loop='flow' data-speed='.6'/>\n<g transform='translate(300 280)'><g data-loop='rise' data-dist='170'><path d='M0 0 q-10 -20 0 -40 q10 -20 0 -40' fill='none' stroke='#ffffff' stroke-width='6' stroke-linecap='round' opacity='.85'/></g></g>\n<g transform='translate(400 280)'><g data-loop='rise' data-dist='190' data-phase='.35'><path d='M0 0 q-10 -20 0 -40 q10 -20 0 -40' fill='none' stroke='#ffffff' stroke-width='6' stroke-linecap='round' opacity='.85'/></g></g>\n<g transform='translate(500 280)'><g data-loop='rise' data-dist='160' data-phase='.7'><path d='M0 0 q-10 -20 0 -40 q10 -20 0 -40' fill='none' stroke='#ffffff' stroke-width='6' stroke-linecap='round' opacity='.85'/></g></g>\n<g data-step='0' data-anim='pop' data-delay='.8'><g transform='translate(420 70)'><g data-loop='float'><rect x='-110' y='-28' width='220' height='54' rx='16' fill='rgba(6,8,15,.7)' stroke='#ffffff' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#ffffff'>Sirf paani</text></g></g></g>\n<g transform='translate(640 70)'><g data-loop='drift' data-dist='30'><ellipse rx='80' ry='28' fill='#ffffff'/><ellipse cx='-30' cy='-16' rx='42' ry='26' fill='#ffffff'/><ellipse cx='30' cy='-14' rx='40' ry='24' fill='#ffffff'/></g></g>\n<g data-step='1' data-anim='pop'><g transform='translate(380 400)'><g data-loop='twinkle'><rect x='-60' y='-14' width='26' height='26' rx='4' fill='#ffffff' stroke='#bfe8ff' stroke-width='3'/><rect x='-10' y='4' width='24' height='24' rx='4' fill='#ffffff' stroke='#bfe8ff' stroke-width='3'/><rect x='40' y='-10' width='26' height='26' rx='4' fill='#ffffff' stroke='#bfe8ff' stroke-width='3'/><rect x='-110' y='14' width='22' height='22' rx='4' fill='#ffffff' stroke='#bfe8ff' stroke-width='3'/><rect x='90' y='16' width='22' height='22' rx='4' fill='#ffffff' stroke='#bfe8ff' stroke-width='3'/></g></g></g>\n<g data-step='1' data-anim='pop' data-delay='.4'><g transform='translate(380 475)'><rect x='-140' y='-28' width='280' height='54' rx='16' fill='rgba(6,8,15,.75)' stroke='#ff5c8a' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#ff5c8a'>Namak yahin ruka!</text></g></g>\n<g data-step='2' data-anim='fade'><g transform='translate(800 300)'><rect x='-60' y='-110' width='120' height='200' rx='18' fill='rgba(6,8,15,.35)' stroke='#ffffff' stroke-width='6'/><g transform='translate(0 84)'><g data-step='2' data-anim='grow' data-dur='3'><rect x='-50' y='-150' width='100' height='150' rx='10' fill='url(#ejar)'/></g></g><text x='0' y='130' text-anchor='middle' class='t-sm' style='fill:#ffffff'>Jama hota gaya</text></g></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "समुद्र पर धूप, पानी को भाप बनाकर उड़ा देती है।",
+     "pose": "point",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. explaining, lively"
+    },
+    {
+     "say": "पर नमक नहीं उड़ता, वो यहीं रह जाता है!",
+     "pose": "shock",
+     "bubble": "Namak yahin!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. revealing the key point, excited"
+    },
+    {
+     "say": "करोड़ों साल से यही, तो नमक जमा होता गया।",
+     "pose": "think",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. slow and meaningful, summing up the idea"
+    }
+   ]
+  },
+  {
+   "color": "pink",
+   "kicker": "Hisaab dekho",
+   "headline": "Kitna namak? *Bahut zyada!*",
+   "visual": {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "🧂",
+      "label": "1 kilo samudri paani",
+      "value": "~35 g namak",
+      "color": "pink",
+      "step": 0,
+      "on": true
+     },
+     {
+      "icon": "🏢",
+      "label": "Zameen par phailao",
+      "value": "~40 manzil",
+      "color": "amber",
+      "step": 1
+     }
+    ],
+    "tag": "~35 g/kg: NOAA, USGS · ~166 m parat: USGS · ~4 arab ton/saal: NOAA"
+   },
+   "beats": [
+    {
+     "say": "एक किलो समुद्री पानी में, लगभग पैंतीस ग्राम नमक!",
+     "pose": "point",
+     "caption": "एक किलो समुद्री पानी में, लगभग 35 ग्राम नमक!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. emphatic, the key fact"
+    },
+    {
+     "say": "ज़मीन पर फैलाओ, तो लगभग चालीस मंज़िल ऊँची परत!",
+     "pose": "shock",
+     "caption": "ज़मीन पर फैलाओ, तो लगभग 40 मंज़िल ऊँची परत!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. amazed and dramatic"
+    },
+    {
+     "say": "सुनकर मेरे तीनों बाल खड़े हो गए!",
+     "pose": "shock",
+     "bubble": "3 baal khade!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. playful self-mocking joke, quick punchline"
+    }
+   ]
+  },
+  {
+   "color": "red",
+   "kicker": "Bonus sach",
+   "headline": "Nadi *meethi kyun* rehti hai?",
+   "visual": {
+    "type": "svg",
+    "svg": "<svg viewBox='0 0 960 530' xmlns='http://www.w3.org/2000/svg'><defs>\n<linearGradient id='ssky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8fd3ff'/><stop offset='1' stop-color='#e2f5ff'/></linearGradient>\n<linearGradient id='sgrass' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8fdc76'/><stop offset='1' stop-color='#4a9a42'/></linearGradient>\n<linearGradient id='ssea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#25a8d8'/><stop offset='1' stop-color='#0b5f8f'/></linearGradient>\n</defs>\n<rect width='960' height='530' fill='url(#ssky)'/>\n<rect x='0' y='300' width='960' height='230' fill='url(#sgrass)'/>\n<path d='M560 300 Q700 285 960 292 L960 530 L520 530 Q500 400 560 300 Z' fill='url(#ssea)'/>\n<path d='M570 330 Q700 318 960 324' fill='none' stroke='#bff3ff' stroke-width='5' stroke-dasharray='30 20' data-loop='flow' data-speed='.5'/>\n<path d='M560 400 Q700 388 960 394' fill='none' stroke='#9be6ff' stroke-width='5' stroke-dasharray='26 24' data-loop='flow' data-speed='.4'/>\n<g transform='translate(180 70)'><g data-loop='drift' data-dist='30'><ellipse rx='90' ry='30' fill='#6b7485'/><ellipse cx='-36' cy='-16' rx='46' ry='28' fill='#7a8394'/><ellipse cx='34' cy='-14' rx='42' ry='26' fill='#7a8394'/>\n<g stroke='#2b9fd6' stroke-width='5' stroke-linecap='round' stroke-dasharray='16 22'><path d='M-50 28 L-62 130' data-loop='flow' data-speed='1.7'/><path d='M0 30 L-12 140' data-loop='flow' data-speed='1.9' data-phase='.4'/><path d='M50 28 L38 130' data-loop='flow' data-speed='1.6' data-phase='.7'/></g></g></g>\n<path d='M60 520 Q160 420 300 400 T560 360' fill='none' stroke='#2b9fd6' stroke-width='34' stroke-linecap='round'/>\n<path d='M60 520 Q160 420 300 400 T560 360' fill='none' stroke='#bff3ff' stroke-width='8' stroke-dasharray='24 20' stroke-linecap='round' data-loop='flow' data-speed='1.2'/>\n<g data-step='0' data-anim='pop' data-delay='.8'><g transform='translate(230 260)'><g data-loop='float'><rect x='-125' y='-28' width='250' height='54' rx='16' fill='rgba(6,8,15,.75)' stroke='#43e08c' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#43e08c'>Roz taaza paani</text></g></g></g>\n<g transform='translate(680 290)'><g data-loop='rise' data-dist='150'><path d='M0 0 q-9 -18 0 -36 q9 -18 0 -36' fill='none' stroke='#ffffff' stroke-width='6' stroke-linecap='round'/></g></g>\n<g transform='translate(780 290)'><g data-loop='rise' data-dist='170' data-phase='.5'><path d='M0 0 q-9 -18 0 -36 q9 -18 0 -36' fill='none' stroke='#ffffff' stroke-width='6' stroke-linecap='round'/></g></g>\n<g data-step='1' data-anim='pop'><g transform='translate(760 140)'><g data-loop='sway' data-dist='3' data-origin='50% 100%'><rect x='-6' y='10' width='12' height='110' fill='#4a4c52'/><rect x='-150' y='-60' width='300' height='84' rx='10' fill='#ffd447' stroke='#1b1d24' stroke-width='7'/><text x='0' y='-24' text-anchor='middle' class='t-sm' style='fill:#1b1d24'>AAKHRI STATION</text><text x='0' y='12' text-anchor='middle' class='t-sm' style='fill:#1b1d24'>SAMUNDAR</text></g></g></g>\n<g data-step='1' data-anim='pop' data-delay='.6'><g transform='translate(770 470)'><rect x='-150' y='-28' width='300' height='54' rx='16' fill='rgba(6,8,15,.75)' stroke='#ff5c8a' stroke-width='4'/><text x='0' y='10' text-anchor='middle' class='t-sm' style='fill:#ff5c8a'>Bahar: sirf bhaap</text></g></g>\n</svg>"
+   },
+   "beats": [
+    {
+     "say": "नदी खारी क्यों नहीं? बारिश रोज़ ताज़ा पानी भरती है।",
+     "pose": "think",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. curious, then explaining"
+    },
+    {
+     "say": "समुद्र तो आख़िरी स्टेशन है, पानी बस भाप बनकर निकलता है।",
+     "pose": "happy",
+     "bubble": "Aakhri station!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. pleased and playful, a little joke in the voice"
+    }
+   ]
+  },
+  {
+   "color": "cyan",
+   "kicker": "Yaad rakho",
+   "headline": "Chattaan se *samundar* tak",
+   "visual": {
+    "type": "list",
+    "items": [
+     {
+      "title": "Baarish chattaan gholti",
+      "note": "halka acidic paani",
+      "color": "green",
+      "step": 0
+     },
+     {
+      "title": "Nadi namak laati",
+      "note": "har saal ~4 arab ton",
+      "color": "cyan",
+      "step": 0
+     },
+     {
+      "title": "Dhoop paani udaati",
+      "note": "namak peeche jama",
+      "color": "violet",
+      "step": 0
+     }
+    ],
+    "tag": "Facts: NOAA, USGS"
+   },
+   "beats": [
+    {
+     "say": "चट्टान से नमक, नदी से सफ़र, धूप से जमा। सेव करो!",
+     "pose": "point",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. summing up, warm and quick"
+    },
+    {
+     "say": "समुद्र का पानी चखा है? हाँ या ना? प्रेज़ेंट भी लगाओ!",
+     "pose": "wave",
+     "bubble": "Present lagao!",
+     "who": "masterji",
+     "style": "Masterji, a funny and warm Indian government-school science teacher in his 50s, explaining to his class, confident, lively and clear, natural spoken Hindi at a steady explainer pace, no long pauses between words. cheerful sign-off, asking the class"
+    }
+   ]
+  }
+ ]
+}

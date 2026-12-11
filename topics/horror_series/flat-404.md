@@ -53,3 +53,12 @@ gate and says "404, mujhe upar jaana hai" - it is Bhola.
   sweater). Shankar in the memory: `SHANKAR` (black moustache, grey uniform, black cap). Voices: narrator Algieba,
   Bhola Alnilam, Kaka Enceladus, her Sulafat (whisper); lines sped up 8% (her line 15%) to fit 62 s.
   Ends on the register writing "Bhola" by itself, her whisper "Ab tumhari baari, Bhola", her face.
+- Part 3 (11 Dec, last part): `anim/stories/flat-404-p3`, 61.1 s. Recap at the open door of 404 (her inside); Bhola
+  runs down the endless stairs and bursts out at his own gate; at dawn (new: `gate_set(dawn=True)`) Kaka wakes him;
+  Kaka tells the truth over two sepia memories (new: the half-built block with the builder's board "FLAT 101 - 404",
+  `site()`; she waiting at the gate while days and rains pass); the caps on the booth wall (new: `caps_wall()`,
+  Shankar's cap and an empty hook labelled BHOLA); Bhola laughs it off by day; a month later (new: `calendar()`,
+  `clock()` at 2:00) a new watchman, `NEWG` (stout, bushy moustache, navy sweater, red muffler); out of the fog
+  (new: `street_fog()`, seen through the bars) a dark shape in Bhola's cap walks to the gate; his pale face
+  (`bhola_ghost()`, a figure of its own): "404, mujhe upar jaana hai." End card NAYI KAHANI / SOMVAAR SHAAM 6 BAJE.
+  Voices: narrator Algieba, Bhola Alnilam (his last line hollow, `ghost_voice`), Kaka Enceladus; lines 1-11 sped up 9%.

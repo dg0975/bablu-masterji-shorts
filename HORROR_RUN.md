@@ -1,5 +1,7 @@
 # Horror run: one "Raat ki Kahani" horror story part, Monday, Wednesday and Friday evenings
 
+> **12 Dec 2026, later (owner): "YouTube mai horror comedy rkho or story m v thodi thodi comedy".** The Mon/Wed/Fri YouTube comedy Short is now **horror-comedy**: a spooky setup (dark room, bhoot, haunted house, a noise at night) that turns funny, with the same recurring cast every time (darpok Golu, fearless Dadi, show-off Gupta ji, one friendly ghost) and a question/shock title; never really frightening, family-safe, no science. The horror parts (Tue/Thu) and the weekend long videos get **a little comedy**: 1-2 comic-relief beats in a horror Short (2-4 in the Sunday film), never in the opening hook, the scariest moment or the ending; the Saturday story gets a light joke at least every 30-40 s.
+
 > **12 Dec 2026 (owner), read first:** horror now runs only **Tuesday and Thursday** as **2-part** stories (Part 1 Tuesday, Part 2 Thursday; a story is finished after Part 2, `series_part` `<slug> N/2`). Every part stands alone: a one-line spoken hook/recap in the first 3 seconds, a YouTube title that starts with a scary question (part number only near the end). End cards: Part 1 "GURUVAAR SHAAM 6 BAJE", Part 2 "NAYI KAHANI" + "MANGALVAAR SHAAM 6 BAJE". This overrides the Mon/Wed/Fri and 3-part wording below. The README's top box has the full weekly plan.
 
 > **Standing rules for every cartoon film (10 Dec 2026): the box at the top of ANIM_RUN.md.** One body that

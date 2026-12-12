@@ -1,5 +1,7 @@
 # ANIM_RUN.md: the channel's daily code-drawn videos (flat cartoon look)
 
+> **12 Dec 2026, later (owner): "YouTube mai horror comedy rkho or story m v thodi thodi comedy".** The Mon/Wed/Fri YouTube comedy Short is now **horror-comedy**: a spooky setup (dark room, bhoot, haunted house, a noise at night) that turns funny, with the same recurring cast every time (darpok Golu, fearless Dadi, show-off Gupta ji, one friendly ghost) and a question/shock title; never really frightening, family-safe, no science. The horror parts (Tue/Thu) and the weekend long videos get **a little comedy**: 1-2 comic-relief beats in a horror Short (2-4 in the Sunday film), never in the opening hook, the scariest moment or the ending; the Saturday story gets a light joke at least every 30-40 s.
+
 Source of truth for how the daily videos are drawn, voiced, rendered and posted. Each run is a fresh session
 with no memory of earlier runs; everything it needs is in this repo.
 

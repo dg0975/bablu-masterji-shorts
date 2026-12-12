@@ -19,37 +19,45 @@ with no memory of earlier runs; everything it needs is in this repo.
 > Films finished before 10 Dec (`raat-ka-mehmaan`, `khet-ka-bijuka`, `kanjoos-seth-ki-chhaon`, `flat-404-p1`)
 > do not pass it: never copy their walks, shot lengths or silent mixes into a new film.
 
-> **Newest owner decision, read first (10 Dec 2026).**
-> **Weekly plan since 10 Dec 2026 (owner, 11 PM): Instagram only science, YouTube only stories and comedy.**
-> The owner: "youtube pr ab se sirf story chlegi horror or normal instagram pr sirf science wale video dalenge", then
-> "short horror comedy dono ho skte hain youtube wale... comedy k liye aajkl k trending videos k concept le skte ho"
-> and "horror story 3 part mai hai to use 3 din chalo or comedy wali 2 din".
+> **Newest owner decision, read first (12 Dec 2026).**
+> **Weekly plan since 12 Dec 2026 (owner, after reading the channel data): Instagram gets the comedy-science skit,
+> YouTube gets stories and comedy.** Data (last 4 weeks): on Instagram the comedy skits with a science punchline got
+> ~1,100-1,800 views each ("isme grout bhar denge" 7,340), plain explainers ~140 and horror ~200; on YouTube comedy
+> skits kept 50-77% of each view, horror 30-44%, and Part 2/3 of a horror story lost new viewers (Flat 404: 767 / 123 /
+> 5). The owner ("theek hai 4 point kr do enable") took all four fixes: Instagram skit instead of the plain explainer,
+> every horror part understandable on its own, more comedy days, check Studio for labels or claims.
 >
 > | Video | Made by | Posted on | Days | Live (IST) | Log | YouTube playlist |
 > |---|---|---|---|---|---|---|
-> | Science explainer with Bablu Masterji, ~1 min, Gemini voices | `DAILY_RUN.md` | **Instagram only** | every day | **4:00 PM** | `topics/used.csv` | none |
-> | "Raat ki Kahani" horror Short, 55-62 s, one 3-part story a week | `ANIM_RUN.md` + `HORROR_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon, Wed, Fri** (Part 1, 2, 3) | **6:00 PM** | `topics/horror_used.csv` | `PLDlN13IblbOs` "Raat ki Kahani 👻 Hindi Horror Stories" |
-> | Trending comedy Short, 30-40 s, pure comedy (no science) | `COMEDY_RUN.md` | **YouTube Shorts + Facebook Reels** | **Tue, Thu** | **6:00 PM** | `topics/comedy_used.csv` | `PLUHOs8gHURME` "Desi Comedy 😂 Golu aur Family" |
+> | Comedy skit with a science punchline (Masterji ki Class), 20-35 s, built on a current trend | `SKIT_RUN.md` (old skit engine, no 2d hybrid) | **Instagram only** | every day | **4:00 PM** | `topics/skits_used.csv` | none |
+> | Trending comedy Short, 30-40 s, pure comedy (no science), flat cartoon | `COMEDY_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon, Wed, Fri** | **6:00 PM** | `topics/comedy_used.csv` | `PLUHOs8gHURME` "Desi Comedy 😂 Golu aur Family" |
+> | "Raat ki Kahani" horror Short, 55-62 s, one **2-part** story a week | `ANIM_RUN.md` + `HORROR_RUN.md` | **YouTube Shorts + Facebook Reels** | **Tue, Thu** (Part 1, 2) | **6:00 PM** | `topics/horror_used.csv` (`<slug> N/2`) | `PLDlN13IblbOs` "Raat ki Kahani 👻 Hindi Horror Stories" |
 > | "Shanivaar ki Kahani", ~5 min 16:9 normal story | `LONG_RUN.md` | YouTube (normal video) | Sat | 6:00 PM | `topics/long_used.csv` | `PLPXHj35rHj8c` "Gaon ki Kahaniyan 📖 Hindi Stories" |
 > | "Raat ki Kahani: Poori Kahani", ~5 min 16:9, the week's horror story | `LONG_RUN.md` | YouTube (normal video) | Sun | 6:00 PM | `topics/long_used.csv` | `PLDlN13IblbOs` |
 >
-> Never post a horror or comedy video on Instagram, never the explainer on YouTube or Facebook. Every YouTube video
-> goes into its playlist after it is live (Windsor connector `youtube`, account `97814`, action
-> `add_video_to_playlist`; the connection has write access since 10 Dec 2026).
+> Never post a horror or YouTube-comedy video on Instagram, never the Instagram skit on YouTube or Facebook. Every
+> YouTube video goes into its playlist after it is live (Windsor connector `youtube`, account `97814`, action
+> `add_video_to_playlist`). The plain science explainer (`DAILY_RUN.md`) is no longer posted; its posting, report and
+> monetisation sections are still used by the other runs.
 >
-> **Next-part wording (horror is no longer daily):** never "kal". A Monday part ends on "BUDHVAAR SHAAM 6 BAJE"
-> ("Part N+1 Budhvaar shaam 6 baje"), a Wednesday part on "SHUKRAVAAR SHAAM 6 BAJE", a Friday part on "SOMVAAR SHAAM
-> 6 BAJE"; a last part on "NAYI KAHANI" with the next horror day, its caption adding "Poori kahani Ravivaar shaam 6
-> baje". Comedy end card: "NAYA COMEDY: GURUVAAR SHAAM 6 BAJE" (Tuesday) / "MANGALVAAR" (Thursday).
+> **Horror parts stand alone (12 Dec 2026):** the first 3 seconds carry a one-line spoken hook: the scary premise
+> (Part 1) or a recap of the story so far (Part 2). The YouTube title starts with a scary question or shock line, the
+> part number only near the end ("<scary question> 😱 | Part 2 | Hindi Horror Story #shorts"). A queued 3-part plan is
+> rewritten as 2 parts before its Part 1.
 >
-> The explainer run starts about 1:40 PM IST (after the Gemini quota resets at 1:30 PM) and is done by about 4:15 PM;
-> the 6 PM run (horror or comedy) starts about 4:10 PM. Both use the `voice` branch (replaced by every voice job) and
-> the `gh-pages` branch (replaced by every `scripts/publish_pages.sh` call). So: the explainer run pushes no storyboard
-> after 4:00 PM and publishes nothing after 5:30 PM; the 6 PM run pushes its storyboard (voice) any time after it
-> starts, but calls `publish_pages.sh` only once the explainer run has logged today's row in `topics/used.csv` or it is
-> after 5:35 PM IST (fetch `origin/main` and check; wait in 5-minute steps).
+> **Next-part wording:** never "kal". Horror Part 1 (Tuesday) ends on "PART 2" + "GURUVAAR SHAAM 6 BAJE"; Part 2
+> (Thursday) on "NAYI KAHANI" + "MANGALVAAR SHAAM 6 BAJE", caption adding "Poori kahani Ravivaar shaam 6 baje".
+> Comedy end card: "NAYA COMEDY" + BUDHVAAR (Monday) / SHUKRAVAAR (Wednesday) / SOMVAAR (Friday) SHAAM 6 BAJE.
 >
-> (Before 10 Dec the explainer also went to YouTube Shorts and horror ran Monday-Friday; before that, see git history.)
+> The 4 PM Instagram run starts about 1:40 PM IST (after the Gemini quota resets at 1:30 PM) and is done by about
+> 4:15 PM; the 6 PM run (comedy or horror) starts about 4:10 PM. Both use the `voice` branch (replaced by every voice
+> job) and the `gh-pages` branch (replaced by every `scripts/publish_pages.sh` call). So: the 4 PM run pushes no
+> storyboard after 4:00 PM and publishes nothing after 5:30 PM; the 6 PM run pushes its storyboard (voice) any time
+> after it starts, but calls `publish_pages.sh` only once the 4 PM run has logged today's row in `topics/skits_used.csv`
+> (or `topics/used.csv`) or it is after 5:35 PM IST (fetch `origin/main` and check; wait in 5-minute steps).
+>
+> (10-12 Dec: explainer on Instagram, horror Mon/Wed/Fri in 3 parts, comedy Tue/Thu. Before 10 Dec the explainer also
+> went to YouTube Shorts and horror ran Monday-Friday; see git history.)
 
 
 **Owner decision, 9 Dec 2026:** every daily video is made in the **flat cartoon look** (`anim/gn/toon.py`; the
@@ -83,10 +91,10 @@ part made but not posted, and posts it (see "which part today").
   graphics, movement" and said of the sample "han ye shi hai". Classic 2D cartoon, never 3D. Original
   characters, artwork and stories only: never copy another channel's.
 - **Two posts a day (9 Dec 2026, night; platforms and days changed 10 Dec):** at 6 PM on YouTube and Facebook the
-  horror part (this file, Mon/Wed/Fri) or the comedy Short (`COMEDY_RUN.md`, Tue/Thu), and at 4 PM the science
-  explainer (`DAILY_RUN.md`) on Instagram only, made by separate runs (box at the top). Previously (9 Dec) a horror part plus
+  comedy Short (`COMEDY_RUN.md`, Mon/Wed/Fri) or the horror part (this file, Tue/Thu; changed 12 Dec), and at 4 PM the
+  comedy-science skit (`SKIT_RUN.md`) on Instagram only, made by separate runs (box at the top). Previously (9 Dec) a horror part plus
   a normal story part (`KAHANI_RUN.md`) by two runs.
-- **Length and series (9 Dec 2026):** 55-62 s a part; every story is a 3-part series, one part per horror day (Mon/Wed/Fri), each part
+- **Length and series (9 Dec 2026):** 55-62 s a part; every story is a 2-part series since 12 Dec 2026 (was 3), one part per horror day (Tue/Thu), each part
   ending on a cliffhanger. (8 Dec: the radio-farmaish story is dropped after Part 1.)
 - **Many backgrounds, many scenes (10 Dec 2026).** "Koi bhi video boring na bane: jitne alag-alag background,
   alag-alag scene hon, utna zyada achha lagta hai." (On 9 Dec he had already called a video in one location
@@ -299,8 +307,8 @@ self.card = EndText('PART 2', 'BUDHVAAR SHAAM 6 BAJE')                          
 if t >= T['card']: out = self.card.draw(out, t - T['card'])      # Composer.frame: after the picture, before the handle
 ```
 Horror: Part 1 `PART 2`, Part 2 `PART 3`, last part `NAYI KAHANI`, each with the next horror day (since 10 Dec 2026
-horror runs Mon/Wed/Fri: a Monday part `BUDHVAAR SHAAM 6 BAJE`, Wednesday `SHUKRAVAAR SHAAM 6 BAJE`, Friday
-`SOMVAAR SHAAM 6 BAJE`; never `KAL`). Comedy (COMEDY_RUN.md): `NAYA COMEDY` with `GURUVAAR` / `MANGALVAAR SHAAM 6 BAJE`. No subtitles
+horror runs Tue/Thu since 12 Dec 2026, 2 parts: Part 1 `PART 2` + `GURUVAAR SHAAM 6 BAJE`, Part 2 `NAYI KAHANI` +
+`MANGALVAAR SHAAM 6 BAJE`; never `KAL`). Comedy (COMEDY_RUN.md, Mon/Wed/Fri): `NAYA COMEDY` with `BUDHVAAR` / `SHUKRAVAAR` / `SOMVAAR SHAAM 6 BAJE`. No subtitles
 and no final fade to black while the card shows.
 
 **Look at single frames before the video:** `python3 film.py stills <8-10 times>` at the busiest moments (they

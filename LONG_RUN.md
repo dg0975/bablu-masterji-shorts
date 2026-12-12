@@ -1,5 +1,7 @@
 # LONG_RUN.md: the weekend 5-minute YouTube videos
 
+> **12 Dec 2026 (owner), read first:** horror Shorts now run Tuesday/Thursday as 2-part stories (one story a week; Sunday retells it: pick the newest story with `2/2` or `3/3` posted), comedy Monday/Wednesday/Friday; the 4 PM Instagram video is the comedy-science skit. The README's top box has the full weekly plan.
+
 > **Standing rules for EVERY film made with the cartoon engine, from 10 Dec 2026**: daily horror parts, weekend
 > long videos, normal stories, one-off stories and demos. The owner: "make sure ki ab se koi bhi video aise hi
 > bane, na ki sirf upar wali video ke liye hi ye change ho."

@@ -1,5 +1,7 @@
 # Comedy run: one trending comedy Short, Tuesday and Thursday evenings
 
+> **12 Dec 2026 (owner), read first:** comedy now runs **Monday, Wednesday and Friday** (horror Tuesday/Thursday), because comedy keeps viewers far better (50-77% watched vs 30-44%). End card: BUDHVAAR (Mon) / SHUKRAVAAR (Wed) / SOMVAAR (Fri). Pick a trend different from the Instagram skit's (`topics/skits_used.csv`). This overrides the Tue/Thu wording below. The README's top box has the full weekly plan.
+
 Owner decisions, 10 Dec 2026: YouTube carries only stories and comedy, Instagram only science. On weekdays the
 6 PM Short is horror on Monday, Wednesday and Friday and **comedy on Tuesday and Thursday** ("horror story 3 part
 mai hai to use 3 din chalo or comedy wali 2 din"). Comedy is **pure comedy** (no science punchline, no Masterji

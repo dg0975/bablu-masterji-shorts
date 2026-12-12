@@ -1,5 +1,7 @@
 # Engagement run: reply to real comments, link the parts (3 times a day)
 
+> **12 Dec 2026 (owner), read first:** Instagram now gets the daily comedy-science skit (log `topics/skits_used.csv`; answer as Masterji/Golu, funny, "Agla video kab?": "Kal 4 baje 😂"). YouTube/Facebook: comedy Mon/Wed/Fri, horror Tue/Thu (2-part stories). "Next part kab?" on a horror Part 1: "Guruvaar shaam 6 baje 👻"; "Agla comedy kab?": the next of Mon/Wed/Fri. This overrides the days below. The README's top box has the full weekly plan.
+
 Owner request, 3 Dec 2026: "an agent that works to bring views". Chosen jobs: **reply to comments**
 and **playlist + next-part links**. Never fake engagement: no likes, comments or views from other
 accounts, no comments on our own videos pretending to be viewers, no follow/unfollow, no comments on

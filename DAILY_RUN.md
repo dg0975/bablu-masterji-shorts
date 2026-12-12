@@ -1,5 +1,7 @@
 # Daily run: one Bablu Masterji short, made and posted
 
+> **12 Dec 2026 (owner), read first:** the plain explainer is **no longer posted** (Instagram ~140 views vs ~1,300 for the comedy-science skits). The 4 PM Instagram video is now the comedy-science skit made by `SKIT_RUN.md`. Sections 1b, 4, 4b, 4c and 5 here are still the posting, monetisation and report rules the other runs point to. The README's top box has the full weekly plan.
+
 > **Since 10 Dec 2026 (owner): Instagram ONLY, live 4:00 PM IST.** "youtube pr ab se sirf story chlegi ... instagram
 > pr sirf science wale video dalenge": skip 4b (YouTube) and 4c (Facebook); leave `youtube_url` empty in the log.
 > (9-10 Dec it also went to YouTube Shorts.) The owner: "instagram pr jo

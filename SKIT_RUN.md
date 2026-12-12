@@ -1,5 +1,7 @@
 # Skit run: one "Masterji ki Class" comedy short, every evening
 
+> **12 Dec 2026 (owner), read first:** this file is **live again** as the daily **Instagram-only** 4 PM video (scheduled task "Bablu Masterji Instagram comedy-science skit (4 PM)"): a plain 20-35 s skit with Masterji's one line of science and a punchline, **skip section 2d** (no hybrid class segment) and the two old demo steps in section 1, idea from a **current trend** (web search; keyword in hook, title and caption, like "grout bhar denge"; never copy a creator's video or audio). Post on Instagram only (no YouTube, no Facebook). The "Paused" note below is out of date. The README's top box has the full weekly plan.
+
 > **Paused since 3 Dec 2026:** the daily post is now the horror story series (`HORROR_RUN.md`).
 > Keep this file for comedy skits on request.
 

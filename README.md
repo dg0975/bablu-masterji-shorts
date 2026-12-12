@@ -19,7 +19,7 @@ every horror part understandable on its own, more comedy days, check Studio for 
 | Video | Made by | Posted on | Days | Live (IST) | Log | YouTube playlist |
 |---|---|---|---|---|---|---|
 | Comedy skit with a science punchline (Masterji ki Class), 20-35 s, built on a current trend | `SKIT_RUN.md` (old skit engine, no 2d hybrid) | **Instagram only** | every day | **4:00 PM** | `topics/skits_used.csv` | none |
-| Trending **horror-comedy** Short, 30-40 s (no science), flat cartoon | `COMEDY_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon, Wed, Fri** | **6:00 PM** | `topics/comedy_used.csv` | `PLUHOs8gHURME` "Desi Comedy 😂 Golu aur Family" |
+| **"Golu aur Bhoot"** trending horror-comedy Short, 30-40 s (no science), flat cartoon | `COMEDY_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon, Wed, Fri** | **6:00 PM** | `topics/comedy_used.csv` | `PLUHOs8gHURME` "Desi Comedy 😂 Golu aur Family" |
 | "Raat ki Kahani" horror Short, 55-62 s, one **2-part** story a week | `ANIM_RUN.md` + `HORROR_RUN.md` | **YouTube Shorts + Facebook Reels** | **Tue, Thu** (Part 1, 2) | **6:00 PM** | `topics/horror_used.csv` (`<slug> N/2`) | `PLDlN13IblbOs` "Raat ki Kahani 👻 Hindi Horror Stories" |
 | "Shanivaar ki Kahani", ~5 min 16:9 normal story | `LONG_RUN.md` | YouTube (normal video) | Sat | 6:00 PM | `topics/long_used.csv` | `PLPXHj35rHj8c` "Gaon ki Kahaniyan 📖 Hindi Stories" |
 | "Raat ki Kahani: Poori Kahani", ~5 min 16:9, the week's horror story | `LONG_RUN.md` | YouTube (normal video) | Sun | 6:00 PM | `topics/long_used.csv` | `PLDlN13IblbOs` |

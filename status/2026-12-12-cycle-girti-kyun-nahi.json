@@ -1,0 +1,30 @@
+{
+ "storyboard": "storyboards/2026-12-12-cycle-girti-kyun-nahi.json",
+ "storyboard_md5": "3c7d596f78c9ee884f3493f2f3799573",
+ "engine": "sarvam",
+ "model": "bulbul:v4-flash",
+ "speaker": "harpreet_pa_narration",
+ "pace": 0.97,
+ "ok": true,
+ "error": null,
+ "clips": {
+  "affc6df44c7fe7f5": "clips/affc6df44c7fe7f5.wav",
+  "ac8483bfdf2af818": "clips/ac8483bfdf2af818.wav",
+  "a84f81bb4d38b73f": "clips/a84f81bb4d38b73f.wav",
+  "a311dafe5f7ba0e1": "clips/a311dafe5f7ba0e1.wav",
+  "e093bfc114dccbb3": "clips/e093bfc114dccbb3.wav",
+  "01eb5ca535126240": "clips/01eb5ca535126240.wav",
+  "e2b0e2002b73c971": "clips/e2b0e2002b73c971.wav",
+  "c4dec046a59ca370": "clips/c4dec046a59ca370.wav",
+  "fee6b19bf93af517": "clips/fee6b19bf93af517.wav",
+  "555b86f41d213f15": "clips/555b86f41d213f15.wav",
+  "54408213c22d4187": "clips/54408213c22d4187.wav",
+  "ab531cac272dc867": "clips/ab531cac272dc867.wav",
+  "8538be318c568abd": "clips/8538be318c568abd.wav",
+  "3ab2d95fee29f1e3": "clips/3ab2d95fee29f1e3.wav",
+  "fbd88ec1be81d74d": "clips/fbd88ec1be81d74d.wav",
+  "9bef21b411aab2d9": "clips/9bef21b411aab2d9.wav"
+ },
+ "gemini_key": 1,
+ "gemini_model": "gemini-3.8-flash-tts"
+}

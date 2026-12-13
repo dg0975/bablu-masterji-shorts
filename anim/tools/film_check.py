@@ -6,7 +6,9 @@ Reads the film's code (film.py and the other .py files beside it) and runs `film
 one line for each rule the film breaks (exit code 1). A film is not rendered or posted until this ends with OK.
 
 1. One body that faces where it goes (owner, 9 Dec 2026): people walk with `toon.Walker`, never by sliding `x`
-   with `step=`; people who talk are turned to each other (`turn=`).
+   with `step=`. People who talk face each other, not the camera (owner, 13 Dec 2026): in at least 80% of the
+   sampled frames where someone speaks with another person beside him, the speaker is turned to that person
+   (`turn=toon.face_to(x, other_x)`).
 2. Many backgrounds and scenes (owner, 10 Dec 2026): every shot has its `place`, and `film.py plan` prints
    `build.variety(...)` without a `FIX:` line (enough places for the length, no place held too long, no shot
    held too long).
@@ -94,11 +96,12 @@ def main(argv):
             for ln in (open(log) if os.path.exists(log) else []):
                 d = json.loads(ln)
                 if 'frame' in d:                      # a new frame: gather everything its canvases note
-                    rows.append(dict(size=0.0, people=0, life=set()))
+                    rows.append(dict(size=0.0, people=0, life=set(), cast=[]))
                 elif rows:
                     rows[-1]['size'] = max(rows[-1]['size'], d['size'])
                     rows[-1]['people'] = max(rows[-1]['people'], d['people'])
                     rows[-1]['life'].update(d['life'])
+                    rows[-1]['cast'] += d.get('cast', [])
         if q.returncode != 0 or len(rows) < n:          # a film without Composer().frame(t): fall back on its `stills` command
             with tempfile.TemporaryDirectory() as tmp:    # (one line for each canvas then, which is close enough)
                 log = os.path.join(tmp, 'frames.jsonl')
@@ -128,6 +131,22 @@ def main(argv):
                            '(toon.framing(people, 1.2)), keep the place in the picture')
             if longest * step > 3.0 + step:
                 bad.append(f'a close-up lasts about {longest * step:.0f} s (limit 3 s)')
+            said = faced = 0                          # who speaks, and does he look at the one he speaks to?
+            for x in rows:
+                cast = x.get('cast', [])
+                for px, ps, pf, pm in cast:
+                    if pm <= 0.12:
+                        continue
+                    near = [q for q in cast if abs(q[0] - px) > 40 and q[1] >= 0.6 * ps]
+                    if near:
+                        ox = min(near, key=lambda q: abs(q[0] - px))[0]
+                        said += 1
+                        faced += pf * (1 if ox > px else -1) >= 0.4
+            if said >= 4:
+                print(f'talk   in {faced / said:.0%} of the frames where someone speaks to a person beside him, he faces that person')
+                if faced / said < 0.8:
+                    bad.append(f'speakers face the person they talk to in only {faced / said:.0%} of the talking frames (need 80%): turn them to '
+                               'each other, turn=toon.face_to(x, other_x), not to the camera')
             if ppl and alive < 0.75:
                 bad.append(f'only {alive:.0%} of the frames with people have two or more moving things in the background (need 75%): '
                            'add life from gn/life.py to every place')

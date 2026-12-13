@@ -12,8 +12,11 @@ cartoon story; `anim/stories/tapakti-chhat` is the sample he approved ("han ye s
 > **Standing rules for EVERY film made with the cartoon engine, from 10 Dec 2026**: daily horror parts, weekend
 > long videos, normal stories, one-off stories and demos. The owner: "make sure ki ab se koi bhi video aise hi
 > bane, na ki sirf upar wali video ke liye hi ye change ho."
-> 1. **One body that faces where it goes.** Every walk is a `toon.Walker`; people who talk are turned to each
->    other (`turn=`). Never slide a person across the picture with `step=` and `flip=`.
+> 1. **One body that faces where it goes, and people who talk face each other.** Every walk is a
+>    `toon.Walker`; never slide a person across the picture with `step=` and `flip=`. Two people in a talk
+>    stand in a three-quarter view turned to each other, eyes on each other
+>    (`turn=toon.face_to(x, other_x)`), not side by side staring at the camera (13 Dec 2026: "log jab ek
+>    doosre se baat kar rahe hon to ek doosre ko face karke bolne chahiye, na ki seedhe camera ki taraf").
 > 2. **Many backgrounds and scenes.** At least 4 in a 60 s part (3 in a 30 s story, 8 in a long video); no
 >    background held longer than 15 s (30 s in a long video); no shot longer than 10 s.
 > 3. **A light tune under the whole video.** `sfx.tune(...)` in `mix()`, soft, behind the voices.
@@ -30,8 +33,8 @@ cartoon story; `anim/stories/tapakti-chhat` is the sample he approved ("han ye s
 > The how is in ANIM_RUN.md section 2 ("Movement", "The camera keeps its distance", "A living background",
 > "Many backgrounds in every film", "The tune"). They are built into the shared engine (`anim/gn/toon.py`,
 > `anim/gn/life.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one film.
-> `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all five (4 and 5 by drawing sample
-> frames) and **must end with `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then
+> `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all five (who faces whom, 4 and 5 by
+> drawing sample frames) and **must end with `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then
 > checks the finished video. Only `tapakti-chhat` and `sunsaan-sadak` pass all five: every other film in
 > `anim/stories/` was finished before 13 Dec. Take the story structure of those, never their close-ups on a
 > bare background, hand-slid walks, long shots or silent mixes.

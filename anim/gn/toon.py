@@ -40,7 +40,7 @@ class Canvas:
         self.im = np.zeros((h * SS, w * SS, 3), np.uint8)
         self.z, self.cx, self.cy = 1.0, w / 2.0, h / 2.0
         self.free = free                              # True: the camera may pan past the 0..w, 0..h picture (a wider set)
-        self.stats = dict(size=0.0, people=0, life=set())      # what this frame shows, for anim/tools/film_check.py
+        self.stats = dict(size=0.0, people=0, life=set(), cast=[])      # what this frame shows, for anim/tools/film_check.py
 
     def cam(self, z, cx, cy):
         """Zoom z with the world point (cx, cy) in the middle of the screen (kept inside the picture unless the
@@ -118,7 +118,7 @@ class Canvas:
         if log:
             with open(log, 'a') as fh:
                 fh.write(json.dumps(dict(size=round(self.stats['size'], 3), people=self.stats['people'], life=sorted(self.stats['life']),
-                                         w=self.w, h=self.h)) + '\n')
+                                         cast=self.stats['cast'], w=self.w, h=self.h)) + '\n')
         return cv2.resize(self.im, (self.w, self.h), interpolation=cv2.INTER_AREA)
 
 
@@ -490,6 +490,8 @@ class Villager:
         f = -1.0 if flip else 1.0
         c.stats['people'] += 1
         c.stats['size'] = max(c.stats['size'], s * c.z)        # how big he is on screen: 1 = full figure, 1.5 = a close-up
+        c.stats['cast'].append([round(x, 1), round(s, 3), 0.0 if back else round(f * max(-1.0, min(1.0, turn + headturn)), 3),
+                                round(mouth, 2)])              # where he stands, his size, which way he faces, is he speaking
         pace = min(1.0, max(0.0, pace))
         th = 0.0 if back else max(-1.0, min(1.0, turn)) * TURN_MAX
         thh = max(-1.0, min(1.0, (0.0 if back else turn) + headturn)) * TURN_MAX
@@ -941,6 +943,17 @@ class Villager:
         return dict(head=Hd(0, 0), top=Hd(0, -180), hand_l=hand[-1], hand_r=hand[1], mouth=Hd(fx(0) if not back else 0, my),
                     foot_l=feet.get(-1), foot_r=feet.get(1))
 
+
+
+TALK = 0.6                       # how far two people turn to each other when they talk: a three-quarter view
+
+
+def face_to(x, other_x, amount=TALK, flip=False):
+    """The `turn` that makes someone standing at x face someone (or something) at other_x: people who talk look at
+    each other, not at the camera.  KISHAN.draw(c, 330, y, s, turn=toon.face_to(330, 760), ...)  With flip=True the
+    figure is mirrored, so pass flip=True here too. amount: 0.6 for a talk, 0.35 for a glance, 1.0 for a side view."""
+    d = amount if other_x > x else -amount
+    return -d if flip else d
 
 
 def framing(people, size=1.2, lead=0.0, head_room=0.16, w=1080, h=1920):

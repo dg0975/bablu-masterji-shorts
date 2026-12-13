@@ -7,7 +7,8 @@
 > **12 Dec 2026 (owner), read first:** horror now runs only **Tuesday and Thursday** as **2-part** stories (Part 1 Tuesday, Part 2 Thursday; a story is finished after Part 2, `series_part` `<slug> N/2`). Every part stands alone: a one-line spoken hook/recap in the first 3 seconds, a YouTube title that starts with a scary question (part number only near the end). End cards: Part 1 "GURUVAAR SHAAM 6 BAJE", Part 2 "NAYI KAHANI" + "MANGALVAAR SHAAM 6 BAJE". This overrides the Mon/Wed/Fri and 3-part wording below. The README's top box has the full weekly plan.
 
 > **Standing rules for every cartoon film (10 and 13 Dec 2026): the box at the top of ANIM_RUN.md.** One body
-> that faces where it goes (`toon.Walker`, `turn=`), at least 4 backgrounds in a part, a light tune under the
+> that faces where it goes (`toon.Walker`), people who talk turned to each other and not to the camera
+> (`toon.face_to`), at least 4 backgrounds in a part, a light tune under the
 > whole video, people filmed from a comfortable distance (close-ups rare and under 3 s), a living background
 > (`anim/gn/life.py`); `anim/tools/film_check.py` must end with `OK` before a film is rendered or posted.
 >

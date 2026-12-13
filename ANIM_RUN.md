@@ -10,8 +10,11 @@ with no memory of earlier runs; everything it needs is in this repo.
 > **Standing rules for EVERY film made with the cartoon engine, from 10 Dec 2026**: daily horror parts, weekend
 > long videos, normal stories, one-off stories and demos. The owner: "make sure ki ab se koi bhi video aise hi
 > bane, na ki sirf upar wali video ke liye hi ye change ho."
-> 1. **One body that faces where it goes.** Every walk is a `toon.Walker`; people who talk are turned to each
->    other (`turn=`). Never slide a person across the picture with `step=` and `flip=`.
+> 1. **One body that faces where it goes, and people who talk face each other.** Every walk is a
+>    `toon.Walker`; never slide a person across the picture with `step=` and `flip=`. Two people in a talk
+>    stand in a three-quarter view turned to each other, eyes on each other
+>    (`turn=toon.face_to(x, other_x)`), not side by side staring at the camera (13 Dec 2026: "log jab ek
+>    doosre se baat kar rahe hon to ek doosre ko face karke bolne chahiye, na ki seedhe camera ki taraf").
 > 2. **Many backgrounds and scenes.** At least 4 in a 60 s part (3 in a 30 s story, 8 in a long video); no
 >    background held longer than 15 s (30 s in a long video); no shot longer than 10 s.
 > 3. **A light tune under the whole video.** `sfx.tune(...)` in `mix()`, soft, behind the voices.
@@ -28,8 +31,8 @@ with no memory of earlier runs; everything it needs is in this repo.
 > The how is in ANIM_RUN.md section 2 ("Movement", "The camera keeps its distance", "A living background",
 > "Many backgrounds in every film", "The tune"). They are built into the shared engine (`anim/gn/toon.py`,
 > `anim/gn/life.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one film.
-> `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all five (4 and 5 by drawing sample
-> frames) and **must end with `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then
+> `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all five (who faces whom, 4 and 5 by
+> drawing sample frames) and **must end with `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then
 > checks the finished video. Only `tapakti-chhat` and `sunsaan-sadak` pass all five: every other film in
 > `anim/stories/` was finished before 13 Dec. Take the story structure of those, never their close-ups on a
 > bare background, hand-slid walks, long shots or silent mixes.
@@ -224,6 +227,8 @@ The engine, `anim/gn/toon.py` (plain OpenCV drawing at 2x, scaled down; about 0.
   `Canvas(W, H, free=True)` lets the camera pan past the 1080-wide picture when the place is drawn wider.
 - `framing(people, size)`: the camera `(z, cx, cy)` for a shot of the people `[(x, y, s), ...]` at a chosen
   size (0.9-1.0 wide, 1.1-1.3 medium, the size for talking; over 1.45 a close-up).
+- `face_to(x, other_x)`: the `turn` that makes someone at x face someone at other_x (`toon.TALK` = 0.6, a
+  three-quarter view): for everybody in a talk.
 - `anim/gn/life.py`, the living background (each call is one line; all are functions of `t`):
   sky and air `clouds`, `birds`, `bats`, `stars`, `moon`, `leaves`, `butterflies`, `fireflies`, `motes`, `gust`,
   `fog`; plants `tree` (round, palm, banyan, bush), `grass`, `field`; village `smoke`, `fire`, `clothesline`,
@@ -312,9 +317,18 @@ colours: draw it as a figure of its own, as `toon.ghost` is.
   sliding sideways with its face to us that the owner rejected. Examples: `anim/stories/tapakti-chhat/film.py`
   (`RUN_UP` goes away up a path with his back to us, `WALK_IN` comes in through a door and stops turned to the
   other man) and `anim/stories/flat-404-p1/film.py` (`GATE_WALK`). Do not pass `step` together with a Walker.
-- People who talk are turned to each other: `turn=0.3` for the one on the left, `turn=-0.3` for the one on the
-  right (with `flip=True` the sign mirrors), also when the camera leans to one of them. Someone who listens to a third person or
-  hears a noise turns the head first (`headturn`), then the body.
+- **People who talk face each other, not the camera** (owner, 13 Dec: "ek doosre ko face karke bolne chahiye, na
+  ki seedhe camera ki taraf, jaisa normal hota hai"). Speaker and listener both stand in a three-quarter view
+  turned to the other: `turn=toon.face_to(x, other_x)` (0.6 to the right if the other stands to the right, -0.6
+  if to the left; with `flip=True` pass `flip=True` to `face_to` as well). The eyes follow the turn by
+  themselves; keep `look` near 0, or a little towards the other. A `toon.Walker` that ends at a talk gets that
+  facing in its last key: `(t, x, y, s, toon.TALK)`. In `tapakti-chhat` both men do this.
+  - Facing the camera is for someone alone, for a line said to the audience, and for a short take of shock or
+    a comic look at us (under 2 s), after which he turns back.
+  - Three or more people: each faces the one who speaks; the speaker faces the one he answers.
+  - Someone who hears a noise or a third person turns the head first (`headturn`), then the body.
+  - `film_check.py` counts it: in at least 80% of the sampled frames where someone speaks with another person
+    beside him, he must be turned to that person.
 - A turn is a move like any other: ease `turn` over about 0.3 s with `rigs.track`; never jump from one facing
   to another inside a shot (a Walker does this by itself).
 - Nobody stands frozen: `alive()` on everyone; hands that act out the line; a jump or a duck on a shock; the
@@ -330,7 +344,8 @@ colours: draw it as a figure of its own, as `toon.ghost` is.
 - How big a person is on screen = figure scale x zoom. 0.9-1.0 is a wide shot (whole figures, the place around
   them), 1.1-1.3 a medium shot (the size for talking), over 1.45 a close-up. `toon.framing(people, size)` gives
   the camera for any of them: `c.cam(*toon.framing([(330, 1600, 0.95), (760, 1600, 0.92)], 1.2))`.
-- A talk is a **two-shot**: both people stay in the picture with the place around them. The camera leans to
+- A talk is a **two-shot**: both people stay in the picture with the place around them, turned to each other
+  (`toon.face_to`), as two people stand when they talk. The camera leans to
   whoever speaks (`lead=-70` / `lead=70`) and drifts or pushes a little during the line; blend two framings
   over the shot. Do not cut from face to face.
 - Vary a talk with other shots instead of close-ups: the wide shot of the place, an insert of what they talk

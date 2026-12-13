@@ -138,7 +138,7 @@ def kaka_pose(t):
 
 # Where Kishan walks: toon.Walker turns him the way he goes and steps with the ground he covers (no sliding feet).
 RUN_UP = toon.Walker([(T['run'], 930, 1960, 0.95), (T['in'] - 0.25, 500, 1236, 0.34)])             # up the path to the door: his back to us
-WALK_IN = toon.Walker([(T['in'] + 0.1, 40, 1600, 0.95), (T['in'] + 1.0, 330, 1600, 0.95, 0.3)], rest=0.3)   # in through the door, then
+WALK_IN = toon.Walker([(T['in'] + 0.1, 40, 1600, 0.95), (T['in'] + 1.0, 330, 1600, 0.95, toon.TALK)], rest=toon.TALK)   # in through the door, then
                                                                                                     # he stands turned to Kaka
 
 
@@ -290,8 +290,8 @@ def scene(t):
         nod = 4 * math.sin(2 * math.pi * 1.4 * lt) * math.exp(-lt / 1.2)
         PA = alive(dict(A0, smile=0.8, brow=0.3, look=0.5, head=3 + nod), 'kaka', t, 1.3)
         PK = alive(dict(K0, ra1=48, ra2=118, smile=0.9, brow=0.1, look=0.5, head=-2), 'kishan', t, 0.2)
-        KAKA.draw(c, 410, 1640, 0.8, turn=0.18, t=t, **PA)
-        KISHAN.draw(c, 650, 1650, 0.83, flip=True, turn=0.18, hold='umbrella', t=t, **PK)
+        KAKA.draw(c, 410, 1640, 0.8, turn=toon.face_to(410, 650, 0.45), t=t, **PA)                  # they look at each other, smiling
+        KISHAN.draw(c, 650, 1650, 0.83, flip=True, turn=toon.face_to(650, 410, 0.45, flip=True), hold='umbrella', t=t, **PK)
         toon.rain(c, t, n=60, seed=5, width=2.8, length=84)
         lane_front(c, t)
     elif sid == 'roof':
@@ -309,7 +309,8 @@ def scene(t):
         PA['bob'] += jump * 0.8
         hit = drip_hit(t)                             # each drop makes him duck and blink
         PA['blink'] = max(PA['blink'], hit)
-        info = KAKA.draw(c, 760, 1600 + 7 * hit, 0.92, flip=True, turn=0.3, t=t, **PA)      # turned to Kishan
+        info = KAKA.draw(c, 760, 1600 + 7 * hit, 0.92, flip=True, turn=toon.face_to(760, 330, flip=True), t=t, **PA)   # he faces Kishan:
+                                                      # people who talk look at each other, not at the camera (owner, 13 Dec 2026)
         if t >= T['drip'] - 0.35:
             drips(c, t, info['top'][0] + 6, info['top'][1] + 26)
         KISHAN.draw(c, wet=1.0, t=t, **WALK_IN.at(t), **PK)                                 # walks in, then stands turned to Kaka

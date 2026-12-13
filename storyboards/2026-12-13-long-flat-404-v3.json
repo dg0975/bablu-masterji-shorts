@@ -1,0 +1,143 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "format": "horror",
+ "long": true,
+ "handle": "@bablu.masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Flat 404 ki mehmaan: Poori Kahani",
+ "hook": "Chauthi *manzil*",
+ "series": "RAAT KI KAHANI · POORI KAHANI",
+ "post_title": "Flat 404 ki mehmaan | Poori Kahani | Hindi Horror Story",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "rate": 1,
+   "offscreen": true
+  },
+  "bhola": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1
+  },
+  "kaka": {
+   "name": "Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1
+  },
+  "ghost": {
+   "name": "Woh",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "aunty": {
+   "name": "Sharma Aunty",
+   "engine": "gemini",
+   "gvoice": "Aoede",
+   "rate": 1
+  },
+  "newg": {
+   "name": "Naya chaukidar",
+   "engine": "gemini",
+   "gvoice": "Umbriel",
+   "rate": 1
+  },
+  "bholaghost": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "narrator",
+    "bhola",
+    "kaka",
+    "ghost",
+    "aunty",
+    "newg",
+    "bholaghost"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "सुबह हुई। बिल्डिंग में फिर से, सिर्फ़ तीन मंज़िलें थीं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. relief mixed with doubt"
+    },
+    {
+     "who": "aunty",
+     "say": "भोला! रात भर गेट पर खड़े खड़े, क्या गिन रहे थे?",
+     "style": "a chatty, sharp-tongued middle-aged Indian housing-society aunty, comic timing, bossy but kind. loud, nosy, comic"
+    },
+    {
+     "who": "bhola",
+     "say": "आंटी, चौथी मंज़िल पर कोई रहता है क्या?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. tired, serious, a little afraid"
+    },
+    {
+     "who": "aunty",
+     "say": "चौथी? बेटा, तीसरी मंज़िल पर तो पानी नहीं आता, चौथी कहाँ से लाऊँ!",
+     "style": "a chatty, sharp-tongued middle-aged Indian housing-society aunty, comic timing, bossy but kind. comic, exasperated, laughing"
+    },
+    {
+     "who": "aunty",
+     "say": "रात की ड्यूटी में, नींद पूरी किया करो।",
+     "style": "a chatty, sharp-tongued middle-aged Indian housing-society aunty, comic timing, bossy but kind. bossy, walking off, comic"
+    },
+    {
+     "who": "bhola",
+     "say": "काका, रजिस्टर देखो। रात दो बजे, फ़्लैट चार सौ चार!",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. urgent, pointing at the page"
+    },
+    {
+     "who": "kaka",
+     "say": "बीस साल से, हर चौकीदार यही लिखता आया है।",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. heavy, slow, secretive"
+    },
+    {
+     "who": "bhola",
+     "say": "मुझसे पहले यहाँ कौन था?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. quiet, afraid"
+    },
+    {
+     "who": "kaka",
+     "say": "शंकर। एक रात वो उसके पीछे ऊपर गया, और कभी नहीं लौटा।",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. sad, low, remembering"
+    },
+    {
+     "who": "narrator",
+     "say": "शंकर की आख़िरी एंट्री थी, फ़्लैट चार सौ चार।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. hushed, ominous"
+    },
+    {
+     "who": "narrator",
+     "say": "दोपहर में भोला, ख़ुद सीढ़ियाँ गिनते हुए, छत तक गया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. curious, determined"
+    },
+    {
+     "who": "bhola",
+     "say": "छत पर तो बस पानी की टंकी है। चौथी मंज़िल कहाँ?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. puzzled, a little relieved"
+    },
+    {
+     "who": "narrator",
+     "say": "टंकी के पीछे, धूल में पड़ी थी, पीतल की एक पुरानी प्लेट।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, eerie discovery"
+    }
+   ]
+  }
+ ]
+}

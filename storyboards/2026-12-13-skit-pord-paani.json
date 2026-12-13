@@ -1,0 +1,301 @@
+{
+ "kind": "skit",
+ "series": "RAJU BHAIYA KE HACKS · PART 2",
+ "title": "Garam, thanda aur Pord",
+ "hook": "Garam, thanda aur *PORD*?!",
+ "handle": "@bablu.masterji",
+ "post_title": "Garam, thanda aur PORD? 😂 Raju Bhaiya ke Hacks, Part 2",
+ "tts": "sarvam",
+ "outro": 0.7,
+ "music_style": "funky",
+ "music": 0.16,
+ "duck": 0.65,
+ "format": "skit",
+ "trend": "pord (invented third temperature, Instagram/X absurd third-option trend, Dec 2026)",
+ "bgfact": "Paani ek, ehsaas do",
+ "cast": {
+  "raju": {
+   "name": "Raju Bhaiya",
+   "engine": "gemini",
+   "gvoice": "Puck",
+   "style": "a lazy, cool college-going cousin, laid back and casual"
+  },
+  "chutki": {
+   "name": "Chutki",
+   "engine": "gemini",
+   "gvoice": "Achernar",
+   "style": "a cute, dramatic 6-year-old Indian girl, high-pitched and excited"
+  },
+  "mummy": {
+   "name": "Mummy",
+   "engine": "gemini",
+   "gvoice": "Kore",
+   "style": "an Indian mother scolding her son, loud, dramatic and annoyed"
+  },
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  }
+ },
+ "scenes": [
+  {
+   "set": "kitchen",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 220,
+     "pose": "happy"
+    },
+    {
+     "id": "chutki",
+     "x": 540,
+     "pose": "think"
+    },
+    {
+     "id": "mummy",
+     "x": 860,
+     "pose": "idle"
+    }
+   ],
+   "beats": [
+    {
+     "who": "raju",
+     "say": "गरम, ठंडा, और पोर्ड!",
+     "act": {
+      "raju": "happy",
+      "chutki": "shock",
+      "mummy": "shock"
+     },
+     "cam": {
+      "zoom": 1.15,
+      "on": [
+       400,
+       900
+      ]
+     },
+     "hop": [
+      "raju"
+     ],
+     "fx": {
+      "kind": "lines"
+     },
+     "sfx": "boing",
+     "style": "shouting a brand-new trend with huge excitement, show-off",
+     "show": [
+      {
+       "icon": "fire",
+       "label": "Garam"
+      },
+      {
+       "icon": "ice",
+       "label": "Thanda"
+      }
+     ]
+    },
+    {
+     "who": "chutki",
+     "say": "पोर्ड क्या होता है?",
+     "act": {
+      "chutki": "think",
+      "raju": "happy",
+      "mummy": "think"
+     },
+     "style": "an innocent, curious little girl asking a question",
+     "show": {
+      "icon": "question",
+      "label": "Pord?"
+     }
+    },
+    {
+     "who": "raju",
+     "say": "पोर्ड समझाते नहीं, फ़ील करते हैं, ब्रो।",
+     "act": {
+      "raju": "sly",
+      "chutki": "think",
+      "mummy": "facepalm"
+     },
+     "sfx": "drum",
+     "style": "deadpan cool, refusing to explain, very full of himself",
+     "show": {
+      "icon": "heart",
+      "label": "Feel karo"
+     }
+    },
+    {
+     "who": "raju",
+     "say": "एक हाथ बर्फ़ में, एक गरम में, फिर दोनों यहाँ!",
+     "act": {
+      "raju": "point",
+      "chutki": "happy",
+      "mummy": "think"
+     },
+     "style": "an excited show-off giving quick instructions like a magician",
+     "show": {
+      "icon": "drop",
+      "label": "Saada paani"
+     }
+    },
+    {
+     "who": "chutki",
+     "say": "<gasp> एक हाथ को गरम, एक को ठंडा!",
+     "act": {
+      "chutki": "shock",
+      "raju": "happy",
+      "mummy": "shock"
+     },
+     "hop": [
+      "chutki"
+     ],
+     "punch": "chutki",
+     "sfx": "boom",
+     "style": "gasping in total amazement, thrilled",
+     "show": [
+      {
+       "icon": "fire",
+       "label": "Garam"
+      },
+      {
+       "icon": "ice",
+       "label": "Thanda"
+      }
+     ]
+    },
+    {
+     "who": "mummy",
+     "say": "पोर्ड छोड़ो, फ्रीज़र की बर्फ़ किसने ख़त्म की?",
+     "act": {
+      "mummy": "angry",
+      "raju": "sly",
+      "chutki": "shock"
+     },
+     "fx": {
+      "kind": "sweat",
+      "on": "raju"
+     },
+     "tremble": [
+      "mummy"
+     ],
+     "sfx": "scratch",
+     "style": "shouting angrily, catching the culprit red-handed",
+     "show": {
+      "icon": "fridge",
+      "label": "Barf khatam"
+     }
+    }
+   ]
+  },
+  {
+   "set": "kitchen",
+   "scale": 0.9,
+   "cast": [
+    {
+     "id": "masterji",
+     "x": 300,
+     "enter": "pop"
+    },
+    {
+     "id": "chutki",
+     "x": 800,
+     "pose": "think"
+    }
+   ],
+   "beats": [
+    {
+     "who": "masterji",
+     "say": "त्वचा तापमान नहीं, गरमी का आना-जाना महसूस करती है!",
+     "act": {
+      "masterji": "point",
+      "chutki": "think"
+     },
+     "explain": {
+      "kind": "steps",
+      "title": "Pord asli hai?",
+      "steps": [
+       "ice:Garmi andar",
+       "fire:Garmi bahar",
+       "drop:Paani ek hi!"
+      ]
+     },
+     "style": "a teacher explaining with excitement, playful and lively"
+    }
+   ]
+  },
+  {
+   "set": "kitchen",
+   "scale": 0.78,
+   "cast": [
+    {
+     "id": "raju",
+     "x": 220,
+     "pose": "happy"
+    },
+    {
+     "id": "chutki",
+     "x": 540,
+     "pose": "think"
+    },
+    {
+     "id": "mummy",
+     "x": 860,
+     "pose": "idle"
+    }
+   ],
+   "card": {
+    "kicker": "Science ka sach",
+    "text": "एक हाथ ठंडे, एक हल्के गरम पानी में, फिर दोनों सादे पानी में। त्वचा गरमी का आना-जाना महसूस करती है।",
+    "foot": "Try kiya? Thanda laga ya garam? 👇"
+   },
+   "beats": [
+    {
+     "who": "chutki",
+     "say": "भैया का रिज़ल्ट भी, न पास, न फ़ेल, पोर्ड!",
+     "act": {
+      "chutki": "happy",
+      "raju": "shock",
+      "mummy": "laugh"
+     },
+     "punch": "chutki",
+     "sfx": "boom",
+     "style": "an innocent little girl blurting out a brutal truth, giggling",
+     "show": {
+      "icon": "report",
+      "label": "Pord result"
+     }
+    },
+    {
+     "hold": 0.7,
+     "act": {
+      "raju": "sad",
+      "chutki": "laugh",
+      "mummy": "laugh"
+     },
+     "fall": [
+      "raju"
+     ],
+     "fx": {
+      "kind": "stars",
+      "on": "raju"
+     },
+     "sfx": "thud"
+    },
+    {
+     "who": "raju",
+     "say": "चुटकी, फिर से फ़ील कर!",
+     "act": {
+      "raju": "sly",
+      "chutki": "happy",
+      "mummy": "facepalm"
+     },
+     "style": "sheepish but stubborn, already starting the trend again",
+     "show": {
+      "icon": "drop",
+      "label": "Phir se"
+     }
+    }
+   ]
+  }
+ ]
+}

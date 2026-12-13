@@ -11,13 +11,24 @@ one line for each rule the film breaks (exit code 1). A film is not rendered or 
    `build.variety(...)` without a `FIX:` line (enough places for the length, no place held too long, no shot
    held too long).
 3. A light tune under the whole video (owner, 10 Dec 2026): `sfx.tune(...)` in `mix()`.
+4. Filmed from a comfortable distance (owner, 13 Dec 2026): people are not kept in close-up while they talk. A
+   person drawn bigger than 1.45 (figure scale x zoom) is a close-up: at most 15% of the film, never longer than
+   3 s at a time.
+5. A living background (owner, 13 Dec 2026): in at least three quarters of the frames that show people (close-ups
+   aside), at least two things move behind or around them (`gn/life.py`: clouds, birds, trees, smoke, animals, people
+   passing ...).
+Rules 4 and 5 are measured: 40 to 120 frames spread over the film are drawn (the film's own `Composer().frame(t)`, so
+the voice clips must be there) and the engine notes for each what it shows.
 Parts of a series (folders ending in -p<N>) also need the end card (`EndText`).
 
 The finished video has its own check, `anim/tools/frame_check.py` (size, length, loudness, frozen stretches, cuts).
 """
+import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -63,6 +74,63 @@ def main(argv):
     if 'sfx.tune(' not in code:
         bad.append('no background tune: add sfx.tune(...) to mix() (ANIM_RUN.md section 2, "The tune")')
 
+    # 4 and 5: draw frames spread over the film and read what the engine noted for each
+    total = None
+    if r.returncode == 0:
+        m = re.findall(r'(?im)^\s*total\W+([0-9.]+)', r.stdout)
+        ends = [float(v) for v in re.findall(r'(?m)^\S+\s+[0-9.]+\s+([0-9.]+)', r.stdout)]
+        total = float(m[-1]) if m else (max(ends) if ends else None)
+    if total:
+        n = int(min(120, max(40, total)))
+        times = [total * (k + 0.5) / n for k in range(n)]
+        driver = ("import os, sys, json\nsys.argv = ['film.py']\nimport film\nC = film.Composer()\n"
+                  "for t in json.loads(os.environ['FILM_CHECK_TIMES']):\n"
+                  "    open(os.environ['TOON_STATS'], 'a').write(json.dumps(dict(frame=t)) + '\\n')\n    C.frame(t)\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            log = os.path.join(tmp, 'frames.jsonl')
+            q = subprocess.run([sys.executable, '-c', driver], cwd=folder, capture_output=True, text=True,
+                               env=dict(os.environ, TOON_STATS=log, FILM_CHECK_TIMES=json.dumps(times)))
+            rows = []
+            for ln in (open(log) if os.path.exists(log) else []):
+                d = json.loads(ln)
+                if 'frame' in d:                      # a new frame: gather everything its canvases note
+                    rows.append(dict(size=0.0, people=0, life=set()))
+                elif rows:
+                    rows[-1]['size'] = max(rows[-1]['size'], d['size'])
+                    rows[-1]['people'] = max(rows[-1]['people'], d['people'])
+                    rows[-1]['life'].update(d['life'])
+        if q.returncode != 0 or len(rows) < n:          # a film without Composer().frame(t): fall back on its `stills` command
+            with tempfile.TemporaryDirectory() as tmp:    # (one line for each canvas then, which is close enough)
+                log = os.path.join(tmp, 'frames.jsonl')
+                q2 = subprocess.run([sys.executable, 'film.py', 'stills', ','.join(f'{v:.2f}' for v in times)], cwd=folder,
+                                    capture_output=True, text=True, env=dict(os.environ, TOON_STATS=log))
+                rows = [dict(json.loads(ln), life=set(json.loads(ln)['life'])) for ln in open(log)] if os.path.exists(log) else []
+            if q2.returncode != 0 or len(rows) < n // 2:
+                rows = []
+        if not rows:
+            bad.append('could not draw the sample frames (Composer().frame(t) or `film.py stills`; are the voice clips there?): '
+                       + ((q.stderr.strip().split('\n') or ['?'])[-1][:140]))
+        else:
+            step = total / len(rows)
+            close = [x['size'] > 1.45 for x in rows]
+            run = longest = 0
+            for v in close:
+                run = run + 1 if v else 0
+                longest = max(longest, run)
+            share = sum(close) / len(rows)
+            ppl = [x for x in rows if x['people'] > 0 and x['size'] <= 1.45]       # people seen from a normal distance
+            alive = sum(1 for x in ppl if len(x['life']) >= 2) / max(1, len(ppl))
+            kinds = sorted({k for x in rows for k in x['life']})
+            print(f'frames {len(rows)} sampled: close-ups {share:.0%} of the film, longest {longest * step:.1f} s; living background in '
+                  f'{alive:.0%} of the frames with people; moving things: {", ".join(kinds) or "none"}')
+            if share > 0.15:
+                bad.append(f'people are in close-up for {share:.0%} of the film (limit 15%): film the talk from further away '
+                           '(toon.framing(people, 1.2)), keep the place in the picture')
+            if longest * step > 3.0 + step:
+                bad.append(f'a close-up lasts about {longest * step:.0f} s (limit 3 s)')
+            if ppl and alive < 0.75:
+                bad.append(f'only {alive:.0%} of the frames with people have two or more moving things in the background (need 75%): '
+                           'add life from gn/life.py to every place')
     if re.search(r'-p\d+$', folder.name) and 'EndText(' not in code:
         bad.append('a part of a series without the end card (build.EndText)')
 

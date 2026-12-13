@@ -8,7 +8,10 @@ World units are canvas pixels at zoom 1 (1080 x 1920). A Villager is 1000 units 
 his feet at (x, y). Nothing here is random per frame: rain, blinks and ripples are functions of time, so the
 picture never flickers.
 """
+import contextlib
+import json
 import math
+import os
 
 import cv2
 import numpy as np
@@ -32,17 +35,39 @@ def mixc(a, b, u):
 
 
 class Canvas:
-    def __init__(self, w=1080, h=1920):
+    def __init__(self, w=1080, h=1920, free=False):
         self.w, self.h = w, h
         self.im = np.zeros((h * SS, w * SS, 3), np.uint8)
         self.z, self.cx, self.cy = 1.0, w / 2.0, h / 2.0
+        self.free = free                              # True: the camera may pan past the 0..w, 0..h picture (a wider set)
+        self.stats = dict(size=0.0, people=0, life=set())      # what this frame shows, for anim/tools/film_check.py
 
     def cam(self, z, cx, cy):
-        """Zoom z with the world point (cx, cy) in the middle of the screen (kept inside the picture)."""
+        """Zoom z with the world point (cx, cy) in the middle of the screen (kept inside the picture unless the
+        canvas is free)."""
         hw, hh = self.w / 2 / z, self.h / 2 / z
         self.z = z
-        self.cx = min(max(cx, hw), self.w - hw)
-        self.cy = min(max(cy, hh), self.h - hh)
+        if self.free:
+            self.cx, self.cy = cx, cy
+        else:
+            self.cx = min(max(cx, hw), self.w - hw)
+            self.cy = min(max(cy, hh), self.h - hh)
+
+    @contextlib.contextmanager
+    def far(self, k):
+        """Depth: draw a layer that follows the camera only k of the way (0.3 = distant hills and sky, 0.6 = the far
+        side of the street, 1 = where the people stand, 1.2 = something close to the lens). When the camera pans or
+        pushes in, far layers move less than near ones, and the flat picture gets depth.
+            with c.far(0.4):
+                life.clouds(c, t); hills(c)"""
+        z, cx, cy = self.z, self.cx, self.cy
+        self.z = 1 + (z - 1) * k
+        self.cx = self.w / 2 + (cx - self.w / 2) * k
+        self.cy = self.h / 2 + (cy - self.h / 2) * k
+        try:
+            yield self
+        finally:
+            self.z, self.cx, self.cy = z, cx, cy
 
     def P(self, pts):
         a = np.asarray(pts, float).reshape(-1, 2)
@@ -89,12 +114,18 @@ class Canvas:
             self.im = (self.im * (1 - a) + np.array(color, np.float32) * a).astype(np.uint8)
 
     def out(self):
+        log = os.environ.get('TOON_STATS')            # film_check.py samples frames and reads what each one showed
+        if log:
+            with open(log, 'a') as fh:
+                fh.write(json.dumps(dict(size=round(self.stats['size'], 3), people=self.stats['people'], life=sorted(self.stats['life']),
+                                         w=self.w, h=self.h)) + '\n')
         return cv2.resize(self.im, (self.w, self.h), interpolation=cv2.INTER_AREA)
 
 
 # ======================================================================= weather
 def rain(c, t, n=230, seed=3, wind=0.2, color='#dcecf7', speed=2300.0, length=64.0, box=None, width=2.2):
     """Slanting rain streaks. Each streak falls at its own steady speed, so the rain is the same on every run."""
+    c.stats['life'].add('rain')
     x0, y0, x1, y1 = box or (-260, -120, c.w + 60, c.h + 120)
     r = np.random.default_rng(seed)
     xs, ph, sp = r.uniform(x0, x1, n), r.uniform(0, 1, n), r.uniform(0.8, 1.25, n)
@@ -129,25 +160,30 @@ def flash_at(t, times, peak=0.75, tau=0.14):
 
 
 # ======================================================================= sets
-def village_outside(c, t, flash=0.0, bolt_on=False):
-    """A mud hut with a thatched roof in the monsoon: dark clouds, hills, a tree, a fence, puddles, rain."""
-    c.vgrad(0, 980, mixc('#56677f', '#dfe9f5', flash), mixc('#a9bccb', '#f2f6fb', flash))
-    for k, (cx, cy, r) in enumerate(((180, 150, 190), (470, 90, 230), (800, 170, 210), (1010, 80, 170), (-20, 60, 160), (640, 230, 150))):
-        dx = (12 * t + 40 * k) % 60 - 30
-        c.oval(cx + dx, cy, r * 1.25, r * 0.62, mixc('#4b586e', '#9fb0c6', flash * 0.7), 0)
-    for cx, cy, r in ((320, 250, 170), (900, 300, 160), (80, 300, 150)):
-        c.oval(cx + (8 * t) % 40 - 20, cy, r * 1.3, r * 0.5, mixc('#5f6f86', '#b4c3d6', flash * 0.7), 0)
-    if bolt_on:
-        bolt(c, 760, 210, 470, seed=4)
-    c.blob([(-60, 1010), (-60, 800), (160, 730), (380, 800), (620, 720), (860, 790), (1140, 740), (1140, 1010)], '#7d9a86', 0)
-    c.blob([(-60, 1030), (-60, 880), (240, 850), (560, 900), (840, 860), (1140, 900), (1140, 1030)], '#62865f', 0)
+def village_outside(c, t, flash=0.0, bolt_on=False, wind=1.0):
+    """A mud hut with a thatched roof in the monsoon: dark clouds, hills, a tree tossing in the wind, a fence, puddles.
+    Drawn in depth layers (sky, hills, the hut), so a camera that moves shows depth."""
+    c.stats['life'].update(('clouds', 'tree', 'water'))
+    with c.far(0.3):                                  # far away: the sky. When the camera moves it hardly moves at all
+        c.vgrad(0, 980, mixc('#56677f', '#dfe9f5', flash), mixc('#a9bccb', '#f2f6fb', flash))
+        for k, (cx, cy, r) in enumerate(((180, 150, 190), (470, 90, 230), (800, 170, 210), (1010, 80, 170), (-20, 60, 160), (640, 230, 150))):
+            dx = (12 * t + 40 * k) % 60 - 30
+            c.oval(cx + dx, cy, r * 1.25, r * 0.62, mixc('#4b586e', '#9fb0c6', flash * 0.7), 0)
+        for cx, cy, r in ((320, 250, 170), (900, 300, 160), (80, 300, 150)):
+            c.oval(cx + (8 * t) % 40 - 20, cy, r * 1.3, r * 0.5, mixc('#5f6f86', '#b4c3d6', flash * 0.7), 0)
+        if bolt_on:
+            bolt(c, 760, 210, 470, seed=4)
+    with c.far(0.55):                                 # the hills: nearer than the sky, farther than the hut
+        c.blob([(-160, 1260), (-160, 800), (160, 730), (380, 800), (620, 720), (860, 790), (1240, 740), (1240, 1260)], '#7d9a86', 0)
+        c.blob([(-160, 1260), (-160, 880), (240, 850), (560, 900), (840, 860), (1240, 900), (1240, 1260)], '#62865f', 0)
     c.poly([(0, 990), (1080, 990), (1080, 1920), (0, 1920)], '#6aa84a', 0)
     c.poly([(0, 1420), (1080, 1380), (1080, 1920), (0, 1920)], '#5c9a40', 0)
     c.blob([(430, 1215), (585, 1215), (700, 1500), (860, 1930), (300, 1930), (380, 1500)], '#a98458', 0)
     # tree behind the hut
     c.poly([(905, 720), (965, 720), (985, 1240), (880, 1240)], '#6b4a2e', 3)
-    for cx, cy, r, col in ((940, 520, 230, '#2f7332'), (800, 600, 150, '#3a8438'), (1040, 640, 150, '#3a8438'), (930, 430, 150, '#44923f')):
-        c.oval(cx, cy, r, r * 0.86, col, 3)
+    for k, (cx, cy, r, col) in enumerate(((940, 520, 230, '#2f7332'), (800, 600, 150, '#3a8438'), (1040, 640, 150, '#3a8438'),
+                                          (930, 430, 150, '#44923f'))):
+        c.oval(cx + wind * (9 + 3 * k) * math.sin(1.5 * t + 1.3 * k), cy + wind * 4 * math.sin(2.1 * t + k), r, r * 0.86, col, 3)
     # the hut
     c.poly([(170, 800), (830, 800), (830, 1225), (170, 1225)], '#dcb97c', 3)
     c.poly([(170, 1150), (830, 1150), (830, 1225), (170, 1225)], '#b98f58', 0)
@@ -179,9 +215,10 @@ def village_outside(c, t, flash=0.0, bolt_on=False):
     c.flash(flash * 0.35)
 
 
-def room_inside(c, t, flash=0.0, shelf=True, lantern_x=390.0, lit=True):
+def room_inside(c, t, flash=0.0, shelf=True, lantern_x=390.0, lit=True, swing=1.0):
     """Inside a village house: plastered wall, wooden beam, a window and an open door with the rain outside, a cot,
-    a shelf with brass pots, a hanging lantern."""
+    a shelf with brass pots, a hanging lantern that sways on its wire (swing=0: still)."""
+    c.stats['life'].update(('lantern', 'rain'))
     c.vgrad(0, 1300, '#e9c684', '#deb46c')
     c.poly([(0, 1060), (1080, 1060), (1080, 1300), (0, 1300)], '#c8975a', 0)
     c.stroke([(0, 1060), (1080, 1060)], 4, '#a87a45')
@@ -219,12 +256,12 @@ def room_inside(c, t, flash=0.0, shelf=True, lantern_x=390.0, lit=True):
             c.oval(x, 640 - r * 1.5, r * 0.6, r * 0.2, '#b98a22', 3)
             c.oval(x - r * 0.35, 640 - r * 0.95, r * 0.16, r * 0.3, '#f3d77a', 0)
     # hanging lantern with a warm glow on the wall (lit=False: it has gone out)
-    lx = lantern_x
+    lx = lantern_x + swing * (11 * math.sin(1.25 * t) + 4 * math.sin(2.9 * t))
     g = 1 + 0.04 * math.sin(t * 7.0) + 0.02 * math.sin(t * 17.0)
     if lit:
         c.oval(lx, 330, 150 * g, 150 * g, '#f1d28f', 0)
         c.oval(lx, 330, 96 * g, 96 * g, '#f8e2a6', 0)
-    c.stroke([(lx, 96), (lx, 262)], 3, '#3a2c22')
+    c.stroke([(lantern_x, 96), ((lantern_x + lx) / 2, 180), (lx, 262)], 3, '#3a2c22')
     c.poly([(lx - 28, 262), (lx + 28, 262), (lx + 20, 284), (lx - 20, 284)], '#3a2c22', 3)
     c.blob([(lx - 22, 284), (lx + 22, 284), (lx + 34, 330), (lx + 20, 372), (lx - 20, 372), (lx - 34, 330)], '#ffe9a3' if lit else '#8d8573', 3)
     if lit:
@@ -451,6 +488,8 @@ class Villager:
              smile=0.2, la1=8.0, la2=6.0, ra1=8.0, ra2=6.0, hold=None, wet=0.0, step=0.0, hollow=0.0, t=0.0,
              turn=0.0, walk=None, pace=1.0, back=False, headturn=0.0, lf=0.0, rf=0.0, swing=1.0):
         f = -1.0 if flip else 1.0
+        c.stats['people'] += 1
+        c.stats['size'] = max(c.stats['size'], s * c.z)        # how big he is on screen: 1 = full figure, 1.5 = a close-up
         pace = min(1.0, max(0.0, pace))
         th = 0.0 if back else max(-1.0, min(1.0, turn)) * TURN_MAX
         thh = max(-1.0, min(1.0, (0.0 if back else turn) + headturn)) * TURN_MAX
@@ -904,6 +943,22 @@ class Villager:
 
 
 
+def framing(people, size=1.2, lead=0.0, head_room=0.16, w=1080, h=1920):
+    """The camera for a shot of one or more people that does not crowd them: `people` is [(x, y, s), ...] (where each
+    stands and how big), `size` is how big the biggest of them appears on screen (figure scale x zoom):
+        0.9-1.0  a wide shot: whole figures with the place around them
+        1.1-1.3  a medium shot, knees up: the size for talking; the place and what moves in it stay in the picture
+        over 1.45  a close-up: a short beat only (a shock, a whisper, a tear), never a whole speech
+    lead moves the middle of the picture sideways (to favour the one who speaks); head_room is the share of the
+    picture left free above the tallest head. Returns (zoom, cx, cy) for c.cam(*...). Blend two of these over a shot
+    for a slow push or pan."""
+    smax = max(p[2] for p in people)
+    z = size / smax
+    cx = sum(p[0] for p in people) / len(people) + lead
+    top = min(p[1] - 1000.0 * p[2] for p in people)
+    return z, cx, top + (h / 2 - head_room * h) / z
+
+
 class Walker:
     """Smooth travel over the ground with a real walk: give the stops, get where he is and how he steps.
 
@@ -1024,6 +1079,7 @@ class Road:
 
     def draw(self, c, t, dist=0.0, lamp_on=1.0):
         P, HOR = self.pt, self.HOR
+        c.stats['life'].update(('clouds', 'tree') if self.tree else ('clouds',))
         c.vgrad(0, HOR, '#172446', '#3a4d7c')
         c.oval(830, 250, 150, 150, '#4a5f92', 0)
         c.oval(830, 250, 78, 78, '#e6ecf7', 0)

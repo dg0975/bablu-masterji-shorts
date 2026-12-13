@@ -27,7 +27,7 @@ import sfx  # noqa: E402
 from build import variety  # noqa: E402
 from build import (font, layout_words, render_text_block, blit, pill, plain, write_wav, smooth,  # noqa: E402
                    KALAM, POP_B, POP_M, W, H, FPS, SR)
-from gn import toon  # noqa: E402
+from gn import toon, life  # noqa: E402
 from gn.rigs import track, ease, ease_out  # noqa: E402
 
 LINES = json.loads((HERE / 'voice' / 'lines.json').read_text())
@@ -176,6 +176,40 @@ def drips(c, t, x, y_top):
                          '#9fd0ee')
 
 
+# ---- what lives in the places (owner, 13 Dec 2026: movement in the background, like a cartoon film)
+NEIGHBOUR = toon.Villager(skin='#b9794c', kurta='#6f8f5a', lower='#e9e2d0', hair='#1c1512', moustache='#1c1512', sleeves='full')
+
+
+def lane_life(c, t, storm):
+    """The lane in the storm: a neighbour hurries home with a bundle on his head, the dog shelters under the eave,
+    the washing somebody forgot whips about, leaves fly, the wind draws its streaks."""
+    life.clothesline(c, 20, 1150, 300, 1120, t, n=3, seed=2, wind=2.4 if storm else 1.2)
+    if storm:
+        life.passerby(c, t, NEIGHBOUR, x0=-160, x1=1260, y=1330, s=0.4, t0=0.3, speed=1.5, carry='bundle', lean=6)
+        life.gust(c, t, n=3, box=(0, 620, 1080, 1250))
+    if storm:                                         # the dog shelters under the eave; when the rain eases it comes out, tail going
+        life.dog(c, 780, 1236, 0.5, t, flip=True, wag=0.15, pant=False, color='#b98a5a')
+    else:
+        life.dog(c, 930, 1330, 0.62, t, flip=True, wag=1.0, color='#b98a5a')
+    life.leaves(c, t, n=9 if storm else 4, box=(-300, 350, 900, 1500), wind=230.0 if storm else 90.0, seed=4)
+
+
+def lane_front(c, t):
+    """Close to the lens: grass at the bottom of the picture, bending in the wind. It moves more than the lane when the
+    camera moves."""
+    with c.far(1.25):
+        life.grass(c, -120, 1200, 1905, t, n=10, h=96, seed=3, wind=2.2, color='#3f7f32')
+
+
+def room_life(c, t):
+    """The room: the door cloth breathes in the storm wind, dust drifts in the lantern light, a moth circles it, the
+    cat on the cot watches the two men."""
+    life.curtain(c, 0, 522, 118, 560, t, color='#a8553a', wind=1.9)
+    life.motes(c, t, n=16, box=(230, 190, 560, 640))
+    life.butterflies(c, t, n=1, box=(384, 300, 396, 312), seed=6, colors=('#e6dcc4',))
+    life.cat(c, 986, 1152, 0.62, t, flip=True, color='#3a3238', eyes='#e0c94a')
+
+
 def roof_leak(c, t):
     """Insert: the thatch over Kaka's head, seen from below. A wet patch on the beam, and drop after drop lets go."""
     c.vgrad(0, 1920, '#4a3518', '#6b4d22')
@@ -223,9 +257,13 @@ def camera(s, t):
         return 1.0 + 0.05 * u, 540, 960
     if sid == 'roof':
         return 1.4 + 0.15 * u, 560, 930 + 50 * u
-    if sid.startswith('room_kishan'):
-        return 1.62 + 0.05 * u, 350, 860
-    return 1.62 + 0.05 * u, 760, 880                 # room_kaka
+    # The talk is filmed from a comfortable distance (owner, 13 Dec 2026): both men stay in the picture with the room
+    # around them, the camera only leans towards the one who speaks and drifts. No head-and-shoulders close-ups.
+    two = [(330, 1600, 0.95), (760, 1600, 0.92)]
+    lean = -70 if sid.startswith('room_kishan') else 70
+    z0, x0, y0 = toon.framing(two, 1.16, lead=lean * 0.5)
+    z1, x1, y1 = toon.framing(two, 1.26, lead=lean)
+    return z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
 
 
 def scene(t):
@@ -235,15 +273,18 @@ def scene(t):
     sid = s['id']
     if sid == 'outside':
         fl = toon.flash_at(t, [0.7])
-        toon.village_outside(c, t, fl, bolt_on=0.7 <= t < 0.82)
+        toon.village_outside(c, t, fl, bolt_on=0.7 <= t < 0.82, wind=1.6)
+        lane_life(c, t, storm=True)
         toon.rain(c, t, n=170, seed=3)
         if t >= T['run']:                             # Kishan hurries up the path to Kaka's door, one arm over his head
             P = dict(K0, lean=2, la1=150, la2=96, brow=0.8, smile=-0.2, look=0.4, blink=toon.blink_at(t, 0.3))
             KISHAN.draw(c, wet=1, t=t, **RUN_UP.at(t), **P)
         toon.rain(c, t, n=70, seed=5, width=2.8, length=84)
+        lane_front(c, t)
     elif sid == 'outside2':
         fl = toon.flash_at(t, [T['l6'] + 1.9], peak=0.4)
-        toon.village_outside(c, t, fl)
+        toon.village_outside(c, t, fl, wind=1.2)
+        lane_life(c, t, storm=False)
         toon.rain(c, t, n=170, seed=3)
         lt = t - s['start']
         nod = 4 * math.sin(2 * math.pi * 1.4 * lt) * math.exp(-lt / 1.2)
@@ -252,11 +293,13 @@ def scene(t):
         KAKA.draw(c, 410, 1640, 0.8, turn=0.18, t=t, **PA)
         KISHAN.draw(c, 650, 1650, 0.83, flip=True, turn=0.18, hold='umbrella', t=t, **PK)
         toon.rain(c, t, n=60, seed=5, width=2.8, length=84)
+        lane_front(c, t)
     elif sid == 'roof':
         roof_leak(c, t)
     else:
         fl = toon.flash_at(t, [T['bolt']])
         toon.room_inside(c, t, fl)
+        room_life(c, t)
         jump = 0.0
         if T['bolt'] <= t < T['bolt'] + 0.45:         # both start at the thunder
             jump = 34 * math.sin(math.pi * (t - T['bolt']) / 0.45)

@@ -15,13 +15,24 @@ with no memory of earlier runs; everything it needs is in this repo.
 > 2. **Many backgrounds and scenes.** At least 4 in a 60 s part (3 in a 30 s story, 8 in a long video); no
 >    background held longer than 15 s (30 s in a long video); no shot longer than 10 s.
 > 3. **A light tune under the whole video.** `sfx.tune(...)` in `mix()`, soft, behind the voices.
+> 4. **Filmed from a comfortable distance (13 Dec 2026).** "Bolte hue character ko zyada zoom par na rakhe, usse
+>    achha zoom out karke ..." People talk in a wide or medium shot, both of them and the place in the picture
+>    (`toon.framing(people, 1.2)`). A close-up (a person drawn bigger than 1.45 = figure scale x zoom) is a
+>    short beat: at most 15% of the film, never longer than 3 s.
+> 5. **A living background (13 Dec 2026).** "Background mein aur achhe-achhe movement, jisse ye ek cartoon movie
+>    jaisa lage ... background mein bhi movement ho." Behind and around the people at least two things move in
+>    every shot (`anim/gn/life.py`: clouds, birds, trees in the wind, smoke, washing on a line, a dog, hens, a
+>    cat, people passing by, fireflies, fog, a fan, a curtain ...), and a place is drawn in depth layers
+>    (`c.far(k)`), so a moving camera shows depth.
 >
-> The how is in ANIM_RUN.md section 2 ("Movement", "Many backgrounds in every film", "The tune"). They are
-> built into the shared engine (`anim/gn/toon.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one
-> film. `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all three and **must end with
-> `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then checks the finished video.
-> Films finished before 10 Dec (`raat-ka-mehmaan`, `khet-ka-bijuka`, `kanjoos-seth-ki-chhaon`, `flat-404-p1`)
-> do not pass it: never copy their walks, shot lengths or silent mixes into a new film.
+> The how is in ANIM_RUN.md section 2 ("Movement", "The camera keeps its distance", "A living background",
+> "Many backgrounds in every film", "The tune"). They are built into the shared engine (`anim/gn/toon.py`,
+> `anim/gn/life.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one film.
+> `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all five (4 and 5 by drawing sample
+> frames) and **must end with `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then
+> checks the finished video. Only `tapakti-chhat` and `sunsaan-sadak` pass all five: every other film in
+> `anim/stories/` was finished before 13 Dec. Take the story structure of those, never their close-ups on a
+> bare background, hand-slid walks, long shots or silent mixes.
 
 > **Newest owner decision, read first (12 Dec 2026).**
 > **Weekly plan since 12 Dec 2026 (owner, after reading the channel data): Instagram gets the comedy-science skit,
@@ -90,7 +101,8 @@ part made but not posted, and posts it (see "which part today").
 
 ## Owner decisions
 - **Look (9 Dec 2026):** the flat cartoon look for every daily video: solid colours, clean dark outlines,
-  big-headed characters who act with the whole body, cuts between a wide view and close-ups of whoever speaks.
+  big-headed characters who act with the whole body, wide and medium shots that keep the place in the picture
+  (13 Dec: no long close-ups, and the place itself is alive).
   The owner's reference was a bright Hindi village cartoon ("Hindi kahani" style); he asked for "same animation,
   graphics, movement" and said of the sample "han ye shi hai". Classic 2D cartoon, never 3D. Original
   characters, artwork and stories only: never copy another channel's.
@@ -128,6 +140,12 @@ part made but not posted, and posts it (see "which part today").
   stuck on. Since then `toon.Villager` is drawn as one joined body that can turn, and `toon.Walker` walks it
   (section 2, "Movement"). Every film from now on, **including the remaining parts of a running story**, moves
   people that way: nobody slides across the picture facing us, and people who talk are turned to each other.
+- **The camera keeps its distance, and the background lives (13 Dec 2026).** After the first week of cartoon
+  films: "background mein aur achhe-achhe movement kaise la sakte hain jisse ye ek cartoon movie jaisa lage? aur
+  bolte hue character ko zyada zoom par na rakhe, usse achha zoom out karke background mein bhi movement ho."
+  The films had cut to a big talking head on a plain backdrop for every line. Now a talk is a two-shot from a
+  distance, close-ups are rare and short, and every place has things that move by themselves (`anim/gn/life.py`).
+  Section 2, "The camera keeps its distance" and "A living background"; `film_check.py` measures both.
 - Everything free. Never ask for, print or handle API keys.
 
 ## 0. Today's job (horror)
@@ -169,9 +187,13 @@ part made but not posted, and posts it (see "which part today").
 Make `anim/stories/<slug>-p<N>/film.py`. Part 1 starts from the nearest sample's `film.py`; Part 2+ copies the
 previous part's folder, so the places and people stay identical. Watch the samples before writing:
 - `anim/stories/sunsaan-sadak` (horror, 30 s): a night road seen from behind the walker, a figure nearer in
-  every flash of lightning, the torch dying, silence, a sudden face. **The model for horror.**
-- `anim/stories/tapakti-chhat` (normal story, 29 s): two villagers in a rainy lane and a room, dialogue,
-  close-ups, a running gag. **The model for normal stories.**
+  every flash of lightning, the torch dying, silence, a sudden face. The road lives (fog, bats, fireflies,
+  grass); the man is filmed from a distance with the dark road behind him, and only her whisper at his ear is
+  a close-up (3 s). **The model for horror.**
+- `anim/stories/tapakti-chhat` (normal story, 29 s): two villagers in a rainy lane and a room. The talk is a
+  two-shot that leans to whoever speaks; the lane and the room live (washing whipping on a line, a dog under the
+  eave, a neighbour hurrying past, leaves, wind, a door cloth, a cat on the cot); one insert, a running gag.
+  **The model for normal stories.**
 - `anim/stories/raat-ka-mehmaan` (29 s): only for its technique (`toon.night`, a lantern going out). The owner
   rejected it as a film (reused place and doll, not frightening).
 
@@ -198,6 +220,18 @@ A daily part is twice as long as the samples: 8-12 shots instead of 5-7.
 The engine, `anim/gn/toon.py` (plain OpenCV drawing at 2x, scaled down; about 0.2 s a frame):
 - `Canvas(W, H)`: `cam(z, cx, cy)`, `poly`, `blob` (rounded), `oval`, `stroke`, `tube` (a limb, a trunk),
   `vgrad` (sky), `flash`, `out()`. Colours are hex strings; outlines are dark (`toon.INK`) and about 3 wide.
+  `with c.far(k):` draws a depth layer (0.3 sky, 0.55 hills, 1 where the people stand, 1.25 close to the lens);
+  `Canvas(W, H, free=True)` lets the camera pan past the 1080-wide picture when the place is drawn wider.
+- `framing(people, size)`: the camera `(z, cx, cy)` for a shot of the people `[(x, y, s), ...]` at a chosen
+  size (0.9-1.0 wide, 1.1-1.3 medium, the size for talking; over 1.45 a close-up).
+- `anim/gn/life.py`, the living background (each call is one line; all are functions of `t`):
+  sky and air `clouds`, `birds`, `bats`, `stars`, `moon`, `leaves`, `butterflies`, `fireflies`, `motes`, `gust`,
+  `fog`; plants `tree` (round, palm, banyan, bush), `grass`, `field`; village `smoke`, `fire`, `clothesline`,
+  `flag`, `water`, `lantern`, `bulb`; indoors `fan`, `curtain`, `clock`; animals `dog`, `cow`, `hen`, `cat`,
+  `perched` (a bird on a wall); people `passerby` (a Villager walking through the background, with a pot or a
+  bundle on the head); `over(img)` for lights on top of a finished night frame; `mark(c, name)` for a moving
+  thing you draw yourself. `python3 anim/tools/rig_sheet.py` shows the people; draw a still of a new place to
+  see its life.
 - `Villager(skin, kurta, lower, hair, turban, moustache, scarf, old, sleeves, lower_kind='dhoti'|'pants'|'saree',
   hair_style='short'|'bun', glasses, straps, face='round'|'long', eye, stubble, collar, belly, cap)` is a person.
   `.draw(c, x, y, s, ...)` poses and draws them; the class docstring explains every value. The body is one
@@ -279,7 +313,7 @@ colours: draw it as a figure of its own, as `toon.ghost` is.
   (`RUN_UP` goes away up a path with his back to us, `WALK_IN` comes in through a door and stops turned to the
   other man) and `anim/stories/flat-404-p1/film.py` (`GATE_WALK`). Do not pass `step` together with a Walker.
 - People who talk are turned to each other: `turn=0.3` for the one on the left, `turn=-0.3` for the one on the
-  right (with `flip=True` the sign mirrors), also in their close-ups. Someone who listens to a third person or
+  right (with `flip=True` the sign mirrors), also when the camera leans to one of them. Someone who listens to a third person or
   hears a noise turns the head first (`headturn`), then the body.
 - A turn is a move like any other: ease `turn` over about 0.3 s with `rigs.track`; never jump from one facing
   to another inside a shot (a Walker does this by itself).
@@ -287,9 +321,54 @@ colours: draw it as a figure of its own, as `toon.ghost` is.
   listener reacts (brows, head, a step back) while the other speaks. A walk or a run in most shots.
 - In a turned view, point and reach with `lf` / `rf` (the arm goes forward, where he faces); `la1` / `ra1` lift
   the arms sideways, which shows best from the front.
-- Cut between a wide view and close-ups of whoever speaks. Every shot has a slow camera drift or push.
+- Cut between wide shots, medium two-shots and inserts; a close-up is a rare, short beat. Every shot has a slow
+  camera drift, push or pan.
 - Quiet shots must still move (a creeping camera, breathing, a shaking torch): section 3 checks for frozen
   stretches.
+
+**The camera keeps its distance** (owner, 13 Dec: "bolte hue character ko zyada zoom par na rakhe").
+- How big a person is on screen = figure scale x zoom. 0.9-1.0 is a wide shot (whole figures, the place around
+  them), 1.1-1.3 a medium shot (the size for talking), over 1.45 a close-up. `toon.framing(people, size)` gives
+  the camera for any of them: `c.cam(*toon.framing([(330, 1600, 0.95), (760, 1600, 0.92)], 1.2))`.
+- A talk is a **two-shot**: both people stay in the picture with the place around them. The camera leans to
+  whoever speaks (`lead=-70` / `lead=70`) and drifts or pushes a little during the line; blend two framings
+  over the shot. Do not cut from face to face.
+- Vary a talk with other shots instead of close-ups: the wide shot of the place, an insert of what they talk
+  about, the listener and what is behind him, a shot from further away as someone walks in or out.
+- Close-ups: at most 15% of the film and 3 s each, for a shock, a whisper, a tear, the scare. A big head on a
+  plain gradient is never a shot of its own any more.
+- With people this size the place takes most of the frame, so it must be worth looking at: that is the next rule.
+- Move the camera slowly in every shot (a pan with a walker, a push towards a door); with depth layers the
+  far things slide less than the near ones and the picture gets depth.
+
+**A living background** (owner, 13 Dec: "background mein bhi movement ho, cartoon movie jaisa").
+- Every place function draws its own life: at least two things that move by themselves in every shot, three or
+  more in a wide shot. `anim/gn/life.py` has them ready; one line each.
+  - a village by day: `clouds`, `birds`, `tree`, `grass` or `field`, `smoke` from a roof, `clothesline`, `flag`,
+    `hen`, `dog`, `cow`, `butterflies`, `water`, a `passerby` with a pot on her head;
+  - a storm: `gust`, `leaves`, washing whipping about (`wind=2.4`), `toon.rain`, a neighbour hurrying past;
+  - night and horror: `moon`, `stars`, `bats`, `fog`, `fireflies` (through `life.over`, after `toon.night`),
+    a banyan's hanging roots, a black `cat` with bright eyes, a `bulb` or `lantern` swinging;
+  - indoors: `fan`, `curtain`, `clock`, `lantern` or `bulb`, `motes` in the light, a `cat` on the cot, the
+    weather seen through the window and the door;
+  - a street or a town: `passerby` people in both directions, `perched` birds on a wire, `clothesline` on a
+    balcony, lit windows that go on and off (your own, with `life.mark`).
+- People and animals in the background do the most: somebody crosses behind the talk, a dog wags, hens peck.
+  They stay small and behind (scale 0.3-0.5 for a passer-by), slower than the acting, and never pass in front of
+  a speaker's face.
+- The life fits the moment: in `tapakti-chhat` the dog shelters under the eave in the storm and comes out wagging
+  when the rain eases; in `sunsaan-sadak` she stands far down the road behind the man who does not dare to turn.
+- Depth layers, in the place function:
+  ```python
+  with c.far(0.3):                      # sky: hardly moves when the camera does
+      c.vgrad(...); life.clouds(c, t); life.birds(c, t)
+  with c.far(0.55):                     # hills, far trees
+      ...
+  ...                                   # the houses, the ground, the people (normal)
+  with c.far(1.25):                     # close to the lens: grass, a branch, a fence post
+      life.grass(c, -120, 1200, 1905, t, h=96)
+  ```
+- A moving thing you draw yourself counts too: `life.mark(c, 'blinking sign')`.
 
 **Horror staging** (the staging the owner approved on 9 Dec):
 - Most of the frame is dark and can be read only where light falls (a torch, a lamp, lightning).
@@ -340,11 +419,14 @@ ffmpeg -v error -y -i out/<name>.mp4 -c:v libx264 -preset veryfast -crf 22 -maxr
 python3 ../../tools/frame_check.py work/short.mp4          # size, length (55-63 s), loudness, frozen or black stretches
 python3 film.py stills 1.5 && cp stills/t01.50.jpg work/cover.jpg      # the cover: a frame with the title on it
 ```
-`film_check.py` must end with `OK` before the video is drawn: fix the film, never skip the check.
+`film_check.py` must end with `OK` before the video is drawn: fix the film, never skip the check. It reads the
+code and the plan, then draws 40-120 frames spread over the film and reports how much of it is close-up and how
+many frames with people have a living background (it needs the voice clips, so run it after `voice_prep.py`).
 `frame_check.py` must end with `OK` too. It also lists the cuts and the longest stretch on one picture (over 12 s
 is reported: cut the shot or add an insert). A reported frozen stretch means a shot where nothing moves: fix the shot
 (a held end card or a deliberate black beat under 2 s is fine). Then view 5 frames taken from `work/short.mp4`
-itself: the title, a walk, a close-up, the scare (or the turn of the story), the end card. Never post a silent
+itself: the title, a walk, a talk (both people and the living place in the picture), the scare (or the turn of
+the story), the end card. Never post a silent
 or broken video. Nobody can listen to the audio in a run: say so in the report.
 
 ## 4. Post (about 6 PM IST): YouTube and Facebook only

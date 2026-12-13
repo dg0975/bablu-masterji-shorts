@@ -22,7 +22,8 @@ Why trends: the "isme grout bhar denge" skit, built on a trending catchphrase, w
 
 ## Rules
 - **Look:** flat cartoon (`anim/gn/toon.py`), classic 2D, never 3D, everything drawn by code, nothing paid. The
-  standing rules at the top of `ANIM_RUN.md` apply (Walker bodies, many places, a light tune, `film_check.py` OK).
+  standing rules at the top of `ANIM_RUN.md` apply (Walker bodies, many places, a light tune, talks filmed from a
+  comfortable distance, a living background from `anim/gn/life.py`, `film_check.py` OK).
 - **Writing:** `SKIT_RUN.md` sections 2a, 2b and 2c (joke quality, relatable desi moments, hook on frame 1, cold
   open, loop ending); ignore every science and Masterji-class part. 30-40 s (checks accept 28-45 s), 2-3 places,
   full-body motion. Cast and Gemini voices as in `SKIT_RUN.md` section 2 (Golu, Mummy, Papa, Dadi, Pinky, Bunty,

@@ -26,7 +26,7 @@ import sfx  # noqa: E402
 from build import variety  # noqa: E402
 from build import (font, layout_words, render_text_block, blit, pill, plain, write_wav, smooth,  # noqa: E402
                    KALAM, POP_B, POP_M, RED, W, H, FPS, SR)
-from gn import toon  # noqa: E402
+from gn import toon, life  # noqa: E402
 from gn.rigs import track, ease, ease_out  # noqa: E402
 
 LINES = json.loads((HERE / 'voice' / 'lines.json').read_text())
@@ -63,12 +63,13 @@ def plan():
     T['flash3'] = T['dies'] + 1.2                     # the road is empty
     T['face2'] = T['flash3'] + 0.7                    # close on Arjun in the dark
     T['l4'] = T['face2'] + 1.1
+    T['close2'] = T['l4'] - 0.1                      # only now the close-up: her whisper at his ear (3 s, the film's one long close-up)
     T['jump'] = T['l4'] + L(4)['dur'] + 0.55          # her face
     T['black'] = T['jump'] + 1.0
     T['final'] = T['black'] + 0.8                     # the empty road, his torch on it
     T['l5'] = T['final'] + 0.4
     T['end'] = T['l5'] + L(5)['dur'] + 1.2
-    cuts = [('walk', 0.0), ('face1', T['face1']), ('back', T['back']), ('face2', T['face2']), ('jump', T['jump']),
+    cuts = [('walk', 0.0), ('face1', T['face1']), ('back', T['back']), ('stand', T['face2']), ('face2', T['close2']), ('jump', T['jump']),
             ('black', T['black']), ('final', T['final'])]
     shots = [dict(id=a, start=s, end=(cuts[i + 1][1] if i + 1 < len(cuts) else T['end'])) for i, (a, s) in enumerate(cuts)]
     lines = [dict(n=n, who=WHO[n - 1], start=T[f'l{n}'], **L(n)) for n in range(1, 6)]
@@ -77,7 +78,8 @@ def plan():
 
 SHOTS, VLINES, T = plan()
 TOTAL = T['end']
-PLACE = dict(walk='road ahead', face1='his face', back='road behind', face2='his face', jump='her face', black='dark', final='road ahead')
+PLACE = dict(walk='road ahead', face1='the road, facing him', back='road behind', stand='the road, facing him', face2='his face',
+             jump='her face', black='dark', final='road ahead')
 for _s in SHOTS:                                      # the background each shot is drawn on (build.variety counts them)
     _s['place'] = PLACE[_s['id']]
 FLASHES = [T['flash1'], T['flash2'], T['flash3']]
@@ -124,6 +126,23 @@ def flash_of(t):
 
 
 # ================================================================== frames
+def road_life(c, t, road):
+    """What lives on the road at night (owner, 13 Dec 2026: movement in the background): low fog sliding over the
+    tarmac, bats crossing the sky, grass close to the lens bending in the wind."""
+    life.bats(c, t, n=3, y=330, speed=-150, seed=3, color='#0b0d16')
+    life.fog(c, t, road.HOR + 10, road.HOR + 170, n=5, seed=2, color='#93a3c8', a=0.2, speed=12)
+    with c.far(1.2):
+        life.grass(c, -160, 250, 1900, t, n=4, h=120, seed=7, wind=1.6, color='#1d3a27')
+        life.grass(c, 830, 1240, 1900, t, n=4, h=120, seed=8, wind=1.6, color='#1d3a27')
+
+
+def lights(img, t, seed=5):
+    """Fireflies over the finished dark frame (they must stay bright)."""
+    c2 = life.over(img)
+    life.fireflies(c2, t, n=12, box=(0, 860, 1080, 1500), seed=seed)
+    return c2.out()
+
+
 def scene(t):
     s = next((x for x in SHOTS if x['start'] <= t < x['end']), SHOTS[-1])
     sid, lt = s['id'], t - s['start']
@@ -138,19 +157,21 @@ def scene(t):
         c.cam(1.04 + 0.03 * halt, 540 + 5 * math.sin(2 * math.pi * 0.475 * t) * mv, 960 - bob * 0.4)
         on = lamp_flicker(t)
         info = AHEAD.draw(c, t, walked(t), on)
+        road_life(c, t, AHEAD)
         toon.back_view(c, bob=bob + 4 * math.sin(t * 2.1), turn=0.035 * math.sin(1.9 * halt) * min(1.0, halt))
         tx, ty = AHEAD.pt(0.25 + 0.5 * math.sin(t * 0.8) + 0.5 * min(1.0, halt) * math.sin(t * 5.3), 0, 7.5)
         glows = [(tx, ty, 430, (1.0, 0.93, 0.72), 0.95), (800, 1560, 200, (1.0, 0.93, 0.72), 0.5)]
         if 'lamp' in info:
             hx, hy, k, pool = info['lamp']
             glows += [(hx, hy, 9 * k, (1.0, 0.85, 0.5), 1.25 * on), (pool[0], pool[1], 11 * k, (1.0, 0.85, 0.5), 0.5 * on)]
-        img = toon.night(c.out(), 1.0, tint=DARK, glows=glows)
+        img = lights(toon.night(c.out(), 1.0, tint=DARK, glows=glows), t)
     elif sid == 'back':
         f = flash_of(t)
         flash = f * 0.3
         turn = 1 - ease_out(min(1.0, lt / 0.45))
         c.cam(1.04 + 0.12 * lt / (s['end'] - s['start']), 540, 960)          # a slow, steady creep towards the dark
         BEHIND.draw(c, t, 0.0, 0.0)
+        road_life(c, t, BEHIND)
         z = 0.0                                       # she is only there while the lightning lasts, nearer each time
         if T['flash1'] <= t < T['flash1'] + 0.55:
             z = 27.0
@@ -166,37 +187,56 @@ def scene(t):
         pw = torch_power(t)
         glows = [(tx, ty, 430, (1.0, 0.93, 0.72), 0.95 * pw), (800 + turn * 520, 1560, 200, (1.0, 0.93, 0.72), 0.5 * pw)]
         img = toon.night(c.out(), 1.0 - 0.72 * f, tint=tuple(np.array(DARK) * (1 - f) + np.array((0.62, 0.7, 0.95)) * f), glows=glows)
-    elif sid in ('face1', 'face2'):
-        two = sid == 'face2'
-        c.cam(1.0 + 0.07 * ease(lt / (s['end'] - s['start'])), 520, 940)
-        m = mouth('arjun', t)
-        if two:
-            look = track(t, [(T['face2'], 0.0), (T['l4'] + 0.5, 0.0), (T['l4'] + 1.7, 0.95), (T['jump'], 1.0)])
-            P = dict(brow=1.0, smile=-0.7, look=look, mouth=0.28 + 0.1 * math.sin(2 * math.pi * 2.6 * t), blink=0.0,
-                     head=track(t, [(T['face2'], 0.0), (T['jump'] - 0.5, 0.0), (T['jump'], 7.0)]) + 1.2 * math.sin(2 * math.pi * 8.5 * t),
-                     lean=1.3 * math.sin(2 * math.pi * 9.0 * t), bob=5 * math.sin(2 * math.pi * 2.6 * t))
-        else:
+    elif sid in ('face1', 'stand'):                   # he stands on the road, facing us, and the road he came by lies dark
+        u = lt / (s['end'] - s['start'])              # behind him: filmed from a distance, so the night around him is in the picture
+        first = sid == 'face1'
+        man = (540, 1760, 1.02) if first else (560, 1700, 0.8)
+        z0, x0, y0 = toon.framing([man], 1.14 if first else 0.86)
+        z1, x1, y1 = toon.framing([man], 1.24 if first else 0.98)
+        c.cam(z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
+        BEHIND.draw(c, t, 0.0, 0.0)
+        road_life(c, t, BEHIND)
+        if first:                                     # he hears the anklets: the head turns one way, then the other
             look = track(t, [(T['face1'], 0.0), (T['face1'] + 0.5, -0.9), (T['face1'] + 1.2, -0.9), (T['face1'] + 1.7, 0.9), (T['back'], 0.9)])
-            P = dict(brow=0.8, smile=-0.4, look=look, mouth=m, blink=toon.blink_at(t, 0.4, 2.2), head=3.5 * look,
-                     lean=0.6 * math.sin(2 * math.pi * t / 2.0), bob=4 * math.sin(2 * math.pi * 1.4 * t))
+            P = dict(brow=0.8, smile=-0.4, look=look, headturn=0.45 * look, mouth=mouth('arjun', t), blink=toon.blink_at(t, 0.4, 2.2),
+                     lean=0.6 * math.sin(2 * math.pi * t / 2.0), bob=4 * math.sin(2 * math.pi * 1.4 * t), ra1=24, ra2=-70)
+        else:                                         # the torch is dead. He does not dare to turn; far behind him, she stands on the road
+            gx, gy = BEHIND.pt(-2.2, 0, 15.0)
+            toon.ghost(c, gx, gy, 1.95 * BEHIND.F / 15.0, t=t, lift=40)
+            P = dict(brow=1.0, smile=-0.7, look=0.0, mouth=0.26 + 0.1 * math.sin(2 * math.pi * 2.6 * t), blink=0.0,
+                     head=1.2 * math.sin(2 * math.pi * 8.5 * t), lean=1.2 * math.sin(2 * math.pi * 9.0 * t), bob=4 * math.sin(2 * math.pi * 2.6 * t),
+                     step=0.22 * math.sin(2 * math.pi * 9.0 * t))
+        info = ARJUN.draw(c, man[0], man[1], man[2], wet=1, t=t, **P)
+        if first:                                     # the torch in his hand, lighting him from below
+            hx, hy = info['hand_r']
+            c.tube([(hx - 10, hy + 26), (hx + 8, hy - 30)], 22, '#3c4048', 3)
+            c.oval(hx + 10, hy - 36, 16, 10, '#fff3c4', 3)
+            sx, sy = c.P([(hx, hy - 200)])[0] / 16 / toon.SS
+            img = lights(toon.night(c.out(), 1.0, tint=DARK, glows=[(sx, sy, 520, (1.0, 0.9, 0.68), 0.95)]), t)
+        else:
+            img = lights(toon.night(c.out(), 1.0, tint=(0.24, 0.3, 0.55), glows=[(300, 500, 900, (0.55, 0.65, 1.0), 0.3)]), t, seed=9)
+    elif sid == 'face2':                              # the film's one close-up, 3 s: his face, and hers coming out of the dark at his ear
+        c.cam(1.0 + 0.07 * ease(lt / (s['end'] - s['start'])), 520, 940)
+        look = track(t, [(T['close2'], 0.0), (T['l4'] + 0.5, 0.0), (T['l4'] + 1.7, 0.95), (T['jump'], 1.0)])
+        P = dict(brow=1.0, smile=-0.7, look=look, mouth=0.28 + 0.1 * math.sin(2 * math.pi * 2.6 * t), blink=0.0,
+                 head=track(t, [(T['close2'], 0.0), (T['jump'] - 0.5, 0.0), (T['jump'], 7.0)]) + 1.2 * math.sin(2 * math.pi * 8.5 * t),
+                 lean=1.3 * math.sin(2 * math.pi * 9.0 * t), bob=5 * math.sin(2 * math.pi * 2.6 * t))
 
         def draw(with_her):
             c.vgrad(0, 1920, '#162038', '#0c1220')
             c.blob([(-40, 1100), (-40, 930), (200, 880), (480, 930), (760, 870), (1120, 920), (1120, 1100)], '#0e1626', 0)
+            life.fog(c, t, 960, 1120, n=4, seed=4, color='#8493b8', a=0.16, speed=14)
             if with_her:
                 toon.ghost_face(c, 842 - 40 * with_her, 800 + 30 * (1 - with_her), 0.5, grin=0.12 * with_her, t=t, tilt=9)
             ARJUN.draw(c, 430, 2700, 2.0, wet=1, t=t, **P)
             return c.out()
 
-        if two:
-            a = 0.9 * ease((t - T['l4'] + 0.5) / 2.0)
-            img = draw(0.0).astype(np.float32)
-            if a > 0:
-                img = img * (1 - a) + draw(a).astype(np.float32) * a
-            img = toon.night(img.astype(np.uint8), 1.0, tint=(0.2, 0.26, 0.5), glows=[(300, 760, 900, (0.55, 0.65, 1.0), 0.42),
-                                                                                      (850, 800, 330, (0.6, 0.7, 1.0), 0.35 * a)])
-        else:
-            img = toon.night(draw(0.0), 1.0, tint=DARK, glows=[(430, 1560, 820, (1.0, 0.9, 0.68), 0.95)])
+        a = 0.9 * ease((t - T['l4'] + 0.5) / 2.0)
+        img = draw(0.0).astype(np.float32)
+        if a > 0:
+            img = img * (1 - a) + draw(a).astype(np.float32) * a
+        img = toon.night(img.astype(np.uint8), 1.0, tint=(0.2, 0.26, 0.5), glows=[(300, 760, 900, (0.55, 0.65, 1.0), 0.42),
+                                                                                  (850, 800, 330, (0.6, 0.7, 1.0), 0.35 * a)])
     elif sid == 'jump':
         c.vgrad(0, 1920, '#0a0c14', '#05060a')
         u = ease_out(min(1.0, lt / 0.16))
@@ -209,6 +249,7 @@ def scene(t):
         c.cam(1.0 + 0.16 * u, 540, 960 + 80 * u)
         on = lamp_flicker(t, bad=0.9)
         info = AHEAD.draw(c, t, walked(STOP), on)
+        road_life(c, t, AHEAD)
         bx, by = AHEAD.pt(0.5, 0, 4.2)
         c.tube([(bx - 46, by + 6), (bx + 30, by - 8)], 30, '#3c4048', 3)
         c.oval(bx + 40, by - 10, 13, 20, '#fff3c4', 3)
@@ -216,7 +257,7 @@ def scene(t):
         if 'lamp' in info:
             hx, hy, k, pool = info['lamp']
             glows += [(hx, hy, 9 * k, (1.0, 0.85, 0.5), 1.25 * on), (pool[0], pool[1], 11 * k, (1.0, 0.85, 0.5), 0.5 * on)]
-        img = toon.night(c.out(), 1.0, tint=DARK, glows=glows)
+        img = lights(toon.night(c.out(), 1.0, tint=DARK, glows=glows), t)
     return img, s, flash
 
 

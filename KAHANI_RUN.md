@@ -17,13 +17,24 @@ cartoon story; `anim/stories/tapakti-chhat` is the sample he approved ("han ye s
 > 2. **Many backgrounds and scenes.** At least 4 in a 60 s part (3 in a 30 s story, 8 in a long video); no
 >    background held longer than 15 s (30 s in a long video); no shot longer than 10 s.
 > 3. **A light tune under the whole video.** `sfx.tune(...)` in `mix()`, soft, behind the voices.
+> 4. **Filmed from a comfortable distance (13 Dec 2026).** "Bolte hue character ko zyada zoom par na rakhe, usse
+>    achha zoom out karke ..." People talk in a wide or medium shot, both of them and the place in the picture
+>    (`toon.framing(people, 1.2)`). A close-up (a person drawn bigger than 1.45 = figure scale x zoom) is a
+>    short beat: at most 15% of the film, never longer than 3 s.
+> 5. **A living background (13 Dec 2026).** "Background mein aur achhe-achhe movement, jisse ye ek cartoon movie
+>    jaisa lage ... background mein bhi movement ho." Behind and around the people at least two things move in
+>    every shot (`anim/gn/life.py`: clouds, birds, trees in the wind, smoke, washing on a line, a dog, hens, a
+>    cat, people passing by, fireflies, fog, a fan, a curtain ...), and a place is drawn in depth layers
+>    (`c.far(k)`), so a moving camera shows depth.
 >
-> The how is in ANIM_RUN.md section 2 ("Movement", "Many backgrounds in every film", "The tune"). They are
-> built into the shared engine (`anim/gn/toon.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one
-> film. `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all three and **must end with
-> `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then checks the finished video.
-> Films finished before 10 Dec (`raat-ka-mehmaan`, `khet-ka-bijuka`, `kanjoos-seth-ki-chhaon`, `flat-404-p1`)
-> do not pass it: never copy their walks, shot lengths or silent mixes into a new film.
+> The how is in ANIM_RUN.md section 2 ("Movement", "The camera keeps its distance", "A living background",
+> "Many backgrounds in every film", "The tune"). They are built into the shared engine (`anim/gn/toon.py`,
+> `anim/gn/life.py`, `anim/video/sfx.py`, `anim/video/build.py`), not into one film.
+> `python3 anim/tools/film_check.py anim/stories/<story folder>` checks all five (4 and 5 by drawing sample
+> frames) and **must end with `OK` before a film is rendered or posted**; `anim/tools/frame_check.py` then
+> checks the finished video. Only `tapakti-chhat` and `sunsaan-sadak` pass all five: every other film in
+> `anim/stories/` was finished before 13 Dec. Take the story structure of those, never their close-ups on a
+> bare background, hand-slid walks, long shots or silent mixes.
 
 This file is the instruction set for that daily run. Each run is a fresh session with no memory of earlier
 runs; everything it needs is in this repo.
@@ -121,6 +132,9 @@ Exactly as ANIM_RUN.md sections 2 and 3, in `anim/stories/<slug>-p<N>/`, startin
   same seed for the three parts of a story; `'lofi'` for a gentle story, `'funky'` for a silly one). No horror
   cues.
 - Comedy needs timing: a beat of stillness before the punchline, then a big full-body reaction.
+- The camera keeps its distance and the place lives (owner, 13 Dec 2026; ANIM_RUN.md section 2): talks are two-shots
+  with the place in the picture, close-ups rare and short, at least two moving things behind the people in every
+  shot (the sample: washing on a line, a dog, a neighbour passing, a cat on the cot).
 - Many backgrounds and a tune (owner, 10 Dec 2026; ANIM_RUN.md section 2): at least 4 backgrounds in a part, none
   held longer than 15 s, no shot longer than 10 s, inserts and establishing shots between the dialogue; the sample
   has a leaking-roof insert (`roof_leak`). `film.py plan` must print no `FIX:` line.

@@ -1,0 +1,128 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "format": "horror",
+ "long": true,
+ "handle": "@bablu.masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Flat 404 ki mehmaan: Poori Kahani",
+ "hook": "Chauthi *manzil*",
+ "series": "RAAT KI KAHANI · POORI KAHANI",
+ "post_title": "Flat 404 ki mehmaan | Poori Kahani | Hindi Horror Story",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "rate": 1,
+   "offscreen": true
+  },
+  "bhola": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1
+  },
+  "kaka": {
+   "name": "Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1
+  },
+  "ghost": {
+   "name": "Woh",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "aunty": {
+   "name": "Sharma Aunty",
+   "engine": "gemini",
+   "gvoice": "Aoede",
+   "rate": 1
+  },
+  "newg": {
+   "name": "Naya chaukidar",
+   "engine": "gemini",
+   "gvoice": "Umbriel",
+   "rate": 1
+  },
+  "bholaghost": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "narrator",
+    "bhola",
+    "kaka",
+    "ghost",
+    "aunty",
+    "newg",
+    "bholaghost"
+   ],
+   "beats": [
+    {
+     "who": "kaka",
+     "say": "अब वो अपने गेट के लिए, एक चौकीदार ले जाती है।",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. low, grim, a warning"
+    },
+    {
+     "who": "bhola",
+     "say": "हा हा, मैं कहीं नहीं जाऊँगा, काका।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. laughing it off, too loud, hiding fear"
+    },
+    {
+     "who": "narrator",
+     "say": "एक महीने बाद, शांति विहार में नया चौकीदार आया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. calm, then ominous"
+    },
+    {
+     "who": "narrator",
+     "say": "रात के ठीक दो बजे, धुंध में से कोई गेट की तरफ़ आया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. slow, suspense"
+    },
+    {
+     "who": "narrator",
+     "say": "ख़ाकी वर्दी, नीली टोपी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. a whisper, dread"
+    },
+    {
+     "who": "bholaghost",
+     "say": "चार सौ चार। मुझे ऊपर जाना है।",
+     "style": "a young Indian man's voice gone cold, hollow and flat, very slow, as if from far away. cold, hollow, slow"
+    },
+    {
+     "who": "newg",
+     "say": "हैलो काका? एक चौकीदार ऊपर गया है। फ़्लैट चार सौ चार।",
+     "style": "a stout young Indian night watchman on the phone, nervous. nervous, whispering into the phone"
+    },
+    {
+     "who": "kaka",
+     "say": "रजिस्टर में, नाम क्या लिखा है?",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. on the phone, very slow, frightened"
+    },
+    {
+     "who": "narrator",
+     "say": "शांति विहार में आज भी, सिर्फ़ तीन मंज़िलें हैं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, final"
+    },
+    {
+     "who": "narrator",
+     "say": "पर रात दो बजे, चौथी मंज़िल की खिड़की में, अब दो लोग खड़े होते हैं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. very slow, chilling last line"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "kind": "skit",
+ "theme": "horror",
+ "look": "toon",
+ "format": "horror",
+ "long": true,
+ "handle": "@bablu.masterji",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "title": "Flat 404 ki mehmaan: Poori Kahani",
+ "hook": "Chauthi *manzil*",
+ "series": "RAAT KI KAHANI · POORI KAHANI",
+ "post_title": "Flat 404 ki mehmaan | Poori Kahani | Hindi Horror Story",
+ "cast": {
+  "narrator": {
+   "name": "Kahani",
+   "engine": "gemini",
+   "gvoice": "Algieba",
+   "rate": 1,
+   "offscreen": true
+  },
+  "bhola": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1
+  },
+  "kaka": {
+   "name": "Kaka",
+   "engine": "gemini",
+   "gvoice": "Enceladus",
+   "rate": 1
+  },
+  "ghost": {
+   "name": "Woh",
+   "engine": "gemini",
+   "gvoice": "Sulafat",
+   "rate": 1,
+   "fx": "ghost"
+  },
+  "aunty": {
+   "name": "Sharma Aunty",
+   "engine": "gemini",
+   "gvoice": "Aoede",
+   "rate": 1
+  },
+  "newg": {
+   "name": "Naya chaukidar",
+   "engine": "gemini",
+   "gvoice": "Umbriel",
+   "rate": 1
+  },
+  "bholaghost": {
+   "name": "Bhola",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1,
+   "fx": "ghost"
+  }
+ },
+ "scenes": [
+  {
+   "image": "",
+   "cast": [
+    "narrator",
+    "bhola",
+    "kaka",
+    "ghost",
+    "aunty",
+    "newg",
+    "bholaghost"
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "say": "शांति विहार सोसाइटी में, सिर्फ़ तीन मंज़िलें हैं।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, setting the scene, eerie"
+    },
+    {
+     "who": "narrator",
+     "say": "पर बीस साल से, हर रात दो बजे, कोई चौथी मंज़िल पर जाता है।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. low, chilling, slow"
+    },
+    {
+     "who": "narrator",
+     "say": "ये कहानी उस शाम शुरू हुई, जब नया चौकीदार भोला आया।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. calm, beginning the story"
+    },
+    {
+     "who": "kaka",
+     "say": "आओ भोला, आज से रात की ड्यूटी तुम्हारी।",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. friendly, handing over the job, a little tired"
+    },
+    {
+     "who": "kaka",
+     "say": "रात में जो भी आए, रजिस्टर में नाम ज़रूर लिखवाना।",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. serious, tapping the register"
+    },
+    {
+     "who": "bhola",
+     "say": "और अगर कोई भूत आया तो, काका?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. joking nervously, a little laugh in his voice"
+    },
+    {
+     "who": "kaka",
+     "say": "तो उसका भी नाम लिखवाना!",
+     "style": "an old Indian security guard, gruff, slow and warm, a little secretive. laughing loudly, teasing"
+    },
+    {
+     "who": "bhola",
+     "say": "हैं? भूत भी साइन करता है क्या?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. comic, confused, wide-eyed"
+    },
+    {
+     "who": "narrator",
+     "say": "काका हँसते हुए चले गए। पर गेट पर रुककर, उन्होंने एक बार ऊपर देखा।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. the smile fading, ominous"
+    },
+    {
+     "who": "narrator",
+     "say": "रात के बारह बजे। सोसाइटी सो गई, बस ट्यूबलाइट जाग रही थी।",
+     "style": "a deep, hushed male Hindi horror-story narrator telling a scary story late at night, intimate and suspenseful, building tension, steady storytelling pace, short dramatic pauses only at commas. quiet, lonely night"
+    },
+    {
+     "who": "bhola",
+     "say": "अरे वाह, आलू के पराठे! माँ ज़िंदाबाद।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. happy, opening his tiffin, relaxed and hungry"
+    },
+    {
+     "who": "bhola",
+     "say": "कौन है? कौन है वहाँ?",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. startled, scared, voice cracking"
+    },
+    {
+     "who": "bhola",
+     "say": "अरे बिल्ली मौसी! आधा पराठा ले लो, पर डराओ मत।",
+     "style": "a young Indian night watchman at a housing society gate, simple small-town man. relieved, laughing at himself, comic"
+    }
+   ]
+  }
+ ]
+}

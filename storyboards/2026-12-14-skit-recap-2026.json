@@ -1,0 +1,91 @@
+{
+ "kind": "skit",
+ "look": "toon",
+ "engine_note": "new engine anim/gn/toon.py, cast anim/cast/instagram.py",
+ "series": "VICKY KA VLOG · PART 1",
+ "title": "2026 Recap",
+ "hook": "2026 *RECAP*: kaam zero?",
+ "handle": "@bablu.masterji",
+ "post_title": "2026 Recap: poora saal kuch nahi kiya? 😂 Vicky ka Vlog, Part 1",
+ "tts": "sarvam",
+ "format": "skit",
+ "trend": "2026 year-end recap reels (Instagram, Dec 2026)",
+ "fact": "In one year Earth goes once round the Sun, about 94 crore km, at about 30 km per second (ESA / NASA)",
+ "cast": {
+  "vicky": {
+   "name": "Vicky",
+   "engine": "gemini",
+   "gvoice": "Sadachbia",
+   "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy"
+  },
+  "tinku": {
+   "name": "Tinku",
+   "engine": "gemini",
+   "gvoice": "Autonoe",
+   "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan"
+  },
+  "bua": {
+   "name": "Pammi Bua",
+   "engine": "gemini",
+   "gvoice": "Pulcherrima",
+   "style": "Pammi Bua, a dramatic Indian aunty in her 40s, loud TV-serial drama, comic wailing"
+  },
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "vicky",
+     "say": "गाइज़, ये रही मेरी 2026 रिकैप!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, super excited, shouting to camera"
+    },
+    {
+     "who": "tinku",
+     "say": "रिकैप में क्या दिखाओगे? पूरा साल तो सोए थे!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, smirking roast"
+    },
+    {
+     "who": "bua",
+     "say": "हाय हाय! तीन सौ पैंसठ दिन, काम ज़ीरो!",
+     "style": "Pammi Bua, a dramatic Indian aunty in her 40s, loud TV-serial drama, comic wailing, hand on forehead, wailing"
+    },
+    {
+     "who": "vicky",
+     "say": "ज़ीरो नहीं बुआ, मैंने ट्रैवल किया है!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, offended and proud"
+    },
+    {
+     "who": "tinku",
+     "say": "हाँ, बिस्तर से फ्रिज तक!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, flat deadpan"
+    },
+    {
+     "who": "masterji",
+     "say": "विक्की सही है! धरती के साथ इसने सूरज का पूरा चक्कर लगाया, चौरानवे करोड़ किलोमीटर!",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, amused, surprising everyone"
+    },
+    {
+     "who": "vicky",
+     "say": "देखा बुआ? मैं स्पेस ट्रैवलर हूँ!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, thrilled, showing off"
+    },
+    {
+     "who": "tinku",
+     "say": "चौरानवे करोड़ किलोमीटर घूमे, फिर भी कॉलेज लेट!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, cheeky punchline, giggling"
+    },
+    {
+     "who": "vicky",
+     "say": "गाइज़, ये भी रिकैप में डालो!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, quickly recovering, excited again"
+    }
+   ]
+  }
+ ]
+}

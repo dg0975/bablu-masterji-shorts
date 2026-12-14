@@ -1,0 +1,96 @@
+{
+ "kind": "skit",
+ "theme": "comedy",
+ "look": "toon",
+ "engine_note": "new engine anim/gn/toon.py, cast anim/cast/golu_aur_bhoot.py",
+ "series": "GOLU AUR BHOOT · EPISODE 1",
+ "title": "Bhoot ka Six Seven",
+ "hook": "BHOOT se *SIX SEVEN*?!",
+ "handle": "@bablu.masterji",
+ "post_title": "Bhoot se bhi SIX SEVEN?! 😂👻 | Golu aur Bhoot #shorts",
+ "tts": "sarvam",
+ "format": "skit",
+ "trend": "67 / six-seven meme (Gen Alpha number + hand gesture, India year-ender meme lists, Dec 2026)",
+ "cast": {
+  "bhoot": {
+   "name": "Bhoot",
+   "engine": "gemini",
+   "gvoice": "Umbriel",
+   "style": "Bhoot, a friendly, silly cartoon ghost who tries hard to sound spooky but is soft at heart, wobbly hollow voice, comic"
+  },
+  "golu": {
+   "name": "Golu",
+   "engine": "gemini",
+   "gvoice": "Zephyr",
+   "style": "Golu, a scaredy-cat 10-year-old Indian boy, cheeky Gen Z kid, high childlike voice"
+  },
+  "gupta": {
+   "name": "Gupta ji",
+   "engine": "gemini",
+   "gvoice": "Fenrir",
+   "style": "Gupta ji, a loud, show-off Indian neighbour uncle who brags that everything he owns is imported"
+  },
+  "dadi": {
+   "name": "Dadi",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "style": "Dadi, a fearless, witty Indian grandmother, warm but bossy, afraid of nothing"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "bhoot",
+     "say": "भूऊऊ! डर लगा?",
+     "style": "Bhoot, a friendly, silly cartoon ghost who tries hard to sound spooky but is soft at heart, wobbly hollow voice, comic, rising out of the dark, trying his spookiest, drawn-out ghost moan"
+    },
+    {
+     "who": "golu",
+     "say": "सिक्स, सेवन!",
+     "style": "Golu, a scaredy-cat 10-year-old Indian boy, cheeky Gen Z kid, high childlike voice, teeth chattering, terrified, squeaky, saying the meme words six seven"
+    },
+    {
+     "who": "bhoot",
+     "say": "सिक्स-सेवन? मैं पूरे दस नंबर का भूत हूँ!",
+     "style": "Bhoot, a friendly, silly cartoon ghost who tries hard to sound spooky but is soft at heart, wobbly hollow voice, comic, deeply offended, insulted, puffing up"
+    },
+    {
+     "who": "gupta",
+     "say": "हटो! मेरी इम्पोर्टेड टॉर्च भूत भगाएगी!",
+     "style": "Gupta ji, a loud, show-off Indian neighbour uncle who brags that everything he owns is imported, bursting in, booming and boastful, heroic"
+    },
+    {
+     "who": "bhoot",
+     "say": "तुम्हारी टॉर्च भी सिक्स-सेवन निकली!",
+     "style": "Bhoot, a friendly, silly cartoon ghost who tries hard to sound spooky but is soft at heart, wobbly hollow voice, comic, giggling, teasing, smug"
+    },
+    {
+     "who": "dadi",
+     "say": "कौन है रे? आधी रात को हल्ला!",
+     "style": "Dadi, a fearless, witty Indian grandmother, warm but bossy, afraid of nothing, stern, annoyed at the noise, not scared at all"
+    },
+    {
+     "who": "bhoot",
+     "say": "भूऊऊ! दादी, डरीं?",
+     "style": "Bhoot, a friendly, silly cartoon ghost who tries hard to sound spooky but is soft at heart, wobbly hollow voice, comic, trying his scariest moan again, a little unsure"
+    },
+    {
+     "who": "dadi",
+     "say": "सिक्स-सेवन। पहले ये मंकी कैप पहन, ठंड है!",
+     "style": "Dadi, a fearless, witty Indian grandmother, warm but bossy, afraid of nothing, totally unimpressed, then bossy and caring like a grandmother"
+    },
+    {
+     "who": "bhoot",
+     "say": "अब बोल, डर लगा?",
+     "style": "Bhoot, a friendly, silly cartoon ghost who tries hard to sound spooky but is soft at heart, wobbly hollow voice, comic, muffled in a woolly cap, meek but still trying to be scary"
+    },
+    {
+     "who": "golu",
+     "say": "सिक्स, सेवन!",
+     "style": "Golu, a scaredy-cat 10-year-old Indian boy, cheeky Gen Z kid, high childlike voice, grinning now, cheeky, not scared any more"
+    }
+   ]
+  }
+ ]
+}

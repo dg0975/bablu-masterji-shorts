@@ -5,6 +5,7 @@ Run by .github/workflows/meta-post.yml for every new posts/<name>.json on main. 
   META_PAGE_TOKEN  optional never-expiring Page token; used instead of the one derived from META_USER_TOKEN
 posts/<name>.json:
   {"check": true}                                   -> only check the token, Page, Instagram link and permissions
+  {"delete_facebook_video": "<video id>"}           -> delete one Facebook Reel/video of the Page (owner request only)
   {"insights": true, "limit": 10}                   -> read-only: latest Instagram media with views, reach, skip rate, watch time
   {"video_url": "https://...mp4", "targets": ["instagram", "facebook"],
    "caption": "...", "first_comment": "...", "cover_url": "https://...jpg" (optional),
@@ -27,7 +28,7 @@ class MetaError(Exception):
 def call(method, url, params=None, headers=None, timeout=120):
     data = None
     params = dict(params or {})
-    if method == 'GET':
+    if method in ('GET', 'DELETE'):
         url = url + ('&' if '?' in url else '?') + urllib.parse.urlencode(params)
     else:
         data = urllib.parse.urlencode(params).encode()
@@ -166,7 +167,12 @@ def main(path):
         print(f"::add-mask::{page['access_token']}")
         ig = page.get('instagram_business_account') or {}
         res.update(page_id=page['id'], page_name=page['name'], instagram_id=ig.get('id'), instagram_username=ig.get('username'))
-        if job.get('insights'):
+        if job.get('delete_facebook_video'):   # owner asked to take a Facebook Reel down
+            vid = str(job['delete_facebook_video'])
+            r = call('DELETE', f'{G}/{vid}', {'access_token': tok})
+            res.update(deleted_facebook_video=vid, delete_result=r)
+            res['ok'] = bool(r.get('success', r == {} or r))
+        elif job.get('insights'):
             if not ig.get('id'):
                 raise MetaError('Instagram is not linked to the Page')
             res['media'] = ig_insights(ig['id'], tok, int(job.get('limit', 10)))

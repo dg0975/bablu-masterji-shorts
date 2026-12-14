@@ -1,5 +1,13 @@
 # Horror run: one "Raat ki Kahani" horror story part, Monday, Wednesday and Friday evenings
 
+> **14 Dec 2026 night (owner), read first: the weekday horror Shorts are STOPPED** ("Monday to Friday 5 din [moral
+> stories], Saturday or Sunday ko real stories horror ya real based normal stories long video dalna"; "esi madeup
+> story nhi"). Horror is now only the **Sunday ~5-minute 16:9 film** (`LONG_RUN.md`): one complete story from
+> `topics/horror_sources.md`. Still used by that film: section 2 "Stories from a source" (the copyright test, place
+> legends, credit lines), the content rules, the voices and the caption rules. The "which part today", Mon/Wed/Fri,
+> Tue/Thu, 2-part/3-part, end-card and Shorts-posting wording below is history. `topics/horror_ideas.md` (made-up
+> ideas) is not used any more.
+
 > **Every YouTube Short links the latest long video (owner, 12 Dec 2026, 11 PM: "mere shorts mai mere long video ka link jarur dalna kal se").** Every horror Short and every "Golu aur Bhoot" Short, from 13 Dec: run `python3 scripts/last_video.py long` and put its URL (i) as the **first line** of the YouTube description: "▶️ Poori kahani (5 min) dekho: <url>", (ii) at the end of the Metricool `firstCommentText` ("Poori 5 min wali kahani 👉 <url>"), and (iii) in the Facebook Reel caption. Keep the "⏮️ Pichhla part" line as the second line where it applies. Links in a Short's description are not clickable inside the Shorts player, so the run's report to the owner must also say "YouTube Studio > is Short > Related video: <url>" so the owner can set that clickable link by hand. If the script prints nothing, leave the lines out.
 
 > **12 Dec 2026, later (owner): "YouTube mai horror comedy rkho or story m v thodi thodi comedy".** The Mon/Wed/Fri YouTube comedy Short is now **horror-comedy**: a spooky setup (dark room, bhoot, haunted house, a noise at night) that turns funny, with the same recurring cast every time (darpok Golu, fearless Dadi, show-off Gupta ji, one friendly ghost) and a question/shock title; never really frightening, family-safe, no science. The horror parts (Tue/Thu) and the weekend long videos get **a little comedy**: 1-2 comic-relief beats in a horror Short (2-4 in the Sunday film), never in the opening hook, the scariest moment or the ending; the Saturday story gets a light joke at least every 30-40 s.

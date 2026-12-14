@@ -1,5 +1,12 @@
 # Engagement run: reply to real comments, link the parts (3 times a day)
 
+> **14 Dec 2026 night (owner), read first:** YouTube/Facebook now get a moral-story Short Monday to Friday at 6 PM
+> ("Bedtime Kahani", Panchatantra and similar, `MORAL_RUN.md`) and a 5-minute real-story film on Saturday (normal)
+> and Sunday (horror) at 6 PM. There are no horror parts or "Golu aur Bhoot" episodes any more, so there are no
+> next-part links to add (section 3 only adds playlists now). Answers: "Agli kahani kab?": "Kal shaam 6 baje 📖"
+> (Friday: "Shanivaar shaam 6 baje, lambi kahani"); "Ye kahani kahan se hai?": the credit line's source. Instagram:
+> the 4 PM science skit, as before. This overrides the days below.
+
 > **12 Dec 2026 (owner), read first:** Instagram now gets the daily comedy-science skit (log `topics/skits_used.csv`; answer as Masterji/Golu, funny, "Agla video kab?": "Kal 4 baje 😂"). YouTube/Facebook: comedy Mon/Wed/Fri, horror Tue/Thu (2-part stories). "Next part kab?" on a horror Part 1: "Guruvaar shaam 6 baje 👻"; "Agla comedy kab?": the next of Mon/Wed/Fri. This overrides the days below. The README's top box has the full weekly plan.
 
 Owner request, 3 Dec 2026: "an agent that works to bring views". Chosen jobs: **reply to comments**

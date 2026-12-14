@@ -25,7 +25,13 @@ emotion. Gemini has no child voice: Tinku is Autonoe (bright) with "high, childl
 Engine options added for this cast (defaults unchanged, older films draw the same): `Villager(headsize=...)`
 (a child's bigger head) and `hair_style='quiff'`.
 
-## `golu_aur_bhoot.py`: the YouTube "Golu aur Bhoot" cast (made 14 Dec 2026)
+## `animals.py`: animal characters for the Mon-Fri moral stories (from 15 Dec 2026)
+
+Made by the first moral-story run that needs animals (`MORAL_RUN.md`): monkey, crocodile, crow, lion, rabbit,
+tortoise, jackal... in the same flat cartoon look, one function per animal (`animals.monkey(c, x, y, t=t,
+turn=..., **pose)`), added to as stories need them and listed here with their look and voice.
+
+## `golu_aur_bhoot.py`: the YouTube "Golu aur Bhoot" cast (made 14 Dec 2026; series stopped the same night)
 
 `from cast import golu_aur_bhoot as gb`, then `gb.golu(c, x, y, t=t, turn=..., pillow_hug=1.0, **pose)`,
 `gb.dadi(..., prop='stick'|'lantern')`, `gb.gupta(..., torch=True, aim=0.1, on=1.0)` (returns `lens`/`beam` for

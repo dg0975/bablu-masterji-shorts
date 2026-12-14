@@ -1,8 +1,17 @@
-# LONG_RUN.md: the weekend 5-minute YouTube videos
+# LONG_RUN.md: the weekend 5-minute YouTube videos (real stories only)
 
-> **12 Dec 2026, later (owner): "YouTube mai horror comedy rkho or story m v thodi thodi comedy".** The Mon/Wed/Fri YouTube comedy Short is now **horror-comedy**: a spooky setup (dark room, bhoot, haunted house, a noise at night) that turns funny, with the same recurring cast every time (darpok Golu, fearless Dadi, show-off Gupta ji, one friendly ghost) and a question/shock title; never really frightening, family-safe, no science. The horror parts (Tue/Thu) and the weekend long videos get **a little comedy**: 1-2 comic-relief beats in a horror Short (2-4 in the Sunday film), never in the opening hook, the scariest moment or the ending; the Saturday story gets a light joke at least every 30-40 s.
+> **14 Dec 2026 night (owner), read first: "ab se hamesha real story hi dalna... esi madeup story nhi", "Saturday or
+> Sunday ko real stories horror ya real based normal stories long video dalna".** Both weekend films now come from a
+> **real source** (a public-domain classic or folk tale, or a famous legend of a real place; the test is in
+> `HORROR_RUN.md` section 2, "Stories from a source", and the README): **Saturday** a normal story from
+> `topics/kahani_sources.md`, **Sunday** a complete horror story from `topics/horror_sources.md`. There are no
+> weekday horror Shorts any more (Mon-Fri is the moral-story Short, `MORAL_RUN.md`), so Sunday is **not** a retelling
+> of the week's Shorts. Every description carries the source's credit line. This overrides any older
+> wording in this file or in ANIM_RUN.md, HORROR_RUN.md and KAHANI_RUN.md.
 
-> **12 Dec 2026 (owner), read first:** horror Shorts now run Tuesday/Thursday as 2-part stories (one story a week; Sunday retells it: pick the newest story with `2/2` or `3/3` posted), comedy Monday/Wednesday/Friday; the 4 PM Instagram video is the comedy-science skit. The README's top box has the full weekly plan.
+> **12 Dec 2026 (owner): "story m v thodi thodi comedy".** The Sunday horror film gets 2-4 light comic-relief beats
+> (never in the opening hook, the scariest moment or the ending); the Saturday story gets a light joke at least every
+> 30-40 s and a funny or surprising hook in the first 5 seconds.
 
 > **Standing rules for EVERY film made with the cartoon engine, from 10 Dec 2026**: daily horror parts, weekend
 > long videos, normal stories, one-off stories and demos. The owner: "make sure ki ab se koi bhi video aise hi
@@ -39,18 +48,19 @@ because long videos earn the watch hours YouTube counts for monetisation and Sho
 
 | Day | Video | Live (IST) |
 |---|---|---|
-| **Saturday** | "Shanivaar ki Kahani": a new, complete normal story (village, funny, warm), never a series | 6:00 PM |
-| **Sunday** | "Raat ki Kahani: Poori Kahani": the full horror story whose 3 parts finished most recently, retold as one film | 6:00 PM |
+| **Saturday** | "Shanivaar ki Kahani": a complete normal story from a real source (folk tale, classic, place legend), warm and funny, never a series | 6:00 PM |
+| **Sunday** | "Raat ki Kahani": a complete horror story from a real source (`topics/horror_sources.md`), told in one film | 6:00 PM |
 
 (Owner, 9 Dec 2026, 9:41 AM: "normal story ko Saturday k liye rkh, horror story Sunday ko dalna"; the first plan had
 them the other way round.)
 
 - **Playlists (10 Dec 2026):** once live, add the Saturday story to YouTube playlist `PLPXHj35rHj8c` ("Gaon ki
   Kahaniyan") and the Sunday horror film to `PLDlN13IblbOs` ("Raat ki Kahani") with Windsor connector `youtube`,
-  account `97814`, action `add_video_to_playlist`. Since 10 Dec horror Shorts run Mon/Wed/Fri (one story a week, so
-  Sunday retells that week's story) and comedy Shorts Tue/Thu; the 4 PM explainer is Instagram only.
-- On Saturday and Sunday there is **no horror Short**: this video takes the 6 PM slot ("Sham 6 bje shorts saturday
-  or sunday ko band kr de, us din 5 min wali hi video jayegi"). The 4 PM explainer still runs every day.
+  account `97814`, action `add_video_to_playlist` (while the Windsor trial lasts; otherwise the report asks the owner
+  to add it in YouTube Studio). Since 14 Dec the weekday 6 PM Short is the moral story (`MORAL_RUN.md`); the 4 PM
+  Instagram skit runs every day.
+- On Saturday and Sunday there is **no 6 PM Short**: this video takes the 6 PM slot ("Sham 6 bje shorts saturday
+  or sunday ko band kr de, us din 5 min wali hi video jayegi"). The 4 PM Instagram skit still runs every day.
 - The owner did not want a 5-minute science explainer ("5 min ki explainer video nhi chaiye, koi v achhi story ya
   horror story chaiye").
 - YouTube only (Metricool, `"type":"video"`, category `FILM_ANIMATION`, `madeForKids` false,
@@ -74,8 +84,8 @@ them the other way round.)
   well, a market, a riverbank, a school, the sky turning. Put them in a `places.py` beside `film.py`, as in the demo
   (village lane at noon and at sunrise, Seth's room at night, the well with two gossiping women, the burning field
   path, the storm rolling over the fields), and cut to a new place at least every 40-50 seconds.
-- Everything else as ANIM_RUN.md: flat cartoon look (`anim/gn/toon.py`), code-drawn, Gemini voices, original stories
-  only, new place and new people for every story, no 3D, nothing paid.
+- Everything else as ANIM_RUN.md: flat cartoon look (`anim/gn/toon.py`), code-drawn, Gemini voices, stories from a
+  real source only (14 Dec 2026), a new place and new people for every story, no 3D, nothing paid.
 - **Camera distance and living places** (owner, 13 Dec 2026): a 16:9 frame has room, so use it: talks are wide or
   medium two-shots (`toon.framing`), close-ups are rare and under 3 s, and every place has things that move by
   themselves (`anim/gn/life.py`: people passing, animals, birds, smoke, trees, washing; fog, bats and fireflies at
@@ -113,23 +123,33 @@ extra free key the owner can add as a repo secret). If every key reports "exceed
 voice work, finish nothing with a different voice, and tell the owner which lines are missing; the next day after
 13:30 IST, push the storyboard again (the finished clips are kept).
 
-## Sunday: the full horror story
-- Read `topics/horror_used.csv`: the newest story whose 3 parts are all posted and that has no row in
-  `topics/long_used.csv`. Its folders are `anim/stories/<slug>-p1`, `-p2`, `-p3`.
-- Make `anim/stories/<slug>-full/`: one film from the three parts' places, people and shots, with **new material
-  so it is not a re-upload** (YouTube "reused content"): a new cold open, the recaps and "Part N" end cards
-  removed, scenes between the parts that the Shorts skipped (2-4 new scenes, 60-90 s), a longer ending. Re-voice
-  every line (one storyboard, batches as above); never splice the Shorts' audio.
-- Title: "<Story title> | Poori Kahani | Hindi Horror Story". Thumbnail: the scariest frame.
-- If no complete story is waiting, make a new complete 4-5 minute horror story in the same way as Sunday.
+## Sunday: a complete horror story from a real source (since 14 Dec 2026)
+- Take the first unused story in `topics/horror_sources.md` (skip any marked used, or already in
+  `topics/horror_used.csv` or `topics/long_used.csv`) and mark it `(used <date>, Sunday long video)`. Follow its
+  entry: setting, the story, what to soften, the credit line; and `HORROR_RUN.md` section 2 (content rules, never a
+  "sachchi ghatna").
+- Make `anim/stories/<slug>-full/` as one whole film: a strong scary hook in the first 5 seconds, a clear beginning,
+  the build-up, the scariest moment, the source's real ending and a haunting last line; 5-8 places; 2-4 light
+  comic-relief beats in the middle. Voices as HORROR_RUN.md (narrator `Algieba`).
+- Title: "<scary hook question> 😱 | <Story> | Hindi Horror Story". Thumbnail: the scariest frame. Playlist
+  `PLDlN13IblbOs`.
+- (Until 13 Dec Sunday retold the week's 2- or 3-part horror Shorts as "Poori Kahani", e.g.
+  `anim/stories/flat-404-full`; those Shorts are stopped.)
 
-## Saturday: a new story
-- A complete original story in one video: a clear start, a problem, a turn, a funny or warm ending (one short
-  lesson line at most). Village and small-town life, family, friends, shopkeepers, school. Never a series.
-- Ideas queue: `topics/long_ideas.md` (take the first idea whose slug is not in `topics/long_used.csv`); log in
-  `topics/long_used.csv`.
-- **Already done for a date:** if `topics/long_used.csv` has a row for today (`scheduled` or `posted`), stop quietly
-  (the demo "Kanjoos Seth ki Chhaon" is scheduled for Saturday 12 Dec 2026).
+## Saturday: a normal story from a real source (since 14 Dec 2026)
+- Queue: `topics/kahani_sources.md`. The first Saturday run creates it: a header quoting the owner's 14 Dec words, then
+  10 sources alternating A (a public-domain classic or folk tale: Panchatantra, Jataka, Tenali/Birbal/Sheikh Chilli
+  folk tales, Baital Pachisi, Simhasan Battisi, Tagore, Premchand stories published before 1931, Tolstoy, O. Henry,
+  Aesop...) and B (a famous folk legend of a real place, told as a legend), one line each: `slug: source (author or
+  collection, title, year, why it is free) | setting | the story in 3 lines | what to soften | credit line`. Take the
+  first unused one, mark it `(used <date>)`, keep at least 6 unused. Avoid a story the Mon-Fri moral Shorts already
+  told (`topics/moral_used.csv`) unless the long film adds a lot more.
+- A complete story in one video: a clear start, a problem, a turn, a funny or warm ending (one short lesson line at
+  most). Retell it in our own Hindi words and scenes; never a translation's text, a film or a TV serial's version.
+  Never a series. Title "<funny/surprising hook> | <Story title> | Hindi Kahani"; the description carries the credit
+  line. Playlist `PLPXHj35rHj8c`.
+- `topics/long_ideas.md` (made-up ideas) is no longer used.
+- **Already done for a date:** if `topics/long_used.csv` has a row for today (`scheduled` or `posted`), stop quietly.
 
 ## Checks, post, log
 - Stills of 12-16 moments before the full render (faces clear, nobody covering a speaker's face, signs and boards
@@ -141,8 +161,8 @@ voice work, finish nothing with a different voice, and tell the owner which line
   (about -14 LUFS), length 200-330 s, and look at 8 frames.
 - `scripts/publish_pages.sh work/long.mp4 work/cover.jpg <date>-long-<slug>`; Metricool `createScheduledPost`,
   brand 8158859, providers youtube, `youtubeData.type` = `video`, `category` `FILM_ANIMATION`, title, description
-  (2-3 lines of story teaser without the ending; on Sunday the week's horror story keeps its credit line from
-  `topics/horror_sources.md`; then "⏮️ Pichhla video: <url>" from
+  (2-3 lines of story teaser without the ending; the source's credit line (`topics/horror_sources.md` on Sunday,
+  `topics/kahani_sources.md` on Saturday); then "⏮️ Pichhla video: <url>" from
   `python3 scripts/last_video.py long` (owner, 10 Dec 2026: the last video's link on every YouTube video; in a
   normal 16:9 video it is clickable), the comment question, "🎙️ AI voice · Kahani kaalpanik hai"),
   6-10 tags, `firstCommentText` = the comment question, `publicationDate` 18:00 IST.
@@ -150,4 +170,4 @@ voice work, finish nothing with a different voice, and tell the owner which line
   `static.metricool.com` link), so the Pages link only has to work at that moment.
 - Log `topics/long_used.csv`: `date,day,slug,title,status,youtube_url`. Commit the story folder (`script.py`,
   `film.py`, `voice/lines.json`), the storyboards and the log; push to `main`.
-- Report to the owner in short Hinglish: the MP4, its length, the YouTube link, the story in two lines.
+- Report to the owner in short Hinglish: the MP4, its length, the YouTube link, the source and the story in two lines.

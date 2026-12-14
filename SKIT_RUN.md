@@ -1,5 +1,13 @@
 # Skit run: one "Masterji ki Class" comedy short, every evening
 
+> **14 Dec 2026 night (owner: "theek hai"), Instagram skit trend rules:** "Pord" (a fresh, specific catchphrase) got
+> 1,314 views with 26% swiping away in 3 s; "2026 recap" (a broad trend everyone posted) 96 views, 38%; others
+> 140-250, 37-51%. So: (a) only a specific catchphrase, word or format that started trending in the last 3-7 days,
+> never a broad seasonal or generic theme (year recap, new year, exams, festival greetings); (b) the trend word is in
+> the on-screen hook on frame 1 and in the first spoken line within 2 seconds, with movement from frame 1.
+> Instagram numbers come from the read-only `{"insights": true}` mode of `scripts/meta_post.sh` (README). The
+> "Golu aur Bhoot" YouTube comedy that also used this file's joke rules is stopped.
+
 > **14 Dec 2026 (owner): "new video engine se", "new character m comedy skit", "instagram pr skit science video new style mai".** Every video is now made in the new engine (`anim/gn/toon.py`, the flat cartoon look); the old `engine/make_short.py` skit engine is no longer used for posts. New recurring casts live in `anim/cast/`: `anim/cast/instagram.py` (the Instagram science-skit cast: a new Masterji plus 3-4 new desi characters, made on the first Instagram run) and `anim/cast/golu_aur_bhoot.py` (the YouTube "Golu aur Bhoot" cast: Golu, Dadi, Gupta ji and Bhoot redesigned in the new engine, made on the first comedy run), each with `anim/cast/README.md` (look, colours, voice). Later runs reuse them unchanged so characters look the same every day. Instagram: daily 4 PM science skit, 20-35 s, 9:16, new engine (see the "Bablu Masterji Instagram science skit, new engine (4 PM)" task). SKIT_RUN.md sections 2a-2c still give the joke and hook rules; its engine, storyboard-format and render sections are out of date.
 
 > **12 Dec 2026 (owner), read first:** this file is **live again** as the daily **Instagram-only** 4 PM video (scheduled task "Bablu Masterji Instagram comedy-science skit (4 PM)"): a plain 20-35 s skit with Masterji's one line of science and a punchline, **skip section 2d** (no hybrid class segment) and the two old demo steps in section 1, idea from a **current trend** (web search; keyword in hook, title and caption, like "grout bhar denge"; never copy a creator's video or audio). Post on Instagram only (no YouTube, no Facebook). The "Paused" note below is out of date. The README's top box has the full weekly plan.

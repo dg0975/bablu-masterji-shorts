@@ -1,5 +1,13 @@
 # KAHANI_RUN.md: one "Gaon ki Kahani" story part, every evening
 
+> **14 Dec 2026 night (owner): "ab se hamesha real story hi dalna, ya to horror ho ya normal kahin ki story... esi
+> madeup story nhi".** The "Original" rule in section 2 is **replaced**: every normal story now comes from a real
+> source (a public-domain classic or folk tale, e.g. Panchatantra, Jataka, Tenali/Birbal/Sheikh Chilli folk tales,
+> Tagore, Premchand before 1931; or a famous legend of a real place), retold in our own words with a credit line
+> (test in `HORROR_RUN.md` section 2). This file's tone, voice, drawing and content notes are used by the Saturday
+> film (`LONG_RUN.md`, queue `topics/kahani_sources.md`) and the Mon-Fri moral Shorts (`MORAL_RUN.md`, queue
+> `topics/moral_sources.md`). Its own daily 3-part schedule has no scheduled task.
+
 > **No scheduled task runs this file (9 Dec 2026, night).** The owner's daily plan is the science explainer on
 > Instagram and the horror part on YouTube and Facebook (top of `ANIM_RUN.md`). Use this file only when the
 > owner asks for a normal story.

@@ -297,6 +297,9 @@ Only if the quality gates passed. Uses the same PUBLIC_URL as step 4.
    - one line "YouTube Studio > is Short > Related video: <the last explainer's link>" (step 4b), so the owner can
      make the last video clickable from this Short by hand,
    - any approximate number to double-check, and a note that you cannot hear the audio.
+   - **Instagram numbers** (since 14 Dec 2026, not from Windsor): write `posts/<today>-insights-<n>.json` =
+     `{"insights": true, "limit": 5}` and run `scripts/meta_post.sh` on it (read-only; prints each Reel's views,
+     reach, `reels_skip_rate` and average watch time). Report yesterday's Reel's views and skip rate.
    - **Channel performance** (from the `stats` branch, refreshed daily at 14:15 IST by the
      `youtube-stats` workflow with the read-only `YOUTUBE_API_KEY` secret):
      `git fetch --depth 1 origin stats && git show FETCH_HEAD:stats.json`. Report yesterday's

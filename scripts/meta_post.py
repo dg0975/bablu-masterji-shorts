@@ -46,6 +46,15 @@ def call(method, url, params=None, headers=None, timeout=120):
 def find_page(user_token):
     pages = call('GET', f'{G}/me/accounts', {'fields': 'id,name,access_token,instagram_business_account{id,username}',
                                              'access_token': user_token}).get('data', [])
+    if not pages:                            # new Pages experience: /me/accounts can be empty, ask the granted Page ids
+        d = call('GET', f'{G}/debug_token', {'input_token': user_token, 'access_token': user_token}).get('data', {})
+        ids = {i for g in d.get('granular_scopes', []) if g.get('scope', '').startswith('pages_') for i in g.get('target_ids', [])}
+        for pid in ids:
+            try:
+                pages.append(call('GET', f'{G}/{pid}', {'fields': 'id,name,access_token,instagram_business_account{id,username}',
+                                                        'access_token': user_token}))
+            except MetaError as e:
+                print(f'page {pid}: {e}')
     if not pages:
         raise MetaError('no Facebook Page visible to this token (was the Page ticked when the token was made?)')
     pick = [p for p in pages if p.get('name', '').lower() == PAGE_NAME] or \

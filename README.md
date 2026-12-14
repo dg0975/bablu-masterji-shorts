@@ -14,7 +14,7 @@ by scheduled tasks. The scheduled tasks' own prompts carry the details of each r
 | Video | Guide | Posted on | Days | Live (IST) | Story queue | Log | YouTube playlist |
 |---|---|---|---|---|---|---|---|
 | Comedy skit with a science punchline, 20-35 s, 9:16, built on a fresh, specific trend | `SKIT_RUN.md` 2a-2c + the task prompt | **Instagram only** | every day | **4:00 PM** | `topics/skit_ideas.md` (fallback) | `topics/skits_used.csv` | none |
-| **"Bedtime Kahani"**: a moral story (Panchatantra, Hitopadesha, Jataka, Tenali/Birbal/Sheikh Chilli folk tales, Aesop...), 45-60 s, 9:16 | `MORAL_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon-Fri** | **6:00 PM** | `topics/moral_sources.md` | `topics/moral_used.csv` | `PLPXHj35rHj8c` "Gaon ki Kahaniyan 📖 Hindi Stories" |
+| **"Bedtime Kahani"**: a moral story (Panchatantra, Hitopadesha, Jataka, Tenali/Birbal/Sheikh Chilli folk tales, Aesop...), 45-70 s, 9:16 | `MORAL_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon-Fri** | **6:00 PM** | `topics/moral_sources.md` | `topics/moral_used.csv` | `PLPXHj35rHj8c` "Gaon ki Kahaniyan 📖 Hindi Stories" |
 | "Shanivaar ki Kahani": a ~5 min 16:9 normal story from a real source | `LONG_RUN.md` | YouTube (normal video) | **Sat** | **6:00 PM** | `topics/kahani_sources.md` | `topics/long_used.csv` | `PLPXHj35rHj8c` |
 | "Raat ki Kahani": a ~5 min 16:9 complete horror story from a real source | `LONG_RUN.md` + `HORROR_RUN.md` section 2 | YouTube (normal video) | **Sun** | **6:00 PM** | `topics/horror_sources.md` | `topics/long_used.csv` | `PLDlN13IblbOs` "Raat ki Kahani 👻 Hindi Horror Stories" |
 

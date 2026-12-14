@@ -34,7 +34,7 @@ from cast import golu_aur_bhoot as gb  # noqa: E402
 
 LINES = json.loads((HERE / 'voice' / 'lines.json').read_text())
 WHO = ['bhoot', 'golu', 'bhoot', 'gupta', 'bhoot', 'dadi', 'bhoot', 'dadi', 'bhoot', 'golu']
-NEXT_DAY = 'SHUKRAVAAR'           # the next comedy day after the day it goes live (Mon -> BUDHVAAR, Wed -> SHUKRAVAAR, Fri -> SOMVAAR)
+NEXT_DAY = os.environ.get('NEXT_DAY', 'SHUKRAVAAR')   # the next comedy day after the day it goes live (Mon -> BUDHVAAR, Wed -> SHUKRAVAAR, Fri -> SOMVAAR)
 YELLOW = (255, 214, 10)
 GAP = 0.15
 
@@ -659,7 +659,7 @@ def main(argv):
         if p.wait() != 0:
             raise SystemExit('encode failed')
         write_wav(HERE / 'mix.wav', mix())
-        final = out / 'Golu_aur_Bhoot_Six_Seven.mp4'
+        final = out / f'Golu_aur_Bhoot_Six_Seven_{NEXT_DAY}.mp4'
         tmp = out / 'final.part.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(vid), '-i', str(HERE / 'mix.wav'), '-map', '0:v', '-map', '1:a',
                         '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',

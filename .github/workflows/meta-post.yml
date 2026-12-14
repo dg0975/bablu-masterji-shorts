@@ -1,0 +1,49 @@
+name: meta-post
+# Posts Reels to Instagram / Facebook with Meta's own API for every new posts/*.json on main
+# (or checks the token for {"check": true}); results go to status/<name>.json on the `meta` branch.
+on:
+  push:
+    branches: [main]
+    paths: ["posts/**.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meta-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Previous results
+        run: |
+          mkdir -p metaout
+          if git ls-remote --exit-code origin meta >/dev/null 2>&1; then
+            git fetch -q --depth 1 origin meta && git archive FETCH_HEAD | tar -x -C metaout
+          fi
+      - name: Post new files
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+        run: |
+          set -u
+          FILES=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'posts/*.json' 2>/dev/null || true)
+          for f in $FILES; do
+            n=$(basename "$f" .json)
+            if [ -f "metaout/status/$n.json" ]; then echo "already done: $n"; continue; fi
+            python3 scripts/meta_post.py "$f"
+          done
+      - name: Publish meta branch
+        run: |
+          cd metaout
+          git init -q -b meta
+          git add -A
+          git -c user.name="Bablu Masterji bot" -c user.email="bot@users.noreply.github.com" commit -q -m "meta results ${GITHUB_SHA::7}" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" meta:meta

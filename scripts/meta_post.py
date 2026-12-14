@@ -1,0 +1,150 @@
+"""Post a Reel to Instagram and/or Facebook with Meta's own Graph API (no Windsor), or check the Meta token.
+
+Run by .github/workflows/meta-post.yml for every new posts/<name>.json on main. Secrets (never printed):
+  META_USER_TOKEN  long-lived user token (Graph API Explorer, "Extend Access Token"), required
+  META_PAGE_TOKEN  optional never-expiring Page token; used instead of the one derived from META_USER_TOKEN
+posts/<name>.json:
+  {"check": true}                                   -> only check the token, Page, Instagram link and permissions
+  {"video_url": "https://...mp4", "targets": ["instagram", "facebook"],
+   "caption": "...", "first_comment": "...", "cover_url": "https://...jpg" (optional),
+   "fb_description": "..." (optional, defaults to caption)}
+Writes status/<name>.json (ok, ids, links or error) into ./metaout for the `meta` branch.
+Owner, 14 Dec 2026: Windsor's free trial is ending, so Instagram (and Facebook) posting moves to Meta's API.
+"""
+import json, os, sys, time, urllib.parse, urllib.request, urllib.error
+from pathlib import Path
+
+V = os.environ.get('META_API_VERSION', 'v27.0')
+G = f'https://graph.facebook.com/{V}'
+PAGE_NAME = os.environ.get('META_PAGE_NAME', 'Bablu Masterji').lower()
+
+
+class MetaError(Exception):
+    pass
+
+
+def call(method, url, params=None, headers=None, timeout=120):
+    data = None
+    params = dict(params or {})
+    if method == 'GET':
+        url = url + ('&' if '?' in url else '?') + urllib.parse.urlencode(params)
+    else:
+        data = urllib.parse.urlencode(params).encode()
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode() or '{}')
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read().decode()).get('error', {})
+            msg = f"{err.get('type','')} {err.get('code','')}/{err.get('error_subcode','')}: {err.get('message','')}"
+        except Exception:
+            msg = f'HTTP {e.code}'
+        raise MetaError(msg.strip()) from None
+
+
+def find_page(user_token):
+    pages = call('GET', f'{G}/me/accounts', {'fields': 'id,name,access_token,instagram_business_account{id,username}',
+                                             'access_token': user_token}).get('data', [])
+    if not pages:
+        raise MetaError('no Facebook Page visible to this token (was the Page ticked when the token was made?)')
+    pick = [p for p in pages if p.get('name', '').lower() == PAGE_NAME] or \
+           [p for p in pages if p.get('instagram_business_account')] or pages
+    return pick[0]
+
+
+def token_info(token):
+    try:
+        d = call('GET', f'{G}/debug_token', {'input_token': token, 'access_token': token}).get('data', {})
+        exp = d.get('expires_at') or 0
+        return {'type': d.get('type'), 'expires': 'never' if exp == 0 else time.strftime('%Y-%m-%d', time.gmtime(exp)),
+                'scopes': d.get('scopes', [])}
+    except MetaError as e:
+        return {'error': str(e)}
+
+
+def ig_reel(ig_id, tok, job):
+    p = {'media_type': 'REELS', 'video_url': job['video_url'], 'caption': job.get('caption', ''),
+         'share_to_feed': 'true', 'access_token': tok}
+    if job.get('cover_url'):
+        p['cover_url'] = job['cover_url']
+    cid = call('POST', f'{G}/{ig_id}/media', p)['id']
+    for _ in range(90):                      # up to ~15 min for Instagram to fetch and process the video
+        st = call('GET', f'{G}/{cid}', {'fields': 'status_code,status', 'access_token': tok})
+        if st.get('status_code') == 'FINISHED':
+            break
+        if st.get('status_code') in ('ERROR', 'EXPIRED'):
+            raise MetaError(f"Instagram could not process the video: {st.get('status', st.get('status_code'))}")
+        time.sleep(10)
+    else:
+        raise MetaError('Instagram processing timed out after 15 minutes')
+    mid = call('POST', f'{G}/{ig_id}/media_publish', {'creation_id': cid, 'access_token': tok})['id']
+    link = call('GET', f'{G}/{mid}', {'fields': 'permalink', 'access_token': tok}).get('permalink', '')
+    out = {'instagram_media_id': mid, 'instagram_url': link}
+    if job.get('first_comment'):
+        try:
+            out['instagram_comment_id'] = call('POST', f'{G}/{mid}/comments',
+                                               {'message': job['first_comment'], 'access_token': tok})['id']
+        except MetaError as e:
+            out['instagram_comment_error'] = str(e)
+    return out
+
+
+def fb_reel(page_id, tok, job):
+    start = call('POST', f'{G}/{page_id}/video_reels', {'upload_phase': 'start', 'access_token': tok})
+    vid = start['video_id']
+    up = start.get('upload_url') or f'https://rupload.facebook.com/video-upload/{V}/{vid}'
+    req = urllib.request.Request(up, method='POST', data=b'',
+                                 headers={'Authorization': f'OAuth {tok}', 'file_url': job['video_url']})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            json.loads(r.read().decode() or '{}')
+    except urllib.error.HTTPError as e:
+        raise MetaError(f'Facebook upload failed: HTTP {e.code}') from None
+    call('POST', f'{G}/{page_id}/video_reels', {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED',
+                                               'description': job.get('fb_description') or job.get('caption', ''),
+                                               'access_token': tok})
+    return {'facebook_video_id': vid, 'facebook_url': f'https://www.facebook.com/reel/{vid}'}
+
+
+def main(path):
+    name = Path(path).stem
+    job = json.loads(Path(path).read_text(encoding='utf-8'))
+    res = {'file': path, 'ok': False, 'time_utc': time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}
+    try:
+        user = os.environ.get('META_USER_TOKEN', '').strip()
+        if not user:
+            raise MetaError('secret META_USER_TOKEN is missing')
+        page = find_page(user)
+        tok = os.environ.get('META_PAGE_TOKEN', '').strip() or page['access_token']
+        print(f"::add-mask::{page['access_token']}")
+        ig = page.get('instagram_business_account') or {}
+        res.update(page_id=page['id'], page_name=page['name'], instagram_id=ig.get('id'), instagram_username=ig.get('username'))
+        if job.get('check'):
+            res['user_token'] = token_info(user)
+            res['page_token'] = token_info(tok)
+            res['instagram_linked'] = bool(ig.get('id'))
+            res['ok'] = bool(ig.get('id'))
+            if not ig.get('id'):
+                res['error'] = 'Instagram is not linked to this Facebook Page (or was not ticked when the token was made)'
+        else:
+            targets = job.get('targets', ['instagram'])
+            if 'instagram' in targets:
+                if not ig.get('id'):
+                    raise MetaError('Instagram is not linked to the Page')
+                res.update(ig_reel(ig['id'], tok, job))
+            if 'facebook' in targets:
+                res.update(fb_reel(page['id'], tok, job))
+            res['ok'] = True
+    except MetaError as e:
+        res['error'] = str(e)
+    except Exception as e:                    # never let a token reach the log
+        res['error'] = f'{type(e).__name__}'
+    out = Path('metaout/status'); out.mkdir(parents=True, exist_ok=True)
+    (out / f'{name}.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(json.dumps({k: v for k, v in res.items() if 'token' not in k}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1]))

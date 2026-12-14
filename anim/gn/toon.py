@@ -465,16 +465,18 @@ class Villager:
     the hand in front of the chest), lf / rf (deg: the arm lifted forward, to where he faces: pointing ahead in a
     turned view), hold = 'umbrella' in the right hand, wet (drops running off the head), hollow (0 .. 1: the eyes
     turn into black hollows, for a ghost).
-    Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun', glasses, straps (colour of a
+    Looks: lower_kind 'dhoti' | 'pants' | 'saree', hair_style 'short' | 'bun' | 'quiff', glasses, straps (colour of a
     backpack's straps), face 'round' | 'long', eye (eye size, 1 = big cartoon eyes), stubble, collar (colour of a
-    jacket collar), belly (0 .. 1: a round, stout tummy), cap (colour of a peaked guard cap). Mix these so two
+    jacket collar), belly (0 .. 1: a round, stout tummy), cap (colour of a peaked guard cap), headsize (1 = usual; about 1.3 for a
+    child). Mix these so two
     people never look like the same doll.
     draw() returns where the head, top of the head, hands, mouth and feet ended up (for props, drips and light)."""
 
     def __init__(self, skin='#c98d5f', kurta='#2f7fc1', lower='#f4f0e6', hair='#1c1512', turban=None, moustache=None,
                  scarf=None, old=False, sleeves='half', lower_kind='dhoti', hair_style='short', glasses=False, straps=None,
-                 face='round', eye=1.0, stubble=False, collar=None, belly=0.0, cap=None):
+                 face='round', eye=1.0, stubble=False, collar=None, belly=0.0, cap=None, headsize=1.0):
         self.belly = belly
+        self.headsize = headsize                     # 1 = the usual head; a child gets a bigger one (about 1.3) on a smaller body
         self.cap = cap                               # colour of a peaked guard / watchman cap (None = no cap)
         self.hair_style, self.glasses, self.straps = hair_style, glasses, straps
         self.face, self.eye, self.stubble, self.collar = face, eye, stubble, collar
@@ -517,8 +519,10 @@ class Villager:
             dx, dy = px + sway, py + HIP
             return (x + f * (dx * cl - dy * sl) * s, y + (dx * sl + dy * cl - HIP - bobt) * s)
 
+        hsz = HS * self.headsize
+
         def Hd(px, py):                              # head: tilts about the neck
-            dx, dy = px * HS, py * HS - (HEADC - NECK)
+            dx, dy = px * hsz, py * hsz - (HEADC - NECK) * self.headsize
             return U(dx * ch - dy * sh + hoff, dx * sh + dy * ch - NECK)
 
         def M(F, pts):
@@ -838,6 +842,11 @@ class Villager:
             fig.blob(hair_shape([(-96, -20), (-98, -84), (-56, -132), (10, -142), (72, -120), (100, -64), (96, -16)],
                                 [(82, -56), (48, -84), (-6, -76), (-52, -86), (-82, -58)]), hc, _HAIR, n=6)
             fig.dstroke([Hd(-40 - 9 * snh, -128), Hd(-10 - 6 * snh, -100), Fc(28, -86)], 2.5, mixc(hc, '#ffffff', 0.25), _HAIR)
+            if self.hair_style == 'quiff':           # a tall swept-up front (the influencer's hair)
+                q0 = 30.0 * snh
+                fig.blob(M(Hd, [(-78 + q0, -112), (-60 + q0, -176), (-6 + q0, -214), (62 + q0, -206), (104 + q0, -168), (84 + q0, -118),
+                                (20 + q0, -128)]), hc, _HAIR, n=6)
+                fig.dstroke(M(Hd, [(-40 + q0, -150), (10 + q0, -190), (70 + q0, -184)]), 3, mixc(hc, '#ffffff', 0.3), _HAIR)
         if self.turban:
             tsh = -9.0 * snh
             low = [(56, -70), (0, -78), (-56, -70)] if not back else [(60, -52), (0, -44), (-60, -52)]

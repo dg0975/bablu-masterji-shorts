@@ -38,7 +38,7 @@ Aesop, Grimm, Andersen, Tolstoy's short tales.
   `🎙️ AI voice`.
 
 ## 2. The film
-- 9:16 (1080x1920), **45-60 s**, the new engine (`anim/gn/toon.py`, flat cartoon look). Every standing rule at
+- 9:16 (1080x1920), **45-70 s** (the first story, with Gemini voices, came out at 67 s), the new engine (`anim/gn/toon.py`, flat cartoon look). Every standing rule at
   the top of `ANIM_RUN.md` holds (one body that faces where it goes, people talk facing each other, 2-4 places,
   a living background, comfortable distance, a light tune; `film_check.py` must end `OK`).
 - **Hook on frame 1:** 3-6 words, the story's most surprising moment as a question ("Bandar ne magarmachh ko
@@ -55,7 +55,7 @@ Aesop, Grimm, Andersen, Tolstoy's short tales.
   `anim/cast/README.md`, so a crow or a monkey looks the same in every story.
 - Folder `anim/stories/moral-<slug>/`, storyboard `storyboards/<today>-moral-<slug>.json`. Look at stills
   (0.0, 0.5, 1.0, 2.0, 3.0 s and the lesson) before the full render; render and checks as `ANIM_RUN.md`
-  section 3, with `python3 anim/tools/frame_check.py work/short.mp4 40 62` ending `OK`.
+  section 3, with `python3 anim/tools/frame_check.py work/short.mp4 40 70` ending `OK`.
 
 ## 3. Post (6 PM): YouTube Shorts + Facebook Reels, never Instagram
 - `scripts/publish_pages.sh` only once the 4 PM Instagram run has logged today's row in `topics/skits_used.csv`,

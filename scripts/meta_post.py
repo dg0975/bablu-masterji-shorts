@@ -112,9 +112,11 @@ def main(path):
     job = json.loads(Path(path).read_text(encoding='utf-8'))
     res = {'file': path, 'ok': False, 'time_utc': time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}
     try:
-        user = os.environ.get('META_USER_TOKEN', '').strip()
+        names = ['META_USER_TOKEN', 'IG_ACCESS_TOKEN', 'META_TOKEN']
+        res['secrets_present'] = [n for n in names + ['META_PAGE_TOKEN', 'IG_USER_ID'] if os.environ.get(n, '').strip()]
+        user = next((os.environ[n].strip() for n in names if os.environ.get(n, '').strip()), '')
         if not user:
-            raise MetaError('secret META_USER_TOKEN is missing')
+            raise MetaError('no token secret found (looked for META_USER_TOKEN, IG_ACCESS_TOKEN, META_TOKEN)')
         page = find_page(user)
         tok = os.environ.get('META_PAGE_TOKEN', '').strip() or page['access_token']
         print(f"::add-mask::{page['access_token']}")

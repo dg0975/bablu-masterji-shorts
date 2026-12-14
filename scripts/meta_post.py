@@ -126,6 +126,14 @@ def main(path):
             res['user_token'] = token_info(user)
             res['page_token'] = token_info(tok)
             res['instagram_linked'] = bool(ig.get('id'))
+            igid = os.environ.get('IG_USER_ID', '').strip()
+            if igid and not ig.get('id'):
+                for label, t in (('user', user), ('page', tok)):
+                    try:
+                        r = call('GET', f'{G}/{igid}', {'fields': 'id,username', 'access_token': t})
+                        res[f'ig_user_id_via_{label}_token'] = r.get('username') or 'reachable'
+                    except MetaError as e:
+                        res[f'ig_user_id_via_{label}_token'] = 'error: ' + str(e)[:160]
             res['ok'] = bool(ig.get('id'))
             if not ig.get('id'):
                 res['error'] = 'Instagram is not linked to this Facebook Page (or was not ticked when the token was made)'

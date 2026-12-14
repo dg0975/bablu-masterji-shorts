@@ -58,7 +58,8 @@ def token_info(token):
         d = call('GET', f'{G}/debug_token', {'input_token': token, 'access_token': token}).get('data', {})
         exp = d.get('expires_at') or 0
         return {'type': d.get('type'), 'expires': 'never' if exp == 0 else time.strftime('%Y-%m-%d', time.gmtime(exp)),
-                'scopes': d.get('scopes', [])}
+                'valid': d.get('is_valid'), 'scopes': d.get('scopes', []),
+                'granular': [(g.get('scope'), len(g.get('target_ids', []))) for g in d.get('granular_scopes', [])]}
     except MetaError as e:
         return {'error': str(e)}
 
@@ -117,7 +118,11 @@ def main(path):
         user = next((os.environ[n].strip() for n in names if os.environ.get(n, '').strip()), '')
         if not user:
             raise MetaError('no token secret found (looked for META_USER_TOKEN, IG_ACCESS_TOKEN, META_TOKEN)')
-        page = find_page(user)
+        try:
+            page = find_page(user)
+        except MetaError:
+            res['user_token'] = token_info(user)
+            raise
         tok = os.environ.get('META_PAGE_TOKEN', '').strip() or page['access_token']
         print(f"::add-mask::{page['access_token']}")
         ig = page.get('instagram_business_account') or {}

@@ -25,6 +25,19 @@ emotion. Gemini has no child voice: Tinku is Autonoe (bright) with "high, childl
 Engine options added for this cast (defaults unchanged, older films draw the same): `Villager(headsize=...)`
 (a child's bigger head) and `hair_style='quiff'`.
 
-## `golu_aur_bhoot.py`: the YouTube "Golu aur Bhoot" cast
+## `golu_aur_bhoot.py`: the YouTube "Golu aur Bhoot" cast (made 14 Dec 2026)
 
-Made by the first comedy run in the new engine (COMEDY_RUN.md); add its table here when it exists.
+`from cast import golu_aur_bhoot as gb`, then `gb.golu(c, x, y, t=t, turn=..., pillow_hug=1.0, **pose)`,
+`gb.dadi(..., prop='stick'|'lantern')`, `gb.gupta(..., torch=True, aim=0.1, on=1.0)` (returns `lens`/`beam` for
+`gb.torch_beam`) and `gb.bhoot(c, x, y, t=t, turn=..., mouth=m, mood=..., cap=0..1)`. `gb.VOICES` holds the storyboard
+cast entries, `gb.SCALE` the usual sizes. First used in `anim/stories/comedy-six-seven` (episode 1).
+
+| Who | Look | Clothes (colours) | Signature prop / habit | Voice (Gemini) |
+|---|---|---|---|---|
+| **Golu** (10, darpok hero) | big round head (`headsize=1.34`), big eyes, short black hair, drawn at s about 0.68 | blue night suit `#4f86d9` / `#3c68b4` | hugs his pink pillow (takiya) when scared; answers fear with "six, seven!" | Zephyr |
+| **Dadi** (70s, fearless) | white hair in a bun, round glasses, round face | white saree `#f3eee2`, purple shawl `#7d4fa6` | walking stick, or a hurricane lantern at night; afraid of nothing, bossy and caring | Gacrux |
+| **Gupta ji** (50s, show-off neighbour) | stout (`belly=0.9`), long face, thick moustache, oiled hair | shiny maroon kurta `#8e1f3f`, cream trousers, gold chain | his big "imported" torch (gold band), which never works when it matters | Fenrir |
+| **Bhoot** (the friendly ghost) | a white bedsheet ghost with two wavy blue stripes at the hem, rounded top, two little sheet-arms, big round eyes, rosy cheeks; floats with a soft shadow; moods `spooky`, `proud`, `shocked`, `meek`, `happy` | white sheet `#f7f8fb`, stripes `#3f74c4` | tries hard to be scary, is soft at heart; since episode 1 Dadi can put her maroon monkey cap and yellow muffler on him (`cap=1`) | Umbriel |
+
+Voice styles: start every beat's `style` with the person's `gb.VOICES[...]['style']`, then add the moment. Bhoot is never
+a pale Villager: always `gb.bhoot`. At night give him a pale blue glow (`toon.night(..., glows=[(face, 420, (0.35, 0.42, 0.6), 0.5)])`).

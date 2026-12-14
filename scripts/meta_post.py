@@ -5,6 +5,7 @@ Run by .github/workflows/meta-post.yml for every new posts/<name>.json on main. 
   META_PAGE_TOKEN  optional never-expiring Page token; used instead of the one derived from META_USER_TOKEN
 posts/<name>.json:
   {"check": true}                                   -> only check the token, Page, Instagram link and permissions
+  {"insights": true, "limit": 10}                   -> read-only: latest Instagram media with views, reach, skip rate, watch time
   {"video_url": "https://...mp4", "targets": ["instagram", "facebook"],
    "caption": "...", "first_comment": "...", "cover_url": "https://...jpg" (optional),
    "fb_description": "..." (optional, defaults to caption)}
@@ -100,6 +101,35 @@ def ig_reel(ig_id, tok, job):
     return out
 
 
+IG_METRICS = ['views', 'reach', 'reels_skip_rate', 'ig_reels_avg_watch_time', 'ig_reels_video_view_total_time',
+              'likes', 'comments', 'shares', 'saved', 'total_interactions']
+
+
+def ig_insights(ig_id, tok, limit=10):
+    """Read-only: the latest `limit` Instagram media with their insights (no posting)."""
+    media = call('GET', f'{G}/{ig_id}/media', {'fields': 'id,caption,timestamp,media_product_type,permalink,like_count,comments_count',
+                                               'limit': limit, 'access_token': tok}).get('data', [])
+    out = []
+    for m in media:
+        row = {'id': m['id'], 'time': m.get('timestamp'), 'type': m.get('media_product_type'), 'url': m.get('permalink'),
+               'title': (m.get('caption') or '').split('\n')[0][:90], 'like_count': m.get('like_count'),
+               'comments_count': m.get('comments_count')}
+        try:
+            got = call('GET', f'{G}/{m["id"]}/insights', {'metric': ','.join(IG_METRICS), 'access_token': tok}).get('data', [])
+        except MetaError:                    # one unsupported metric fails the batch: ask one by one
+            got = []
+            for k in IG_METRICS:
+                try:
+                    got += call('GET', f'{G}/{m["id"]}/insights', {'metric': k, 'access_token': tok}).get('data', [])
+                except MetaError as e:
+                    row.setdefault('unavailable', []).append(k)
+        for d in got:
+            v = (d.get('values') or [{}])[0].get('value', d.get('total_value', {}).get('value'))
+            row[d['name']] = v
+        out.append(row)
+    return out
+
+
 def fb_reel(page_id, tok, job):
     start = call('POST', f'{G}/{page_id}/video_reels', {'upload_phase': 'start', 'access_token': tok})
     vid = start['video_id']
@@ -136,7 +166,12 @@ def main(path):
         print(f"::add-mask::{page['access_token']}")
         ig = page.get('instagram_business_account') or {}
         res.update(page_id=page['id'], page_name=page['name'], instagram_id=ig.get('id'), instagram_username=ig.get('username'))
-        if job.get('check'):
+        if job.get('insights'):
+            if not ig.get('id'):
+                raise MetaError('Instagram is not linked to the Page')
+            res['media'] = ig_insights(ig['id'], tok, int(job.get('limit', 10)))
+            res['ok'] = True
+        elif job.get('check'):
             res['user_token'] = token_info(user)
             res['page_token'] = token_info(tok)
             res['instagram_linked'] = bool(ig.get('id'))

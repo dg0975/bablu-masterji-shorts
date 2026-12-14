@@ -25,11 +25,19 @@ emotion. Gemini has no child voice: Tinku is Autonoe (bright) with "high, childl
 Engine options added for this cast (defaults unchanged, older films draw the same): `Villager(headsize=...)`
 (a child's bigger head) and `hair_style='quiff'`.
 
-## `animals.py`: animal characters for the Mon-Fri moral stories (from 15 Dec 2026)
+## `animals.py`: animal characters for the Mon-Fri moral stories (made 14 Dec 2026)
 
-Made by the first moral-story run that needs animals (`MORAL_RUN.md`): monkey, crocodile, crow, lion, rabbit,
-tortoise, jackal... in the same flat cartoon look, one function per animal (`animals.monkey(c, x, y, t=t,
-turn=..., **pose)`), added to as stories need them and listed here with their look and voice.
+`from cast import animals as an`, then `an.monkey(c, x, y, s, t=t, mood=..., mouth=m, ...)` and
+`an.croc(c, x, y, s, t=t, mouth=m, lady=..., legs=..., look=...)`. Each faces right (`flip=True`: left), notes itself
+for `film_check.py` like a person, and returns where its face, hands or back are. First used in
+`anim/stories/moral-bandar-magarmachh` (Panchatantra, "Bandar aur Magarmachh"). Add new animals here as stories need them.
+
+| Who | Look | Moods / extras | Voice (Gemini) |
+|---|---|---|---|
+| **Monkey** (Chintu, `monkey`) | brown fur `#8b5a33`, cream face and belly `#f2d3a4`, round ears, curly tail; s=1 sitting about 430 tall | happy, laugh, shock, sly, calm; arm (throw/point), wave, hold='jamun', jump, pose 'sit'/'stand' | Puck |
+| **Crocodile** (Magru, `croc`) | green `#4f9a48`, pale belly, back scutes, eyes on top bumps, long toothy jaw; s=1 about 1100 long | happy, greedy, nervous (sweat drop), shock, dumb; mouth opens the jaw, swim, legs, gulp, look=-1 looks back | Algenib |
+| **Crocodile's wife** (`croc(lady=True)`) | teal-green `#5fae8a`, long lashes, pink flower, bead necklace, pink lips | as above; greedy licks her lips | Laomedeia |
+| Narrator (Naani, off screen) | | | Gacrux |
 
 ## `golu_aur_bhoot.py`: the YouTube "Golu aur Bhoot" cast (made 14 Dec 2026; series stopped the same night)
 

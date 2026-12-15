@@ -1,0 +1,81 @@
+{
+ "kind": "skit",
+ "look": "toon",
+ "engine_note": "new engine anim/gn/toon.py, cast anim/cast/instagram.py",
+ "series": "NANAJI VS PHONE · PART 1",
+ "title": "Sicnorp",
+ "hook": "*SICNORP* button kahan hai?",
+ "handle": "@bablu.masterji",
+ "post_title": "Sicnorp button kahan hai? Nanaji ka phone 😂 Nanaji vs Phone, Part 1",
+ "tts": "gemini",
+ "format": "skit",
+ "trend": "Sicnorp (the made-up third button on the incoming-call screen, 'Third Option Theory' word wave, Instagram, ~8-12 Dec 2026)",
+ "fact": "A capacitive touchscreen senses the tiny electric charge your bare finger draws; ordinary (wool) gloves do not conduct, so the screen does not feel the touch (McGill Office for Science and Society)",
+ "cast": {
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  },
+  "vicky": {
+   "name": "Vicky",
+   "engine": "gemini",
+   "gvoice": "Sadachbia",
+   "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy"
+  },
+  "tinku": {
+   "name": "Tinku",
+   "engine": "gemini",
+   "gvoice": "Autonoe",
+   "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan"
+  },
+  "nanaji": {
+   "name": "Nanaji",
+   "engine": "gemini",
+   "gvoice": "Schedar",
+   "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "tinku",
+     "say": "नानाजी, सिकनॉर्प दबा दो!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, urgent, shouting quickly, fast and punchy"
+    },
+    {
+     "who": "nanaji",
+     "say": "हरा बटन दबा रहा हूँ, फ़ोन सुनता ही नहीं!",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, annoyed and puzzled, jabbing the phone again and again"
+    },
+    {
+     "who": "vicky",
+     "say": "गाइज़! नानाजी का फ़ोन सिकनॉर्प मोड में है!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, super excited, walking in, filming and shouting to the camera"
+    },
+    {
+     "who": "nanaji",
+     "say": "पिकनिक? कौन जा रहा है पिकनिक पे?",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, mishearing, cupping his ear, confused and hopeful"
+    },
+    {
+     "who": "masterji",
+     "say": "दस्ताने उतारिए! टच स्क्रीन उंगली की हल्की बिजली पहचानती है, ऊन उसे रोक देता है।",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, amused, passing by, explaining clearly with a smile"
+    },
+    {
+     "who": "nanaji",
+     "say": "हैलो? लोन? नहीं चाहिए!",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, answering the phone, then quickly and firmly refusing a spam caller"
+    },
+    {
+     "who": "nanaji",
+     "say": "अब समझा... असली सिकनॉर्प तो ये दस्ताना है!",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, slow realisation, then very proud and smug, punchline"
+    }
+   ]
+  }
+ ]
+}

@@ -7,12 +7,11 @@
  "tts": "sarvam",
  "sarvam_speaker": "harpreet_pa_narration",
  "sarvam_pace": 0.97,
- "engine_note": "new engine anim/gn/toon.py, animals anim/cast/animals.py",
+ "engine_note": "new engine anim/gn/toon.py, animals anim/cast/animals.py; long version (~2 min) asked by the owner 15 Dec",
  "title": "Bandar aur Magarmachh",
  "hook": "Magarmachh ne bandar ka *dil* kyun maanga?",
  "series": "BEDTIME KAHANI",
  "source": "Panchatantra (Book 4), Bandar aur Magarmachh",
- "post_title": "Magarmachh ne bandar ka dil kyun maanga? 🐒🐊 | Bandar aur Magarmachh | Panchatantra Moral Story in Hindi #shorts",
  "cast": {
   "narrator": {
    "name": "Naani",
@@ -49,23 +48,63 @@
    "beats": [
     {
      "who": "narrator",
-     "say": "नदी किनारे, जामुन के पेड़ पर एक चतुर बंदर रहता था।",
+     "say": "नदी किनारे एक बड़ा-सा जामुन का पेड़ था, और उस पर रहता था एक चतुर बंदर।",
      "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, opening the story, cosy and inviting"
     },
     {
      "who": "bandar",
-     "say": "लो दोस्त, मीठे-मीठे जामुन!",
-     "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, happily throwing jamuns down to his friend, generous"
+     "say": "वाह! आज तो जामुन और भी मीठे हैं!",
+     "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, munching happily, to himself, delighted"
+    },
+    {
+     "who": "narrator",
+     "say": "एक दिन नदी में से एक थका-हारा मगरमच्छ आया।",
+     "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, a new character arrives, gentle curiosity"
+    },
+    {
+     "who": "magar",
+     "say": "बंदर भाई, बड़ी भूख लगी है... कुछ खाने को मिलेगा?",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, tired and hungry, polite, a little pitiful, goofy"
+    },
+    {
+     "who": "bandar",
+     "say": "अरे, क्यों नहीं! लो दोस्त, मीठे-मीठे जामुन!",
+     "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, generous and friendly, throwing jamuns down"
     },
     {
      "who": "magar",
      "say": "वाह! इतने मीठे जामुन तो कभी नहीं खाए!",
-     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, munching with his mouth full, delighted, goofy"
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, munching with his mouth full, delighted"
     },
     {
      "who": "narrator",
-     "say": "मगरमच्छ कुछ जामुन अपनी पत्नी के लिए भी ले गया।",
+     "say": "उस दिन से दोनों पक्के दोस्त बन गए। रोज़ जामुन, रोज़ बातें, रोज़ हँसी।",
+     "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, warm and happy, a friendship montage"
+    },
+    {
+     "who": "bandar",
+     "say": "मगरू, तुम इतने जामुन खाते हो, एक दिन तुम भी जामुनी हो जाओगे!",
+     "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, teasing his friend, laughing"
+    },
+    {
+     "who": "magar",
+     "say": "हा हा हा! फिर तो मैं दुनिया का पहला जामुनी मगरमच्छ बनूँगा!",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, laughing loudly, proud and silly"
+    },
+    {
+     "who": "narrator",
+     "say": "एक दिन मगरमच्छ कुछ जामुन अपनी पत्नी के लिए भी ले गया।",
      "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, moving the story on, a hint of what is coming"
+    },
+    {
+     "who": "patni",
+     "say": "उफ़्फ़, कितने मीठे! ये कहाँ से लाए?",
+     "style": "the crocodile's wife, a greedy, dramatic, scheming crocodile lady, theatrical, tasting, surprised and greedy"
+    },
+    {
+     "who": "magar",
+     "say": "मेरा दोस्त है, बंदर। रोज़ खिलाता है।",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, proud of his friend, simple"
     },
     {
      "who": "patni",
@@ -74,13 +113,43 @@
     },
     {
      "who": "magar",
-     "say": "दिल? अरे... ठीक है, ले आता हूँ।",
-     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, nervous and unwilling, giving in to his wife, comic gulp"
+     "say": "दिल? पर... वो तो मेरा दोस्त है!",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, shocked, unwilling, nervous gulp"
+    },
+    {
+     "who": "patni",
+     "say": "दोस्त बड़ा या पत्नी? दिल नहीं लाए, तो मैं खाना-पीना छोड़ दूँगी! हूँह!",
+     "style": "the crocodile's wife, a greedy, dramatic, scheming crocodile lady, theatrical, sulking theatrically, turning away, comic drama"
+    },
+    {
+     "who": "magar",
+     "say": "अरे... ठीक है, ठीक है, ले आता हूँ।",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, giving in to his wife, defeated, comic"
     },
     {
      "who": "narrator",
-     "say": "अगले दिन मगरमच्छ बंदर को पीठ पर बिठाकर नदी में ले चला।",
+     "say": "अगले दिन मगरमच्छ फिर पेड़ के नीचे पहुँचा।",
      "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, building suspense gently"
+    },
+    {
+     "who": "magar",
+     "say": "दोस्त, तुम्हारी भाभी ने तुम्हें खाने पर बुलाया है! चलो, मेरी पीठ पर बैठ जाओ।",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, too sweet, hiding something, inviting"
+    },
+    {
+     "who": "bandar",
+     "say": "वाह! दावत! चलो चलो!",
+     "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, excited, innocent, jumping with joy"
+    },
+    {
+     "who": "narrator",
+     "say": "मगरमच्छ बंदर को पीठ पर बिठाकर गहरी नदी में ले चला।",
+     "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, suspense rising"
+    },
+    {
+     "who": "bandar",
+     "say": "मगरू, तुम्हारा घर कितना दूर है? यहाँ तो चारों तरफ़ पानी ही पानी है!",
+     "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, a little worried, looking around at the water"
     },
     {
      "who": "magar",
@@ -103,8 +172,13 @@
      "style": "Chintu the monkey, a cheerful, quick-witted young monkey, playful and bright, safe up on the tree, laughing at him, then firm"
     },
     {
+     "who": "magar",
+     "say": "हाय... जामुन भी गए, दोस्त भी गया।",
+     "style": "Magru the crocodile, a big, simple, slow-witted crocodile with a deep, goofy voice, sad and sorry, sighing, a little comic"
+    },
+    {
      "who": "narrator",
-     "say": "सीख: मुसीबत में घबराओ मत, ठंडे दिमाग़ से काम लो।",
+     "say": "सीख: मुसीबत में घबराओ मत, ठंडे दिमाग़ से काम लो। और दोस्त हमेशा सोच-समझकर चुनो।",
      "style": "a warm, loving Indian grandmother (Naani) telling a bedtime story to her grandchildren, soft, clear and lively, the lesson of the story, warm and wise, slow and clear"
     }
    ]

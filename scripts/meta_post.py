@@ -7,7 +7,8 @@ posts/<name>.json:
   {"check": true}                                   -> only check the token, Page, Instagram link and permissions
   {"delete_facebook_video": "<video id>"}           -> delete one Facebook Reel/video of the Page (owner request only)
   {"insights": true, "limit": 10}                   -> read-only: latest Instagram media with views, reach, skip rate, watch time
-  {"video_url": "https://...mp4", "targets": ["instagram", "facebook"],
+  {"video_url": "https://...mp4", "targets": ["instagram", "facebook"],   ("facebook_video" instead of "facebook" for
+   videos over 90 s: a normal Page video, optional "fb_title"; the Reels API only takes 3-90 s)
    "caption": "...", "first_comment": "...", "cover_url": "https://...jpg" (optional),
    "fb_description": "..." (optional, defaults to caption)}
 Writes status/<name>.json (ok, ids, links or error) into ./metaout for the `meta` branch.
@@ -148,6 +149,17 @@ def fb_reel(page_id, tok, job):
     return {'facebook_video_id': vid, 'facebook_url': f'https://www.facebook.com/reel/{vid}'}
 
 
+def fb_video(page_id, tok, job):
+    """A normal Page video (for videos over 90 s, which the Reels API refuses); Facebook fetches it from video_url."""
+    p = {'file_url': job['video_url'], 'description': job.get('fb_description') or job.get('caption', ''),
+         'published': 'true', 'access_token': tok}
+    if job.get('fb_title'):
+        p['title'] = job['fb_title']
+    r = call('POST', f'{G}/{page_id}/videos', p)
+    vid = r['id']
+    return {'facebook_video_id': vid, 'facebook_url': f'https://www.facebook.com/{page_id}/videos/{vid}'}
+
+
 def main(path):
     name = Path(path).stem
     job = json.loads(Path(path).read_text(encoding='utf-8'))
@@ -200,6 +212,8 @@ def main(path):
                 res.update(ig_reel(ig['id'], tok, job))
             if 'facebook' in targets:
                 res.update(fb_reel(page['id'], tok, job))
+            if 'facebook_video' in targets:            # over 90 s: a normal Page video instead of a Reel
+                res.update(fb_video(page['id'], tok, job))
             res['ok'] = True
     except MetaError as e:
         res['error'] = str(e)

@@ -2,14 +2,14 @@
  "slug": "bandar-magarmachh",
  "kind": "moral",
  "date": "2026-12-15",
- "note": "Owner-approved demo made 14 Dec 2026 night (owner: 'video abhi bana de, mai dekh lunga phir kal post kr dena'). The 15 Dec moral run posts this exact video instead of making one (MORAL_RUN.md section 0), then deletes these ready files in a commit.",
+ "note": "Owner-approved, made 15 Dec 2026 morning as the long version (owner: 'ye video long honi chahiye thi', 'atleast 1.5 min or 2 min'; the 67 s demo of 14 Dec was replaced). 2 min 30 s, so Facebook gets a normal Page video (target facebook_video: the Reels API only takes 3-90 s). The 15 Dec moral run posts this exact video instead of making one (MORAL_RUN.md section 0), then deletes these ready files in a commit.",
  "video": "ready/2026-12-15-moral-bandar-magarmachh.mp4",
  "cover": "ready/2026-12-15-moral-bandar-magarmachh.jpg",
- "length_s": 66.8,
+ "length_s": 149.8,
  "source": "Panchatantra (Book 4), Bandar aur Magarmachh",
  "youtube": {
   "title": "Magarmachh ne bandar ka dil kyun maanga? 🐒🐊 | Bandar aur Magarmachh | Panchatantra Moral Story in Hindi #shorts",
-  "description": "▶️ Poori kahani (5 min) dekho: https://www.youtube.com/watch?v=80kFOMdNZv4\nNadi kinare jamun ke ped par rehne wala chatur bandar, uska dost magarmachh, aur magarmachh ki laalchi patni jise bandar ka \"meetha dil\" chahiye tha! 🐒🐊\nSeekh: musibat mein ghabrao mat, thande dimaag se kaam lo.\nAapko is kahani se kya seekh mili? 👇\nKahani: Panchatantra ki 'Bandar aur Magarmachh' par aadharit · 🎙️ AI voice\n#moralstory #hindikahani #bedtimestory #panchatantra #kahaniyan #hindistories",
+  "description": "▶️ Poori kahani (5 min) dekho: https://www.youtube.com/watch?v=80kFOMdNZv4\nNadi kinare jamun ke ped par rehne wala chatur bandar, uska bhookha dost magarmachh, aur magarmachh ki laalchi patni jise bandar ka \"meetha dil\" chahiye tha! 🐒🐊\nSeekh: musibat mein ghabrao mat, thande dimaag se kaam lo.\nAapko is kahani se kya seekh mili? 👇\nKahani: Panchatantra ki 'Bandar aur Magarmachh' par aadharit · 🎙️ AI voice\n#moralstory #hindikahani #bedtimestory #panchatantra #kahaniyan #hindistories",
   "tags": [
    "panchatantra",
    "moral story in hindi",
@@ -27,6 +27,10 @@
   "firstCommentText": "Aapko is kahani se kya seekh mili? 👇 Poori 5 min wali kahani 👉 https://www.youtube.com/watch?v=80kFOMdNZv4"
  },
  "facebook": {
+  "targets": [
+   "facebook_video"
+  ],
+  "fb_title": "Bandar aur Magarmachh | Panchatantra ki Kahani | Bedtime Kahani",
   "fb_description": "Magarmachh ne bandar ka dil kyun maanga? 🐒🐊\nPanchatantra ki mashhoor kahani, Bedtime Kahani mein!\nSeekh: musibat mein ghabrao mat, thande dimaag se kaam lo.\nAapko is kahani se kya seekh mili? 👇\nPoori 5 min wali kahani YouTube par 👉 https://www.youtube.com/watch?v=80kFOMdNZv4\nKahani: Panchatantra ki 'Bandar aur Magarmachh' par aadharit · 🎙️ AI voice\n#moralstory #hindikahani #bedtimestory #panchatantra"
  },
  "thumb_offset_ms": 2000,

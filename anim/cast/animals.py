@@ -143,18 +143,19 @@ def monkey(c, x, y, s=0.9, t=0.0, flip=False, mood='happy', mouth=0.0, blink=0.0
 
 # ============================================================================ the crocodile
 def croc(c, x, y, s=1.0, t=0.0, flip=False, mouth=0.0, blink=0.0, mood='happy', lady=False, legs=False, swim=0.0,
-         look=0.0, raise_head=0.0, gulp=0.0):
+         look=0.0, raise_head=0.0, gulp=0.0, colors=None):
     """Magru the crocodile (lady=True: his wife, lighter green, long lashes, a pink flower and a bead necklace).
     (x, y) is the middle of his belly line; s his size (s=1 about 1100 units long). He faces right (flip: left).
     mouth 0..1 opens the long jaw (from the voice); mood 'happy', 'greedy' (half lids, licking), 'nervous'
     (brows up, a sweat drop), 'shock', 'dumb' (eyes crossed a little). look -1..1 moves his eyes (-1: back over his
     shoulder, at someone riding on him or behind him). swim 0..1 waves the tail (in water); legs=True
     draws four stubby legs (on land). raise_head 0..1 lifts his head. gulp 0..1 puffs his throat (a nervous swallow).
+    colors=(body, shade, belly) recolours him (e.g. a purple 'jamuni' crocodile in a daydream).
     Returns dict(face, back, snout)."""
     f = -1.0 if flip else 1.0
     # noted at his head (that is where he talks from); look < -0.5 means he looks back over his shoulder
     _note(c, x + f * 330 * s, s * 0.9, 0.6 * f * (-1.0 if look < -0.5 else 1.0), mouth)
-    col, sh, belly = (LADY, LADY_SH, LADY_BELLY) if lady else (CROC, CROC_SH, CROC_BELLY)
+    col, sh, belly = colors or ((LADY, LADY_SH, LADY_BELLY) if lady else (CROC, CROC_SH, CROC_BELLY))
     bob = 4 * math.sin(2 * math.pi * t / 2.1)
 
     def P(px, py):

@@ -14,7 +14,7 @@ by scheduled tasks. The scheduled tasks' own prompts carry the details of each r
 | Video | Guide | Posted on | Days | Live (IST) | Story queue | Log | YouTube playlist |
 |---|---|---|---|---|---|---|---|
 | Comedy skit with a science punchline, 20-35 s, 9:16, built on a fresh, specific trend | `SKIT_RUN.md` 2a-2c + the task prompt | **Instagram only** | every day | **4:00 PM** | `topics/skit_ideas.md` (fallback) | `topics/skits_used.csv` | none |
-| **"Bedtime Kahani"**: a moral story (Panchatantra, Hitopadesha, Jataka, Tenali/Birbal/Sheikh Chilli folk tales, Aesop...), 45-70 s, 9:16 | `MORAL_RUN.md` | **YouTube Shorts + Facebook Reels** | **Mon-Fri** | **6:00 PM** | `topics/moral_sources.md` | `topics/moral_used.csv` | `PLPXHj35rHj8c` "Gaon ki Kahaniyan 📖 Hindi Stories" |
+| **"Bedtime Kahani"**: a moral story (Panchatantra, Hitopadesha, Jataka, Tenali/Birbal/Sheikh Chilli folk tales, Aesop...), 2-3 min, 9:16 | `MORAL_RUN.md` | **YouTube Shorts + Facebook (normal Page video, over 90 s)** | **Mon-Fri** | **6:00 PM** | `topics/moral_sources.md` | `topics/moral_used.csv` | `PLPXHj35rHj8c` "Gaon ki Kahaniyan 📖 Hindi Stories" |
 | "Shanivaar ki Kahani": a ~5 min 16:9 normal story from a real source | `LONG_RUN.md` | YouTube (normal video) | **Sat** | **6:00 PM** | `topics/kahani_sources.md` | `topics/long_used.csv` | `PLPXHj35rHj8c` |
 | "Raat ki Kahani": a ~5 min 16:9 complete horror story from a real source | `LONG_RUN.md` + `HORROR_RUN.md` section 2 | YouTube (normal video) | **Sun** | **6:00 PM** | `topics/horror_sources.md` | `topics/long_used.csv` | `PLDlN13IblbOs` "Raat ki Kahani 👻 Hindi Horror Stories" |
 
@@ -38,8 +38,8 @@ posting) got 96 with 38%; the others 140-250 with 37-51%. So: (a) only a specifi
 started trending in the last 3-7 days, never a broad seasonal/generic theme; (b) the trend word is in the on-screen
 hook on frame 1 and in the first spoken line within 2 seconds, with movement from frame 1.
 
-> **Posting via Meta's own API (14 Dec 2026, Windsor trial ending):** Instagram Reels (4 PM skit) and Facebook Reels
-> (6 PM Shorts) are posted with `scripts/meta_post.sh posts/<name>.json` → workflow `meta-post` → result in
+> **Posting via Meta's own API (14 Dec 2026, Windsor trial ending):** Instagram Reels (4 PM skit) and Facebook videos
+> (6 PM moral stories; over 90 s they go up as a normal Page video, target `facebook_video`) are posted with `scripts/meta_post.sh posts/<name>.json` → workflow `meta-post` → result in
 > `status/<name>.json` on the `meta` branch (see the docstring of `scripts/meta_post.py`). The token is the repo
 > secret `IG_ACCESS_TOKEN` (a Facebook user token for the "Bablu Masterji" Page with Instagram linked; never expires;
 > checked 14 Dec). Other modes of the same workflow: `{"check": true}` checks the token; `{"insights": true, "limit": 10}`

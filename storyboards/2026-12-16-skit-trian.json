@@ -1,0 +1,81 @@
+{
+ "kind": "skit",
+ "look": "toon",
+ "engine_note": "new engine anim/gn/toon.py, cast anim/cast/instagram.py",
+ "series": "TINKU KE BAHANE · PART 1",
+ "title": "Trian",
+ "hook": "Din, raat ya *TRIAN*?",
+ "handle": "@bablu.masterji",
+ "post_title": "Din, raat ya TRIAN? 😂 Tinku ke Bahane, Part 1",
+ "tts": "gemini",
+ "format": "skit",
+ "trend": "Trian (the made-up third time of day between day and night, 'third option' invented-word wave on Instagram with pord/sicnorp/pleccative numbers; ThePrint 12 Dec, NewsD 14 Dec 2026)",
+ "fact": "After sunset, sunlight still reaches the upper atmosphere, which scatters it down, so the sky stays lit (civil twilight, sun up to 6 deg below the horizon); in India in December it lasts about 23-26 minutes (timeanddate.com; computed for 13-29 N)",
+ "cast": {
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  },
+  "vicky": {
+   "name": "Vicky",
+   "engine": "gemini",
+   "gvoice": "Sadachbia",
+   "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy"
+  },
+  "tinku": {
+   "name": "Tinku",
+   "engine": "gemini",
+   "gvoice": "Autonoe",
+   "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan"
+  },
+  "bua": {
+   "name": "Pammi Bua",
+   "engine": "gemini",
+   "gvoice": "Pulcherrima",
+   "style": "Pammi Bua, a dramatic Indian aunty in her 40s, loud TV-serial drama, comic wailing"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "tinku",
+     "say": "ट्रायन है बुआ! अभी रात नहीं!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, cheeky and quick, bargaining to keep playing outside, fast and punchy, starting instantly"
+    },
+    {
+     "who": "bua",
+     "say": "हाय! ये ट्रायन कौन सी बला है?",
+     "style": "Pammi Bua, a dramatic Indian aunty in her 40s, loud TV-serial drama, comic wailing, shocked and suspicious, waving her hand fan, over-the-top serial drama"
+    },
+    {
+     "who": "vicky",
+     "say": "गाइज़! ट्रायन में आसमान हरा हो जाता है!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, super excited, walking in and filming the sky, hyped and loud"
+    },
+    {
+     "who": "bua",
+     "say": "हरा?! मेरे सफ़ेद कपड़े!",
+     "style": "Pammi Bua, a dramatic Indian aunty in her 40s, loud TV-serial drama, comic wailing, horrified gasp, panicking about her white washing, comic wail"
+    },
+    {
+     "who": "masterji",
+     "say": "हरा नहीं, ये गोधूलि है! सूरज डूबने के बाद भी ऊपर की हवा धूप बिखेरती है, लगभग पच्चीस मिनट।",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, passing by in the lane, amused, raising his bamboo pointer to the sky, clear and brisk, not too slow"
+    },
+    {
+     "who": "tinku",
+     "say": "पच्चीस मिनट? बुआ, बाय!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, delighted, already running off to play, quick and cheeky"
+    },
+    {
+     "who": "bua",
+     "say": "टिंकू! ट्रायन ख़त्म, चप्पल शुरू!",
+     "style": "Pammi Bua, a dramatic Indian aunty in her 40s, loud TV-serial drama, comic wailing, shouting after him like an angry Indian aunty, raising her slipper, punchline, comic threat"
+    }
+   ]
+  }
+ ]
+}

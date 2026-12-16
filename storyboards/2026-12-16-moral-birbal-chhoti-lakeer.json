@@ -7,7 +7,7 @@
  "tts": "sarvam",
  "sarvam_speaker": "harpreet_pa_narration",
  "sarvam_pace": 0.97,
- "engine_note": "new engine anim/gn/toon.py; 'Birbal se Tez?' challenge format with the 'Aap kya karte?' A/B pause (owner 16 Dec 2026), 45-60 s",
+ "engine_note": "new engine anim/gn/toon.py; 'Birbal se Tez?' challenge format with the 'Aap kya karte?' A/B pause (owner 16 Dec 2026), 45-60 s; cut to 11 lines for length (under 60 s)",
  "title": "Chhoti Lakeer",
  "hook": "Lakeer ko *bina chhue* chhota karo!",
  "series": "BIRBAL SE TEZ?",
@@ -53,7 +53,7 @@
     },
     {
      "who": "narrator",
-     "say": "एक दिन बादशाह अकबर ने दरबार की दीवार पर एक लंबी लकीर खींची, और सबको ये चुनौती दे दी।",
+     "say": "बादशाह अकबर ने दरबार की दीवार पर एक लकीर खींचकर, सबको ये चुनौती दी।",
      "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, setting the scene, curious and lively"
     },
     {
@@ -65,11 +65,6 @@
      "who": "darbari",
      "say": "रुकिए, मैं फूँक मारकर छोटी कर देता हूँ!",
      "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice, over-confident silly idea, puffing up his cheeks, comic"
-    },
-    {
-     "who": "narrator",
-     "say": "लकीर टस से मस नहीं हुई! सारे दरबारी सिर खुजाने लगे।",
-     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, amused, a little giggle in the voice"
     },
     {
      "who": "akbar",
@@ -105,11 +100,6 @@
      "who": "narrator",
      "say": "सही जवाब था B! सीख: किसी को छोटा करने की बजाय, ख़ुद को बड़ा बनाओ।",
      "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, the answer and the lesson, warm and wise, clear"
-    },
-    {
-     "who": "darbari",
-     "say": "अगली बार मैं पहले बीरबल से पूछूँगा!",
-     "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice, sheepish, comic last word, whispering to himself"
     }
    ]
   }

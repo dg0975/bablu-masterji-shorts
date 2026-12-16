@@ -55,3 +55,16 @@ cast entries, `gb.SCALE` the usual sizes. First used in `anim/stories/comedy-six
 
 Voice styles: start every beat's `style` with the person's `gb.VOICES[...]['style']`, then add the moment. Bhoot is never
 a pale Villager: always `gb.bhoot`. At night give him a pale blue glow (`toon.night(..., glows=[(face, 420, (0.35, 0.42, 0.6), 0.5)])`).
+
+## `akbar_birbal.py`: the "Birbal se Tez?" cast (made 16 Dec 2026)
+
+`from cast import akbar_birbal as ab`, then `ab.AKBAR.draw(...)` followed by `ab.royal(c, info, s, t)`, `ab.BIRBAL.draw(...)`,
+`ab.CHHOTE.draw(...)`. `ab.VOICES` holds the storyboard cast entries, `ab.SCALE` the usual sizes. Our own looks, never a TV
+serial's. First used in `anim/stories/moral-birbal-chhoti-lakeer` (Akbar-Birbal folk tale "Chhoti Lakeer").
+
+| Who | Look | Clothes (colours) | Signature | Voice (Gemini) |
+|---|---|---|---|---|
+| **Akbar** | round face, thick moustache, small royal belly | gold turban `#f2b632` with a white plume and red jewel, maroon jama `#7a1f3d`, green sash `#2e6b4f`, pearls | sets the court a tricky challenge, big royal laugh | Alnilam |
+| **Birbal** | long face, neat moustache | red turban `#d9534f`, white angrakha `#f4efe2`, mustard trousers `#d9b55a`, teal stole `#2a9d8f` | calm, smiling, solves it in one move | Iapetus |
+| **Chhote Lal** (court clerk) | plump (`belly=0.85`), round glasses, big eyes | small white turban, green kurta `#5a9a48`, dhoti | over-eager, silly ideas (tries to blow the line away) | Achird |
+| Narrator (Naani, off screen) | | | quiz-show energy for the "Aap kya karte?" pause | Gacrux |

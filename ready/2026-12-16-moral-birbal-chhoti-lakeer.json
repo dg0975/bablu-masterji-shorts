@@ -1,0 +1,45 @@
+{
+ "slug": "birbal-chhoti-lakeer",
+ "kind": "moral",
+ "date": "2026-12-16",
+ "note": "Made 16 Dec 2026 morning in a chat at the owner's request ('birbal wala jo new video banaya hai daily youtube or fb k liye wo push kar do'; the first Birbal demo from another chat could not be found, so it was made again here). First 'Birbal se Tez?' challenge Short (owner 16 Dec: Mon-Fri challenge stories, 45-60 s, 'Aap kya karte?' A/B pause). About 60 s, so Facebook gets a Reel (target facebook). The 16 Dec moral run posts this exact video instead of making one (MORAL_RUN.md section 0), then deletes these ready files in a commit.",
+ "video": "ready/2026-12-16-moral-birbal-chhoti-lakeer.mp4",
+ "cover": "ready/2026-12-16-moral-birbal-chhoti-lakeer.jpg",
+ "length_s": 60.6,
+ "source": "Akbar-Birbal folk tale, 'Chhoti Lakeer'",
+ "youtube": {
+  "title": "Lakeer ko bina chhue chhota kaise karoge? 🤔 | Birbal se Tez? | Akbar Birbal Story in Hindi #shorts",
+  "description": "▶️ Poori kahani (5 min) dekho: https://www.youtube.com/watch?v=80kFOMdNZv4\nBadshah Akbar ki chunauti: deewar ki lakeer ko chhota karo, par chhoona mana hai! Darbari phoonk maarte reh gaye... Birbal ne kya kiya? 🤯\nSeekh: kisi ko chhota karne ki bajaye, khud ko bada banao.\nAap kya karte, A ya B? Comment mein likho! 👇\nKahani: Akbar-Birbal ki lok-katha 'Chhoti Lakeer' par aadharit · 🎙️ AI voice\n#akbarbirbal #moralstory #hindikahani #birbal #paheli #hindistories",
+  "tags": [
+   "akbar birbal",
+   "akbar birbal story in hindi",
+   "birbal ki chaturai",
+   "moral story in hindi",
+   "hindi kahani",
+   "birbal se tez",
+   "paheli",
+   "chhoti lakeer",
+   "cartoon story hindi"
+  ],
+  "category": "ENTERTAINMENT",
+  "type": "short",
+  "madeForKids": false,
+  "isAiGeneratedContent": false,
+  "firstCommentText": "Aap kya karte, A ya B? 👇 Sach batao, Birbal se pehle jawab mila? Poori 5 min wali kahani 👉 https://www.youtube.com/watch?v=80kFOMdNZv4"
+ },
+ "facebook": {
+  "targets": [
+   "facebook"
+  ],
+  "fb_title": "Chhoti Lakeer | Akbar-Birbal ki Kahani | Birbal se Tez?",
+  "fb_description": "Lakeer ko bina chhue chhota kaise karoge? 🤔\nAkbar-Birbal ki mashhoor kahani, 'Birbal se Tez?' mein!\nSeekh: kisi ko chhota karne ki bajaye, khud ko bada banao.\nAap kya karte, A ya B? Comment mein likho! 👇\nPoori 5 min wali kahani YouTube par 👉 https://www.youtube.com/watch?v=80kFOMdNZv4\nKahani: Akbar-Birbal ki lok-katha 'Chhoti Lakeer' par aadharit · 🎙️ AI voice\n#akbarbirbal #moralstory #hindikahani #birbal"
+ },
+ "thumb_offset_ms": 1500,
+ "log_row": {
+  "date": "2026-12-16",
+  "slug": "birbal-chhoti-lakeer",
+  "source": "Akbar-Birbal folk tale",
+  "title": "Chhoti Lakeer"
+ },
+ "related_video": "https://www.youtube.com/watch?v=80kFOMdNZv4"
+}

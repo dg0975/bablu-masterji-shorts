@@ -10,6 +10,10 @@ by scheduled tasks. The scheduled tasks' own prompts carry the details of each r
 > legend of a real place), retold in our own words with a credit line. The made-up "Golu aur Bhoot" horror-comedy
 > (Mon/Wed/Fri, one episode posted 14 Dec and taken down the same night, owner: "maza nhi aaya isme") and the
 > Tue/Thu 2-part horror Shorts are **stopped**; their scheduled tasks are turned off.
+>
+> **Mon-Fri 6 PM slot since 16 Dec 2026: "Challenge Kahani"** (45-60 s, YouTube Shorts + Facebook Reel; formats
+> Birbal se Tez? / Betaal ka Sawaal / Chor Pakdo in rotation): see `CHALLENGE_RUN.md` (it replaces the "Bedtime
+> Kahani" row below where they differ; queue `topics/challenge_sources.md`, log `topics/challenge_used.csv`).
 
 | Video | Guide | Posted on | Days | Live (IST) | Story queue | Log | YouTube playlist |
 |---|---|---|---|---|---|---|---|

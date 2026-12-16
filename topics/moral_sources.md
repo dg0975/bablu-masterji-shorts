@@ -10,7 +10,7 @@ Format: slug: collection, title | characters | the story in 2 lines | the lesson
 
 ## Queue
 
-- bandar-magarmachh: Panchatantra (Book 4, Labdhapranasham), "Bandar aur Magarmachh" | a cheerful monkey on a jamun
+- bandar-magarmachh (used 2026-12-15): Panchatantra (Book 4, Labdhapranasham), "Bandar aur Magarmachh" | a cheerful monkey on a jamun
   tree by the river, a simple crocodile, the crocodile's scheming wife | The monkey shares sweet jamuns with his
   friend the crocodile every day; the wife wants the monkey's heart, so the crocodile invites him home on his back
   and, mid-river, tells the truth. The monkey keeps calm: "Arre, mera dil to main ped par hi chhod aaya!", they swim

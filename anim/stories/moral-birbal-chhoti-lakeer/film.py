@@ -34,7 +34,7 @@ from cast import akbar_birbal as ab  # noqa: E402
 
 LINES = json.loads((HERE / 'voice' / 'lines.json').read_text())
 WHO = ['akbar', 'narrator', 'darbari', 'darbari', 'akbar', 'narrator', 'birbal', 'narrator', 'darbari', 'akbar', 'narrator']
-END_BIG, END_SUB = os.environ.get('END_BIG', 'NAYI KAHANI'), os.environ.get('END_SUB', 'KAL SHAAM 6 BAJE')
+END_BIG, END_SUB = os.environ.get('END_BIG', 'NAYA CHALLENGE'), os.environ.get('END_SUB', 'KAL SHAAM 6 BAJE')
 YELLOW = (255, 214, 10)
 GAP = 0.15
 COUNT = 2.1                                       # the silent 3-2-1 after "A ya B?"

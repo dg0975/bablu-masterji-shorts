@@ -10,11 +10,6 @@ Format: slug: collection, title | characters | the story in 2 lines | the lesson
 
 ## Queue
 
-- birbal-chhoti-lakeer: Akbar-Birbal folk tale, "Chhoti Lakeer" | Akbar, Birbal, the court clerk Chhote Lal | Akbar draws a
-  line on the darbar wall: make it shorter without touching it; the court is stumped (Chhote Lal tries to blow it away);
-  Birbal draws a much longer line beside it, so the first one looks short | Seekh: kisi ko chhota karne ki bajaye, khud
-  ko bada banao | soften: nothing. First "Birbal se Tez?" challenge Short (16 Dec 2026, 'Aap kya karte?' A/B pause),
-  made in a chat and waiting in `ready/` for the 16 Dec run
 - bandar-magarmachh: Panchatantra (Book 4, Labdhapranasham), "Bandar aur Magarmachh" | a cheerful monkey on a jamun
   tree by the river, a simple crocodile, the crocodile's scheming wife | The monkey shares sweet jamuns with his
   friend the crocodile every day; the wife wants the monkey's heart, so the crocodile invites him home on his back

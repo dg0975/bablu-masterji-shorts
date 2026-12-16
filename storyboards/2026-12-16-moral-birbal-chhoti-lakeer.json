@@ -1,0 +1,117 @@
+{
+ "kind": "skit",
+ "theme": "village",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "kahani",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "engine_note": "new engine anim/gn/toon.py; 'Birbal se Tez?' challenge format with the 'Aap kya karte?' A/B pause (owner 16 Dec 2026), 45-60 s",
+ "title": "Chhoti Lakeer",
+ "hook": "Lakeer ko *bina chhue* chhota karo!",
+ "series": "BIRBAL SE TEZ?",
+ "source": "Akbar-Birbal folk tale, 'Chhoti Lakeer' (the line made shorter without touching it)",
+ "cast": {
+  "narrator": {
+   "name": "Naani",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "offscreen": true,
+   "rate": 1,
+   "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy"
+  },
+  "akbar": {
+   "name": "Akbar",
+   "engine": "gemini",
+   "gvoice": "Alnilam",
+   "rate": 1,
+   "style": "Badshah Akbar, a grand, good-humoured Mughal emperor in his 40s with a deep, rich, royal voice"
+  },
+  "birbal": {
+   "name": "Birbal",
+   "engine": "gemini",
+   "gvoice": "Iapetus",
+   "rate": 1,
+   "style": "Birbal, the emperor's witty, confident minister in his 40s, smooth, smiling and clever voice"
+  },
+  "darbari": {
+   "name": "Chhote Lal",
+   "engine": "gemini",
+   "gvoice": "Achird",
+   "rate": 1,
+   "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "akbar",
+     "say": "इस लकीर को छोटा करके दिखाओ, पर इसे छूना मना है!",
+     "style": "Badshah Akbar, a grand, good-humoured Mughal emperor in his 40s with a deep, rich, royal voice, playful, setting a tricky challenge to the whole court, booming and amused"
+    },
+    {
+     "who": "narrator",
+     "say": "एक दिन बादशाह अकबर ने दरबार की दीवार पर एक लंबी लकीर खींची, और सबको ये चुनौती दे दी।",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, setting the scene, curious and lively"
+    },
+    {
+     "who": "darbari",
+     "say": "हुज़ूर, बिना छुए? ये तो कोई जादूगर ही कर सकता है!",
+     "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice, baffled and dramatic, comic"
+    },
+    {
+     "who": "darbari",
+     "say": "रुकिए, मैं फूँक मारकर छोटी कर देता हूँ!",
+     "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice, over-confident silly idea, puffing up his cheeks, comic"
+    },
+    {
+     "who": "narrator",
+     "say": "लकीर टस से मस नहीं हुई! सारे दरबारी सिर खुजाने लगे।",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, amused, a little giggle in the voice"
+    },
+    {
+     "who": "akbar",
+     "say": "बीरबल, अब तुम्हारी बारी!",
+     "style": "Badshah Akbar, a grand, good-humoured Mughal emperor in his 40s with a deep, rich, royal voice, turning to his favourite minister, expectant, a smile in the voice"
+    },
+    {
+     "who": "narrator",
+     "say": "रुको! बीरबल से पहले आप बताओ, आप क्या करते? A या B, कमेंट में लिखो!",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, stopping the story to challenge the viewer directly, excited quiz-host energy"
+    },
+    {
+     "who": "birbal",
+     "say": "हुज़ूर, ये तो बहुत आसान है।",
+     "style": "Birbal, the emperor's witty, confident minister in his 40s, smooth, smiling and clever voice, relaxed, confident, a little mischievous"
+    },
+    {
+     "who": "narrator",
+     "say": "बीरबल ने बिना छुए, उसके बगल में एक और, कहीं ज़्यादा लंबी लकीर खींच दी।",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, revealing the clever trick, delighted"
+    },
+    {
+     "who": "darbari",
+     "say": "अरे वाह! अब तो पहली लकीर अपने आप छोटी लगने लगी!",
+     "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice, amazed, comic realisation"
+    },
+    {
+     "who": "akbar",
+     "say": "शाबाश बीरबल! लकीर को छुआ भी नहीं, और छोटी भी कर दी!",
+     "style": "Badshah Akbar, a grand, good-humoured Mughal emperor in his 40s with a deep, rich, royal voice, laughing with delight, proud"
+    },
+    {
+     "who": "narrator",
+     "say": "सही जवाब था B! सीख: किसी को छोटा करने की बजाय, ख़ुद को बड़ा बनाओ।",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, the answer and the lesson, warm and wise, clear"
+    },
+    {
+     "who": "darbari",
+     "say": "अगली बार मैं पहले बीरबल से पूछूँगा!",
+     "style": "Chhote Lal, a plump, comic court clerk who is always over-eager and a little silly, funny nasal voice, sheepish, comic last word, whispering to himself"
+    }
+   ]
+  }
+ ]
+}

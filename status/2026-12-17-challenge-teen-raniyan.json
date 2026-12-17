@@ -1,0 +1,25 @@
+{
+ "storyboard": "storyboards/2026-12-17-challenge-teen-raniyan.json",
+ "storyboard_md5": "ded147ef0b800e58d0cc8ab5614a265b",
+ "engine": "sarvam",
+ "model": "bulbul:v4-flash",
+ "speaker": "harpreet_pa_narration",
+ "pace": 0.97,
+ "ok": true,
+ "error": null,
+ "clips": {
+  "8ec9de9fd8f96b2f": "clips/8ec9de9fd8f96b2f.wav",
+  "5a1248efc258d67b": "clips/5a1248efc258d67b.wav",
+  "04f8d13520656592": "clips/04f8d13520656592.wav",
+  "526b39db1bf2b787": "clips/526b39db1bf2b787.wav",
+  "709a2da6e3a55f67": "clips/709a2da6e3a55f67.wav",
+  "6366a1f4d73edb0e": "clips/6366a1f4d73edb0e.wav",
+  "ba855cd9f39c9328": "clips/ba855cd9f39c9328.wav",
+  "428dee6d190e0433": "clips/428dee6d190e0433.wav",
+  "6757bfec7c4d9fe7": "clips/6757bfec7c4d9fe7.wav",
+  "2095885626fca71c": "clips/2095885626fca71c.wav",
+  "9d39aa4d3b8d55f9": "clips/9d39aa4d3b8d55f9.wav"
+ },
+ "gemini_key": 2,
+ "gemini_model": "gemini-3.8-flash-tts"
+}

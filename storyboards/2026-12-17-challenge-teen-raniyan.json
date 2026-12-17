@@ -1,0 +1,107 @@
+{
+ "kind": "skit",
+ "theme": "village",
+ "look": "toon",
+ "handle": "@bablu.masterji",
+ "format": "kahani",
+ "tts": "sarvam",
+ "sarvam_speaker": "harpreet_pa_narration",
+ "sarvam_pace": 0.97,
+ "engine_note": "new engine anim/gn/toon.py; 'Betaal ka Sawaal' challenge format (owner 16 Dec 2026), 45-60 s, Betaal's riddle pause with 1/2/3 cards and 3-2-1",
+ "title": "Teen Naazuk Raniyaan",
+ "hook": "Sabse *naazuk* rani kaun?",
+ "series": "BETAAL KA SAWAAL",
+ "source": "Baital Pachisi (Vikram-Betaal), 'Teen Naazuk Raniyaan' (the three delicate queens)",
+ "cast": {
+  "narrator": {
+   "name": "Naani",
+   "engine": "gemini",
+   "gvoice": "Gacrux",
+   "offscreen": true,
+   "rate": 1,
+   "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy"
+  },
+  "vikram": {
+   "name": "Vikram",
+   "engine": "gemini",
+   "gvoice": "Orus",
+   "rate": 1,
+   "style": "Raja Vikram, a brave, calm and wise young king in his 30s, firm, warm, confident voice"
+  },
+  "betaal": {
+   "name": "Betaal",
+   "engine": "gemini",
+   "gvoice": "Algenib",
+   "rate": 1,
+   "style": "Betaal, a mischievous old spirit who rides on the king's back, raspy, creaky, playful and teasing voice with a cackle, spooky but friendly, never frightening for children"
+  },
+  "rani": {
+   "name": "Pehli Rani",
+   "engine": "gemini",
+   "gvoice": "Despina",
+   "rate": 1,
+   "style": "the first queen, a very delicate, dramatic young queen, high, soft, fussy voice"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "betaal",
+     "say": "विक्रम! कहानी सुनो, और आख़िर में मेरे सवाल का जवाब दो!",
+     "style": "Betaal, a mischievous old spirit who rides on the king's back, raspy, creaky, playful and teasing voice with a cackle, spooky but friendly, never frightening for children, teasing the king as he carries him through the night forest, playful challenge"
+    },
+    {
+     "who": "narrator",
+     "say": "एक राजा की तीन रानियाँ थीं, और तीनों बड़ी नाज़ुक!",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, starting the story, amused, lively"
+    },
+    {
+     "who": "narrator",
+     "say": "पहली रानी पर कमल की एक पंखुड़ी गिरी, और उसे चोट लग गई!",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, gently comic, surprised"
+    },
+    {
+     "who": "rani",
+     "say": "हाय! पंखुड़ी कितनी भारी थी!",
+     "style": "the first queen, a very delicate, dramatic young queen, high, soft, fussy voice, over-dramatic, wailing, comic"
+    },
+    {
+     "who": "narrator",
+     "say": "दूसरी रानी चाँदनी में बैठी, और उसे छाले पड़ गए!",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, amused, wide-eyed"
+    },
+    {
+     "who": "narrator",
+     "say": "तीसरी ने तो बस दूर से मूसल की धम-धम सुनी, और हाथों में छाले पड़ गए!",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, building up, mysterious then surprised"
+    },
+    {
+     "who": "betaal",
+     "say": "बोलो विक्रम! सबसे नाज़ुक रानी कौन थी?",
+     "style": "Betaal, a mischievous old spirit who rides on the king's back, raspy, creaky, playful and teasing voice with a cackle, spooky but friendly, never frightening for children, sly, asking his riddle, drawn out, a little cackle"
+    },
+    {
+     "who": "narrator",
+     "say": "रुको! विक्रम से पहले आप बताओ: एक, दो या तीन? कमेंट करो!",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, stopping the story to challenge the viewer directly, excited quiz-host energy"
+    },
+    {
+     "who": "vikram",
+     "say": "तीसरी! बाकी दोनों को कुछ छुआ, पर उसे सिर्फ़ आवाज़ से छाले पड़े!",
+     "style": "Raja Vikram, a brave, calm and wise young king in his 30s, firm, warm, confident voice, calm and sure, explaining clearly"
+    },
+    {
+     "who": "betaal",
+     "say": "सही जवाब! पर तुम बोल पड़े... तो मैं चला!",
+     "style": "Betaal, a mischievous old spirit who rides on the king's back, raspy, creaky, playful and teasing voice with a cackle, spooky but friendly, never frightening for children, delighted cackle, then teasing as he flies away"
+    },
+    {
+     "who": "narrator",
+     "say": "सीख: ध्यान से सुनो, जवाब छोटी बात में छुपा होता है! आपने सही बताया?",
+     "style": "a warm, lively Indian grandmother (Naani) telling a quick, playful story to her grandchildren, clear and bright, quiz-show energy, warm lesson, then a bright question to the viewer"
+    }
+   ]
+  }
+ ]
+}

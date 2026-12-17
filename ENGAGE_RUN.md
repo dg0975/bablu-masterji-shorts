@@ -26,9 +26,17 @@ series "Gaon ki Kahani" (log `topics/kahani_used.csv`). Find out which video a c
 logs) and answer in that series' voice: spooky storyteller on a horror video, warm and cheerful on a normal
 story ("Next part kab?": "Kal shaam 7 baje 😊"; never a spooky line there).
 
-## 1. Instagram comments (Windsor, connector `instagram`, account `17841447594425526`)
-1. `get_data` fields `comment_id, comment_text, comment_username, comment_timestamp, media_id`,
-   `date_preset` `last_3dT`.
+## 1. Instagram comments (Meta API with the repo secret `IG_ACCESS_TOKEN`; Windsor only as a fallback)
+> **17 Dec 2026 (owner): "Use instagram access token".** Windsor reads are paused (Free plan, 3 accounts), so
+> Instagram comments go through the `meta-post` workflow; the token never leaves GitHub, never print or handle it.
+1. Read: write `posts/<date>-ig-comments-<hhmm>.json` = `{"ig_comments": true, "days": 3}` and run
+   `bash scripts/meta_post.sh posts/<that>.json`; the result's `comments` list has `comment_id, media_id, username,
+   timestamp, text, we_replied` (newest first). Skip `we_replied: true`, and our own first comments (empty
+   `username` with a "Bonus sawaal" / quiz text we posted).
+   Reply: one file `{"ig_replies": [{"comment_id": "...", "message": "..."}, ...]}` (max 25) through the same script;
+   each row in `replies` has `ok` / `reply_id` or `error`. Log only the ones with `ok: true`.
+   If the workflow fails, fall back to Windsor `get_data` fields `comment_id, comment_text, comment_username,
+   comment_timestamp, media_id`, `date_preset` `last_3dT`, and `reply_to_comment`.
 2. Skip: comments by `bablu.masterji` (our own), ids already in `topics/replied_comments.csv`, empty
    or emoji-only comments older than 12 h, spam/links/promotion ("follow back", "DM for collab",
    any URL), and abusive or sexual comments (skip, do not reply; mention the count in the report).

@@ -46,7 +46,7 @@ the fair clues shown before the pause | what to soften
 
 ## Betaal ka Sawaal (Baital Pachisi; the tale ends in Betaal's riddle, Vikram's answer from the source)
 
-- teen-raniyan | Betaal ka Sawaal | Baital Pachisi, "Teen Naazuk Raniyaan" | Vikram, Betaal, a king, three queens | One
+- teen-raniyan (used 2026-12-17) | Betaal ka Sawaal | Baital Pachisi, "Teen Naazuk Raniyaan" | Vikram, Betaal, a king, three queens | One
   queen is bruised by a falling lotus petal, one blisters in the moonlight, one gets blisters on her hands just from
   the sound of a far pestle | "Sabse naazuk rani kaun?" → the third: the others were touched by petal or moonlight, she
   only heard a sound | the petal, the moonlight, the pestle sound all shown | nothing; our own Vikram and Betaal

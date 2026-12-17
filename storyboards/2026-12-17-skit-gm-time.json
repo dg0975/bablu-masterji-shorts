@@ -1,0 +1,81 @@
+{
+ "kind": "skit",
+ "look": "toon",
+ "engine_note": "new engine anim/gn/toon.py, cast anim/cast/instagram.py",
+ "series": "VICKY KA VLOG · PART 2",
+ "title": "GM time",
+ "hook": "Abhi *GM* time hai?!",
+ "handle": "@bablu.masterji",
+ "post_title": "GM time: na AM, na PM? 😂 Vicky ka Vlog, Part 2",
+ "tts": "gemini",
+ "format": "skit",
+ "trend": "GM time (made-up third time of day beside AM and PM, e.g. '6:24 GM', part of the Instagram 'third option' invented-word wave with pord/sicnorp/pleccative numbers; ThePrint 12 Dec 2026)",
+ "fact": "a.m. = ante meridiem (before midday), p.m. = post meridiem (after midday): the M is midday/meridian; at solar noon the Sun crosses the meridian and is highest in the sky, so shadows are the shortest of the day (NIST Times of day FAQ; timeanddate.com solar noon)",
+ "cast": {
+  "masterji": {
+   "name": "Masterji",
+   "engine": "gemini",
+   "gvoice": "Charon",
+   "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear"
+  },
+  "vicky": {
+   "name": "Vicky",
+   "engine": "gemini",
+   "gvoice": "Sadachbia",
+   "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy"
+  },
+  "tinku": {
+   "name": "Tinku",
+   "engine": "gemini",
+   "gvoice": "Autonoe",
+   "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan"
+  },
+  "nanaji": {
+   "name": "Nanaji",
+   "engine": "gemini",
+   "gvoice": "Schedar",
+   "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny"
+  }
+ },
+ "scenes": [
+  {
+   "beats": [
+    {
+     "who": "vicky",
+     "say": "GM टाइम, गाइज़! न AM, न PM!",
+     "style": "Vicky, a 19-year-old Indian college boy who thinks he is a famous influencer, vlogging into a selfie stick, loud vlogger energy, super hyped, walking onto the terrace filming himself, fast and punchy, starting instantly"
+    },
+    {
+     "who": "nanaji",
+     "say": "GM? गुड मॉर्निंग? भरी दोपहर में?",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, just woken from his afternoon nap on the charpai, confused, mishearing"
+    },
+    {
+     "who": "tinku",
+     "say": "नानाजी, GM में परछाई गायब हो जाती है!",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, teasing his grandfather, mischievous, quick"
+    },
+    {
+     "who": "nanaji",
+     "say": "हाय! मेरी परछाई कौन ले गया?",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, looking down at his feet in comic panic, alarmed gasp"
+    },
+    {
+     "who": "masterji",
+     "say": "कोई नहीं ले गया! दोपहर में सूरज सबसे ऊपर होता है, तो परछाई सबसे छोटी। AM-PM का M यही दोपहर है!",
+     "style": "Masterji, a funny and warm Indian school teacher in his 50s, confident, lively and clear, calling from the next roof, amused, raising his bamboo pointer to the sun, clear and brisk, not too slow"
+    },
+    {
+     "who": "nanaji",
+     "say": "अच्छा, M माने मील टाइम! खाना लाओ!",
+     "style": "Nanaji, a sweet, slightly deaf Indian grandfather in his 70s, slow to catch on, warm and funny, relieved and suddenly hungry, happy, calling loudly into the house"
+    },
+    {
+     "who": "tinku",
+     "say": "नानाजी के तीन टाइम: खाना, सोना, फिर सोना।",
+     "style": "Tinku, a cheeky 10-year-old Indian boy with a high, childlike voice, sassy and deadpan, deadpan roast to the audience, punchline, dry and cheeky"
+    }
+   ]
+  }
+ ]
+}

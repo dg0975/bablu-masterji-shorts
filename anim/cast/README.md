@@ -68,3 +68,17 @@ serial's. First used in `anim/stories/moral-birbal-chhoti-lakeer` (Akbar-Birbal 
 | **Birbal** | long face, neat moustache | red turban `#d9534f`, white angrakha `#f4efe2`, mustard trousers `#d9b55a`, teal stole `#2a9d8f` | calm, smiling, solves it in one move | Iapetus |
 | **Chhote Lal** (court clerk) | plump (`belly=0.85`), round glasses, big eyes | small white turban, green kurta `#5a9a48`, dhoti | over-eager, silly ideas (tries to blow the line away) | Achird |
 | Narrator (Naani, off screen) | | | quiz-show energy for the "Aap kya karte?" pause | Gacrux |
+
+## `betaal.py`: the "Betaal ka Sawaal" cast (made 17 Dec 2026)
+
+`from cast import betaal as vb`, then `vb.vikram(c, x, y, s, t=t, turn=..., **pose)` (VIKRAM.draw plus his turban brooch)
+and `vb.betaal(c, x, y, s, t=t, turn=0.6, mouth=m, mood='grin'|'sly'|'laugh'|'shock', rot=0|180)`; `vb.glow(c, x, y, s)`
+before him at night. `(x, y)` for Betaal is his waist (he floats). `vb.VOICES` holds the storyboard cast entries, `vb.SCALE`
+the usual sizes. The people inside each tale (kings, queens...) are new for every story and live in that film's `film.py`.
+Our own looks, never a TV serial's. First used in `anim/stories/challenge-teen-raniyan` (Baital Pachisi, "Teen Naazuk Raniyaan").
+
+| Who | Look | Clothes (colours) | Signature | Voice (Gemini) |
+|---|---|---|---|---|
+| **Vikram** (Raja Vikramaditya) | long face, black moustache, short beard (stubble) | saffron turban `#e8872a` with a gold-and-teal brooch and white plume, royal-blue angrakha `#1f4e8c`, gold stole `#e8b53a`, cream trousers | carries Betaal on his back through the night forest; answers calmly and wisely | Orus |
+| **Betaal** (the spirit) | a figure of his own, never a Villager: no legs, a wispy tail, thin bony body, big head with pointy ears, a flame of wild white hair, big yellow eyes, hooked nose, toothy grin; floats and bobs; can hang upside down (`rot=180`) | pale green skin `#a9cdb4`, ragged purple wrap `#6a3f8f`; a soft pale-green glow at night | tells the tale, asks the riddle, and flies back to his banyan tree when Vikram speaks | Algenib (raspy, cackling, friendly-spooky) |
+| Narrator (Naani, off screen) | | | quiz-show energy for the pause | Gacrux |

@@ -7,6 +7,8 @@ posts/<name>.json:
   {"check": true}                                   -> only check the token, Page, Instagram link and permissions
   {"delete_facebook_video": "<video id>"}           -> delete one Facebook Reel/video of the Page (owner request only)
   {"insights": true, "limit": 10}                   -> read-only: latest Instagram media with views, reach, skip rate, watch time
+  {"ig_comments": true, "days": 3}                  -> read-only: viewers' comments on our Instagram media (engagement run)
+  {"ig_replies": [{"comment_id": "...", "message": "..."}]}  -> reply under those comments as our account (max 25)
   {"video_url": "https://...mp4", "targets": ["instagram", "facebook"],   ("facebook_video" instead of "facebook" for
    videos over 90 s: a normal Page video, optional "fb_title"; the Reels API only takes 3-90 s)
    "caption": "...", "first_comment": "...", "cover_url": "https://...jpg" (optional),
@@ -14,7 +16,7 @@ posts/<name>.json:
 Writes status/<name>.json (ok, ids, links or error) into ./metaout for the `meta` branch.
 Owner, 14 Dec 2026: Windsor's free trial is ending, so Instagram (and Facebook) posting moves to Meta's API.
 """
-import json, os, sys, time, urllib.parse, urllib.request, urllib.error
+import calendar, json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 
 V = os.environ.get('META_API_VERSION', 'v27.0')
@@ -132,6 +134,54 @@ def ig_insights(ig_id, tok, limit=10):
     return out
 
 
+def ig_comments(ig_id, ig_user, tok, days=3, limit=20):
+    """Read-only: top-level comments (newest first) on our Instagram media from the last `days` days.
+    `we_replied` is true when our own account already answered under that comment."""
+    since = time.time() - days * 86400
+    media = call('GET', f'{G}/{ig_id}/media', {'fields': 'id,timestamp,caption,comments_count', 'limit': limit,
+                                               'access_token': tok}).get('data', [])
+    out = []
+    for m in media:
+        if not m.get('comments_count'):
+            continue
+        url = f'{G}/{m["id"]}/comments'
+        params = {'fields': 'id,text,username,timestamp,replies{id,username,text}', 'limit': 50, 'access_token': tok}
+        while url:
+            r = call('GET', url, params)
+            for c in r.get('data', []):
+                ts = c.get('timestamp', '')
+                try:
+                    t = calendar.timegm(time.strptime(ts[:19], '%Y-%m-%dT%H:%M:%S'))
+                except ValueError:
+                    t = time.time()
+                if t < since:
+                    continue
+                reps = (c.get('replies') or {}).get('data', [])
+                out.append({'comment_id': c['id'], 'media_id': m['id'], 'username': c.get('username', ''),
+                            'timestamp': ts, 'text': (c.get('text') or '')[:400],
+                            'we_replied': any((x.get('username') or '').lower() == (ig_user or '').lower() for x in reps)})
+            url = (r.get('paging') or {}).get('next')
+            params = None                      # the next link already carries every parameter
+    out.sort(key=lambda x: x['timestamp'], reverse=True)
+    return out
+
+
+def ig_replies(tok, replies, max_n=25):
+    """Reply as our own account under real viewers' comments: [{"comment_id": ..., "message": ...}], at most 25."""
+    done = []
+    for r in replies[:max_n]:
+        row = {'comment_id': str(r['comment_id'])}
+        try:
+            row['reply_id'] = call('POST', f'{G}/{row["comment_id"]}/replies',
+                                   {'message': r['message'], 'access_token': tok}).get('id')
+            row['ok'] = bool(row['reply_id'])
+        except MetaError as e:
+            row.update(ok=False, error=str(e)[:200])
+        done.append(row)
+        time.sleep(2)
+    return done
+
+
 def fb_reel(page_id, tok, job):
     start = call('POST', f'{G}/{page_id}/video_reels', {'upload_phase': 'start', 'access_token': tok})
     vid = start['video_id']
@@ -189,6 +239,16 @@ def main(path):
                 raise MetaError('Instagram is not linked to the Page')
             res['media'] = ig_insights(ig['id'], tok, int(job.get('limit', 10)))
             res['ok'] = True
+        elif job.get('ig_comments') or job.get('ig_replies'):
+            if not ig.get('id'):
+                raise MetaError('Instagram is not linked to the Page')
+            if job.get('ig_replies'):
+                res['replies'] = ig_replies(tok, job['ig_replies'])
+                res['ok'] = all(r.get('ok') for r in res['replies'])
+            else:
+                res['comments'] = ig_comments(ig['id'], ig.get('username'), tok, int(job.get('days', 3)),
+                                              int(job.get('limit', 20)))
+                res['ok'] = True
         elif job.get('check'):
             res['user_token'] = token_info(user)
             res['page_token'] = token_info(tok)

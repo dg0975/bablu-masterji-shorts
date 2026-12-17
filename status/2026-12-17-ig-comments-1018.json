@@ -1,0 +1,23 @@
+{
+ "file": "posts/2026-12-17-ig-comments-1018.json",
+ "ok": true,
+ "time_utc": "2026-12-17 04:54:05",
+ "secrets_present": [
+  "IG_ACCESS_TOKEN",
+  "IG_USER_ID"
+ ],
+ "page_id": "1473702775829521",
+ "page_name": "Bablu Masterji",
+ "instagram_id": "17841447594425526",
+ "instagram_username": "bablu.masterji",
+ "comments": [
+  {
+   "comment_id": "17924300460245373",
+   "media_id": "18116766515360430",
+   "username": "",
+   "timestamp": "2026-12-14T10:28:58+0000",
+   "text": "Bonus sawaal 🧠 Dharti Sooraj ka ek poora chakkar kitne din mein lagati hai? A) 30 din B) 365 din C) 24 ghante 👇",
+   "we_replied": false
+  }
+ ]
+}

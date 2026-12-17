@@ -1,0 +1,43 @@
+{
+ "file": "posts/2026-12-14-check-2.json",
+ "ok": false,
+ "time_utc": "2026-12-14 15:55:26",
+ "secrets_present": [
+  "IG_ACCESS_TOKEN",
+  "IG_USER_ID"
+ ],
+ "page_id": "1473702775829521",
+ "page_name": "Bablu Masterji",
+ "instagram_id": null,
+ "instagram_username": null,
+ "user_token": {
+  "type": "USER",
+  "expires": "never",
+  "scopes": [
+   "read_insights",
+   "pages_show_list",
+   "instagram_basic",
+   "instagram_manage_insights",
+   "instagram_content_publish",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ]
+ },
+ "page_token": {
+  "type": "PAGE",
+  "expires": "never",
+  "scopes": [
+   "read_insights",
+   "pages_show_list",
+   "instagram_basic",
+   "instagram_manage_insights",
+   "instagram_content_publish",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ]
+ },
+ "instagram_linked": false,
+ "error": "Instagram is not linked to this Facebook Page (or was not ticked when the token was made)"
+}

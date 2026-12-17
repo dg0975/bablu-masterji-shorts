@@ -1,0 +1,10 @@
+{
+ "file": "posts/2026-12-14-check-4.json",
+ "ok": false,
+ "time_utc": "2026-12-14 16:03:27",
+ "secrets_present": [
+  "IG_ACCESS_TOKEN",
+  "IG_USER_ID"
+ ],
+ "error": "no Facebook Page visible to this token (was the Page ticked when the token was made?)"
+}

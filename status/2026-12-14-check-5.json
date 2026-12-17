@@ -1,0 +1,51 @@
+{
+ "file": "posts/2026-12-14-check-5.json",
+ "ok": false,
+ "time_utc": "2026-12-14 16:03:55",
+ "secrets_present": [
+  "IG_ACCESS_TOKEN",
+  "IG_USER_ID"
+ ],
+ "user_token": {
+  "type": "USER",
+  "expires": "2026-12-14",
+  "valid": true,
+  "scopes": [
+   "read_insights",
+   "pages_show_list",
+   "instagram_basic",
+   "instagram_manage_insights",
+   "instagram_content_publish",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ],
+  "granular": [
+   [
+    "pages_show_list",
+    1
+   ],
+   [
+    "instagram_basic",
+    0
+   ],
+   [
+    "instagram_manage_insights",
+    0
+   ],
+   [
+    "instagram_content_publish",
+    0
+   ],
+   [
+    "pages_read_engagement",
+    1
+   ],
+   [
+    "pages_manage_posts",
+    1
+   ]
+  ]
+ },
+ "error": "no Facebook Page visible to this token (was the Page ticked when the token was made?)"
+}

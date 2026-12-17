@@ -1,0 +1,96 @@
+{
+ "file": "posts/2026-12-14-check-6.json",
+ "ok": true,
+ "time_utc": "2026-12-14 16:04:32",
+ "secrets_present": [
+  "IG_ACCESS_TOKEN",
+  "IG_USER_ID"
+ ],
+ "page_id": "1473702775829521",
+ "page_name": "Bablu Masterji",
+ "instagram_id": "17841447594425526",
+ "instagram_username": "bablu.masterji",
+ "user_token": {
+  "type": "USER",
+  "expires": "never",
+  "valid": true,
+  "scopes": [
+   "read_insights",
+   "pages_show_list",
+   "instagram_basic",
+   "instagram_manage_insights",
+   "instagram_content_publish",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ],
+  "granular": [
+   [
+    "pages_show_list",
+    1
+   ],
+   [
+    "instagram_basic",
+    0
+   ],
+   [
+    "instagram_manage_insights",
+    0
+   ],
+   [
+    "instagram_content_publish",
+    0
+   ],
+   [
+    "pages_read_engagement",
+    1
+   ],
+   [
+    "pages_manage_posts",
+    1
+   ]
+  ]
+ },
+ "page_token": {
+  "type": "PAGE",
+  "expires": "never",
+  "valid": true,
+  "scopes": [
+   "read_insights",
+   "pages_show_list",
+   "instagram_basic",
+   "instagram_manage_insights",
+   "instagram_content_publish",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ],
+  "granular": [
+   [
+    "pages_show_list",
+    1
+   ],
+   [
+    "instagram_basic",
+    0
+   ],
+   [
+    "instagram_manage_insights",
+    0
+   ],
+   [
+    "instagram_content_publish",
+    0
+   ],
+   [
+    "pages_read_engagement",
+    1
+   ],
+   [
+    "pages_manage_posts",
+    1
+   ]
+  ]
+ },
+ "instagram_linked": true
+}

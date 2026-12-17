@@ -1,0 +1,16 @@
+{
+ "file": "posts/2026-12-15-ig-sicnorp.json",
+ "ok": true,
+ "time_utc": "2026-12-15 10:20:29",
+ "secrets_present": [
+  "IG_ACCESS_TOKEN",
+  "IG_USER_ID"
+ ],
+ "page_id": "1473702775829521",
+ "page_name": "Bablu Masterji",
+ "instagram_id": "17841447594425526",
+ "instagram_username": "bablu.masterji",
+ "instagram_media_id": "18157422439553531",
+ "instagram_url": "https://www.instagram.com/reel/Dg9zOWeJgc-/",
+ "instagram_comment_error": "OAuthException 10/: (#10) Application does not have permission for this action"
+}

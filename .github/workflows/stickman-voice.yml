@@ -1,0 +1,38 @@
+name: stickman-voice
+# Makes Hindi voice clips for the stickman stories in lines/ and publishes them on the `stickman-voice-out` branch.
+on:
+  push:
+    branches: [stickman-voice]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stickman-voice
+  cancel-in-progress: false
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+        run: |
+          for f in lines/*.lines.json; do
+            name=$(basename "$f" .lines.json)
+            echo "== $name"
+            python3 voice.py "$f" "voiceout/$name" | tee "voiceout-$name.log"
+          done
+          mv voiceout-*.log voiceout/
+      - name: Publish output branch
+        run: |
+          cd voiceout
+          git init -q -b stickman-voice-out
+          git add -A
+          git -c user.name="Bablu Masterji bot" -c user.email="bot@users.noreply.github.com" commit -q -m "stickman voice for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" stickman-voice-out:stickman-voice-out

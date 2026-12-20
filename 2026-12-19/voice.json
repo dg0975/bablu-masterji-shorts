@@ -1,0 +1,11 @@
+{
+ "scenes[0].beats[0]": 2.75,
+ "scenes[0].beats[2]": 1.31,
+ "scenes[0].beats[4]": 4.75,
+ "scenes[0].beats[8]": 2.27,
+ "scenes[1].beats[3]": 2.51,
+ "scenes[1].beats[4].beats[1]": 1.74,
+ "scenes[1].beats[7]": 1.59,
+ "scenes[1].beats[18]": 2.5,
+ "scenes[1].beats[21]": 4.02
+}

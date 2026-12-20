@@ -1,0 +1,10 @@
+  scenes[0].beats[0]: Puck (gemini-3.8-flash-tts) 2.75s
+  scenes[0].beats[2]: Kore (gemini-3.8-flash-tts) 1.31s
+  scenes[0].beats[4]: Kore (gemini-3.8-flash-tts) 4.75s
+  scenes[0].beats[8]: Puck (gemini-3.8-flash-tts) 2.27s
+  scenes[1].beats[3]: Puck (gemini-3.8-flash-tts) 2.51s
+  scenes[1].beats[4].beats[1]: Charon (gemini-3.8-flash-tts) 1.74s
+  scenes[1].beats[7]: Puck (gemini-3.8-flash-tts) 1.59s
+  scenes[1].beats[18]: Kore (gemini-3.8-flash-tts) 2.5s
+  scenes[1].beats[21]: Kore (gemini-3.8-flash-tts) 4.02s
+voice: 9 clip(s), 0 skipped
